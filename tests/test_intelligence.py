@@ -205,7 +205,8 @@ def build_ai(settings, desktop):
     def factory(*outputs):
         stub = StubManager(*outputs)
         app = build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url,
-                        confirm=desktop.confirm, platform="win32", model_manager=stub)
+                        confirm=desktop.confirm, platform="win32", model_manager=stub,
+                        protocol_apps=desktop.protocol_apps())
         apps.append(app)
         return app, stub
 
@@ -221,17 +222,47 @@ def test_exact_commands_never_reach_the_model(build_ai):
     assert stub.calls == []
 
 
-def test_user_only_action_requires_confirmation(build_ai, desktop, fake_system_root):
-    app, _ = build_ai({"action": "open_app", "target": "notepad", "confidence": 0.95},
-                      {"action": "open_app", "target": "notepad", "confidence": 0.95})
+def test_explicit_open_runs_immediately(build_ai, desktop, fake_system_root):
+    app, _ = build_ai({"action": "open_app", "target": "notepad"}, {"action": "open_website", "target": "youtube"})
+    assert app.assistant.handle("could you open notepad for me").ok
+    assert app.assistant.handle("put on some youtube").ok
+    assert desktop.prompts == []  # explicit target named by the user: no confirmation
+    assert desktop.spawned == [[str(fake_system_root / "System32" / "notepad.exe")]]
+    assert desktop.opened == ["https://www.youtube.com/"]
+    assert [e.origin for e in app.audit.recent(2)] == ["model", "model"]  # audited as model-initiated
+
+
+def test_implicit_open_asks_first(build_ai, desktop, fake_system_root):
+    app, _ = build_ai({"action": "open_app", "target": "notepad"}, {"action": "open_app", "target": "notepad"})
     desktop.confirm_answers = [False]
-    result = app.assistant.handle("could you open notepad for me")
+    result = app.assistant.handle("I need to jot something down")
     assert not result.ok and "Cancelled" in result.message and desktop.spawned == []
     assert "Interpreted as: open notepad" in desktop.prompts[0]
     desktop.confirm_answers = [True]
-    assert app.assistant.handle("could you open notepad for me").ok
-    assert desktop.spawned == [[str(fake_system_root / "System32" / "notepad.exe")]]
+    assert app.assistant.handle("I need to jot something down").ok
     assert app.audit.recent(1)[0].origin == "user"  # confirmed: runs exactly as if typed
+
+
+def test_unknown_website_from_model_needs_confirmation(build_ai, desktop):
+    app, _ = build_ai({"action": "open_website", "target": "example.org"})
+    desktop.confirm_answers = [False]
+    assert not app.assistant.handle("take me to example.org").ok
+    assert desktop.opened == [] and "open example.org" in desktop.prompts[0]
+
+
+def test_remember_from_model_still_needs_confirmation(build_ai, desktop):
+    app, _ = build_ai({"action": "remember", "text": "I like tea"})
+    desktop.confirm_answers = [False]
+    assert not app.assistant.handle("note that I like tea").ok
+    assert app.memory.recall() == []
+
+
+def test_warn_mode_notice_is_shown_once(build_ai):
+    app, stub = build_ai({"action": "show_queue"}, {"action": "show_queue"})
+    warnings = ["memory override active: test"]
+    stub.take_warning = lambda: warnings.pop() if warnings else None
+    assert "Warning: memory override active" in app.assistant.handle("what's pending?").message
+    assert "Warning" not in app.assistant.handle("what's pending?").message
 
 
 def test_model_draft_goes_to_approval_queue_and_sends_nothing(build_ai, desktop):

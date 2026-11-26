@@ -78,6 +78,7 @@ class Dispatcher:
         web: WebsiteOpener,
         confirm: Confirm = deny_all,
         model_manager=None,
+        protocol_apps=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -89,6 +90,7 @@ class Dispatcher:
         self.web = web
         self.confirm = confirm
         self.model_manager = model_manager  # optional; None when local AI is disabled
+        self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
             Intent.HELP: self._help,
@@ -156,6 +158,17 @@ class Dispatcher:
         return CommandResult(True, f"Opening {name}.", audit_details={"app": name})
 
     def _open_website(self, command: Command, origin: Origin) -> CommandResult:
+        site = command.args.get("site")
+        note = ""
+        if site and self.protocol_apps is not None and self.protocol_apps.handles(site):
+            if self.protocol_apps.available(site):
+                self.protocol_apps.launch(site)
+                return CommandResult(True, f"Opening the {site} desktop app.",
+                                     audit_details={"app": f"{site} desktop", "via": "protocol"})
+            note = f" ({site} desktop app not found; using the web version.)"
+        if site:
+            url = self.web.open_site(site)
+            return CommandResult(True, f"Opening {url}{note}", audit_details={"url": url})
         if "site" in command.args:
             url = self.web.open_site(command.args["site"])
         else:

@@ -1,15 +1,19 @@
 """Central permission policy: which origins may perform which intents.
 
 Default deny: an intent missing from the table is refused for every origin.
-The language model (Origin.MODEL, Phase 2+) may only read, and prepare local
-drafts that land in the approval queue. It can never approve, reject, launch
-anything or alter memory.
+
+The language model (Origin.MODEL) may:
+* read (memories, queue, contacts) and prepare local drafts / reply suggestions
+  that never leave the PC without an explicit typed approval;
+* open allowlisted applications and *catalog* websites (PO decision 2026-11-26),
+  but never an arbitrary URL; that needs the user's confirmation.
+It can never approve, reject, alter memory or contacts, or exit.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Mapping
+from typing import Callable, Mapping
 
 from avite.core.commands import Command, Intent, Origin
 
@@ -21,14 +25,16 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.EMPTY: _ANY,
     Intent.HELP: _ANY,
     Intent.EXIT: _USER,
-    Intent.OPEN_APP: _USER,
-    Intent.OPEN_WEBSITE: _USER,
+    Intent.OPEN_APP: _USER_MODEL,  # the launcher's allowlist still decides what can run
+    Intent.OPEN_WEBSITE: _USER_MODEL,  # narrowed for MODEL by ARGUMENT_RULES below
     Intent.REMEMBER: _USER,
     Intent.LIST_MEMORY: _USER_MODEL,
     Intent.FORGET: _USER,
+    Intent.MEMORY_EDIT: _USER,
+    Intent.MEMORY_MOVE: _USER,
+    Intent.MEMORY_CONFIRM: _USER,
     Intent.DRAFT_EMAIL: _USER_MODEL,
-    # Editing supersedes the request (and revokes any approval). User-only for
-    # now; Milestone 3 will decide whether the model may propose revisions.
+    # Editing supersedes the request (and revokes any approval).
     Intent.EDIT_DRAFT: _USER,
     Intent.QUEUE: _USER_MODEL,
     Intent.SHOW: _USER_MODEL,
@@ -37,6 +43,32 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.AUDIT: _USER,
     Intent.MODEL_STATUS: _USER,
     Intent.MODEL_UNLOAD: _USER,
+    Intent.CONTACT_ADD: _USER,
+    Intent.CONTACT_SET: _USER,
+    Intent.CONTACT_NOTE: _USER,
+    Intent.CONTACT_FORGET: _USER,
+    Intent.CONTACT_LIST: _USER_MODEL,
+    Intent.CONTACT_SHOW: _USER_MODEL,
+    # Message help reads the clipboard only because the user just asked for it.
+    Intent.MESSAGE_REPLY: _USER_MODEL,
+    Intent.MESSAGE_EXPLAIN: _USER_MODEL,
+    Intent.MESSAGE_REVISE: _USER_MODEL,
+    Intent.MESSAGE_USE: _USER,  # the user picks which suggestion becomes a draft
+    Intent.MESSAGE_COPY: _USER,
+}
+
+# Extra per-argument conditions for specific (intent, origin) pairs.
+ArgumentRule = Callable[[Command], str | None]  # returns a denial reason or None
+
+
+def _model_websites_only_from_catalog(command: Command) -> str | None:
+    if "site" not in command.args:
+        return "Opening an address that is not in the trusted site list needs your confirmation."
+    return None
+
+
+ARGUMENT_RULES: Mapping[tuple[Intent, Origin], ArgumentRule] = {
+    (Intent.OPEN_WEBSITE, Origin.MODEL): _model_websites_only_from_catalog,
 }
 
 
@@ -47,8 +79,13 @@ class Decision:
 
 
 class PolicyEngine:
-    def __init__(self, rules: Mapping[Intent, frozenset[Origin]] = DEFAULT_RULES) -> None:
+    def __init__(
+        self,
+        rules: Mapping[Intent, frozenset[Origin]] = DEFAULT_RULES,
+        argument_rules: Mapping[tuple[Intent, Origin], ArgumentRule] = ARGUMENT_RULES,
+    ) -> None:
         self._rules = dict(rules)
+        self._argument_rules = dict(argument_rules)
 
     def evaluate(self, command: Command, origin: Origin) -> Decision:
         if command.intent is Intent.INVALID:
@@ -60,4 +97,9 @@ class PolicyEngine:
             return Decision(False, f"No policy permits '{command.intent}'.")
         if origin not in allowed:
             return Decision(False, f"'{command.intent}' is not permitted for origin '{origin}'.")
+        rule = self._argument_rules.get((command.intent, origin))
+        if rule is not None:
+            reason = rule(command)
+            if reason:
+                return Decision(False, reason)
         return Decision(True)

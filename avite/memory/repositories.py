@@ -10,37 +10,162 @@ import sqlite3
 from typing import Iterable
 
 from avite.memory.database import Database, utc_now
-from avite.memory.models import ApprovalRequest, ApprovalStatus, Draft, Memory
+from avite.memory.models import (
+    ApprovalRequest, ApprovalStatus, Contact, Draft, Memory, MemoryCategory, SourceType,
+)
+
+
+_MEMORY_FIELDS = ("content", "category", "source_type", "confidence", "status", "source_ref",
+                  "expires_at", "contact_id")
 
 
 class MemoryRepository:
     def __init__(self, db: Database) -> None:
         self.db = db
 
-    def add(self, content: str) -> Memory:
+    def add(
+        self,
+        content: str,
+        *,
+        category: str = MemoryCategory.IMPORTANT_FACT,
+        source_type: str = SourceType.USER_EXPLICIT,
+        confidence: float = 1.0,
+        status: str = "confirmed",
+        source_ref: str | None = None,
+        expires_at: str | None = None,
+        contact_id: int | None = None,
+    ) -> Memory:
         now = utc_now()
         with self.db.transaction():
-            cur = self.db.execute("INSERT INTO memories (content, created_at) VALUES (?, ?)", (content, now))
-        return Memory(id=int(cur.lastrowid), content=content, created_at=now)
+            cur = self.db.execute(
+                "INSERT INTO memories (content, created_at, updated_at, category, source_type, confidence, status,"
+                " source_ref, expires_at, contact_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (content, now, now, str(category), str(source_type), confidence, status, source_ref, expires_at,
+                 contact_id),
+            )
+        return self.get(int(cur.lastrowid))
 
-    def find_exact(self, content: str) -> Memory | None:
-        row = self.db.execute("SELECT * FROM memories WHERE content = ? ORDER BY id LIMIT 1", (content,)).fetchone()
+    def get(self, memory_id: int) -> Memory | None:
+        row = self.db.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
         return _memory(row) if row else None
 
-    def list(self, query: str | None = None, limit: int = 100) -> list[Memory]:
+    def find_exact(self, content: str, contact_id: int | None = None) -> Memory | None:
+        row = self.db.execute(
+            "SELECT * FROM memories WHERE content = ? AND contact_id IS ? ORDER BY id LIMIT 1", (content, contact_id)
+        ).fetchone()
+        return _memory(row) if row else None
+
+    def list(
+        self,
+        query: str | None = None,
+        *,
+        category: str | None = None,
+        contact_id: int | None = None,
+        any_contact: bool = True,
+        include_unconfirmed: bool = True,
+        now: str | None = None,
+        limit: int = 500,
+    ) -> list[Memory]:
+        """Memories, oldest first. ``now`` excludes expired entries.
+        ``any_contact=False`` restricts to ``contact_id`` (None = general memories only)."""
+        sql, params = ["SELECT * FROM memories WHERE 1=1"], []
         if query:
             escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-            rows = self.db.execute(
-                "SELECT * FROM memories WHERE content LIKE ? ESCAPE '\\' ORDER BY id LIMIT ?",
-                (f"%{escaped}%", limit),
-            ).fetchall()
-        else:
-            rows = self.db.execute("SELECT * FROM memories ORDER BY id LIMIT ?", (limit,)).fetchall()
-        return [_memory(r) for r in rows]
+            sql.append("AND content LIKE ? ESCAPE '\\'")
+            params.append(f"%{escaped}%")
+        if category:
+            sql.append("AND category = ?")
+            params.append(str(category))
+        if not any_contact:
+            sql.append("AND contact_id IS ?")
+            params.append(contact_id)
+        if not include_unconfirmed:
+            sql.append("AND status = 'confirmed'")
+        if now:
+            sql.append("AND (expires_at IS NULL OR expires_at > ?)")
+            params.append(now)
+        sql.append("ORDER BY id LIMIT ?")
+        params.append(limit)
+        return [_memory(r) for r in self.db.execute(" ".join(sql), params).fetchall()]
+
+    def update(self, memory_id: int, **fields) -> bool:
+        unknown = set(fields) - set(_MEMORY_FIELDS)
+        if unknown:
+            raise ValueError(f"unknown memory fields: {unknown}")
+        assignments = ", ".join(f"{k} = ?" for k in fields)
+        values = [str(v) if isinstance(v, (MemoryCategory, SourceType)) else v for v in fields.values()]
+        with self.db.transaction():
+            cur = self.db.execute(
+                f"UPDATE memories SET {assignments}, updated_at = ? WHERE id = ?", (*values, utc_now(), memory_id)
+            )
+        return cur.rowcount == 1
 
     def delete(self, memory_id: int) -> bool:
         with self.db.transaction():
             cur = self.db.execute("DELETE FROM memories WHERE id = ?", (memory_id,))
+        return cur.rowcount == 1
+
+    def purge_expired(self, now: str) -> int:
+        with self.db.transaction():
+            cur = self.db.execute("DELETE FROM memories WHERE expires_at IS NOT NULL AND expires_at <= ?", (now,))
+        return cur.rowcount
+
+    # -- embedding index --------------------------------------------------------------
+    def embedding(self, memory_id: int, model: str) -> tuple[str, bytes] | None:
+        row = self.db.execute(
+            "SELECT content_hash, vector FROM memory_embeddings WHERE memory_id = ? AND model = ?", (memory_id, model)
+        ).fetchone()
+        return (row["content_hash"], row["vector"]) if row else None
+
+    def store_embedding(self, memory_id: int, model: str, content_hash: str, vector: bytes) -> None:
+        with self.db.transaction():
+            self.db.execute(
+                "INSERT OR REPLACE INTO memory_embeddings (memory_id, model, content_hash, vector) VALUES (?, ?, ?, ?)",
+                (memory_id, model, content_hash, vector),
+            )
+
+
+class ContactRepository:
+    FIELDS = ("relationship", "tone", "language", "retain_context")
+
+    def __init__(self, db: Database) -> None:
+        self.db = db
+
+    def add(self, name: str, *, relationship: str = "other", tone: str = "", language: str = "",
+            retain_context: bool = True) -> Contact:
+        now = utc_now()
+        with self.db.transaction():
+            cur = self.db.execute(
+                "INSERT INTO contacts (name, relationship, tone, language, retain_context, created_at, updated_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (name, relationship, tone, language, int(retain_context), now, now),
+            )
+        return self.get(int(cur.lastrowid))
+
+    def get(self, contact_id: int) -> Contact | None:
+        row = self.db.execute("SELECT * FROM contacts WHERE id = ?", (contact_id,)).fetchone()
+        return _contact(row) if row else None
+
+    def by_name(self, name: str) -> Contact | None:
+        row = self.db.execute("SELECT * FROM contacts WHERE name = ? COLLATE NOCASE", (name.strip(),)).fetchone()
+        return _contact(row) if row else None
+
+    def list(self) -> list[Contact]:
+        return [_contact(r) for r in self.db.execute("SELECT * FROM contacts ORDER BY name COLLATE NOCASE")]
+
+    def update(self, contact_id: int, field: str, value) -> bool:
+        if field not in self.FIELDS:
+            raise ValueError(f"unknown contact field: {field}")
+        with self.db.transaction():
+            cur = self.db.execute(
+                f"UPDATE contacts SET {field} = ?, updated_at = ? WHERE id = ?", (value, utc_now(), contact_id)
+            )
+        return cur.rowcount == 1
+
+    def delete(self, contact_id: int) -> bool:
+        """Deletes the contact and (by cascade) every memory attached to it."""
+        with self.db.transaction():
+            cur = self.db.execute("DELETE FROM contacts WHERE id = ?", (contact_id,))
         return cur.rowcount == 1
 
 
@@ -57,6 +182,16 @@ class DraftRepository:
                 (recipient, subject, body, now, now),
             )
         return Draft(int(cur.lastrowid), "email", recipient, subject, body, now, now)
+
+    def create_message(self, platform: str, recipient: str, body: str, contact_id: int | None) -> Draft:
+        now = utc_now()
+        with self.db.transaction():
+            cur = self.db.execute(
+                "INSERT INTO drafts (channel, platform, recipient, subject, body, contact_id, created_at, updated_at)"
+                " VALUES ('message', ?, ?, '', ?, ?, ?, ?)",
+                (platform, recipient, body, contact_id, now, now),
+            )
+        return self.get(int(cur.lastrowid))
 
     def get(self, draft_id: int) -> Draft | None:
         row = self.db.execute("SELECT * FROM drafts WHERE id = ?", (draft_id,)).fetchone()
@@ -143,13 +278,27 @@ class ApprovalRepository:
 
 
 def _memory(row: sqlite3.Row) -> Memory:
-    return Memory(id=row["id"], content=row["content"], created_at=row["created_at"])
+    return Memory(
+        id=row["id"], content=row["content"], created_at=row["created_at"],
+        category=MemoryCategory(row["category"]), source_type=SourceType(row["source_type"]),
+        confidence=row["confidence"], status=row["status"], source_ref=row["source_ref"],
+        updated_at=row["updated_at"], expires_at=row["expires_at"], contact_id=row["contact_id"],
+    )
+
+
+def _contact(row: sqlite3.Row) -> Contact:
+    return Contact(
+        id=row["id"], name=row["name"], relationship=row["relationship"], tone=row["tone"],
+        language=row["language"], retain_context=bool(row["retain_context"]),
+        created_at=row["created_at"], updated_at=row["updated_at"],
+    )
 
 
 def _draft(row: sqlite3.Row) -> Draft:
     return Draft(
         id=row["id"], channel=row["channel"], recipient=row["recipient"], subject=row["subject"],
         body=row["body"], created_at=row["created_at"], updated_at=row["updated_at"],
+        platform=row["platform"], contact_id=row["contact_id"],
     )
 
 

@@ -109,6 +109,7 @@ class ModelManager:
         self._loads = 0
         self._last_error: str | None = None
         self._verified = False
+        self._warning: str | None = None
 
     # -- public API ------------------------------------------------------------
     def status(self) -> ModelStatus:
@@ -162,6 +163,11 @@ class ModelManager:
                 self._schedule_idle_unload()
             self._lock.release()
 
+    def take_warning(self) -> str | None:
+        """A warning the user should see once (e.g. loaded under memory override)."""
+        warning, self._warning = self._warning, None
+        return warning
+
     def cancel(self) -> None:
         """Ask a running generation to stop (safe to call from another thread)."""
         self._cancel.set()
@@ -212,6 +218,9 @@ class ModelManager:
             if available is not None and available < needed and self.memory_check == "warn":
                 log.warning("Loading %s with %.1f GB available (needs ~%.1f GB): expect paging",
                             self.spec.key, available / 1e9, needed / 1e9)
+                self._warning = (f"memory override active: {self.spec.key} was loaded with only "
+                                 f"{available / 1e9:.1f} GB free (needs ~{needed / 1e9:.1f} GB). "
+                                 "Expect slow responses while Windows pages memory.")
             elif available is not None and available < needed:
                 raise InsufficientMemoryError(
                     f"Not enough free memory to load {self.spec.key}: needs about {needed / 1e9:.1f} GB, "

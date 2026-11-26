@@ -113,6 +113,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Avite could not start: {exc}", file=sys.stderr)
         return 2
     log.info("Started in %.0f ms (data dir %s)", (time.perf_counter() - started) * 1000, settings.data_dir)
+    if settings.model and settings.model_memory_check == "warn":
+        print("WARNING: AVITE_MODEL_MEMORY_CHECK=warn is set. The local model will load even when free RAM is "
+              "below what it needs; responses may be very slow while Windows pages memory.", file=sys.stderr)
     try:
         if args.command:
             return run_commands(app, args.command)

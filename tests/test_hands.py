@@ -99,3 +99,30 @@ def test_no_browser_reports_error(desktop):
 def test_unsafe_catalog_entry_rejected_at_startup(desktop):
     with pytest.raises(NotAllowedError):
         WebsiteOpener({"evil": "file:///C:/Windows/System32/cmd.exe"}, opener=desktop.open_url)
+
+
+# -- WhatsApp: desktop app preferred, web fallback (PO decision) -------------------------
+def test_whatsapp_desktop_preferred_when_installed(app, desktop):
+    desktop.installed_protocol_apps = {"whatsapp:"}
+    result = app.dispatcher.handle("open whatsapp")
+    assert result.ok and "desktop app" in result.message
+    assert desktop.protocol_launches == ["whatsapp:"] and desktop.opened == []
+
+
+def test_whatsapp_falls_back_to_web(app, desktop):
+    result = app.dispatcher.handle("open whatsapp")
+    assert result.ok and "not found" in result.message
+    assert desktop.opened == ["https://web.whatsapp.com/"] and desktop.protocol_launches == []
+
+
+def test_protocol_launch_never_takes_user_input(app, desktop):
+    desktop.installed_protocol_apps = {"whatsapp:", "ms-settings:"}
+    for text in ["open ms-settings:", "open whatsapp:send?phone=1", "open whatsapp://send"]:
+        app.dispatcher.handle(text)
+    assert desktop.protocol_launches == []
+
+
+def test_registry_detector_handles_unknown_scheme():
+    from avite.hands.desktop.protocol_apps import protocol_registered
+
+    assert protocol_registered("avite-no-such-scheme-1234:") is False

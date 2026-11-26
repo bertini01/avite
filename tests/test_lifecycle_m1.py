@@ -10,7 +10,7 @@ from avite.core.commands import Intent, Origin
 from avite.core.router import Router
 from avite.errors import ApprovalIntegrityError, ApprovalStateError, ValidationError
 from avite.hands.communications.email_drafts import EMAIL_SEND, email_payload
-from avite.memory.database import MIGRATIONS, Database
+from avite.memory.database import MIGRATIONS, SCHEMA_VERSION, Database
 from avite.memory.models import ApprovalStatus
 from avite.memory.repositories import ApprovalRepository
 
@@ -171,7 +171,7 @@ def test_v1_database_upgrades_preserving_data_and_id_sequence(tmp_path):
     conn.close()
 
     db = Database(path)
-    assert db.schema_version == 2
+    assert db.schema_version == SCHEMA_VERSION
     repo = ApprovalRepository(db)
     assert [r.id for r in repo.list()] == [1, 2]
     assert repo.get(1).replaces_id is None

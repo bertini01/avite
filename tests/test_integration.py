@@ -99,7 +99,8 @@ def test_modified_draft_cannot_be_approved_via_cli(app, desktop):
     assert app.approvals.get(1).status is ApprovalStatus.INVALIDATED
 
 
-@pytest.mark.parametrize("text", ["approve 1", "reject 1", "open notepad", "open youtube", "remember x", "forget 1", "audit"])
+@pytest.mark.parametrize("text", ["approve 1", "reject 1", "open example.com", "open https://evil.example/x",
+                                  "remember x", "forget 1", "audit"])
 def test_model_origin_cannot_act(app, desktop, text):
     run(app, DRAFT)
     run(app, "remember something")
@@ -108,6 +109,14 @@ def test_model_origin_cannot_act(app, desktop, text):
     assert not result.ok and result.message.startswith("Blocked:")
     assert desktop.spawned == [] and desktop.opened == [] and desktop.prompts == []
     assert app.approvals.get(1).status is ApprovalStatus.PENDING
+
+
+def test_model_origin_may_open_allowlisted_apps_and_catalog_sites(app, desktop):
+    assert app.dispatcher.handle("open notepad", Origin.MODEL).ok
+    assert app.dispatcher.handle("open youtube", Origin.MODEL).ok
+    assert not app.dispatcher.handle("open cmd", Origin.MODEL).ok  # allowlist still applies
+    assert len(desktop.spawned) == 1 and desktop.opened == ["https://www.youtube.com/"]
+    assert [e.origin for e in app.audit.recent(3)] == ["model", "model", "model"]
 
 
 def test_model_origin_may_only_prepare_drafts_and_read(app):

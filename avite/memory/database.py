@@ -109,6 +109,71 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         DROP TABLE _approval_seq;
         """,
     ),
+    (
+        3,
+        # Milestone 2/3: contacts, categorised memories with provenance, message
+        # drafts, and an embedding index for semantic memory search.
+        """
+        CREATE TABLE contacts (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            name           TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK (length(name) BETWEEN 1 AND 80),
+            relationship   TEXT NOT NULL DEFAULT 'other' CHECK (relationship IN
+                             ('partner', 'family', 'friend', 'colleague', 'recruiter', 'university', 'other')),
+            tone           TEXT NOT NULL DEFAULT '' CHECK (length(tone) <= 200),
+            language       TEXT NOT NULL DEFAULT '' CHECK (length(language) <= 40),
+            retain_context INTEGER NOT NULL DEFAULT 1 CHECK (retain_context IN (0, 1)),
+            created_at     TEXT NOT NULL,
+            updated_at     TEXT NOT NULL
+        );
+
+        ALTER TABLE memories ADD COLUMN category TEXT NOT NULL DEFAULT 'important_fact'
+            CHECK (category IN ('personal_preference', 'communication_preference', 'contact',
+                                'active_project', 'goal', 'important_fact', 'temporary_context'));
+        ALTER TABLE memories ADD COLUMN source_type TEXT NOT NULL DEFAULT 'user_explicit'
+            CHECK (source_type IN ('user_explicit', 'user_content', 'ai_suggested', 'ai_inferred'));
+        ALTER TABLE memories ADD COLUMN confidence REAL NOT NULL DEFAULT 1.0
+            CHECK (confidence BETWEEN 0.0 AND 1.0);
+        ALTER TABLE memories ADD COLUMN status TEXT NOT NULL DEFAULT 'confirmed'
+            CHECK (status IN ('confirmed', 'unconfirmed'));
+        ALTER TABLE memories ADD COLUMN source_ref TEXT;
+        ALTER TABLE memories ADD COLUMN updated_at TEXT;
+        ALTER TABLE memories ADD COLUMN expires_at TEXT;
+        ALTER TABLE memories ADD COLUMN contact_id INTEGER REFERENCES contacts (id) ON DELETE CASCADE;
+        CREATE INDEX idx_memories_category ON memories (category);
+        CREATE INDEX idx_memories_contact ON memories (contact_id);
+
+        CREATE TABLE memory_embeddings (
+            memory_id    INTEGER NOT NULL REFERENCES memories (id) ON DELETE CASCADE,
+            model        TEXT NOT NULL,
+            content_hash TEXT NOT NULL,
+            vector       BLOB NOT NULL,
+            PRIMARY KEY (memory_id, model)
+        );
+
+        CREATE TEMP TABLE _draft_seq AS SELECT seq FROM sqlite_sequence WHERE name = 'drafts';
+        CREATE TABLE drafts_v3 (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            channel     TEXT NOT NULL CHECK (channel IN ('email', 'message')),
+            platform    TEXT NOT NULL DEFAULT 'email' CHECK (platform IN ('email', 'whatsapp')),
+            recipient   TEXT NOT NULL,
+            subject     TEXT NOT NULL,
+            body        TEXT NOT NULL,
+            contact_id  INTEGER REFERENCES contacts (id) ON DELETE SET NULL,
+            created_at  TEXT NOT NULL,
+            updated_at  TEXT NOT NULL
+        );
+        INSERT INTO drafts_v3 (id, channel, platform, recipient, subject, body, created_at, updated_at)
+            SELECT id, channel, 'email', recipient, subject, body, created_at, updated_at FROM drafts;
+        DROP TABLE drafts;
+        ALTER TABLE drafts_v3 RENAME TO drafts;
+        INSERT INTO sqlite_sequence (name, seq)
+            SELECT 'drafts', seq FROM _draft_seq
+            WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = 'drafts');
+        UPDATE sqlite_sequence SET seq = MAX(seq, COALESCE((SELECT seq FROM _draft_seq), 0))
+            WHERE name = 'drafts';
+        DROP TABLE _draft_seq;
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

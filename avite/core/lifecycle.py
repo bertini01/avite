@@ -16,6 +16,7 @@ from avite.core.router import Router
 from avite.hands.browser.web import UrlOpener, WebsiteOpener, default_opener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher, Spawner, default_spawner
+from avite.hands.desktop.protocol_apps import ProtocolApps
 from avite.memory.database import Database
 from avite.memory.personal import PersonalMemory
 from avite.memory.repositories import ApprovalRepository, DraftRepository, MemoryRepository
@@ -53,6 +54,7 @@ def build_app(
     confirm: Confirm = deny_all,
     platform: str | None = None,
     model_manager=None,
+    protocol_apps=None,
 ) -> Avite:
     """Build the app. With ``settings.model`` set (or a ``model_manager``
     injected), natural-language input is interpreted by the local model;
@@ -88,6 +90,7 @@ def build_app(
         web=web,
         confirm=confirm,
         model_manager=model_manager,
+        protocol_apps=protocol_apps if protocol_apps is not None else ProtocolApps(),
     )
     interpreter = None
     if model_manager is not None:

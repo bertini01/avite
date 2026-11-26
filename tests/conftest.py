@@ -18,6 +18,14 @@ class FakeDesktop:
     browser_available: bool = True
     confirm_answers: list[bool] = field(default_factory=list)
     prompts: list[str] = field(default_factory=list)
+    installed_protocol_apps: set[str] = field(default_factory=set)  # e.g. {"whatsapp:"}
+    protocol_launches: list[str] = field(default_factory=list)
+
+    def protocol_apps(self):
+        from avite.hands.desktop.protocol_apps import ProtocolApps
+
+        return ProtocolApps(detector=lambda uri: uri in self.installed_protocol_apps,
+                            opener=self.protocol_launches.append)
 
     def spawn(self, argv):
         self.spawned.append(list(argv))
@@ -59,7 +67,7 @@ def make_app(settings: Settings, desktop: FakeDesktop):
     def factory(s: Settings | None = None) -> Avite:
         app = build_app(
             s or settings, spawner=desktop.spawn, url_opener=desktop.open_url,
-            confirm=desktop.confirm, platform="win32",
+            confirm=desktop.confirm, platform="win32", protocol_apps=desktop.protocol_apps(),
         )
         apps.append(app)
         return app

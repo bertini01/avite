@@ -16,6 +16,7 @@ Execution rules for a model proposal (deterministic, not up to the model):
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections import deque
 from typing import TYPE_CHECKING
@@ -102,7 +103,11 @@ class Assistant:
             return CommandResult(False, "That has to be typed as an exact command.")
 
         shown = f"Interpreted as: {_shown(proposal.command_text)}"
-        if self.dispatcher.policy.evaluate(command, Origin.MODEL).allowed:
+        model_may_run = self.dispatcher.policy.evaluate(command, Origin.MODEL).allowed
+        if (model_may_run and command.intent in (Intent.OPEN_APP, Intent.OPEN_WEBSITE)
+                and not self._names_target(command, text)):
+            model_may_run = False  # implicit target ("I need to jot something down"): ask first
+        if model_may_run:
             audit.record("assistant.interpret", origin=Origin.MODEL, outcome="proposed", details=details)
             result = self.dispatcher.handle(proposal.command_text, Origin.MODEL)
         else:
@@ -112,7 +117,23 @@ class Assistant:
                 return CommandResult(False, "Cancelled. Nothing was done.")
             result = self.dispatcher.handle(proposal.command_text, Origin.USER)
         self.recent.append(Turn(text, f"ran: {proposal.command_text}" if result.ok else f"failed: {proposal.command_text}"))
-        return CommandResult(result.ok, f"{shown}\n{result.message}", result.should_exit, result.data, result.audit_details)
+        message = f"{shown}\n{result.message}{self._model_notice()}"
+        return CommandResult(result.ok, message, result.should_exit, result.data, result.audit_details)
+
+    def _names_target(self, command, text: str) -> bool:
+        """True if the user's own words name the app or site, so the request is explicit."""
+        words = " " + " ".join(re.findall(r"[a-z0-9.]+", text.lower())) + " "
+        if command.intent is Intent.OPEN_APP:
+            canonical = self.dispatcher.launcher.resolve(command.args["app"])
+            names = self.dispatcher.launcher.names_for(canonical) if canonical else set()
+        else:
+            names = {command.args.get("site", "")}
+        return any(name and f" {name} " in words for name in names)
+
+    def _model_notice(self) -> str:
+        take = getattr(self.interpreter.manager, "take_warning", None)
+        warning = take() if take else None
+        return f"\n(Warning: {warning})" if warning else ""
 
 
 def _verb(text: str) -> str:

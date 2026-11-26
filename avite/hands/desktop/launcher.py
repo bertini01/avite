@@ -50,6 +50,9 @@ class AppLauncher:
         self._spawn = spawner
         self._platform = platform
 
+    def names_for(self, canonical: str) -> set[str]:
+        return {alias for alias, target in self._names.items() if target == canonical}
+
     def resolve(self, name: str) -> str | None:
         return self._names.get(" ".join(name.lower().split()))
 

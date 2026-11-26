@@ -7,11 +7,52 @@ from enum import StrEnum
 from typing import Any
 
 
+class MemoryCategory(StrEnum):
+    PERSONAL_PREFERENCE = "personal_preference"
+    COMMUNICATION_PREFERENCE = "communication_preference"
+    CONTACT = "contact"
+    ACTIVE_PROJECT = "active_project"
+    GOAL = "goal"
+    IMPORTANT_FACT = "important_fact"
+    TEMPORARY_CONTEXT = "temporary_context"
+
+
+class SourceType(StrEnum):
+    USER_EXPLICIT = "user_explicit"  # the user said it, as a fact to keep
+    USER_CONTENT = "user_content"  # extracted from content the user provided (e.g. a pasted message)
+    AI_SUGGESTED = "ai_suggested"  # the AI proposed it; unconfirmed until the user confirms
+    AI_INFERRED = "ai_inferred"  # the AI concluded it; never treated as fact without confirmation
+
+
 @dataclass(frozen=True)
 class Memory:
     id: int
     content: str
     created_at: str
+    category: MemoryCategory = MemoryCategory.IMPORTANT_FACT
+    source_type: SourceType = SourceType.USER_EXPLICIT
+    confidence: float = 1.0
+    status: str = "confirmed"  # confirmed | unconfirmed
+    source_ref: str | None = None
+    updated_at: str | None = None
+    expires_at: str | None = None
+    contact_id: int | None = None
+
+    @property
+    def confirmed(self) -> bool:
+        return self.status == "confirmed"
+
+
+@dataclass(frozen=True)
+class Contact:
+    id: int
+    name: str
+    relationship: str
+    tone: str
+    language: str
+    retain_context: bool
+    created_at: str
+    updated_at: str
 
 
 @dataclass(frozen=True)
@@ -23,6 +64,8 @@ class Draft:
     body: str
     created_at: str
     updated_at: str
+    platform: str = "email"
+    contact_id: int | None = None
 
 
 class ApprovalStatus(StrEnum):

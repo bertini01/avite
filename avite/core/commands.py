@@ -25,6 +25,20 @@ class Intent(StrEnum):
     AUDIT = "audit"
     MODEL_STATUS = "model_status"
     MODEL_UNLOAD = "model_unload"
+    MEMORY_EDIT = "memory_edit"
+    MEMORY_MOVE = "memory_move"
+    MEMORY_CONFIRM = "memory_confirm"
+    CONTACT_ADD = "contact_add"
+    CONTACT_SET = "contact_set"
+    CONTACT_NOTE = "contact_note"
+    CONTACT_FORGET = "contact_forget"
+    CONTACT_LIST = "contact_list"
+    CONTACT_SHOW = "contact_show"
+    MESSAGE_REPLY = "message_reply"
+    MESSAGE_EXPLAIN = "message_explain"
+    MESSAGE_REVISE = "message_revise"
+    MESSAGE_USE = "message_use"
+    MESSAGE_COPY = "message_copy"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 
