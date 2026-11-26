@@ -15,7 +15,7 @@ from avite.intelligence.model_manager import (
     ModelState,
 )
 from avite.intelligence.model_registry import MODELS
-from avite.intelligence.sysinfo import process_working_set
+from avite.intelligence.sysinfo import process_alive
 
 FAKE = "avite.intelligence.backends:FakeBackend"
 MSG = [{"role": "user", "content": "hi"}]
@@ -37,7 +37,7 @@ def make(models_dir, fake=None, **kw):
 
 
 def pid_alive(pid):
-    return process_working_set(pid) is not None
+    return process_alive(pid) is True
 
 
 @pytest.fixture

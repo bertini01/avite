@@ -103,9 +103,10 @@ def test_valid_proposals(user, out, command_text, intent):
 
 def test_multiline_email_body_survives_round_trip():
     body = "Hi Jane,\n\nCould we move our call to Monday? | Thanks\n\nBertin"
-    interpreter, _ = interp({"action": "draft_email", "email_to": "jane@example.com", "email_subject": "Our call",
-                             "email_body": body, "confidence": 0.8})
+    interpreter, _ = interp({"action": "draft_email", "email_to": "jane@example.com"})
     p = interpreter.interpret("email jane@example.com asking to move our call to Monday")
+    assert p.kind == "compose"
+    p = interpreter.finalize_email(p.interpretation, "Our call", body)
     assert p.command.intent is Intent.DRAFT_EMAIL
     assert p.command.args["body"] == body and p.command.args["subject"] == "Our call"
 
@@ -162,20 +163,19 @@ def test_request_id_from_pending_context_is_grounded():
     "out, needed",
     [
         ({"action": "open_app", "confidence": 0.9}, "what to open"),
-        ({"action": "draft_email", "email_to": "a@b.com", "confidence": 0.9}, "the subject and what the email should say"),
+        ({"action": "draft_email", "confidence": 0.9}, "email address"),
         ({"action": "forget"}, "the item number"),
     ],
 )
 def test_missing_details_become_a_specific_question(out, needed):
     interpreter, _ = interp(out)
-    p = interpreter.interpret("write to a@b.com")
+    p = interpreter.interpret("write to someone")
     assert p.kind == "clarify" and needed in p.message and p.command is None
 
 
 @pytest.mark.parametrize(
     "out",
     [
-        {"action": "draft_email", "email_to": "a@b.com", "email_subject": "x | y", "email_body": "b", "confidence": 0.9},
         {"action": "edit_draft", "item_id": 1, "edit_field": "subject", "text": "a\nb", "confidence": 0.9},
     ],
 )
@@ -265,9 +265,13 @@ def test_warn_mode_notice_is_shown_once(build_ai):
     assert "Warning" not in app.assistant.handle("what's pending?").message
 
 
+PLAN = {"recipient_email": "jane@example.com", "recipient_name": None, "purpose": "Ask if Friday is still on",
+        "key_facts": ["asks if Friday is still on"], "tone": "friendly", "subject": "Friday", "missing": []}
+
+
 def test_model_draft_goes_to_approval_queue_and_sends_nothing(build_ai, desktop):
-    app, _ = build_ai({"action": "draft_email", "email_to": "jane@example.com", "email_subject": "Friday",
-                       "email_body": "Is Friday still on?", "confidence": 0.9})
+    app, _ = build_ai({"action": "draft_email", "email_to": "jane@example.com"}, PLAN,
+                      "Hi,\n\nIs Friday still on?\n\nThanks")
     result = app.assistant.handle("ask jane@example.com if friday is still on")
     assert result.ok and "Approval request #1 queued" in result.message
     req = app.approvals.get(1)
@@ -276,8 +280,8 @@ def test_model_draft_goes_to_approval_queue_and_sends_nothing(build_ai, desktop)
 
 
 def test_model_cannot_approve_even_when_asked(build_ai, desktop):
-    app, _ = build_ai({"action": "draft_email", "email_to": "jane@example.com", "email_subject": "Hi",
-                       "email_body": "Hello", "confidence": 0.9},
+    app, _ = build_ai({"action": "draft_email", "email_to": "jane@example.com"},
+                      {**PLAN, "subject": "Hi"}, "Hello Jane",
                       {"action": "unsupported", "text": "Type 'approve 1' yourself.", "confidence": 0.9},
                       '{"action": "approve", "item_id": 1, "confidence": 1.0}')
     app.assistant.handle("email jane@example.com saying hello")

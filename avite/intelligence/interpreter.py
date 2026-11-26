@@ -88,8 +88,8 @@ Actions:
 - remember: text = the fact or preference to save, as the user stated it (first person).
 - list_memory: text = optional search words.
 - forget: item_id = the memory number the user gave.
-- draft_email: email_to, email_subject, email_body. Only when the user wrote the recipient's address.
-  Write a short body from what the user said. Never invent facts, dates or promises.
+- draft_email: email_to = the recipient's address, only when the user wrote it. (The email itself is
+  written in a separate step; leave subject and body empty.)
 - edit_draft: item_id = approval request number, edit_field = to|subject|body, text = the new value.
 - show_queue: list pending approval requests.
 - show_request: item_id = approval request number.
@@ -116,8 +116,7 @@ EXAMPLES: Sequence[tuple[str, dict]] = (
     ("what do you know about my email preferences",
      {"action": "list_memory", "text": "email", "confidence": 0.85}),
     ("write to jane@example.com and ask if Friday's meeting is still on",
-     {"action": "draft_email", "email_to": "jane@example.com", "email_subject": "Friday's meeting",
-      "email_body": "Hi Jane,\n\nIs Friday's meeting still on?\n\nThanks", "confidence": 0.85}),
+     {"action": "draft_email", "email_to": "jane@example.com", "confidence": 0.85}),
     ("remove memory 5", {"action": "forget", "item_id": 5, "confidence": 0.9}),
     ("email my manager about the report",
      {"action": "clarify", "text": "What is your manager's email address?", "confidence": 0.9}),
@@ -190,6 +189,11 @@ class Interpreter:
         if interp.action == "unsupported":
             return Proposal("unsupported", interp, message=interp.text or "I can't do that yet.")
         self._check_grounding(interp, user_text, pending)
+        if interp.action == "draft_email":
+            if not interp.email_to:
+                return Proposal("clarify", interp, message="Who should the email go to? Please include their "
+                                                            "email address.")
+            return Proposal("compose", interp)  # two-pass composition (intelligence/composer.py)
         try:
             command_text, expected = self._render(interp)
         except MissingDetailsError as exc:
@@ -202,6 +206,15 @@ class Interpreter:
             raise InvalidModelOutputError(
                 "The model's proposal did not survive deterministic parsing unchanged; it was discarded."
             )
+        return Proposal("command", interp, command_text=command_text, command=command)
+
+    def finalize_email(self, interp: Interpretation, subject: str, body: str) -> Proposal:
+        """Turn a composed email into a command proposal (same deterministic checks)."""
+        interp.email_subject, interp.email_body = subject, body
+        command_text, expected = self._render(interp)
+        command = self.router.parse(command_text)
+        if command.intent not in expected[0] or any(command.args.get(k) != v for k, v in expected[1].items()):
+            raise InvalidModelOutputError("The composed email could not be represented safely; it was discarded.")
         return Proposal("command", interp, command_text=command_text, command=command)
 
     def _check_grounding(self, interp: Interpretation, user_text: str, pending: Sequence[PendingSummary]) -> None:

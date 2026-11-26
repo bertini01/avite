@@ -67,3 +67,24 @@ def process_working_set(pid: int) -> int | None:
         return int(counters.WorkingSetSize)
     finally:
         kernel32.CloseHandle(handle)
+
+
+def process_alive(pid: int) -> bool | None:
+    """True while the process is running (exit code STILL_ACTIVE), False once it
+    has exited, even if some handle still keeps its kernel object around."""
+    if sys.platform != "win32":
+        return None
+    kernel32 = ctypes.windll.kernel32
+    kernel32.OpenProcess.restype = ctypes.c_void_p
+    kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+    kernel32.GetExitCodeProcess.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+    handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return False
+    try:
+        code = ctypes.c_ulong()
+        if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+            return None
+        return code.value == 259  # STILL_ACTIVE
+    finally:
+        kernel32.CloseHandle(handle)

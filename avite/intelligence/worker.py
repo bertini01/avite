@@ -46,11 +46,14 @@ def worker_main(conn, cancel_event, backend_path: str, spec: dict[str, Any]) -> 
             return  # parent went away
         if message[0] == "shutdown":
             return
-        if message[0] == "generate":
+        if message[0] in ("generate", "embed"):
             # The parent clears cancel_event before sending, so a cancel issued
             # right after the request is never lost.
             try:
-                result = backend.generate(message[1], cancel_event.is_set)
+                if message[0] == "generate":
+                    result = backend.generate(message[1], cancel_event.is_set)
+                else:
+                    result = {"vectors": backend.embed(message[1])}
                 conn.send(("result", result))
             except BaseException as exc:
                 conn.send(("error", f"{type(exc).__name__}: {exc}\n{traceback.format_exc(limit=3)}"))

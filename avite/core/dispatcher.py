@@ -84,6 +84,7 @@ class Dispatcher:
         confirm: Confirm = deny_all,
         model_manager=None,
         protocol_apps=None,
+        embedding_manager=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -95,6 +96,7 @@ class Dispatcher:
         self.web = web
         self.confirm = confirm
         self.model_manager = model_manager  # optional; None when local AI is disabled
+        self.embedding_manager = embedding_manager  # optional: semantic memory search
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -303,21 +305,26 @@ class Dispatcher:
     def _model_status(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:
             return CommandResult(True, "Local AI is disabled. Start Avite with --ai to enable it.")
-        s = self.model_manager.status()
-        lines = [f"Model: {s.model}  state: {s.state}  loads this session: {s.loads}"]
-        if s.pid:
-            ram = f"{s.working_set / 1e6:.0f} MB" if s.working_set else "unknown"
-            lines.append(f"  worker pid {s.pid}, memory {ram}, loaded in {s.load_seconds or 0:.1f}s, "
-                         f"idle {s.idle_seconds or 0:.0f}s (auto-unload after {self.model_manager.idle_unload_seconds:.0f}s)")
-        if s.last_error:
-            lines.append(f"  last error: {s.last_error}")
-        return CommandResult(True, "\n".join(lines), data=s)
+        lines = []
+        for label, manager in (("Model", self.model_manager), ("Embeddings", self.embedding_manager)):
+            if manager is None:
+                lines.append(f"{label}: off (keyword memory search)")
+                continue
+            s = manager.status()
+            lines.append(f"{label}: {s.model}  state: {s.state}  loads this session: {s.loads}")
+            if s.pid:
+                ram = f"{s.working_set / 1e6:.0f} MB" if s.working_set else "unknown"
+                lines.append(f"  worker pid {s.pid}, memory {ram}, loaded in {s.load_seconds or 0:.1f}s, "
+                             f"idle {s.idle_seconds or 0:.0f}s (auto-unload after {manager.idle_unload_seconds:.0f}s)")
+            if s.last_error:
+                lines.append(f"  last error: {s.last_error}")
+        return CommandResult(True, "\n".join(lines), data=self.model_manager.status())
 
     def _model_unload(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:
             return CommandResult(True, "Local AI is disabled; nothing to unload.")
-        unloaded = self.model_manager.unload("user request")
-        return CommandResult(True, "Model unloaded; its memory has been released." if unloaded else "No model was loaded.")
+        unloaded = [m for m in (self.model_manager, self.embedding_manager) if m is not None and m.unload("user request")]
+        return CommandResult(True, "Models unloaded; their memory has been released." if unloaded else "No model was loaded.")
 
     def _audit(self, command: Command, origin: Origin) -> CommandResult:
         entries = self.audit.recent(command.args["limit"])

@@ -23,6 +23,8 @@ class ModelSpec:
     n_ctx: int = 4096
     n_threads: int | None = None  # None: physical cores
     disable_thinking: bool = False  # Qwen3: append "/no_think" and strip <think> blocks
+    kind: str = "chat"  # chat | embedding
+    runtime_overhead: int = 650_000_000  # compute buffers + runtime, calibrated per model
 
     def path(self, models_dir: Path) -> Path:
         return models_dir / self.filename
@@ -31,7 +33,7 @@ class ModelSpec:
         """Working-set estimate: weights + KV cache + compute buffers/runtime.
         The overhead was calibrated on the target machine: qwen2.5-1.5b at
         n_ctx=4096 measured 1.84 GB (2026-11-26)."""
-        return self.size_bytes + self.kv_bytes_per_token * self.n_ctx + 650_000_000
+        return self.size_bytes + self.kv_bytes_per_token * self.n_ctx + self.runtime_overhead
 
     def to_worker(self, models_dir: Path) -> dict:
         data = asdict(self)
@@ -60,6 +62,19 @@ MODELS: dict[str, ModelSpec] = {
             size_bytes=2_497_280_256,
             kv_bytes_per_token=2 * 36 * 8 * 128 * 2,
             disable_thinking=True,
+        ),
+        ModelSpec(
+            key="minilm-l6",
+            filename="all-MiniLM-L6-v2-f16.gguf",
+            sha256="797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+            source="https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF "
+                   "(byte-identical to leliuga/all-MiniLM-L6-v2-GGUF F16)",
+            license="Apache-2.0",
+            size_bytes=45_949_216,
+            kv_bytes_per_token=0,
+            n_ctx=512,
+            kind="embedding",
+            runtime_overhead=150_000_000,
         ),
     )
 }

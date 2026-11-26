@@ -39,10 +39,12 @@ class Avite:
     dispatcher: Dispatcher
     assistant: Assistant
     model_manager: object | None = None  # ModelManager when local AI is enabled
+    embedding_manager: object | None = None  # embedding ModelManager for semantic memory
 
     def close(self) -> None:
-        if self.model_manager is not None:
-            self.model_manager.close()
+        for manager in (self.model_manager, self.embedding_manager):
+            if manager is not None:
+                manager.close()
         self.db.close()
 
 
@@ -55,6 +57,7 @@ def build_app(
     platform: str | None = None,
     model_manager=None,
     protocol_apps=None,
+    embedding_manager=None,
 ) -> Avite:
     """Build the app. With ``settings.model`` set (or a ``model_manager``
     injected), natural-language input is interpreted by the local model;
@@ -78,6 +81,18 @@ def build_app(
         model_manager = ModelManager(get_model(settings.model), settings.models_dir,
                                      idle_unload_seconds=settings.model_idle_seconds,
                                      memory_check=settings.model_memory_check)
+    if (embedding_manager is None and settings.model and settings.semantic_memory != "off"):
+        from avite.intelligence.model_manager import ModelManager
+        from avite.intelligence.model_registry import get_model
+
+        spec = get_model(settings.embedding_model)
+        if spec.path(settings.models_dir).is_file():  # optional: keyword search otherwise
+            embedding_manager = ModelManager(spec, settings.models_dir, idle_unload_seconds=120,
+                                             memory_check=settings.model_memory_check)
+    if embedding_manager is not None:
+        from avite.intelligence.embeddings import EmbeddingIndex
+
+        memory.semantic = EmbeddingIndex(embedding_manager, memory.repo)
     router = Router(is_site=web.has_site)
     dispatcher = Dispatcher(
         router=router,
@@ -91,12 +106,15 @@ def build_app(
         confirm=confirm,
         model_manager=model_manager,
         protocol_apps=protocol_apps if protocol_apps is not None else ProtocolApps(),
+        embedding_manager=embedding_manager,
     )
-    interpreter = None
+    interpreter = composer = None
     if model_manager is not None:
+        from avite.intelligence.composer import EmailComposer
         from avite.intelligence.interpreter import Interpreter
 
         interpreter = Interpreter(model_manager, router, apps=launcher.apps, sites=web.sites)
-    assistant = Assistant(dispatcher, interpreter, confirm=confirm)
+        composer = EmailComposer(model_manager)
+    assistant = Assistant(dispatcher, interpreter, confirm=confirm, composer=composer)
     return Avite(settings, db, audit, memory, drafts, approvals, email_drafts, launcher, web, dispatcher,
-                 assistant, model_manager)
+                 assistant, model_manager, embedding_manager)

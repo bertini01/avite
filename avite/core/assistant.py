@@ -39,9 +39,10 @@ CONTEXT_TURNS = 4
 
 class Assistant:
     def __init__(self, dispatcher: Dispatcher, interpreter: "Interpreter | None" = None,
-                 confirm: Confirm = deny_all) -> None:
+                 confirm: Confirm = deny_all, composer=None) -> None:
         self.dispatcher = dispatcher
         self.interpreter = interpreter
+        self.composer = composer
         self.confirm = confirm
         self.recent: deque["Turn"] = deque(maxlen=CONTEXT_TURNS)  # session only, never persisted
 
@@ -92,6 +93,15 @@ class Assistant:
                    "model": self.interpreter.manager.spec.key, "seconds": round(time.perf_counter() - started, 2),
                    "input_chars": len(text)}
 
+        notes: list[str] = []
+        if proposal.kind == "compose":
+            try:
+                proposal, notes = self._compose_email(text, proposal)
+            except AviteError as exc:
+                audit.record("assistant.compose", origin=Origin.MODEL, outcome="failed",
+                             details={"error": type(exc).__name__})
+                return CommandResult(False, f"{exc}\nExact commands still work; type 'help'.")
+            details["composed"] = True
         if proposal.kind != "command":
             audit.record("assistant.interpret", origin=Origin.MODEL, outcome=proposal.kind, details=details)
             self.recent.append(Turn(text, f"{proposal.kind}: {proposal.message}"))
@@ -117,8 +127,23 @@ class Assistant:
                 return CommandResult(False, "Cancelled. Nothing was done.")
             result = self.dispatcher.handle(proposal.command_text, Origin.USER)
         self.recent.append(Turn(text, f"ran: {proposal.command_text}" if result.ok else f"failed: {proposal.command_text}"))
-        message = f"{shown}\n{result.message}{self._model_notice()}"
+        note = f"\n(Note: {'; '.join(notes)}.)" if notes else ""
+        message = f"{shown}\n{result.message}{note}{self._model_notice()}"
         return CommandResult(result.ok, message, result.should_exit, result.data, result.audit_details)
+
+    def _compose_email(self, text: str, proposal):
+        """Pass 1 + pass 2 (EmailComposer), then back through the deterministic checks."""
+        from avite.intelligence.interpreter import Proposal
+        from avite.memory.models import MemoryCategory
+
+        if self.composer is None:
+            raise AviteError("Email composition is not available.")
+        prefs = [m.content for m in self.dispatcher.memory.context_for(
+            categories=[MemoryCategory.COMMUNICATION_PREFERENCE])]
+        composed = self.composer.compose(text, proposal.interpretation.email_to, prefs)
+        if composed.kind == "clarify":
+            return Proposal("clarify", proposal.interpretation, message=composed.question), composed.notes
+        return self.interpreter.finalize_email(proposal.interpretation, composed.subject, composed.body), composed.notes
 
     def _names_target(self, command, text: str) -> bool:
         """True if the user's own words name the app or site, so the request is explicit."""

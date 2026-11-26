@@ -56,7 +56,7 @@ INTERPRETATION_SCHEMA = Interpretation.model_json_schema()
 # maxLength crashed llama.cpp with an access violation on 2026-11-26). The
 # limits are still enforced by Pydantic validation after generation.
 _GRAMMAR_UNSAFE_KEYS = {"maxLength", "minLength", "maximum", "minimum", "exclusiveMaximum",
-                        "exclusiveMinimum", "description", "title", "default"}
+                        "exclusiveMinimum", "description", "title", "default", "maxItems", "minItems"}
 
 
 def grammar_schema(schema: dict) -> dict:

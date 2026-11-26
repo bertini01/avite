@@ -134,29 +134,43 @@ class ModelManager:
         temperature: float = 0.2,
         timeout: float = 120.0,
     ) -> GenerationResult:
+        request = {"messages": messages, "json_schema": json_schema,
+                   "max_tokens": max_tokens, "temperature": temperature}
+        payload = self._request("generate", request, timeout)
+        if payload.get("cancelled"):
+            raise ModelCancelledError("Generation was cancelled.")
+        return GenerationResult(
+            text=payload["text"], finish_reason=payload["finish_reason"], tokens=payload["tokens"],
+            seconds=payload["seconds"], first_token_seconds=payload.get("first_token_seconds"),
+            tokens_per_second=payload.get("tokens_per_second"),
+        )
+
+    def embed(self, texts: list[str], *, timeout: float = 60.0) -> list[list[float]]:
+        """Normalised embedding vectors (embedding models only)."""
+        if not texts:
+            return []
+        payload = self._request("embed", list(texts), timeout)
+        vectors = payload.get("vectors")
+        if not isinstance(vectors, list) or len(vectors) != len(texts):
+            raise ModelError("The embedding model returned an unexpected result.")
+        return vectors
+
+    def _request(self, op: str, request: Any, timeout: float) -> dict:
         if not self._lock.acquire(blocking=False):
             raise ModelBusyError("The model is busy with another request. Try again in a moment.")
         try:
             self._cancel_idle_timer()
             self._ensure_loaded()
-            request = {"messages": messages, "json_schema": json_schema,
-                       "max_tokens": max_tokens, "temperature": temperature}
             self._cancel.clear()
             self._state = ModelState.BUSY
-            self._conn.send(("generate", request))
+            self._conn.send((op, request))
             kind, payload = self._await_reply(timeout)
             self._state = ModelState.READY
             self._last_used = time.monotonic()
             if kind == "error":
                 self._last_error = payload.splitlines()[0]
-                raise ModelError(f"Model generation failed: {self._last_error}")
-            if payload.get("cancelled"):
-                raise ModelCancelledError("Generation was cancelled.")
-            return GenerationResult(
-                text=payload["text"], finish_reason=payload["finish_reason"], tokens=payload["tokens"],
-                seconds=payload["seconds"], first_token_seconds=payload.get("first_token_seconds"),
-                tokens_per_second=payload.get("tokens_per_second"),
-            )
+                raise ModelError(f"Model {op} failed: {self._last_error}")
+            return payload
         finally:
             if self._state not in (ModelState.UNLOADED, ModelState.UNLOADING):
                 self._state = ModelState.READY
@@ -193,8 +207,13 @@ class ModelManager:
             process.join(timeout=5)
         if conn is not None:
             conn.close()
+        exit_code = process.exitcode
+        try:
+            process.close()  # release the OS process handle (otherwise a zombie process object lingers)
+        except ValueError:
+            pass  # still running after kill: leave it to the OS; nothing else holds it
         self._state = ModelState.UNLOADED  # only once the process is really gone
-        log.info("Model %s unloaded (%s); worker exit code %s", self.spec.key, reason, process.exitcode)
+        log.info("Model %s unloaded (%s); worker exit code %s", self.spec.key, reason, exit_code)
         return True
 
     def close(self) -> None:

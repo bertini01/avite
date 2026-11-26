@@ -43,9 +43,15 @@ class LlamaCppBackend:
             n_threads=spec.get("n_threads") or _physical_cores(),
             n_gpu_layers=0,
             use_mlock=False,
+            embedding=spec.get("kind") == "embedding",
             verbose=False,
         )
         return {"load_seconds": time.perf_counter() - started}
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        if self.spec.get("kind") != "embedding":
+            raise RuntimeError("this model is not an embedding model")
+        return [list(map(float, v)) for v in self.llm.embed(texts, normalize=True)]
 
     def _grammar(self, schema: dict[str, Any]):
         from llama_cpp import LlamaGrammar
@@ -121,6 +127,22 @@ class FakeBackend:
         if self.cfg.get("fail_load"):
             raise RuntimeError("simulated load failure")
         return {"load_seconds": self.cfg.get("load_delay", 0)}
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        """Deterministic bag-of-words vectors (hashing trick), normalised. Similar
+        word sets give similar vectors, which is enough to test the plumbing."""
+        import hashlib
+        import math
+
+        dim = 64
+        out = []
+        for text in texts:
+            vec = [0.0] * dim
+            for word in re.findall(r"[a-z0-9]+", text.lower()):
+                vec[int(hashlib.md5(word.encode()).hexdigest(), 16) % dim] += 1.0
+            norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+            out.append([v / norm for v in vec])
+        return out
 
     def generate(self, request: dict[str, Any], should_stop: Callable[[], bool]) -> dict[str, Any]:
         if self.cfg.get("crash_on_generate"):

@@ -84,6 +84,8 @@ class Settings:
     model: str | None = None  # local AI model key (see intelligence/model_registry.py); None = AI off
     model_idle_seconds: float = 300.0
     model_memory_check: str = "enforce"  # enforce: refuse to load when RAM is short; warn: load anyway
+    semantic_memory: str = "auto"  # auto: use the embedding model with --ai if its file is present; off
+    embedding_model: str = "minilm-l6"
 
     @property
     def db_path(self) -> Path:
@@ -114,9 +116,10 @@ class Settings:
         memory_check = env.get("AVITE_MODEL_MEMORY_CHECK", "enforce").lower()
         if memory_check not in {"enforce", "warn"}:
             memory_check = "enforce"
+        semantic = env.get("AVITE_SEMANTIC_MEMORY", "auto").lower()
         return cls(data_dir=Path(data_dir).expanduser().resolve(), log_level=log_level,
                    model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle,
-                   model_memory_check=memory_check)
+                   model_memory_check=memory_check, semantic_memory="off" if semantic == "off" else "auto")
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)
