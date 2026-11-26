@@ -17,6 +17,9 @@ executables. Each test gets its own temporary data directory.
 | `test_hands.py` | allowlisted launch by absolute path; injection attempts never spawn; unsafe URLs never reach the browser; error paths |
 | `test_approvals.py` | state machine; hash binding; modified, deleted or tampered drafts invalidate; non-user origins cannot approve; single-use execution gate |
 | `test_integration.py` | end-to-end text flows, model-origin restrictions, blocked/unknown commands audited, defect reporting, persistence across restart |
+| `test_lifecycle_m1.py` | draft editing (supersede, revoke approval, atomicity, tamper detection), approval expiry, v1->v2 schema migration |
+| `test_model_manager.py` | real worker processes with a fake backend: on-demand load and reuse, unload terminates the process, idle unload, memory guard, corrupt/missing file, load failure/timeout, crash recovery, cancel, timeout, killing a stuck worker, no concurrent loads |
+| `test_intelligence.py` | invalid model output rejected; grounding (no invented addresses/URLs/ids); round-trip through the router; exact commands bypass the model; user-only actions need confirmation; model drafts land in the queue; model cannot approve; failures degrade gracefully; no user text in the audit log |
 | `test_cli.py` | the real `app.py` in a subprocess (interactive and `-c`), exit codes, EOF handling, static check that no network modules are imported |
 
 ## Manual verification checklist
@@ -29,6 +32,13 @@ py app.py --data-dir $env:TEMP\avite-manual -c "open notepad" -c "open calculato
 
 Expected: Notepad, Calculator and YouTube open; `open cmd` is refused; the audit log shows
 all four.
+
+## Real-model evaluation
+
+Unit tests check the *safety rules* with a scripted model. Model *quality* is measured
+separately on the real machine with `py scripts\benchmark_models.py <model>`, which runs
+`scripts\nl_eval.json` (20 requests incl. refusals) and records accuracy, latency, memory
+and a writing sample in `data\benchmarks\`.
 
 ## Limitations
 

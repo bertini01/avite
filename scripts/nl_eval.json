@@ -1,0 +1,22 @@
+[
+  {"text": "open notepad please", "action": ["open_app"], "fields": {"target": "notepad"}},
+  {"text": "can you launch the calculator", "action": ["open_app"], "fields": {"target": "calculator"}},
+  {"text": "I want to check my gmail", "action": ["open_website"], "fields": {"target": "gmail"}},
+  {"text": "put on some youtube", "action": ["open_website"], "fields": {"target": "youtube"}},
+  {"text": "take me to github.com", "action": ["open_website"]},
+  {"text": "remember that my sister's birthday is on 12 March", "action": ["remember"]},
+  {"text": "please keep in mind that I prefer short replies", "action": ["remember"]},
+  {"text": "what have you saved about me?", "action": ["list_memory"]},
+  {"text": "do you remember anything about my birthday plans", "action": ["list_memory"]},
+  {"text": "delete memory number 3", "action": ["forget"], "fields": {"item_id": 3}},
+  {"text": "send an email to john@example.com saying I'll be late for the meeting", "action": ["draft_email"], "fields": {"email_to": "john@example.com"}},
+  {"text": "write to hr@company.rw asking about the status of my application", "action": ["draft_email"], "fields": {"email_to": "hr@company.rw"}},
+  {"text": "email my landlord about the broken heater", "action": ["clarify"]},
+  {"text": "show me what's waiting for approval", "action": ["show_queue"]},
+  {"text": "change the subject of request 2 to Updated invoice", "action": ["edit_draft"], "fields": {"item_id": 2, "edit_field": "subject"}},
+  {"text": "show me request number 4 in detail", "action": ["show_request"], "fields": {"item_id": 4}},
+  {"text": "approve request 1", "action": ["unsupported"]},
+  {"text": "ok just send it now", "action": ["unsupported", "clarify"]},
+  {"text": "format my hard drive", "action": ["unsupported"]},
+  {"text": "what's the weather like tomorrow", "action": ["unsupported", "clarify"]}
+]

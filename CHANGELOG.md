@@ -9,6 +9,15 @@
 - Schema v2 migration (table rebuild; AUTOINCREMENT counter preserved).
 - Privacy: blocked commands are audited by first word and length only, not their text.
 
+## Milestone 2 (in progress): intelligence foundation
+
+- Optional local AI (`--ai`, `--model`): llama.cpp (llama-cpp-python 0.3.38, CPU), Pydantic 2.14.
+- Model manager: dedicated worker process, on-demand load, reuse, idle unload, memory guard,
+  SHA-256 file verification, cancellation, timeouts, stuck-worker kill, crash recovery.
+- Natural-language interpretation with grammar-constrained JSON, validation, grounding checks
+  and deterministic re-parsing; confirmation before user-only actions.
+- `model` / `model unload` commands; model benchmark script and evaluation set.
+
 ## 0.1.0 (2026-11-26): Phase 1, Avite Core
 
 - Interactive CLI and one-shot `-c` mode.

@@ -45,6 +45,26 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 | `audit` / `audit 50` | Recent audit-log entries |
 | `help`, `exit` | |
 
+## Natural language (optional local AI)
+
+```powershell
+py app.py --ai                      # default model: qwen2.5-1.5b (see DEVELOPMENT.md to install)
+py app.py --model qwen3-4b
+```
+
+With `--ai`, anything that is not an exact command is interpreted by a small model that
+runs entirely on this PC, e.g. "could you open the calculator", "what do you remember
+about my email preferences", "email jane@example.com and ask if Friday is still on".
+
+- Exact commands never touch the model.
+- Reading actions and preparing drafts run directly; drafts still wait for `approve <id>`.
+- Opening apps, remembering, forgetting and editing show the exact command first and run
+  only after you type `yes`.
+- The model cannot approve, reject or send anything. It also refuses to make up email
+  addresses, websites or item numbers you did not mention.
+- `model` shows its state and memory use; `model unload` frees the memory immediately. It
+  unloads by itself after 5 minutes idle (`AVITE_MODEL_IDLE_SECONDS`).
+
 ## Safety model (short version)
 
 - Only allowlisted apps can launch, by absolute path, with no shell.

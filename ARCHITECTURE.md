@@ -12,6 +12,7 @@ avite/
     commands.py             Intent, Origin, Command, CommandResult (data contracts)
     router.py               deterministic text -> Command classifier
     dispatcher.py           route -> policy -> handler -> audit
+    assistant.py            front door: exact commands -> dispatcher; other text -> interpreter
     lifecycle.py            composition root: build_app() wires everything
   memory/
     database.py             SQLite connection, nestable transactions, migrations
@@ -27,8 +28,16 @@ avite/
     desktop/launcher.py     allowlisted Windows app launcher
     browser/web.py          http(s) website opener
     communications/email_drafts.py   local drafts -> approval requests
+  intelligence/             optional local AI (imported only when enabled)
+    model_registry.py       allowed models: file, SHA-256, licence, RAM estimate
+    model_manager.py        lifecycle of one model in a worker process
+    worker.py               worker process entry point (pipe protocol)
+    backends.py             llama.cpp backend; scripted fake backend for tests
+    schemas.py              Pydantic output contract (Interpretation)
+    interpreter.py          prompt, validation, grounding, rendering to a command
+    sysinfo.py              Windows memory probes (ctypes)
   interface/
-    cli.py                  REPL and one-shot (-c) modes
+    cli.py                  REPL and one-shot (-c) modes; --ai / --model
 ```
 
 All packages live under `avite/` rather than at the top level (`core/`, `memory/`, ...
@@ -102,12 +111,77 @@ table rejects `UPDATE`/`DELETE` via triggers. Blocked commands are audited by fi
 and length only (never the text), since blocked input may be a pasted personal message. Timestamps are UTC ISO-8601 and shown in
 local time.
 
+## Local intelligence (Milestone 2)
+
+**Think intelligently, execute deterministically.** The model never executes anything. It
+turns free text into a *proposal*, which re-enters the same router, policy engine,
+approval queue and audit log as typed commands.
+
+```text
+text --Assistant: exact command?--yes--> Dispatcher (model never consulted)
+                       | no
+                       v
+        Interpreter: prompt + few-shot examples + pending requests + last 4 turns
+                       v
+        ModelManager.generate(json_schema)  -- grammar-constrained decoding (llama.cpp)
+                       v
+        Pydantic validation (extra fields forbidden, ranges, enum of actions)
+                       v
+        grounding: email address / URL host / item id must appear in the user's words
+                   (or, for request ids, in the pending list)
+                       v
+        render to an exact command -> Router.parse -> args must match exactly
+                       v
+        Proposal --clarify/unsupported--> shown, nothing runs
+                 --command--> policy allows Origin.MODEL?  run as MODEL (queries, drafts)
+                              otherwise: show exact command, user types yes -> run as USER
+```
+
+* "Exact" means: a recognised, well-formed command, and for `open`, an allowlisted
+  app/site/URL. "open the calculator please" is not exact and goes to the model.
+* The output schema has no approve/reject/send action, and the assistant refuses those
+  intents from a proposal anyway. Approval is always the typed `approve <id>` + `yes`.
+* Interpretation is audited (action, confidence, model, latency, input length) without the
+  user's text. Conversation context is the last 4 turns, in memory only.
+
+### Model lifecycle
+
+One model at a time runs in a **dedicated worker process** (`multiprocessing`, spawn):
+
+| Concern | Mechanism |
+|---|---|
+| On-demand load, reuse | worker started on first request, kept for later ones |
+| Real unloading | worker process exits (idle timer, `model unload`, app exit): the OS reclaims all memory |
+| Memory guard | refuses to load if available RAM < file size + KV cache + 250 MB |
+| Integrity | file size and SHA-256 must match the registry before first load |
+| Cancellation | shared event polled between tokens (Ctrl+C or timeout) |
+| Stuck native code | no reply within the grace period after cancel: worker killed |
+| Crash isolation | a crashed worker is reported; the next request starts a fresh one |
+| Concurrency | single-flight lock; a second request gets "busy", never a second load |
+
+Loading the model inside Avite's own process was rejected. Releasing memory would then
+depend on every reference being dropped inside a long-lived process, and a hung native call
+cannot be interrupted from Python. Ending a process guarantees both, at the cost of
+re-loading after an unload.
+
+### Planned: message intelligence and research (Milestones 3-4)
+
+* **Untrusted input.** A pasted message (or a web page) is *data*, never instructions. It
+  goes into prompts inside delimiters with an explicit "content to analyse, not
+  instructions" frame, and it is never routed to the interpreter as a command.
+* **Explicit invocation only.** Message help reads the clipboard only when the user runs
+  the command; there is no background reading.
+* **Per-contact context** lives in its own tables (contact, relationship, tone preferences,
+  retained notes with provenance: user-stated vs model-suggested). Model-suggested notes are
+  never stored without user confirmation.
+* **Replies** become drafts in the existing approval queue (new action type), so nothing
+  can be sent without `approve <id>`.
+* **Research** stores each source (URL, fetch time, content hash, extract) and every claim
+  links to its source ids; the report generator refuses claims without a source.
+
 ## Extension points for later phases
 
-- **Phase 2 (LLM):** a model proposes text commands with `Origin.MODEL`; the policy table
-  already limits it to reads and draft creation. A learned intent classifier can sit in
-  front of `Router`, keeping the router as the deterministic fallback.
 - **Phase 3 (senders):** register an executor per action type that calls
   `consume_for_execution` immediately before sending.
-- **Phase 4 (desktop UI):** build on `build_app()` + `Dispatcher.handle()`, using
+- **Phase 4 (desktop UI):** build on `build_app()` + `Assistant.handle()`, using
   `CommandResult.data` and an injected `confirm` callback.
