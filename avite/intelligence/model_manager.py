@@ -266,6 +266,10 @@ class ModelManager:
                 if self._cancel.is_set():  # the user cancelled while the model was still loading
                     self.unload("load cancelled")
                     raise ModelCancelledError(f"Cancelled while {self.spec.key} was loading.")
+                if not process.is_alive() and not parent.poll(0):  # died before reporting (e.g. startup crash)
+                    code = process.exitcode
+                    self.unload("worker died during load")
+                    raise ModelError(f"The model worker exited during startup (code {code}).")
                 if time.monotonic() > deadline:
                     self.unload("load timeout")
                     raise ModelError(f"Loading {self.spec.key} took longer than {self.load_timeout:.0f}s and was aborted.")

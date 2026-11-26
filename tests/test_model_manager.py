@@ -203,3 +203,14 @@ def test_cancel_during_load_is_honoured(models_dir, managers):
         m.generate(MSG)
     assert time.monotonic() - started < 10
     assert m.status().state is ModelState.UNLOADED and m._process is None
+
+
+def test_worker_dying_at_startup_is_detected_quickly(models_dir, managers, monkeypatch):
+    """Regression: a worker that died before reporting made the manager wait the full load timeout."""
+    m = make(models_dir, load_timeout=60)
+    managers.append(m)
+    m.backend = "avite.intelligence.no_such_module:Backend"  # import fails inside the worker
+    started = time.monotonic()
+    with pytest.raises(ModelError):
+        m.generate(MSG)
+    assert time.monotonic() - started < 15

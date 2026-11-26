@@ -56,6 +56,29 @@ impractical on this machine either way. Raw results are in `data\benchmarks\`.
 
 **Default: qwen2.5-1.5b.** The 4B model would be the better choice on a 16 GB machine.
 
+### Later measurements (2026-11-26, same machine, 0.6-0.9 GB free)
+
+| | Result |
+|---|---|
+| RAM installed (Win32_PhysicalMemory) | 8 GB, one SK Hynix DDR4-3200 module; 7.79 GB usable |
+| 60-case eval, qwen2.5-1.5b | 58/60 valid JSON, 45/60 correct action, 43/60 exact; median 4.2 s |
+| Runnable wrong commands (60 cases) | 2 (`open bank`, `open facebook`: refused by the app allowlist) |
+| Invented email addresses proposed | 3, all refused by grounding |
+| MiniLM-L6 F16 (semantic memory) | 107 MB worker, 0.14 s load, ~20 ms/query; top-1 16/16 vs keyword 2/16 |
+| Two-pass email | 15-21 s per draft (two generations), up to ~37 s with a rewrite |
+
+### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
+
+| Case | Outcome (31-77 s per task under memory pressure) |
+|---|---|
+| Apology with a clear instruction | good, faithful: followed the instruction and invented nothing (the sample conversation has since been replaced by a fictional one) |
+| Recruiter, three options | **failed safely**: the model wrote replies from the recruiter's side; all were dropped |
+| Explain a short ambiguous message | varies run to run, from useful ("uncertainty or disappointment") to empty |
+| Emails | thank-you and status emails good; "I'll be late" drifted into invented content (flagged, but the draft is wrong) |
+
+The safeguards worked: no invented facts or wrong-side replies reached the user unflagged. But
+**writing quality on this model is the limiting factor**, so message help is a weak assistant today.
+
 Fixes driven by these runs:
 - Length limits in the grammar crashed llama.cpp, so they are now stripped from the grammar
   and enforced by Pydantic.

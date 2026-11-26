@@ -33,9 +33,13 @@ MAX_REPLY_LEN = 1000
 class ReplySet(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    understanding: str = Field(default="", max_length=800)
-    uncertain: list[str] = Field(default_factory=list, max_length=3)
-    replies: list[str] = Field(default_factory=list, max_length=3)
+    # No length limits here: a long answer is truncated after parsing rather than
+    # discarded (measured: qwen2.5-1.5b wrote an 800+ char "understanding" twice).
+    # All fields REQUIRED: with optional fields the grammar let qwen2.5-1.5b write everything
+    # inside "understanding" and close the object with no replies (measured 2026-11-26).
+    understanding: str
+    uncertain: list[str]
+    replies: list[str]
 
 
 REPLY_SCHEMA = grammar_schema(ReplySet.model_json_schema())
@@ -49,7 +53,8 @@ Rules:
   message, the user's instruction or the given context.
 - Never claim to know what the other person feels or thinks. In "understanding", describe what the
   words say and what they might mean ("it sounds like..."), and list what is unclear in "uncertain".
-- Do not use placeholders like [Name].
+- Do not use placeholders like [Name]. If a reply would need a time, date or place the user has not
+  given, do not invent one: ask for it instead.
 - Match the relationship and tone given. Reply in the same language as the message unless told otherwise.
 Return JSON: understanding (1-2 sentences), uncertain (0-3 short points), replies (the requested number)."""
 
@@ -100,6 +105,21 @@ class Suggestions:
     seconds: float = 0.0
 
 
+# Greeting word case-insensitive ("Hi"/"hi"); the name itself must be capitalised.
+_ADDRESSEE = re.compile(r"^\s*(?i:hi|hello|hey|dear|good (?:morning|afternoon|evening))\s+([A-Z][\w'-]+)")
+
+
+def _addressee(message: str) -> str | None:
+    """The name the incoming message greets: the USER. A reply must never address them."""
+    match = _ADDRESSEE.match(message or "")
+    return match.group(1) if match else None
+
+
+def _truncate(text: str, limit: int) -> str:
+    text = (text or "").strip()
+    return text if len(text) <= limit else text[:limit - 3].rsplit(" ", 1)[0] + "..."
+
+
 def wants_options(instruction: str) -> int:
     return 3 if _OPTIONS.search(instruction or "") else 1
 
@@ -125,12 +145,17 @@ class MessageAssistant:
                          draft=previous.replies[index].text)
 
     # -- internals ---------------------------------------------------------------------
-    def context_lines(self, contact: Contact | None) -> list[str]:
-        """Confirmed context only, and only for this contact (never another one)."""
-        lines = [f"Preference: {m.content}" for m in self.memory.context_for(
-            categories=[MemoryCategory.COMMUNICATION_PREFERENCE])]
-        if contact is not None:
-            lines += [f"About {contact.name}: {m.content}" for m in self.memory.context_for(contact_id=contact.id)]
+    def context_lines(self, contact: Contact | None, *, include_user_style: bool = True,
+                      include_contact_notes: bool = True) -> list[str]:
+        """Confirmed context only, and only for this contact (never another one). Labels make
+        clear that none of this is part of the message (a small model confused the two)."""
+        lines = []
+        if include_user_style:
+            lines += [f"How the user likes to write (not about the sender): {m.content}"
+                      for m in self.memory.context_for(categories=[MemoryCategory.COMMUNICATION_PREFERENCE])]
+        if contact is not None and include_contact_notes:
+            lines += [f"Background the user told you about {contact.name} (NOT part of the message): {m.content}"
+                      for m in self.memory.context_for(contact_id=contact.id)]
         return lines
 
     def build_messages(self, task: str, message: str, contact: Contact | None, instruction: str, n: int,
@@ -142,7 +167,10 @@ class MessageAssistant:
             profile.append(f"Preferred tone with {name}: {contact.tone}")
         if contact and contact.language:
             profile.append(f"Language with {name}: {contact.language}")
-        context = self.context_lines(contact)
+        # Explain gets no background at all: the 1.5B model mixed notes into the message (measured).
+        explaining = task == "explain"
+        context = self.context_lines(contact, include_user_style=not explaining,
+                                     include_contact_notes=not explaining)
         if task == "explain":
             ask = "Task: explain what this message says and what might be unclear. Return no replies."
         elif task == "revise":
@@ -165,7 +193,9 @@ class MessageAssistant:
     def _run(self, task: str, message: str, contact: Contact | None, instruction: str, n: int,
              draft: str | None = None) -> Suggestions:
         messages = self.build_messages(task, message, contact, instruction, n, draft)
-        allowed_text = " ".join([message, instruction or "", draft or "", *self.context_lines(contact)])
+        allowed_text = " ".join([message, instruction or "", draft or "",
+                                 *self.context_lines(contact, include_user_style=task != "explain",
+                                                     include_contact_notes=task != "explain")])
         result = Suggestions(contact, message, instruction)
         problem = None
         for _attempt in range(2):
@@ -179,8 +209,8 @@ class MessageAssistant:
             except PydanticValidationError as exc:
                 problem = f"invalid JSON ({exc.errors()[0]['msg']})"
                 continue
-            result.understanding = parsed.understanding
-            result.uncertain = [u for u in parsed.uncertain if u][:3]
+            result.understanding = _truncate(parsed.understanding, 600)
+            result.uncertain = [_truncate(u, 160) for u in parsed.uncertain if u][:3]
             if _FEELING_CLAIM.search(parsed.understanding or ""):
                 result.notes.append("the explanation states feelings as fact; treat that part as a guess")
             if task == "explain":
@@ -188,9 +218,14 @@ class MessageAssistant:
                     problem = "the explanation was empty"
                     continue
                 return result
-            replies, dropped = self._check_replies(parsed.replies[:max(n, 1)], allowed_text)
+            if not [r for r in parsed.replies if r and r.strip()]:
+                problem = "no replies were returned in the 'replies' list"
+                continue
+            replies, dropped = self._check_replies(parsed.replies[:max(n, 1)], allowed_text,
+                                                   addressee=_addressee(message))
             if dropped:
-                result.notes.append(f"dropped {dropped} suggestion(s) with invented details or placeholders")
+                result.notes.append(f"dropped {dropped} suggestion(s) with invented details, placeholders "
+                                    "or written from the wrong side")
             if replies:
                 result.replies = replies
                 return result
@@ -199,7 +234,8 @@ class MessageAssistant:
                                  "instruction.")
 
     @staticmethod
-    def _check_replies(raw: Sequence[str], allowed_text: str) -> tuple[list[Reply], int]:
+    def _check_replies(raw: Sequence[str], allowed_text: str,
+                       addressee: str | None = None) -> tuple[list[Reply], int]:
         allowed_numbers = set(_NUMBER.findall(allowed_text))
         allowed_lower = allowed_text.lower()
         replies, dropped, seen = [], 0, set()
@@ -208,6 +244,9 @@ class MessageAssistant:
             if not text or text.lower() in seen:
                 continue
             seen.add(text.lower())
+            if addressee and re.search(rf"\b{re.escape(addressee)}\b", text):
+                dropped += 1  # addresses the user by name: written from the sender's side (measured)
+                continue
             if len(text) > MAX_REPLY_LEN or _PLACEHOLDER.search(text) or \
                     any(n not in allowed_numbers for n in _NUMBER.findall(text)):
                 dropped += 1

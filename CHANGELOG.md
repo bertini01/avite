@@ -9,7 +9,24 @@
 - Schema v2 migration (table rebuild; AUTOINCREMENT counter preserved).
 - Privacy: blocked commands are audited by first word and length only, not their text.
 
-## Milestone 2 (in progress): intelligence foundation
+## Milestone 3 (core): personal communication assistant
+
+- Contacts with relationship, tone, language, retain-context switch and scoped notes.
+- Clipboard-based selected-message help: reply (1-3 options), explain, revise; `use` queues a
+  WhatsApp draft (`message.send`) for approval; `copy` puts a suggestion on the clipboard.
+- Pasted messages are fenced as untrusted content and are never stored or audited. Replies with
+  invented numbers or placeholders are dropped; unmentioned history and commitments are flagged.
+- No sending integration (approval records the decision only).
+
+## Milestone 2 (done): intelligence foundation
+
+- PO decisions: explicit opens run immediately (model may open allowlisted apps and catalog
+  sites); WhatsApp Desktop preferred; visible warning in memory-override mode.
+- Categorised memory with provenance (user-stated vs AI-suggested/inferred), confirm/edit/move,
+  24 h temporary memories; semantic search with MiniLM-L6 (keyword fallback).
+- Two-pass email drafting with grounding, coverage and novelty checks.
+- 60-case evaluation set. Fixes: lost cancel during model load, zombie worker handle,
+  name placeholders, runaway generation, approval words never interpreted.
 
 - Optional local AI (`--ai`, `--model`): llama.cpp (llama-cpp-python 0.3.38, CPU), Pydantic 2.14.
 - Model manager: dedicated worker process, on-demand load, reuse, idle unload, memory guard,

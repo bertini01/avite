@@ -46,7 +46,8 @@
 - [x] Clipboard-based selected-message assistance (reply, explain, revise, 1-3 options)
 - [x] Contact-scoped context; untrusted-message fencing; grounding checks and flags
 - [x] Message drafts in the approval queue ('message.send'), edit supersedes, copy to clipboard
-- [ ] Real-model quality evaluation of replies on a set of real-style messages (with PO review)
+- [ ] Reply quality: qwen2.5-1.5b is often too weak (wrong perspective, drift); evaluate qwen3-4b
+      if RAM allows, or a better small model, on a 30-message set reviewed by the PO
 - [ ] Optional: AI-suggested contact notes after a conversation (stored unconfirmed, respects retain)
 - [ ] Sending integration (only after a security review of the approval/executor path)
 

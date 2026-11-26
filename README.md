@@ -33,9 +33,15 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 | `open notepad` / `open calculator` / `open file explorer` | Launch an allowlisted app |
 | `open youtube` / `open whatsapp` / `open gmail` / `open google` | Open a known website |
 | `open example.com`, `open https://...` | Open any http(s) website |
-| `remember I prefer concise email drafts` | Save a memory |
-| `memory` / `memory email` | List memories / search them |
+| `remember I prefer concise email drafts` | Save a memory (category guessed: preference, communication, goal, project, fact) |
+| `remember goal: ...`, `remember temporarily: ...` | Choose the category; temporary memories expire after 24 h |
+| `memory` / `memory goals` / `memory birthday` | List by category / one category / search (semantic with `--ai`) |
+| `memory edit 3 <text>`, `memory move 3 goal`, `memory confirm 3` | Correct, recategorise, accept an AI-suggested memory |
 | `forget 3` | Delete memory #3 |
+| `contact add Sam \| relationship: girlfriend \| tone: warm, short` | Add a contact (`contact set`, `contact note`, `contact forget`, `contacts`) |
+| `reply to Sam \| say sorry, I was in meetings` | Copy their message first (Ctrl+C): suggests replies with `--ai` |
+| `explain from Sam`, `revise make it warmer` | What the copied message seems to say; change the suggestion |
+| `use 1` / `copy 1` | Queue suggestion 1 as a WhatsApp draft for approval / copy it to paste yourself |
 | `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |
 | `edit 1 body New text` (or `to` / `subject`) | Change a pending or approved draft; the old request is superseded and the new one needs approval again |
 | `queue` / `queue all` | Pending requests / full history |
@@ -66,8 +72,13 @@ about my email preferences", "email jane@example.com and ask if Friday is still 
   unloads by itself after 5 minutes idle (`AVITE_MODEL_IDLE_SECONDS`).
 - The model needs about 1.9 GB of free RAM. If less is free, Avite refuses to load it and
   says so; set `AVITE_MODEL_MEMORY_CHECK=warn` to load anyway (slower while Windows pages).
-- Approving and rejecting are never interpreted: `approve request 1` just shows the exact
-  usage.
+- Anything containing "approve" or "reject" is never interpreted: type `approve <id>` exactly.
+- Email requests ("email john@example.com that I'll be late") are drafted in two passes (plan,
+  then text). Sentences that add details you didn't give are pointed out, and the draft waits for
+  your approval.
+- `open whatsapp` opens WhatsApp Desktop if it's installed, otherwise WhatsApp Web.
+- Message help reads the clipboard only when you ask (`reply`, `explain`, "help me reply to
+  this"). It never reads or monitors messages by itself, and it never sends anything.
 
 ## Safety model (short version)
 

@@ -297,3 +297,31 @@ def test_model_cannot_pick_a_contact_the_user_did_not_name(make):
     result = app.assistant.handle("help me reply to this")
     assert "Interpreted as: reply" in result.message and "to Jordan" not in result.message
     assert "sprint report" not in stub.calls[1][0][-1]["content"]
+
+
+def test_overlong_understanding_is_truncated_not_fatal(make):
+    out = {"understanding": "x " * 700, "uncertain": ["a"] * 6, "replies": ["Sorry, I missed that."]}
+    app, _, _ = make(out, clipboard_text=MSG)
+    result = run(app, "reply")
+    assert result.ok and len(result.data.understanding) <= 600 and len(result.data.uncertain) == 3
+
+
+def test_explain_does_not_get_user_writing_preferences(make):
+    out = {"understanding": "They say it is fine.", "uncertain": [], "replies": []}
+    app, stub, _ = make(out, clipboard_text="ok. whatever you think is best I guess")
+    run(app, "contact add Sam | relationship: partner")
+    run(app, "contact note Sam | Sam is travelling this week")
+    app.memory.remember("I prefer concise professional email drafts")
+    run(app, "explain from Sam")
+    prompt = stub.calls[0][0][-1]["content"]
+    assert "concise professional" not in prompt
+    assert "travelling" not in prompt  # explain gets no background (a small model mixed it into the message)
+
+
+def test_replies_written_from_the_senders_side_are_dropped(make):
+    out = {"understanding": "Grace asks for a call.", "uncertain": [],
+           "replies": ["Hi Robin, thank you for your interest in our role.", "Friday works for me, thank you!"]}
+    app, _, _ = make(out, clipboard_text="Hi Robin, are you available for a call on Thursday or Friday?")
+    result = run(app, "reply | give me options, I'm free Friday")
+    assert [r.text for r in result.data.replies] == ["Friday works for me, thank you!"]
+    assert "wrong side" in result.message
