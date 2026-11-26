@@ -19,7 +19,8 @@ from avite.hands.browser.web import WebsiteOpener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher
 from avite.memory.models import ApprovalRequest, ApprovalStatus
-from avite.memory.personal import PersonalMemory
+from avite.memory.models import MemoryCategory
+from avite.memory.personal import CATEGORY_LABELS, DEFAULT_TEMPORARY, PersonalMemory, describe
 from avite.security.approvals import ApprovalService
 from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
@@ -41,8 +42,12 @@ HELP_TEXT = """\
 Avite commands
   open <app>                 Launch an allowlisted app: {apps}
   open <site | url>          Open a website: {sites}, or any http(s) URL/domain
-  remember <text>            Save something about you
-  memory [search text]       List saved memories (optionally filtered)
+  remember [goal:|project:|preference:|communication:|fact:|temporarily:] <text>
+                             Save something about you (category guessed if omitted)
+  memory [category | search text]
+                             List memories by category, or search them
+  memory edit|move|confirm <id> ...
+                             Correct, recategorise, or accept an AI-suggested memory
   forget <id>                Delete a memory
   draft email to <address> | Subject: <subject> | <body>
                              Save a local email draft and queue it for approval
@@ -100,6 +105,9 @@ class Dispatcher:
             Intent.REMEMBER: self._remember,
             Intent.LIST_MEMORY: self._list_memory,
             Intent.FORGET: self._forget,
+            Intent.MEMORY_EDIT: self._memory_edit,
+            Intent.MEMORY_MOVE: self._memory_move,
+            Intent.MEMORY_CONFIRM: self._memory_confirm,
             Intent.DRAFT_EMAIL: self._draft_email,
             Intent.EDIT_DRAFT: self._edit_draft,
             Intent.QUEUE: self._queue,
@@ -176,24 +184,63 @@ class Dispatcher:
         return CommandResult(True, f"Opening {url}", audit_details={"url": url})
 
     def _remember(self, command: Command, origin: Origin) -> CommandResult:
-        memory, created = self.memory.remember(command.args["content"])
-        if not created:
-            return CommandResult(True, f"Already remembered as #{memory.id}.", data=memory,
-                                 audit_details={"memory_id": memory.id, "duplicate": True})
-        return CommandResult(True, f"Remembered (#{memory.id}).", data=memory, audit_details={"memory_id": memory.id})
+        a = command.args
+        category = MemoryCategory(a["category"]) if a.get("category") else None
+        result = self.memory.remember(a["content"], category=category,
+                                      temporary=DEFAULT_TEMPORARY if a.get("temporary") else None,
+                                      source_ref=f"{origin}:command")
+        m = result.memory
+        details = {"memory_id": m.id, "category": m.category, "source_type": m.source_type}
+        if result.outcome == "duplicate":
+            return CommandResult(True, f"Already remembered as #{m.id}.", data=m, audit_details={**details, "duplicate": True})
+        if result.outcome == "similar":
+            return CommandResult(True, f"Not saved: this is very similar to #{m.id} ({m.content}). "
+                                       f"Use 'memory edit {m.id} <text>' to change it.", data=m,
+                                 audit_details={**details, "similar": True})
+        label = CATEGORY_LABELS[m.category].lower().rstrip("s")
+        expiry = f", expires {m.expires_at[:16].replace('T', ' ')} UTC" if m.expires_at else ""
+        return CommandResult(True, f"Remembered (#{m.id}) as {label}{expiry}. "
+                                   f"Change with 'memory move {m.id} <category>'.", data=m, audit_details=details)
 
     def _list_memory(self, command: Command, origin: Origin) -> CommandResult:
-        query = command.args.get("query")
-        memories = self.memory.recall(query)
+        query, category = command.args.get("query"), command.args.get("category")
+        self.memory.purge_expired()
+        if query:
+            hits = self.memory.search(query)
+            if not hits:
+                return CommandResult(True, "No matching memories.", data=[])
+            method = hits[0].method
+            lines = [f"Memories matching '{query}' ({method} search):"]
+            lines += [f"  {describe(h.memory)}" + (f"  ({h.score:.2f})" if method != "keyword" else "") for h in hits]
+            return CommandResult(True, "\n".join(lines), data=[h.memory for h in hits],
+                                 audit_details={"count": len(hits), "method": method})
+        memories = self.memory.recall(category=MemoryCategory(category) if category else None)
         if not memories:
-            return CommandResult(True, "No matching memories." if query else "No memories saved yet.", data=[])
-        lines = [f"  #{m.id:<4} {m.content}" for m in memories]
-        header = f"Memories matching '{query}':" if query else "Memories:"
-        return CommandResult(True, "\n".join([header, *lines]), data=memories, audit_details={"count": len(memories)})
+            return CommandResult(True, "No memories saved yet." if not category else "No memories in that category.", data=[])
+        lines = []
+        for cat in MemoryCategory:
+            group = [m for m in memories if m.category is cat]
+            if group:
+                lines.append(f"{CATEGORY_LABELS[cat]}:")
+                lines += [f"  {describe(m)}" for m in group]
+        return CommandResult(True, "\n".join(lines), data=memories, audit_details={"count": len(memories)})
 
     def _forget(self, command: Command, origin: Origin) -> CommandResult:
         self.memory.forget(command.args["id"])
         return CommandResult(True, f"Forgot memory #{command.args['id']}.", audit_details={"memory_id": command.args["id"]})
+
+    def _memory_edit(self, command: Command, origin: Origin) -> CommandResult:
+        m = self.memory.edit(command.args["id"], command.args["content"])
+        return CommandResult(True, f"Updated: {describe(m)}", data=m, audit_details={"memory_id": m.id})
+
+    def _memory_move(self, command: Command, origin: Origin) -> CommandResult:
+        m = self.memory.move(command.args["id"], MemoryCategory(command.args["category"]))
+        return CommandResult(True, f"Moved to {CATEGORY_LABELS[m.category].lower()}: {describe(m)}", data=m,
+                             audit_details={"memory_id": m.id, "category": m.category})
+
+    def _memory_confirm(self, command: Command, origin: Origin) -> CommandResult:
+        m = self.memory.confirm(command.args["id"])
+        return CommandResult(True, f"Confirmed: {describe(m)}", data=m, audit_details={"memory_id": m.id})
 
     def _draft_email(self, command: Command, origin: Origin) -> CommandResult:
         a = command.args

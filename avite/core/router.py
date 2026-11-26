@@ -11,6 +11,7 @@ import re
 from typing import Callable
 
 from avite.core.commands import Command, Intent
+from avite.memory.personal import CATEGORY_ALIASES
 from avite.security.validation import looks_like_web_address
 
 _ID = re.compile(r"^#?([1-9]\d{0,8})$")
@@ -19,6 +20,9 @@ _SUBJECT = re.compile(r"^subject\s*:\s*(.*)$", re.IGNORECASE | re.DOTALL)
 
 DRAFT_USAGE = "Usage: draft email to <address> | Subject: <subject> | <body>"
 EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
+REMEMBER_USAGE = "Usage: remember [goal|project|preference|communication|fact|temporary:] <something about you>"
+_PREFIX = re.compile(r"^([A-Za-z_ ]{2,30}):\s*(.*)$", re.DOTALL)
+_TEMPORARY_PREFIXES = {"temporarily", "temporary", "temp", "for today", "today", "for now"}
 
 
 class Router:
@@ -40,11 +44,9 @@ class Router:
         if verb in {"open", "launch"}:
             return self._open(raw, rest)
         if verb == "remember":
-            if not rest:
-                return _invalid(raw, "Usage: remember <something about you>")
-            return Command(Intent.REMEMBER, raw, {"content": rest})
+            return self._remember(raw, rest)
         if verb in {"memory", "memories"}:
-            return Command(Intent.LIST_MEMORY, raw, {"query": rest or None})
+            return self._memory(raw, rest)
         if verb == "forget":
             return self._with_id(Intent.FORGET, raw, rest, "Usage: forget <memory id>")
         if verb == "draft":
@@ -100,6 +102,43 @@ class Router:
         # The CLI is single-line, so a literal "\n" in the body means a line break.
         body = body.replace("\\n", "\n")
         return Command(Intent.DRAFT_EMAIL, raw, {"to": to, "subject": subject.group(1).strip(), "body": body})
+
+    @staticmethod
+    def _remember(raw: str, rest: str) -> Command:
+        if not rest:
+            return _invalid(raw, REMEMBER_USAGE)
+        args = {"content": rest, "category": None, "temporary": False}
+        match = _PREFIX.match(rest)
+        if match:
+            prefix = match.group(1).strip().lower()
+            if prefix in _TEMPORARY_PREFIXES:
+                args.update(content=match.group(2).strip(), temporary=True)
+            elif prefix in CATEGORY_ALIASES:
+                args.update(content=match.group(2).strip(), category=CATEGORY_ALIASES[prefix].value)
+        if not args["content"]:
+            return _invalid(raw, REMEMBER_USAGE)
+        return Command(Intent.REMEMBER, raw, args)
+
+    @staticmethod
+    def _memory(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 2)
+        sub = parts[0].lower() if parts else ""
+        if sub == "edit":
+            if len(parts) < 3 or not _ID.match(parts[1]):
+                return _invalid(raw, "Usage: memory edit <id> <new text>")
+            return Command(Intent.MEMORY_EDIT, raw, {"id": int(_ID.match(parts[1]).group(1)), "content": parts[2]})
+        if sub == "move":
+            if len(parts) < 3 or not _ID.match(parts[1]) or parts[2].strip().lower() not in CATEGORY_ALIASES:
+                return _invalid(raw, "Usage: memory move <id> preference|communication|contact|project|goal|fact|temporary")
+            return Command(Intent.MEMORY_MOVE, raw, {"id": int(_ID.match(parts[1]).group(1)),
+                                                     "category": CATEGORY_ALIASES[parts[2].strip().lower()].value})
+        if sub == "confirm":
+            if len(parts) != 2 or not _ID.match(parts[1]):
+                return _invalid(raw, "Usage: memory confirm <id>")
+            return Command(Intent.MEMORY_CONFIRM, raw, {"id": int(_ID.match(parts[1]).group(1))})
+        if rest.lower() in CATEGORY_ALIASES:
+            return Command(Intent.LIST_MEMORY, raw, {"query": None, "category": CATEGORY_ALIASES[rest.lower()].value})
+        return Command(Intent.LIST_MEMORY, raw, {"query": rest or None, "category": None})
 
     @staticmethod
     def _edit(raw: str, rest: str) -> Command:
