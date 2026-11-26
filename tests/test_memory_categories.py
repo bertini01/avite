@@ -142,18 +142,28 @@ class FakeSemantic:
         return sorted(((m, self.scores.get(m.content, 0.0)) for m in memories), key=lambda x: -x[1])
 
 
-def test_near_duplicates_are_not_stored(tmp_path):
+def test_similar_memories_are_flagged_never_blocked(tmp_path):
+    """A correction (12 -> 13 March) scored 0.955 with real MiniLM: it must still be saved."""
     from avite.memory.database import Database
 
     db = Database(tmp_path / "a.db")
     repo = MemoryRepository(db)
     memory = PersonalMemory(repo)
-    first = memory.remember("I prefer short emails").memory
-    memory.semantic = FakeSemantic({"I prefer short emails": 0.97})
-    result = memory.remember("I like my emails short")
-    assert result.outcome == "similar" and result.memory.id == first.id
-    assert len(repo.list()) == 1
+    first = memory.remember("My sister's birthday is on 12 March").memory
+    memory.semantic = FakeSemantic({"My sister's birthday is on 12 March": 0.955})
+    result = memory.remember("My sister's birthday is on 13 March")
+    assert result.outcome == "created" and result.similar_to.id == first.id
+    assert len(repo.list()) == 2
+    assert memory.remember("My sister's birthday is on 13 March").outcome == "duplicate"  # exact text only
     db.close()
+
+
+def test_similar_notice_in_cli(app):
+    app.dispatcher.handle("remember My sister's birthday is on 12 March")
+    app.memory.semantic = FakeSemantic({"My sister's birthday is on 12 March": 0.955})
+    result = app.dispatcher.handle("remember My sister's birthday is on 13 March")
+    assert result.ok and "Remembered (#2)" in result.message and "Similar to #1" in result.message
+    assert "forget 1" in result.message
 
 
 def test_semantic_failure_falls_back_to_keywords(tmp_path):

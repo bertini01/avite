@@ -70,7 +70,11 @@ _PROJECT = re.compile(r"\b(working on|project|building|developing|my app|my star
 
 AI_SOURCES = {SourceType.AI_SUGGESTED, SourceType.AI_INFERRED}
 DEFAULT_TEMPORARY = timedelta(hours=24)
-NEAR_DUPLICATE = 0.95
+# Similarity only *informs*; it never blocks a save. Measured with MiniLM on
+# 2026-11-26: "birthday on 12 March" vs "13 March" = 0.955 and "concise" vs "long
+# detailed" emails = 0.887, higher than a true paraphrase (0.856). A correction
+# must never be refused as a "duplicate".
+SIMILAR_NOTICE = 0.80
 
 
 def classify(content: str) -> MemoryCategory:
@@ -104,7 +108,8 @@ class SemanticIndex(Protocol):
 @dataclass(frozen=True)
 class RememberResult:
     memory: Memory
-    outcome: str  # "created" | "duplicate" | "similar"
+    outcome: str  # "created" | "duplicate" (exact text already stored)
+    similar_to: Memory | None = None  # an existing memory that may be the same or contradicted
 
 
 @dataclass(frozen=True)
@@ -146,9 +151,7 @@ class PersonalMemory:
         existing = self.repo.find_exact(content, contact_id)
         if existing is not None:
             return RememberResult(existing, "duplicate")
-        similar = self._near_duplicate(content, contact_id)
-        if similar is not None:
-            return RememberResult(similar, "similar")
+        similar = self._most_similar(content, contact_id)
 
         category = category or classify(content)
         if temporary is None and category is MemoryCategory.TEMPORARY_CONTEXT:
@@ -163,7 +166,7 @@ class PersonalMemory:
             status="unconfirmed" if unconfirmed else "confirmed",
             source_ref=source_ref, expires_at=expires, contact_id=contact_id,
         )
-        return RememberResult(memory, "created")
+        return RememberResult(memory, "created", similar_to=similar)
 
     def suggest(self, content: str, *, category: MemoryCategory | None = None, confidence: float = 0.6,
                 inferred: bool = False, contact_id: int | None = None, source_ref: str | None = None) -> RememberResult:
@@ -249,7 +252,7 @@ class PersonalMemory:
             memories = [m for m in memories if m.category in categories]
         return memories
 
-    def _near_duplicate(self, content: str, contact_id: int | None) -> Memory | None:
+    def _most_similar(self, content: str, contact_id: int | None) -> Memory | None:
         if self.semantic is None:
             return None
         candidates = self.repo.list(contact_id=contact_id, any_contact=False, now=self._now())
@@ -259,7 +262,7 @@ class PersonalMemory:
             ranked = self.semantic.rank(content, candidates)
         except Exception:
             return None
-        return ranked[0][0] if ranked and ranked[0][1] >= NEAR_DUPLICATE else None
+        return ranked[0][0] if ranked and ranked[0][1] >= SIMILAR_NOTICE else None
 
 
 def describe(memory: Memory) -> str:

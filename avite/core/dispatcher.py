@@ -195,14 +195,15 @@ class Dispatcher:
         details = {"memory_id": m.id, "category": m.category, "source_type": m.source_type}
         if result.outcome == "duplicate":
             return CommandResult(True, f"Already remembered as #{m.id}.", data=m, audit_details={**details, "duplicate": True})
-        if result.outcome == "similar":
-            return CommandResult(True, f"Not saved: this is very similar to #{m.id} ({m.content}). "
-                                       f"Use 'memory edit {m.id} <text>' to change it.", data=m,
-                                 audit_details={**details, "similar": True})
         label = CATEGORY_LABELS[m.category].lower().rstrip("s")
         expiry = f", expires {m.expires_at[:16].replace('T', ' ')} UTC" if m.expires_at else ""
+        similar = ""
+        if result.similar_to is not None:
+            s = result.similar_to
+            similar = f"\nSimilar to #{s.id}: {s.content}. If the new one replaces it, 'forget {s.id}'."
+            details["similar_to"] = s.id
         return CommandResult(True, f"Remembered (#{m.id}) as {label}{expiry}. "
-                                   f"Change with 'memory move {m.id} <category>'.", data=m, audit_details=details)
+                                   f"Change with 'memory move {m.id} <category>'.{similar}", data=m, audit_details=details)
 
     def _list_memory(self, command: Command, origin: Origin) -> CommandResult:
         query, category = command.args.get("query"), command.args.get("category")
