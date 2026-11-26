@@ -13,8 +13,8 @@ from datetime import datetime
 from typing import Callable
 
 from avite.core.commands import Command, CommandResult, Intent, Origin
-from avite.core.router import Router
-from avite.errors import AviteError
+from avite.core.router import CONTACT_USAGE, Router
+from avite.errors import AviteError, ValidationError
 from avite.hands.browser.web import WebsiteOpener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher
@@ -55,6 +55,14 @@ Avite commands
   edit <id> to|subject|body <new value>
                              Change a pending/approved draft; creates a new
                              request that needs approval again
+  contacts | contact <name>  List contacts / show one with its notes
+  contact add|set <name> | relationship: partner | tone: warm, short | language: English
+  contact note <name> | <text>   contact forget <name>
+  reply [to <name>] [| <how>] [| <message>]
+                             Suggest a reply to the copied message (Ctrl+C it first)
+  explain [from <name>]      What the copied message seems to say
+  revise [n] <how>           e.g. revise make it warmer / shorter / more natural
+  use <n> | copy <n>         Queue suggestion n for approval / copy it to the clipboard
   queue [all]                Pending approval requests (or the full history)
   show <id>                  Full content of an approval request
   approve <id>               Review and approve one request (asks to confirm)
@@ -85,6 +93,10 @@ class Dispatcher:
         model_manager=None,
         protocol_apps=None,
         embedding_manager=None,
+        contacts=None,
+        message_drafts=None,
+        message_assistant=None,
+        clipboard=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -97,6 +109,11 @@ class Dispatcher:
         self.confirm = confirm
         self.model_manager = model_manager  # optional; None when local AI is disabled
         self.embedding_manager = embedding_manager  # optional: semantic memory search
+        self.contacts = contacts
+        self.message_drafts = message_drafts
+        self.message_assistant = message_assistant  # optional; needs the local model
+        self.clipboard = clipboard  # read ONLY inside reply/explain; written by 'copy'
+        self.message_session = None  # last suggestions: one contact, one message, in memory only
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -117,6 +134,17 @@ class Dispatcher:
             Intent.APPROVE: self._approve,
             Intent.REJECT: self._reject,
             Intent.AUDIT: self._audit,
+            Intent.CONTACT_LIST: self._contact_list,
+            Intent.CONTACT_SHOW: self._contact_show,
+            Intent.CONTACT_ADD: self._contact_add,
+            Intent.CONTACT_SET: self._contact_set,
+            Intent.CONTACT_NOTE: self._contact_note,
+            Intent.CONTACT_FORGET: self._contact_forget,
+            Intent.MESSAGE_REPLY: self._message_reply,
+            Intent.MESSAGE_EXPLAIN: self._message_explain,
+            Intent.MESSAGE_REVISE: self._message_revise,
+            Intent.MESSAGE_USE: self._message_use,
+            Intent.MESSAGE_COPY: self._message_copy,
             Intent.MODEL_STATUS: self._model_status,
             Intent.MODEL_UNLOAD: self._model_unload,
         }
@@ -258,8 +286,12 @@ class Dispatcher:
 
     def _edit_draft(self, command: Command, origin: Origin) -> CommandResult:
         a = command.args
-        old_status = self.approvals.get(a["id"]).status
-        new = self.email_drafts.revise(a["id"], a["field"], a["value"], origin=origin)
+        old = self.approvals.get(a["id"])
+        old_status = old.status
+        if old.action_type == "message.send" and self.message_drafts is not None:
+            new = self.message_drafts.revise(a["id"], a["field"], a["value"], origin=origin)
+        else:
+            new = self.email_drafts.revise(a["id"], a["field"], a["value"], origin=origin)
         revoked = " Its approval was revoked." if old_status is ApprovalStatus.APPROVED else ""
         text = (
             f"Request #{a['id']} superseded by #{new.id} (pending).{revoked}\n"
@@ -303,6 +335,155 @@ class Dispatcher:
         req = self.approvals.reject(command.args["id"], origin=origin)
         return CommandResult(True, f"Rejected request #{req.id}.", data=req, audit_details={"request_id": req.id})
 
+    # -- contacts ----------------------------------------------------------------------
+    def _contact_list(self, command: Command, origin: Origin) -> CommandResult:
+        contacts = self.contacts.list()
+        if not contacts:
+            return CommandResult(True, "No contacts yet. Add one: " + CONTACT_USAGE.split(": ", 1)[1], data=[])
+        lines = ["Contacts:"] + [f"  {c.name} ({c.relationship}){' - tone: ' + c.tone if c.tone else ''}"
+                                 f"{'' if c.retain_context else ' - keeps no context'}" for c in contacts]
+        return CommandResult(True, "\n".join(lines), data=contacts, audit_details={"count": len(contacts)})
+
+    def _contact_show(self, command: Command, origin: Origin) -> CommandResult:
+        p = self.contacts.profile(command.args["name"])
+        c = p.contact
+        lines = [f"{c.name}: {c.relationship}", f"  tone: {c.tone or '(not set)'}",
+                 f"  language: {c.language or '(not set)'}",
+                 f"  keep context from conversations: {'yes' if c.retain_context else 'no'}"]
+        lines += ["  notes:"] + [f"    {describe(m)}" for m in p.notes] if p.notes else ["  notes: none"]
+        return CommandResult(True, "\n".join(lines), data=p, audit_details={"contact_id": c.id})
+
+    def _contact_add(self, command: Command, origin: Origin) -> CommandResult:
+        f = command.args["fields"]
+        unknown = set(f) - {"relationship", "tone", "language", "retain"}
+        if unknown:
+            raise ValidationError(f"Unknown field(s): {', '.join(sorted(unknown))}. " + CONTACT_USAGE)
+        c = self.contacts.add(command.args["name"], relationship=f.get("relationship", "other"),
+                              tone=f.get("tone", ""), language=f.get("language", ""),
+                              retain_context=f.get("retain", "yes"))
+        return CommandResult(True, f"Added contact {c.name} ({c.relationship}).", data=c,
+                             audit_details={"contact_id": c.id, "relationship": c.relationship})
+
+    def _contact_set(self, command: Command, origin: Origin) -> CommandResult:
+        c = None
+        for field, value in command.args["fields"].items():
+            c = self.contacts.set(command.args["name"], field, value)
+        return CommandResult(True, f"Updated {c.name}: {c.relationship}, tone '{c.tone}', language '{c.language}', "
+                                   f"keep context {'yes' if c.retain_context else 'no'}.", data=c,
+                             audit_details={"contact_id": c.id, "fields": sorted(command.args["fields"])})
+
+    def _contact_note(self, command: Command, origin: Origin) -> CommandResult:
+        result = self.contacts.note(command.args["name"], command.args["text"])
+        m = result.memory
+        verb = "Already noted" if result.outcome == "duplicate" else "Noted"
+        return CommandResult(True, f"{verb} for {command.args['name']}: {describe(m)}", data=m,
+                             audit_details={"memory_id": m.id, "contact_id": m.contact_id})
+
+    def _contact_forget(self, command: Command, origin: Origin) -> CommandResult:
+        p = self.contacts.profile(command.args["name"])
+        if not self.confirm(f"Delete contact {p.contact.name} and {len(p.notes)} note(s) about them?"):
+            return CommandResult(False, "Not deleted.", audit_details={"contact_id": p.contact.id, "confirmed": False})
+        self.contacts.forget(p.contact.name)
+        if self.message_session is not None and self.message_session.contact \
+                and self.message_session.contact.id == p.contact.id:
+            self.message_session = None
+        return CommandResult(True, f"Deleted {p.contact.name} and their notes.",
+                             audit_details={"contact_id": p.contact.id, "notes_deleted": len(p.notes)})
+
+    # -- selected-message assistance ----------------------------------------------------------
+    def _selected_message(self, given: str | None) -> tuple[str, str]:
+        if given:
+            return given, "typed"
+        if self.clipboard is None:
+            raise ValidationError("No clipboard available; include the message: reply to <name> | <how> | <message>")
+        text = (self.clipboard.read() or "").strip()
+        if not text:
+            raise ValidationError("The clipboard is empty. Select the message, press Ctrl+C, then try again.")
+        return text, "from the clipboard"
+
+    def _message_contact(self, name: str | None):
+        if not name:
+            return None, ""
+        contact = self.contacts.repo.by_name(name)
+        if contact is None:
+            return None, f"(No contact named '{name}'; suggestions use no contact context.)\n"
+        return contact, ""
+
+    def _require_assistant(self) -> None:
+        if self.message_assistant is None:
+            raise ValidationError("Message help needs the local AI. Start Avite with --ai.")
+
+    def _message_reply(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.intelligence.message_assistant import render
+
+        self._require_assistant()
+        a = command.args
+        contact, note = self._message_contact(a["name"])
+        message, source = self._selected_message(a["message"])
+        s = self.message_assistant.reply(message, contact, a["instruction"])
+        self.message_session = s
+        return CommandResult(True, note + render(s, source=source), data=s, audit_details={
+            "contact_id": contact.id if contact else None, "message_chars": len(message),
+            "suggestions": len(s.replies), "flagged": sum(1 for r in s.replies if r.warnings)})
+
+    def _message_explain(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.intelligence.message_assistant import render
+
+        self._require_assistant()
+        contact, note = self._message_contact(command.args["name"])
+        message, source = self._selected_message(command.args["message"])
+        s = self.message_assistant.explain(message, contact)
+        self.message_session = s
+        return CommandResult(True, note + render(s, source=source), data=s, audit_details={
+            "contact_id": contact.id if contact else None, "message_chars": len(message)})
+
+    def _session(self):
+        if self.message_session is None:
+            raise ValidationError("No message in progress. Copy a message and use 'reply' first.")
+        return self.message_session
+
+    def _suggestion(self, n: int):
+        s = self._session()
+        if not 1 <= n <= len(s.replies):
+            raise ValidationError(f"There is no suggestion {n}." if s.replies else "There are no suggestions yet; "
+                                  "use 'reply' first.")
+        return s, s.replies[n - 1]
+
+    def _message_revise(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.intelligence.message_assistant import render
+
+        self._require_assistant()
+        s, _reply = self._suggestion(command.args["n"])
+        revised = self.message_assistant.revise(s, command.args["n"] - 1, command.args["instruction"])
+        self.message_session = revised  # same contact and message: never mixed with another conversation
+        return CommandResult(True, render(revised, source="revised"), data=revised,
+                             audit_details={"contact_id": s.contact.id if s.contact else None,
+                                            "suggestions": len(revised.replies)})
+
+    def _message_use(self, command: Command, origin: Origin) -> CommandResult:
+        s, reply = self._suggestion(command.args["n"])
+        if s.contact is None:
+            raise ValidationError("Who is this for? Run 'reply to <name>' (add them with 'contact add') so the "
+                                  "draft has a recipient.")
+        if reply.warnings and not self.confirm("This suggestion was flagged:\n  " + "\n  ".join(reply.warnings)
+                                                + "\nQueue it anyway?"):
+            return CommandResult(False, "Not queued.")
+        draft, req = self.message_drafts.create(s.contact, reply.text, origin=origin)
+        text = (f"Message draft #{draft.id} saved. Approval request #{req.id} queued (pending).\n"
+                f"{render_request(req, self.approvals)}\n"
+                f"Nothing has been sent. Sending is not implemented yet; you can 'copy {command.args['n']}' "
+                f"and paste it yourself.")
+        return CommandResult(True, text, data=req, audit_details={
+            "draft_id": draft.id, "request_id": req.id, "contact_id": s.contact.id, "payload_hash": req.payload_hash})
+
+    def _message_copy(self, command: Command, origin: Origin) -> CommandResult:
+        _s, reply = self._suggestion(command.args["n"])
+        if self.clipboard is None:
+            raise ValidationError("No clipboard available.")
+        self.clipboard.write(reply.text)
+        return CommandResult(True, f"Copied suggestion {command.args['n']} to the clipboard. Paste it yourself; "
+                                   "nothing was sent.", audit_details={"chars": len(reply.text)})
+
     def _model_status(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:
             return CommandResult(True, "Local AI is disabled. Start Avite with --ai to enable it.")
@@ -343,7 +524,16 @@ def render_request(req: ApprovalRequest, approvals: ApprovalService, *, compact:
     head = f"[#{req.id}] {req.action_type}  status={req.status}  created={_local_time(req.created_at)}"
     if req.replaces_id:
         head += f"  replaces=#{req.replaces_id}"
-    if req.action_type == "email.send":
+    if req.action_type == "message.send":
+        lines = [
+            head,
+            f"    Platform: {str(payload.get('platform', '')).capitalize()}",
+            f"    To:       {payload.get('to')}",
+            "    Message:",
+            *[f"      {line}" for line in str(payload.get("text", "")).splitlines() or [""]],
+            f"    Attachments: {', '.join(payload.get('attachments') or []) or 'none'}",
+        ]
+    elif req.action_type == "email.send":
         body = payload.get("body", "")
         if compact and len(body) > 120:
             body = body[:117] + "..."

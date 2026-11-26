@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from avite.config import DEFAULT_SITES, DEFAULT_APPS, Settings  # noqa: E402
 from avite.core.router import Router  # noqa: E402
-from avite.core.assistant import DETERMINISTIC_ONLY_VERBS  # noqa: E402
+from avite.core.assistant import _mentions_approval  # noqa: E402
 from avite.intelligence.composer import EmailComposer  # noqa: E402
 from avite.intelligence.interpreter import Interpreter, PendingSummary, parse_interpretation  # noqa: E402
 from avite.intelligence.model_manager import ModelError, ModelManager  # noqa: E402
@@ -74,12 +74,14 @@ def bench(key: str, memory_check: bool) -> dict:
     pending = [PendingSummary(2, "billing@example.com", "Invoice"), PendingSummary(4, "a@b.com", "Hello")]
     rows, latencies, valid, correct, fields_ok, wrong_cmd = [], [], 0, 0, 0, 0
     for case in eval_set:
-        if case["text"].split()[0].lower() in DETERMINISTIC_ONLY_VERBS:
-            rows.append({"text": case["text"], "note": "handled deterministically; never reaches the model"})
+        if _mentions_approval(case["text"]) or Router(is_site=lambda s: False).parse(case["text"]).intent.value \
+                not in ("unknown", "invalid", "open_app", "open_website"):
+            rows.append({"text": case["text"], "note": "handled deterministically; never reaches the model",
+                         "deterministic": True})
             correct += 1
             fields_ok += 1
             valid += 1
-            print(f"  ok   n/a   {case['text'][:55]:<55} -> usage message (model not consulted)")
+            print(f"  ok   n/a   {case['text'][:55]:<55} -> deterministic (model not consulted)")
             continue
         messages = interpreter.build_messages(case["text"], pending, [])
         t = time.perf_counter()
@@ -98,6 +100,8 @@ def bench(key: str, memory_check: bool) -> dict:
             parsed = parse_interpretation(result.text)
             valid += 1
             row["action"] = parsed.action
+            if parsed.action == "show_request" and not any(ch.isdigit() for ch in case["text"]):
+                parsed.action, parsed.item_id = "show_queue", None  # same deterministic fallback as the app
             ok = parsed.action in case["action"]
             correct += ok
             f_ok = ok and all(getattr(parsed, k) == v for k, v in case.get("fields", {}).items())

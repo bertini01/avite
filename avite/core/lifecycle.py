@@ -19,7 +19,10 @@ from avite.hands.desktop.launcher import AppLauncher, Spawner, default_spawner
 from avite.hands.desktop.protocol_apps import ProtocolApps
 from avite.memory.database import Database
 from avite.memory.personal import PersonalMemory
-from avite.memory.repositories import ApprovalRepository, DraftRepository, MemoryRepository
+from avite.hands.communications.message_drafts import MessageDraftService
+from avite.hands.desktop.clipboard import Clipboard
+from avite.memory.contacts import ContactBook
+from avite.memory.repositories import ApprovalRepository, ContactRepository, DraftRepository, MemoryRepository
 from avite.security.approvals import ApprovalService
 from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
@@ -40,6 +43,8 @@ class Avite:
     assistant: Assistant
     model_manager: object | None = None  # ModelManager when local AI is enabled
     embedding_manager: object | None = None  # embedding ModelManager for semantic memory
+    contacts: ContactBook | None = None
+    message_drafts: MessageDraftService | None = None
 
     def close(self) -> None:
         for manager in (self.model_manager, self.embedding_manager):
@@ -58,6 +63,7 @@ def build_app(
     model_manager=None,
     protocol_apps=None,
     embedding_manager=None,
+    clipboard=None,
 ) -> Avite:
     """Build the app. With ``settings.model`` set (or a ``model_manager``
     injected), natural-language input is interpreted by the local model;
@@ -93,6 +99,13 @@ def build_app(
         from avite.intelligence.embeddings import EmbeddingIndex
 
         memory.semantic = EmbeddingIndex(embedding_manager, memory.repo)
+    contacts = ContactBook(ContactRepository(db), memory)
+    message_drafts = MessageDraftService(db, drafts, approvals)
+    message_assistant = None
+    if model_manager is not None:
+        from avite.intelligence.message_assistant import MessageAssistant
+
+        message_assistant = MessageAssistant(model_manager, memory)
     router = Router(is_site=web.has_site)
     dispatcher = Dispatcher(
         router=router,
@@ -107,6 +120,10 @@ def build_app(
         model_manager=model_manager,
         protocol_apps=protocol_apps if protocol_apps is not None else ProtocolApps(),
         embedding_manager=embedding_manager,
+        contacts=contacts,
+        message_drafts=message_drafts,
+        message_assistant=message_assistant,
+        clipboard=clipboard if clipboard is not None else Clipboard(),
     )
     interpreter = composer = None
     if model_manager is not None:
@@ -117,4 +134,4 @@ def build_app(
         composer = EmailComposer(model_manager)
     assistant = Assistant(dispatcher, interpreter, confirm=confirm, composer=composer)
     return Avite(settings, db, audit, memory, drafts, approvals, email_drafts, launcher, web, dispatcher,
-                 assistant, model_manager, embedding_manager)
+                 assistant, model_manager, embedding_manager, contacts, message_drafts)

@@ -124,7 +124,8 @@ def test_natural_language_email_lands_in_queue_unsent(ai, desktop):
 
 
 def test_only_confirmed_communication_preferences_reach_the_prompt(ai):
-    app, stub = ai({"action": "draft_email", "email_to": "john@example.com"}, PLAN, "Hello,\nI'll be late.")
+    app, stub = ai({"action": "draft_email", "email_to": "john@example.com"}, PLAN,
+                   "Hello,\nI'll be late for the 3 o'clock meeting.")
     app.memory.remember("Prefers concise professional email drafts")
     app.memory.suggest("Likes exclamation marks", category=MemoryCategory.COMMUNICATION_PREFERENCE)
     app.memory.remember("I love Rwandan coffee")

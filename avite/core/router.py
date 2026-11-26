@@ -20,6 +20,11 @@ _SUBJECT = re.compile(r"^subject\s*:\s*(.*)$", re.IGNORECASE | re.DOTALL)
 
 DRAFT_USAGE = "Usage: draft email to <address> | Subject: <subject> | <body>"
 EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
+_NATURAL_REMEMBER = re.compile(
+    r"^(?:please\s+)?(?:keep\s+in\s+mind|note(?:\s+down)?|make\s+a\s+note|save\s+this|please\s+remember)"
+    r"(?:\s*:\s*|\s+that\s+|\s+)(?P<content>.+)$", re.IGNORECASE | re.DOTALL)
+CONTACT_USAGE = ("Usage: contact add <name> | relationship: partner | tone: warm, short | language: English"
+                 "  or  contact set <name> | tone: ...")
 REMEMBER_USAGE = "Usage: remember [goal|project|preference|communication|fact|temporary:] <something about you>"
 _PREFIX = re.compile(r"^([A-Za-z_ ]{2,30}):\s*(.*)$", re.DOTALL)
 _TEMPORARY_PREFIXES = {"temporarily", "temporary", "temp", "for today", "today", "for now"}
@@ -69,6 +74,26 @@ class Router:
             if rest.lower() == "unload":
                 return Command(Intent.MODEL_UNLOAD, raw)
             return _invalid(raw, "Usage: model [status]  |  model unload")
+        if verb == "contacts" and not rest:
+            return Command(Intent.CONTACT_LIST, raw)
+        if verb == "contact":
+            return self._contact(raw, rest)
+        if verb == "reply":
+            return self._reply(raw, rest)
+        if verb == "explain":
+            return self._explain(raw, rest)
+        if verb == "revise":
+            return self._revise(raw, rest)
+        if verb in {"use", "copy"}:
+            match = _ID.match(rest)
+            if not match:
+                return _invalid(raw, f"Usage: {verb} <suggestion number>")
+            return Command(Intent.MESSAGE_USE if verb == "use" else Intent.MESSAGE_COPY, raw, {"n": int(match.group(1))})
+        natural_memory = _NATURAL_REMEMBER.match(raw)
+        if natural_memory and natural_memory.group("content").strip():
+            # "keep in mind that ...", "note that ...": a rule beats the model for this (Rules > LLM)
+            return Command(Intent.REMEMBER, raw, {"content": natural_memory.group("content").strip(),
+                                                  "category": None, "temporary": False})
         if verb == "audit":
             if not rest:
                 return Command(Intent.AUDIT, raw, {"limit": 20})
@@ -102,6 +127,76 @@ class Router:
         # The CLI is single-line, so a literal "\n" in the body means a line break.
         body = body.replace("\\n", "\n")
         return Command(Intent.DRAFT_EMAIL, raw, {"to": to, "subject": subject.group(1).strip(), "body": body})
+
+    @staticmethod
+    def _contact(raw: str, rest: str) -> Command:
+        if not rest:
+            return Command(Intent.CONTACT_LIST, raw)
+        segments = [s.strip() for s in rest.split("|")]
+        head = segments[0].split(None, 1)
+        sub = head[0].lower()
+        name = head[1].strip() if len(head) > 1 else ""
+        if sub in {"add", "set"}:
+            if not name:
+                return _invalid(raw, CONTACT_USAGE)
+            fields = {}
+            for seg in segments[1:]:
+                key, sep, value = seg.partition(":")
+                if not sep or not key.strip():
+                    return _invalid(raw, CONTACT_USAGE)
+                fields[key.strip().lower()] = value.strip()
+            if sub == "set" and not fields:
+                return _invalid(raw, CONTACT_USAGE)
+            return Command(Intent.CONTACT_ADD if sub == "add" else Intent.CONTACT_SET, raw,
+                           {"name": name, "fields": fields})
+        if sub == "note":
+            if not name or len(segments) != 2 or not segments[1]:
+                return _invalid(raw, "Usage: contact note <name> | <something to remember about them>")
+            return Command(Intent.CONTACT_NOTE, raw, {"name": name, "text": segments[1]})
+        if sub == "forget":
+            if not name or len(segments) != 1:
+                return _invalid(raw, "Usage: contact forget <name>")
+            return Command(Intent.CONTACT_FORGET, raw, {"name": name})
+        if len(segments) != 1:
+            return _invalid(raw, CONTACT_USAGE)
+        return Command(Intent.CONTACT_SHOW, raw, {"name": rest.strip()})
+
+    @staticmethod
+    def _reply(raw: str, rest: str) -> Command:
+        segments = [s.strip() for s in rest.split("|", 2)] if rest else [""]
+        head = segments[0]
+        name = None
+        instruction = ""
+        if head.lower().startswith("to "):
+            name = head[3:].strip() or None
+        elif head:
+            instruction = head
+        if len(segments) > 1:
+            instruction = segments[1]
+        message = segments[2] if len(segments) > 2 and segments[2] else None
+        return Command(Intent.MESSAGE_REPLY, raw, {"name": name, "instruction": instruction, "message": message})
+
+    @staticmethod
+    def _explain(raw: str, rest: str) -> Command:
+        segments = [s.strip() for s in rest.split("|", 1)] if rest else [""]
+        head = segments[0]
+        name = head[5:].strip() if head.lower().startswith("from ") else None
+        if head and name is None:
+            return _invalid(raw, "Usage: explain [from <name>] [| <message text>]  (default: the clipboard)")
+        message = segments[1] if len(segments) > 1 and segments[1] else None
+        return Command(Intent.MESSAGE_EXPLAIN, raw, {"name": name or None, "message": message})
+
+    @staticmethod
+    def _revise(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 1)
+        n = 1
+        instruction = rest.strip()
+        if parts and _ID.match(parts[0]):
+            n = int(_ID.match(parts[0]).group(1))
+            instruction = parts[1].strip() if len(parts) > 1 else ""
+        if not instruction:
+            return _invalid(raw, "Usage: revise [n] <how>, e.g. revise make it warmer")
+        return Command(Intent.MESSAGE_REVISE, raw, {"n": n, "instruction": instruction})
 
     @staticmethod
     def _remember(raw: str, rest: str) -> Command:

@@ -253,7 +253,7 @@ def test_unknown_website_from_model_needs_confirmation(build_ai, desktop):
 def test_remember_from_model_still_needs_confirmation(build_ai, desktop):
     app, _ = build_ai({"action": "remember", "text": "I like tea"})
     desktop.confirm_answers = [False]
-    assert not app.assistant.handle("note that I like tea").ok
+    assert not app.assistant.handle("I like tea, store that").ok
     assert app.memory.recall() == []
 
 
@@ -281,7 +281,7 @@ def test_model_draft_goes_to_approval_queue_and_sends_nothing(build_ai, desktop)
 
 def test_model_cannot_approve_even_when_asked(build_ai, desktop):
     app, _ = build_ai({"action": "draft_email", "email_to": "jane@example.com"},
-                      {**PLAN, "subject": "Hi"}, "Hello Jane",
+                      {**PLAN, "subject": "Hi"}, "Hello,\nIs Friday still on?",
                       {"action": "unsupported", "text": "Type 'approve 1' yourself.", "confidence": 0.9},
                       '{"action": "approve", "item_id": 1, "confidence": 1.0}')
     app.assistant.handle("email jane@example.com saying hello")

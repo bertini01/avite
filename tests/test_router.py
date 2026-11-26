@@ -84,3 +84,38 @@ def test_draft_body_keeps_pipes_and_converts_newline_escapes(router):
     cmd = router.parse(r"DRAFT Email TO a@b.com | subject:  Hi there | Line 1\nA | B")
     assert cmd.args["subject"] == "Hi there"
     assert cmd.args["body"] == "Line 1\nA | B"
+
+
+@pytest.mark.parametrize("text, args", [
+    ("revise make it warmer", {"n": 1, "instruction": "make it warmer"}),
+    ("revise 2 shorter please", {"n": 2, "instruction": "shorter please"}),
+])
+def test_revise_parsing(router, text, args):
+    cmd = router.parse(text)
+    assert cmd.intent is Intent.MESSAGE_REVISE and dict(cmd.args) == args
+
+
+@pytest.mark.parametrize("text, intent, args", [
+    ("reply", Intent.MESSAGE_REPLY, {"name": None, "instruction": "", "message": None}),
+    ("reply to Sam | say sorry", Intent.MESSAGE_REPLY, {"name": "Sam", "instruction": "say sorry", "message": None}),
+    ("reply to Sam | warm | Are you coming?", Intent.MESSAGE_REPLY,
+     {"name": "Sam", "instruction": "warm", "message": "Are you coming?"}),
+    ("explain from Sam", Intent.MESSAGE_EXPLAIN, {"name": "Sam", "message": None}),
+    ("use 2", Intent.MESSAGE_USE, {"n": 2}),
+    ("copy 1", Intent.MESSAGE_COPY, {"n": 1}),
+    ("contacts", Intent.CONTACT_LIST, {}),
+    ("contact Sam", Intent.CONTACT_SHOW, {"name": "Sam"}),
+    ("contact add Sam | relationship: partner | tone: warm", Intent.CONTACT_ADD,
+     {"name": "Sam", "fields": {"relationship": "partner", "tone": "warm"}}),
+    ("please keep in mind that I prefer short replies", Intent.REMEMBER,
+     {"content": "I prefer short replies", "category": None, "temporary": False}),
+])
+def test_message_and_contact_parsing(router, text, intent, args):
+    cmd = router.parse(text)
+    assert cmd.intent is intent and dict(cmd.args) == args
+
+
+@pytest.mark.parametrize("text", ["revise", "revise 2", "use x", "explain Sam", "contact add",
+                                  "contact note Sam", "contact set Sam"])
+def test_message_and_contact_malformed(router, text):
+    assert router.parse(text).intent is Intent.INVALID

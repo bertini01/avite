@@ -91,6 +91,10 @@ Actions:
 - draft_email: email_to = the recipient's address, only when the user wrote it. (The email itself is
   written in a separate step; leave subject and body empty.)
 - edit_draft: item_id = approval request number, edit_field = to|subject|body, text = the new value.
+- message_reply: help reply to the message the user copied. target = the contact's name if the user
+  said it, text = how the user wants to reply (e.g. "warm and short", "say I'm sorry").
+- message_explain: explain what the copied message means. target = contact name if said.
+- message_revise: change the last suggested reply. text = how (e.g. "make it warmer").
 - show_queue: list pending approval requests.
 - show_request: item_id = approval request number.
 - clarify: text = ONE short question, when the request is ambiguous or required details are missing.
@@ -122,6 +126,10 @@ EXAMPLES: Sequence[tuple[str, dict]] = (
      {"action": "clarify", "text": "What is your manager's email address?", "confidence": 0.9}),
     ("change the subject of request 3 to Updated report",
      {"action": "edit_draft", "item_id": 3, "edit_field": "subject", "text": "Updated report", "confidence": 0.9}),
+    ("help me reply to Sam, keep it short and warm",
+     {"action": "message_reply", "target": "Sam", "text": "keep it short and warm", "confidence": 0.9}),
+    ("what do you think she means?", {"action": "message_explain", "confidence": 0.85}),
+    ("make it more natural", {"action": "message_revise", "text": "make it more natural", "confidence": 0.9}),
     ("approve request 2", {"action": "unsupported",
      "text": "Approvals must be typed exactly: approve 2", "confidence": 0.95}),
     ("go ahead and send it", {"action": "unsupported",
@@ -227,6 +235,11 @@ class Interpreter:
                 f"The model suggested the address '{interp.email_to}', which you did not write. "
                 "Please include the recipient's email address."
             )
+        if interp.action in ("message_reply", "message_explain") and interp.target:
+            # A contact name must be the user's own word; never a guess. Otherwise: no contact.
+            if not set(_WORD.findall(interp.target.lower())) <= set(_WORD.findall(lowered)) \
+                    or "|" in interp.target:
+                interp.target = None
         if interp.action == "open_website" and interp.target:
             target = interp.target.lower()
             if target not in self.sites:
@@ -299,6 +312,15 @@ class Interpreter:
                 raise InvalidModelOutputError("A subject or address cannot contain line breaks.")
             return f"edit {i.item_id} {i.edit_field} {value}", (
                 {Intent.EDIT_DRAFT}, {"id": i.item_id, "field": i.edit_field, "value": i.text})
+        if i.action == "message_reply":
+            head = f"reply to {i.target}" if i.target else "reply"
+            instruction = (i.text or "").replace("|", "/")
+            return (f"{head} | {instruction}" if instruction else head), ({Intent.MESSAGE_REPLY}, {})
+        if i.action == "message_explain":
+            return (f"explain from {i.target}" if i.target else "explain"), ({Intent.MESSAGE_EXPLAIN}, {})
+        if i.action == "message_revise":
+            need("text")
+            return f"revise {i.text}", ({Intent.MESSAGE_REVISE}, {"instruction": i.text})
         if i.action == "show_queue":
             return "queue", ({Intent.QUEUE}, {})
         if i.action == "show_request":

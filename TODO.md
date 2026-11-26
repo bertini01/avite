@@ -28,19 +28,43 @@
 - [x] Approval expiry for execution (24 h)
 - [x] Audit privacy for blocked input
 
-## Milestone 2: Intelligence foundation (in progress)
+## Milestone 2: Intelligence foundation (done)
 
-- [x] Model manager (worker process lifecycle)
+- [x] Model manager (worker process lifecycle, cancel during load, handle release)
 - [x] Structured outputs (Pydantic + grammar)
 - [x] Natural-language command interpretation through the deterministic core
 - [x] Short-term conversation context (last 4 turns, in memory)
-- [x] Benchmark candidate models on the target machine (default: qwen2.5-1.5b; 8 GB RAM)
-- [ ] Two-stage email drafting (interpret recipient/intent, then write body as free text):
-      the 1.5B model rarely fills subject+body in one structured pass
-- [ ] Semantic memory retrieval (MiniLM) and memory categories/provenance
-- [ ] Persistent context engine (memory categories, expiry, provenance)
+- [x] Benchmark on the target machine (8 GB RAM; default qwen2.5-1.5b; 60-case eval)
+- [x] Two-pass email drafting
+- [x] Memory categories, provenance, confirmation, expiry, edit/move
+- [x] Semantic memory (MiniLM-L6 GGUF, on demand, keyword fallback)
+- [x] PO decisions: explicit opens run, WhatsApp desktop preferred, visible memory override
 
-## Milestone 3: Personal communication assistant (not started)
-## Milestone 4: Independent research (not started)
+## Milestone 3: Personal communication assistant (core done)
+
+- [x] Contacts (relationship, tone, language, retention, notes)
+- [x] Clipboard-based selected-message assistance (reply, explain, revise, 1-3 options)
+- [x] Contact-scoped context; untrusted-message fencing; grounding checks and flags
+- [x] Message drafts in the approval queue ('message.send'), edit supersedes, copy to clipboard
+- [ ] Real-model quality evaluation of replies on a set of real-style messages (with PO review)
+- [ ] Optional: AI-suggested contact notes after a conversation (stored unconfirmed, respects retain)
+- [ ] Sending integration (only after a security review of the approval/executor path)
+
+## Milestone 4: Independent research (designed, not started)
+
+- [ ] PO decision: search provider (recommended: free-tier search API, manual browser fallback)
+- [ ] fetch (single network module), extract, sources, evidence, compare, report
+- [ ] ChatGPT handoff: prompt to clipboard + open chatgpt.com; import answer as unverified
+
 ## Milestone 5: Career and productivity (not started)
-## Milestone 6: Desktop and Jarvis experience (not started)
+
+## Milestone 6: Desktop and Jarvis experience (requirements recorded 2026-11-26)
+
+- [ ] Windows installer (PyInstaller + Inno Setup), Start Menu and optional desktop shortcut
+- [ ] Double-click start; no Python commands; first-run model download with checksums
+- [ ] Optional start with Windows (opt-in Startup shortcut)
+- [ ] System tray: show/hide, exit, restart, background status, pending-approval notifications
+- [ ] Global shortcut (default Ctrl+Space, configurable); "reply to selection" shortcut
+- [ ] Push-to-talk STT and optional TTS (measure RAM/CPU first); optional wake word, off by default
+- [ ] Microphone indicator, mute and privacy controls
+- [ ] One core instance serving CLI, GUI, hotkey and voice through Assistant.handle (no duplicated logic)

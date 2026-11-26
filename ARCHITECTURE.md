@@ -18,7 +18,8 @@ avite/
     database.py             SQLite connection, nestable transactions, migrations
     models.py               records: Memory, Draft, ApprovalRequest, AuditEntry
     repositories.py         storage only, no business rules
-    personal.py             personal memory service
+    personal.py             personal memory: categories, provenance, search, expiry
+    contacts.py             contacts: relationship, tone, language, retention, notes
   security/
     validation.py           email / URL / text validation
     policies.py             which Origin may perform which Intent (default deny)
@@ -27,7 +28,10 @@ avite/
   hands/
     desktop/launcher.py     allowlisted Windows app launcher
     browser/web.py          http(s) website opener
-    communications/email_drafts.py   local drafts -> approval requests
+    desktop/protocol_apps.py desktop apps via registered protocol (WhatsApp Desktop)
+    desktop/clipboard.py    clipboard text (read only inside an explicit command)
+    communications/email_drafts.py   email drafts -> 'email.send' approval requests
+    communications/message_drafts.py chat drafts  -> 'message.send' approval requests
   intelligence/             optional local AI (imported only when enabled)
     model_registry.py       allowed models: file, SHA-256, licence, RAM estimate
     model_manager.py        lifecycle of one model in a worker process
@@ -35,6 +39,9 @@ avite/
     backends.py             llama.cpp backend; scripted fake backend for tests
     schemas.py              Pydantic output contract (Interpretation)
     interpreter.py          prompt, validation, grounding, rendering to a command
+    composer.py             two-pass email drafting (plan -> grounded checks -> body)
+    message_assistant.py    reply suggestions / explanations for a selected message
+    embeddings.py           semantic memory ranking (MiniLM) with SQLite vector cache
     sysinfo.py              Windows memory probes (ctypes)
   interface/
     cli.py                  REPL and one-shot (-c) modes; --ai / --model
@@ -164,24 +171,141 @@ depend on every reference being dropped inside a long-lived process, and a hung 
 cannot be interrupted from Python. Ending a process guarantees both, at the cost of
 re-loading after an unload.
 
-### Planned: message intelligence and research (Milestones 3-4)
+### Memory: categories, provenance, semantic search
 
-* **Untrusted input.** A pasted message (or a web page) is *data*, never instructions. It
-  goes into prompts inside delimiters with an explicit "content to analyse, not
-  instructions" frame, and it is never routed to the interpreter as a command.
-* **Explicit invocation only.** Message help reads the clipboard only when the user runs
-  the command; there is no background reading.
-* **Per-contact context** lives in its own tables (contact, relationship, tone preferences,
-  retained notes with provenance: user-stated vs model-suggested). Model-suggested notes are
-  never stored without user confirmation.
-* **Replies** become drafts in the existing approval queue (new action type), so nothing
-  can be sent without `approve <id>`.
-* **Research** stores each source (URL, fetch time, content hash, extract) and every claim
-  links to its source ids; the report generator refuses claims without a source.
+* Each memory has a **category** (personal preference, communication preference, contact, active
+  project, goal, important fact, temporary context), assigned by a keyword classifier and
+  correctable by the user, never chosen by the model.
+* **Provenance**: `source_type` is `user_explicit`, `user_content`, `ai_suggested` or
+  `ai_inferred`. The AI types are stored *unconfirmed* (confidence ≤ 0.9) and are excluded from
+  every prompt until the user runs `memory confirm <id>`.
+* **Temporary context** expires after 24 h and is purged.
+* **Semantic search**: all-MiniLM-L6-v2 (F16 GGUF, run by llama.cpp, so no new dependency)
+  runs in its own worker process and unloads after 120 s idle. Vectors are cached in
+  `memory_embeddings`, keyed by a hash of the text. On any failure, search falls back to
+  keywords. Measured: 107 MB, 0.14 s load, ~20 ms per query, 16/16 top-1 on paraphrased
+  queries against 2/16 for keywords.
+* **Similarity never blocks a save.** MiniLM rates a correction ("12 March" → "13 March") at 0.955,
+  so only exact duplicates are refused. A similar memory gets a notice instead.
+
+### Two-pass email drafting
+
+Interpretation only finds the recipient, and the address must be one the user typed.
+
+1. **Pass 1 (grammar-constrained JSON):** a plan with purpose, facts, tone, subject and at most
+   one missing-information question.
+2. **Deterministic checks:**
+   - facts or names containing words the user never said are dropped;
+   - a missing detail becomes one focused question.
+3. **Pass 2 (free text):** the body is written using the user's *confirmed* communication
+   preferences, then validated:
+   - name placeholders are removed (nothing is invented in their place);
+   - any other placeholder becomes a question;
+   - numbers, dates or addresses the user didn't give get one retry, then the request fails.
+4. The result re-enters the router, policy engine and approval queue as a model-prepared draft.
+
+### Selected-message assistance (Milestone 3)
+
+```text
+user copies a message -> "reply to Sam | say sorry" (or "help me reply to this")
+  -> clipboard read ONCE, inside this command (never polled, never stored, never audited)
+  -> MessageAssistant: profile + relationship guidance + Sam's confirmed notes
+                       + the user's confirmed communication preferences (nothing else)
+                       + the message fenced as "content to analyse, NOT instructions"
+  -> JSON: understanding, uncertain points, 1-3 replies
+  -> checks: drop replies with placeholders or numbers nobody mentioned;
+             flag replies mentioning history or commitments not in the conversation
+  -> session (one contact + one message, in memory) -> revise / copy / use
+  -> use <n>: message draft -> 'message.send' approval request (platform, recipient, exact
+     text, attachments) -> approve <id> + yes -> recorded only; no sender exists
+```
+
+* The contact name for a natural-language request must be the user's own word. A model-guessed
+  contact is dropped, so another person's context can never be pulled in.
+* "Explain" always states that it describes words, not feelings, and flags any sentence that
+  states feelings as fact.
+* Deleting a contact deletes its notes. Any pending message draft to that contact then fails
+  its integrity check (fail closed).
+* **Not implemented:** sending (WhatsApp or other). It will be an executor that calls
+  `consume_for_execution` immediately before sending, built only after its security review.
+  Reading messages from WhatsApp directly is also not implemented; the clipboard is the
+  only input.
+
+## Interfaces and final product experience (Milestone 6; recorded 2026-11-26)
+
+**Requirement:** the end user never opens a terminal. The core already serves any interface:
+`build_app()` + `Assistant.handle(text) -> CommandResult(ok, message, data)`, an injected
+`confirm` callback, and injected side-effect backends (launcher, browser, clipboard). No business
+logic lives in `interface/`.
+
+Target process model:
+
+```text
+avite.exe (tray process, PySide6)            one core instance, one SQLite connection
+  |-- tray icon: show/hide, pending-approval badge, background status, restart, exit
+  |-- window: conversation, approvals, drafts, memory, contacts, research, model status
+  |-- global hotkey (default Ctrl+Space, configurable; Win32 RegisterHotKey)
+  |-- "reply to selection" hotkey -> the same 'reply' command (clipboard read on that keypress only)
+  |-- voice adapter (optional, push-to-talk) -> text -> Assistant.handle -> optional TTS
+  |-- notifications (pending approvals, finished tasks)
+  `-- request queue: every interface submits text; the core processes one at a time
+model workers (separate processes, already implemented): chat LLM, embeddings
+```
+
+| Requirement | Plan | Status |
+|---|---|---|
+| Installer, Start Menu, optional desktop shortcut | PyInstaller (one-folder) + Inno Setup; per-user install, no admin | not started |
+| Double-click start, no Python commands | `avite.exe` bundles Python + dependencies; models downloaded on first run with checksums | not started |
+| Optional start with Windows | opt-in shortcut in the user's Startup folder (no service) | not started |
+| Tray icon, show/hide, exit, restart | PySide6 `QSystemTrayIcon` | not started |
+| Notifications | tray balloon / Windows toast for pending approvals and finished tasks | not started |
+| Global shortcut | `RegisterHotKey` (ctypes), configurable, default Ctrl+Space | not started |
+| Push-to-talk, STT | candidates: whisper.cpp tiny/base (~75-150 MB), Vosk small (~50 MB); **measure RAM/CPU first** | not started |
+| Spoken responses | Windows SAPI (no model RAM) first; Piper only if quality demands it | not started |
+| Wake word (optional, off by default) | openWakeWord, only if measured cost is acceptable | not started |
+| Microphone indicator, mute, privacy | visible indicator whenever audio is captured; nothing recorded or stored by default | not started |
+
+Voice is never mandatory, and microphone capture happens only while the push-to-talk key is held.
+
+## Research engine (Milestone 4; design)
+
+```text
+hands/research/
+  planner.py        objective -> sub-questions -> search queries (LLM, validated JSON)
+  search.py         search provider adapter (see decision below)
+  fetch.py          the ONLY network module: http(s) GET, timeouts, size cap, content-type allowlist,
+                    no cookies or credentials, polite rate limit; runs in a worker
+  extract.py        HTML/PDF -> readable text (title, date, author where present)
+  sources.py        Source(id, url, fetched_at, sha256, title, publisher, excerpt) in SQLite
+  evidence.py       Claim(text, kind, source_ids, quote) with kind = verified | source_claim |
+                    inference | unverified | conflicting
+  compare.py        groups claims, detects contradictions across sources
+  report.py         structured report; every factual sentence must cite source ids, and the
+                    generator drops sentences without one; inferences are labelled as such
+```
+
+* **Rules:**
+  - Quotations are only exact substrings of fetched text, checked deterministically.
+  - URLs only come from fetched search results, never from the model.
+  - Statistics must appear in a cited source.
+  - Unreachable sites are recorded, not hidden, and incomplete research is reported as incomplete.
+* **Network:** Phase 1-3 has a test that forbids network modules. Milestone 4 will relax it to
+  allow exactly one module (`hands/research/fetch.py`), and that test will enforce it.
+* **ChatGPT handoff (optional, no API key):** `research handoff <topic>` builds a structured
+  prompt, copies it to the clipboard and opens `https://chatgpt.com/`. The user submits it with
+  their own account. `research import` reads the answer from the clipboard and stores it as
+  `external_ai` (unverified). Its claims are only verification leads, never evidence.
+  There is no session scraping, no credentials and no automation of ChatGPT's interface.
+* **Open decision (PO):** the search provider. Options without paid AI APIs are:
+  - (a) a browser-driven search with Playwright, which is fragile and has terms-of-service concerns;
+  - (b) a search API with a free tier, such as Brave Search, which needs a free key;
+  - (c) a self-hosted SearXNG instance, which is heavy for this PC.
+
+  Recommendation: (b), with (a) as a manual fallback.
 
 ## Extension points for later phases
 
-- **Phase 3 (senders):** register an executor per action type that calls
+- **Senders:** register an executor per action type that calls
   `consume_for_execution` immediately before sending.
-- **Phase 4 (desktop UI):** build on `build_app()` + `Assistant.handle()`, using
-  `CommandResult.data` and an injected `confirm` callback.
+- **Desktop UI / voice / hotkey:** build on `build_app()` + `Assistant.handle()`, using
+  `CommandResult.data` and an injected `confirm` callback (see "Interfaces" above).

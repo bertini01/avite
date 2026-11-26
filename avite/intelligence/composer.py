@@ -84,6 +84,60 @@ _GLUE = {"i", "me", "my", "you", "your", "the", "a", "an", "to", "of", "and", "o
          "tell", "her", "him", "them", "his", "she", "he", "they", "we", "our", "us", "not", "t", "s"}
 
 
+# Words that carry no facts (email boilerplate and glue); everything else is "content".
+_BOILERPLATE = _GLUE | {
+    "hope", "email", "finds", "well", "writing", "write", "would", "like", "just", "wanted", "want", "please",
+    "thank", "thanks", "regards", "best", "kind", "dear", "hello", "greatly", "appreciate", "know", "have",
+    "been", "this", "that", "with", "your", "from", "will", "could", "should", "there", "their", "which",
+    "what", "when", "also", "very", "much", "time", "help", "assistance", "update", "updates", "reach",
+    "inform", "informing", "touch", "message", "regarding", "looking", "forward", "hear", "soon", "sincerely",
+    "kindly", "provide", "possible", "understanding", "again", "here", "able", "make", "sure", "need", "glad",
+}
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+
+
+def _content_words(text: str) -> list[str]:
+    return [w for w in _WORD.findall(text.lower()) if len(w) >= 4 and w not in _BOILERPLATE]
+
+
+def _covers(word: str, pool: set[str]) -> bool:
+    return word in pool or word[:5] in {p[:5] for p in pool}
+
+
+def _greeting_fix(body: str, request: str, recipient_name: str | None) -> str:
+    """A greeting may only name someone the user named ("Dear John" from john@... is a guess)."""
+    lines = body.split("\n")
+    if not lines or not _GREETING.match(lines[0].strip()):
+        return body
+    said = set(_WORD.findall(_EMAIL.sub(" ", request).lower()))
+    greeting_words = set(_WORD.findall(lines[0].lower())) - {"dear", "hi", "hello", "hey", "good", "morning",
+                                                             "afternoon", "evening", "mr", "mrs", "ms", "dr"}
+    if greeting_words and not greeting_words <= said:
+        lines[0] = f"Hello {recipient_name}," if recipient_name else "Hello,"
+    return "\n".join(lines)
+
+
+def _coverage_problem(body: str, plan: "EmailPlan") -> str | None:
+    wanted = _content_words(" ".join(plan.key_facts) or plan.purpose)
+    if not wanted:
+        return None
+    present = set(_content_words(body))
+    missing = [w for w in dict.fromkeys(wanted) if not _covers(w, present)]
+    if len(missing) > len(set(wanted)) / 2:
+        return f"it does not say what you asked (missing: {', '.join(missing[:4])})"
+    return None
+
+
+def _novel_sentences(body: str, sources: str) -> list[str]:
+    pool = set(_content_words(sources))
+    flagged = []
+    for sentence in _SENTENCE.split(body.replace("\n", " ")):
+        novel = [w for w in _content_words(sentence) if not _covers(w, pool)]
+        if len(set(novel)) >= 3:
+            flagged.append(sentence.strip())
+    return flagged
+
+
 class ComposeError(ModelError):
     """The model could not produce an acceptable email."""
 
@@ -154,10 +208,14 @@ class EmailComposer:
                 return ComposeResult("clarify", plan=plan, notes=notes, seconds=seconds,
                                      question=f"The email needs a detail you didn't give: what should replace "
                                               f"{leftover.group(0)}?")
-            problem = _body_problem(body, request, plan)
+            body = _greeting_fix(body, request, plan.recipient_name)
+            problem = _body_problem(body, request, plan) or _coverage_problem(body, plan)
             if problem is None:
                 if attempt:
                     notes.append("rewritten once to remove invented details")
+                sources = " ".join([request, plan.purpose, *plan.key_facts, prefs, plan.subject])
+                for sentence in _novel_sentences(body, sources):
+                    notes.append(f"check this sentence, it adds details you didn't give: \"{sentence[:90]}\"")
                 return ComposeResult("draft", plan=plan, subject=plan.subject.replace("|", "-").strip(),
                                      body=body, notes=notes, seconds=seconds)
         raise ComposeError(f"The drafted email was not acceptable ({problem}). Please add more detail or write it "
