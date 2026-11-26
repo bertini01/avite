@@ -63,8 +63,14 @@ CLI, `data` carries structured records for a future desktop UI.
 ```text
 pending --approve(expected_hash, origin=user)--> approved --consume_for_execution--> executed
 pending --reject(origin=user)--> rejected
-pending|approved --integrity failure--> invalidated   (terminal)
+pending|approved --edit (EmailDraftService.revise)--> superseded   + new pending request (replaces_id)
+approved --older than approval_ttl (24 h) at execution--> expired
+pending|approved --integrity failure--> invalidated
 ```
+
+All states except pending and approved are terminal. An edit runs in one transaction:
+verify the old request is intact, change the draft, insert the new request, mark the old one
+superseded. Approval is never carried over to edited content.
 
 Integrity is checked before the user is shown a request for approval, at approval time,
 and again at execution time:
@@ -92,7 +98,8 @@ already controls the user's files.
 
 SQLite at `<data_dir>/avite.db`, schema version in `PRAGMA user_version`, migrations in
 `memory/database.py` (append-only list; never edit a released migration). The audit
-table rejects `UPDATE`/`DELETE` via triggers. Timestamps are UTC ISO-8601 and shown in
+table rejects `UPDATE`/`DELETE` via triggers. Blocked commands are audited by first word
+and length only (never the text), since blocked input may be a pasted personal message. Timestamps are UTC ISO-8601 and shown in
 local time.
 
 ## Extension points for later phases

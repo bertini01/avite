@@ -122,7 +122,15 @@ def test_unsupported_actions_blocked_and_audited(app, text):
     result = run(app, text)
     assert not result.ok and result.message.startswith("Blocked:")
     entry = app.audit.recent(1)[0]
-    assert entry.outcome == "blocked" and entry.details["input"] == text
+    assert entry.outcome == "blocked"
+    assert entry.details["verb"] == text.split()[0] and entry.details["input_chars"] == len(text)
+
+
+def test_blocked_input_text_is_not_stored_in_audit(app):
+    secret = "I miss you so much, call me tonight please"
+    run(app, secret)
+    stored = app.db.execute("SELECT group_concat(details_json, ' ') FROM audit_log").fetchone()[0]
+    assert "miss you" not in stored and "tonight" not in stored
 
 
 def test_unexpected_exception_is_reported_logged_and_audited(app, monkeypatch, caplog):

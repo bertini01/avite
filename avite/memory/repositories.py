@@ -62,31 +62,43 @@ class DraftRepository:
         row = self.db.execute("SELECT * FROM drafts WHERE id = ?", (draft_id,)).fetchone()
         return _draft(row) if row else None
 
-    def update_body(self, draft_id: int, body: str) -> bool:
-        """Edit a draft. Any approval request for it becomes invalid (by design)."""
+    def update(self, draft_id: int, *, recipient: str, subject: str, body: str) -> bool:
+        """Overwrite a draft. Callers must supersede its approval request in the
+        same transaction (EmailDraftService.revise); otherwise the request
+        fails its integrity check and is invalidated."""
         with self.db.transaction():
             cur = self.db.execute(
-                "UPDATE drafts SET body = ?, updated_at = ? WHERE id = ?", (body, utc_now(), draft_id)
+                "UPDATE drafts SET recipient = ?, subject = ?, body = ?, updated_at = ? WHERE id = ?",
+                (recipient, subject, body, utc_now(), draft_id),
             )
         return cur.rowcount == 1
+
+    def update_body(self, draft_id: int, body: str) -> bool:
+        draft = self.get(draft_id)
+        if draft is None:
+            return False
+        return self.update(draft_id, recipient=draft.recipient, subject=draft.subject, body=body)
 
 
 class ApprovalRepository:
     def __init__(self, db: Database) -> None:
         self.db = db
 
-    def insert(self, action_type: str, payload_json: str, payload_hash: str, requested_by: str) -> ApprovalRequest:
+    def insert(
+        self, action_type: str, payload_json: str, payload_hash: str, requested_by: str,
+        replaces_id: int | None = None,
+    ) -> ApprovalRequest:
         now = utc_now()
         with self.db.transaction():
             cur = self.db.execute(
                 "INSERT INTO approval_requests"
-                " (action_type, payload_json, payload_hash, status, requested_by, created_at)"
-                " VALUES (?, ?, ?, 'pending', ?, ?)",
-                (action_type, payload_json, payload_hash, requested_by, now),
+                " (action_type, payload_json, payload_hash, status, requested_by, created_at, replaces_id)"
+                " VALUES (?, ?, ?, 'pending', ?, ?, ?)",
+                (action_type, payload_json, payload_hash, requested_by, now, replaces_id),
             )
         return ApprovalRequest(
             int(cur.lastrowid), action_type, payload_json, payload_hash,
-            ApprovalStatus.PENDING, requested_by, now, None, None, None,
+            ApprovalStatus.PENDING, requested_by, now, None, None, None, replaces_id,
         )
 
     def get(self, request_id: int) -> ApprovalRequest | None:
@@ -146,5 +158,5 @@ def _approval(row: sqlite3.Row) -> ApprovalRequest:
         id=row["id"], action_type=row["action_type"], payload_json=row["payload_json"],
         payload_hash=row["payload_hash"], status=ApprovalStatus(row["status"]),
         requested_by=row["requested_by"], created_at=row["created_at"], decided_at=row["decided_at"],
-        decided_by=row["decided_by"], status_reason=row["status_reason"],
+        decided_by=row["decided_by"], status_reason=row["status_reason"], replaces_id=row["replaces_id"],
     )

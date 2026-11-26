@@ -27,6 +27,9 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.LIST_MEMORY: _USER_MODEL,
     Intent.FORGET: _USER,
     Intent.DRAFT_EMAIL: _USER_MODEL,
+    # Editing supersedes the request (and revokes any approval). User-only for
+    # now; Milestone 3 will decide whether the model may propose revisions.
+    Intent.EDIT_DRAFT: _USER,
     Intent.QUEUE: _USER_MODEL,
     Intent.SHOW: _USER_MODEL,
     Intent.APPROVE: _USER,

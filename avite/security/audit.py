@@ -2,9 +2,9 @@
 
 Records what happened, by whom and with what outcome. It intentionally avoids
 storing message bodies or memory text: those live in their own tables, and the
-audit log references them by id and payload hash. The one exception is a
-blocked command, whose first 120 input characters are kept so attempted
-actions can be reviewed.
+audit log references them by id and payload hash. Blocked commands are
+recorded by their first word and length only, because blocked input may be a
+pasted personal message.
 """
 
 from __future__ import annotations

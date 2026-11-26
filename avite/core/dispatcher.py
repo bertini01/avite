@@ -47,6 +47,9 @@ Avite commands
   draft email to <address> | Subject: <subject> | <body>
                              Save a local email draft and queue it for approval
                              (use \\n in the body for a line break)
+  edit <id> to|subject|body <new value>
+                             Change a pending/approved draft; creates a new
+                             request that needs approval again
   queue [all]                Pending approval requests (or the full history)
   show <id>                  Full content of an approval request
   approve <id>               Review and approve one request (asks to confirm)
@@ -92,6 +95,7 @@ class Dispatcher:
             Intent.LIST_MEMORY: self._list_memory,
             Intent.FORGET: self._forget,
             Intent.DRAFT_EMAIL: self._draft_email,
+            Intent.EDIT_DRAFT: self._edit_draft,
             Intent.QUEUE: self._queue,
             Intent.SHOW: self._show,
             Intent.APPROVE: self._approve,
@@ -105,7 +109,9 @@ class Dispatcher:
         if not decision.allowed:
             self.audit.record(
                 f"command.{command.intent}", origin=origin, outcome="blocked",
-                details={"reason": decision.reason, "input": command.raw[:120]},
+                # Privacy: record only the command word and length, never the
+                # text itself; blocked input may be a pasted personal message.
+                details={"reason": decision.reason, "verb": _verb(command.raw), "input_chars": len(command.raw)},
             )
             return CommandResult(False, f"Blocked: {decision.reason}")
 
@@ -181,6 +187,20 @@ class Dispatcher:
         return CommandResult(True, text, data=req,
                              audit_details={"draft_id": draft.id, "request_id": req.id, "payload_hash": req.payload_hash})
 
+    def _edit_draft(self, command: Command, origin: Origin) -> CommandResult:
+        a = command.args
+        old_status = self.approvals.get(a["id"]).status
+        new = self.email_drafts.revise(a["id"], a["field"], a["value"], origin=origin)
+        revoked = " Its approval was revoked." if old_status is ApprovalStatus.APPROVED else ""
+        text = (
+            f"Request #{a['id']} superseded by #{new.id} (pending).{revoked}\n"
+            f"{render_request(new, self.approvals)}\n"
+            f"Nothing has been sent. Review with 'approve {new.id}' or 'reject {new.id}'."
+        )
+        return CommandResult(True, text, data=new, audit_details={
+            "request_id": a["id"], "new_request_id": new.id, "field": a["field"], "payload_hash": new.payload_hash,
+        })
+
     def _queue(self, command: Command, origin: Origin) -> CommandResult:
         show_all = command.args.get("all", False)
         requests = self.approvals.all() if show_all else self.approvals.pending()
@@ -228,6 +248,8 @@ def render_request(req: ApprovalRequest, approvals: ApprovalService, *, compact:
     """Human-readable view of exactly what would be executed."""
     payload = approvals.payload_of(req)
     head = f"[#{req.id}] {req.action_type}  status={req.status}  created={_local_time(req.created_at)}"
+    if req.replaces_id:
+        head += f"  replaces=#{req.replaces_id}"
     if req.action_type == "email.send":
         body = payload.get("body", "")
         if compact and len(body) > 120:
@@ -253,6 +275,11 @@ def _local_time(iso_utc: str) -> str:
         return datetime.fromisoformat(iso_utc).astimezone().strftime("%Y-%m-%d %H:%M")
     except ValueError:
         return iso_utc
+
+
+def _verb(raw: str) -> str:
+    parts = raw.split(None, 1)
+    return parts[0][:20].lower() if parts else ""
 
 
 def _brief(details: dict) -> str:

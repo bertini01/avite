@@ -17,7 +17,7 @@
 
 ## Candidate follow-ups (unscheduled)
 
-- `edit <draft>` command: re-queues as a new request and invalidates the old one
+- [x] `edit` command (Milestone 1)
 - Make the app/site allowlist user-editable (JSON in the data directory)
 - Desktop-app variants (e.g. WhatsApp Desktop) when installed
 

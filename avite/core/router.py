@@ -18,6 +18,7 @@ _DRAFT_EMAIL = re.compile(r"^email\s+to\s+(.*)$", re.IGNORECASE | re.DOTALL)
 _SUBJECT = re.compile(r"^subject\s*:\s*(.*)$", re.IGNORECASE | re.DOTALL)
 
 DRAFT_USAGE = "Usage: draft email to <address> | Subject: <subject> | <body>"
+EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
 
 
 class Router:
@@ -48,6 +49,8 @@ class Router:
             return self._with_id(Intent.FORGET, raw, rest, "Usage: forget <memory id>")
         if verb == "draft":
             return self._draft(raw, rest)
+        if verb == "edit":
+            return self._edit(raw, rest)
         if verb in {"queue", "pending"}:
             if rest.lower() in {"", "all"}:
                 return Command(Intent.QUEUE, raw, {"all": rest.lower() == "all"})
@@ -91,6 +94,17 @@ class Router:
         # The CLI is single-line, so a literal "\n" in the body means a line break.
         body = body.replace("\\n", "\n")
         return Command(Intent.DRAFT_EMAIL, raw, {"to": to, "subject": subject.group(1).strip(), "body": body})
+
+    @staticmethod
+    def _edit(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 2)
+        if len(parts) < 3 or not _ID.match(parts[0]) or parts[1].lower() not in {"to", "subject", "body"}:
+            return _invalid(raw, EDIT_USAGE)
+        value = parts[2].strip()
+        if parts[1].lower() == "body":
+            value = value.replace("\\n", "\n")
+        return Command(Intent.EDIT_DRAFT, raw,
+                       {"id": int(_ID.match(parts[0]).group(1)), "field": parts[1].lower(), "value": value})
 
     @staticmethod
     def _with_id(intent: Intent, raw: str, rest: str, usage: str) -> Command:

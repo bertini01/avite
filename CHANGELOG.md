@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (unreleased): Milestone 1, core stabilization
+
+- `edit <id> to|subject|body <value>`: safe draft editing. The old request becomes `superseded`,
+  a linked new pending request is created atomically, and editing an approved request revokes
+  the approval.
+- Approvals expire for execution 24 h after the decision (`expired` status).
+- Schema v2 migration (table rebuild; AUTOINCREMENT counter preserved).
+- Privacy: blocked commands are audited by first word and length only, not their text.
+
 ## 0.1.0 (2026-11-26): Phase 1, Avite Core
 
 - Interactive CLI and one-shot `-c` mode.

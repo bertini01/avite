@@ -17,6 +17,7 @@ class Intent(StrEnum):
     LIST_MEMORY = "list_memory"
     FORGET = "forget"
     DRAFT_EMAIL = "draft_email"
+    EDIT_DRAFT = "edit_draft"
     QUEUE = "queue"
     SHOW = "show"
     APPROVE = "approve"

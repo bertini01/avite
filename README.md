@@ -37,6 +37,7 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 | `memory` / `memory email` | List memories / search them |
 | `forget 3` | Delete memory #3 |
 | `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |
+| `edit 1 body New text` (or `to` / `subject`) | Change a pending or approved draft; the old request is superseded and the new one needs approval again |
 | `queue` / `queue all` | Pending requests / full history |
 | `show 1` | Full content and SHA-256 of request #1 |
 | `approve 1` | Shows the exact request, asks you to type `yes` |
@@ -50,7 +51,9 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 - Only `http`/`https` URLs open; `file:`, `javascript:`, protocol handlers, embedded
   credentials and non-ASCII hostnames are refused.
 - Approvals are bound to a SHA-256 of the exact payload. If the draft changes, the
-  request is permanently invalidated. Only you (not a future AI model) can approve.
+  request is permanently invalidated. Editing a draft supersedes its request (and revokes any
+  approval). Only you (not an AI model) can approve, and an approval is only valid for
+  execution for 24 hours.
 - Every action, refusal and error is written to an append-only audit log.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for details, [DEVELOPMENT.md](DEVELOPMENT.md) to

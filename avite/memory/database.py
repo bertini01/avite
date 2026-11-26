@@ -66,6 +66,49 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
         """,
     ),
+    (
+        2,
+        # Adds 'superseded' and 'expired' statuses and the replaces_id link.
+        # SQLite cannot alter a CHECK constraint, so the table is rebuilt. The
+        # AUTOINCREMENT counter is carried over so ids are never reused.
+        """
+        CREATE TEMP TABLE _approval_seq AS
+            SELECT seq FROM sqlite_sequence WHERE name = 'approval_requests';
+
+        CREATE TABLE approval_requests_v2 (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            action_type   TEXT NOT NULL,
+            payload_json  TEXT NOT NULL,
+            payload_hash  TEXT NOT NULL CHECK (length(payload_hash) = 64),
+            status        TEXT NOT NULL CHECK (status IN
+                            ('pending', 'approved', 'rejected', 'invalidated',
+                             'superseded', 'expired', 'executed')),
+            requested_by  TEXT NOT NULL,
+            created_at    TEXT NOT NULL,
+            decided_at    TEXT,
+            decided_by    TEXT,
+            status_reason TEXT,
+            replaces_id   INTEGER REFERENCES approval_requests_v2 (id)
+        );
+        INSERT INTO approval_requests_v2
+            (id, action_type, payload_json, payload_hash, status, requested_by,
+             created_at, decided_at, decided_by, status_reason)
+            SELECT id, action_type, payload_json, payload_hash, status, requested_by,
+                   created_at, decided_at, decided_by, status_reason
+            FROM approval_requests;
+        DROP TABLE approval_requests;
+        ALTER TABLE approval_requests_v2 RENAME TO approval_requests;
+        CREATE INDEX idx_approval_requests_status ON approval_requests (status);
+
+        INSERT INTO sqlite_sequence (name, seq)
+            SELECT 'approval_requests', seq FROM _approval_seq
+            WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = 'approval_requests');
+        UPDATE sqlite_sequence
+            SET seq = MAX(seq, COALESCE((SELECT seq FROM _approval_seq), 0))
+            WHERE name = 'approval_requests';
+        DROP TABLE _approval_seq;
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]
