@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+
+# Local configuration and personal data: never commit
+.env
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

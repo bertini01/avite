@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avite"
+version = "0.1.0"
+description = "Avite: a local-first personal AI desktop assistant (Phase 1: core)."
+readme = "README.md"
+requires-python = ">=3.11"
+# Phase 1 has no runtime dependencies: it uses only the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+avite = "avite.interface.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["avite*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

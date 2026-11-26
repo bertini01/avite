@@ -1,0 +1,79 @@
+import pytest
+
+from avite.core.commands import Intent
+from avite.core.router import Router
+
+SITES = {"youtube", "whatsapp", "gmail", "google"}
+
+
+@pytest.fixture
+def router() -> Router:
+    return Router(is_site=lambda name: name.lower().strip() in SITES)
+
+
+@pytest.mark.parametrize(
+    "text, intent, args",
+    [
+        ("help", Intent.HELP, {}),
+        ("  HELP  ", Intent.HELP, {}),
+        ("exit", Intent.EXIT, {}),
+        ("quit", Intent.EXIT, {}),
+        ("", Intent.EMPTY, {}),
+        ("   ", Intent.EMPTY, {}),
+        ("open youtube", Intent.OPEN_WEBSITE, {"site": "youtube"}),
+        ("Open WhatsApp", Intent.OPEN_WEBSITE, {"site": "whatsapp"}),
+        ("open notepad", Intent.OPEN_APP, {"app": "notepad"}),
+        ("open calculator", Intent.OPEN_APP, {"app": "calculator"}),
+        ("launch calc", Intent.OPEN_APP, {"app": "calc"}),
+        ("open example.com", Intent.OPEN_WEBSITE, {"url": "example.com"}),
+        ("open https://docs.python.org/3/", Intent.OPEN_WEBSITE, {"url": "https://docs.python.org/3/"}),
+        ("open javascript:alert(1)", Intent.OPEN_WEBSITE, {"url": "javascript:alert(1)"}),
+        ("open notepad.exe", Intent.OPEN_APP, {"app": "notepad.exe"}),
+        (r"open C:\Windows\System32\cmd.exe", Intent.OPEN_APP, {"app": r"C:\Windows\System32\cmd.exe"}),
+        ("remember I prefer concise email drafts", Intent.REMEMBER, {"content": "I prefer concise email drafts"}),
+        ("memory", Intent.LIST_MEMORY, {"query": None}),
+        ("memory email", Intent.LIST_MEMORY, {"query": "email"}),
+        ("forget 3", Intent.FORGET, {"id": 3}),
+        ("queue", Intent.QUEUE, {"all": False}),
+        ("queue all", Intent.QUEUE, {"all": True}),
+        ("show 2", Intent.SHOW, {"id": 2}),
+        ("approve 1", Intent.APPROVE, {"id": 1}),
+        ("approve #1", Intent.APPROVE, {"id": 1}),
+        ("reject 1", Intent.REJECT, {"id": 1}),
+        ("audit", Intent.AUDIT, {"limit": 20}),
+        ("audit 5", Intent.AUDIT, {"limit": 5}),
+        ("send email 1", Intent.UNKNOWN, {}),
+        ("rm -rf /", Intent.UNKNOWN, {}),
+        ("delete everything", Intent.UNKNOWN, {}),
+    ],
+)
+def test_classification(router, text, intent, args):
+    command = router.parse(text)
+    assert command.intent is intent
+    assert dict(command.args) == args
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "open", "remember", "remember   ", "forget", "forget x", "forget 0", "forget -1",
+        "approve", "approve all", "approve 1 2", "approve 0", "approve 1;reject 2",
+        "reject", "show", "queue everything", "audit 0", "audit 9999", "audit x",
+        "draft", "draft sms to x", "draft email to a@b.com", "draft email to a@b.com | Hello",
+        "draft email to a@b.com | Hello | body",  # missing "Subject:"
+    ],
+)
+def test_malformed_commands_are_invalid(router, text):
+    assert router.parse(text).intent is Intent.INVALID
+
+
+def test_draft_email_parsing(router):
+    cmd = router.parse("draft email to example@gmail.com | Subject: Follow-up | Hello...")
+    assert cmd.intent is Intent.DRAFT_EMAIL
+    assert dict(cmd.args) == {"to": "example@gmail.com", "subject": "Follow-up", "body": "Hello..."}
+
+
+def test_draft_body_keeps_pipes_and_converts_newline_escapes(router):
+    cmd = router.parse(r"DRAFT Email TO a@b.com | subject:  Hi there | Line 1\nA | B")
+    assert cmd.args["subject"] == "Hi there"
+    assert cmd.args["body"] == "Line 1\nA | B"

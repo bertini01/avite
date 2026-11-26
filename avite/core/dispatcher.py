@@ -1,0 +1,260 @@
+"""Dispatcher: route -> policy check -> handler -> audit.
+
+Every command passes the policy engine before any handler runs. Handled
+errors (AviteError) become a failed result with a clear message; anything else
+is a defect: it is logged with a traceback, audited, and reported, never
+swallowed.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import datetime
+from typing import Callable
+
+from avite.core.commands import Command, CommandResult, Intent, Origin
+from avite.core.router import Router
+from avite.errors import AviteError
+from avite.hands.browser.web import WebsiteOpener
+from avite.hands.communications.email_drafts import EmailDraftService
+from avite.hands.desktop.launcher import AppLauncher
+from avite.memory.models import ApprovalRequest, ApprovalStatus
+from avite.memory.personal import PersonalMemory
+from avite.security.approvals import ApprovalService
+from avite.security.audit import AuditLog
+from avite.security.policies import PolicyEngine
+
+log = logging.getLogger(__name__)
+
+# Shows the user the request and returns True only on an explicit "yes".
+Confirm = Callable[[str], bool]
+
+
+def deny_all(_prompt: str) -> bool:
+    return False
+
+
+# Intents not written to the audit log (pure UI, no data access).
+_UNAUDITED = {Intent.EMPTY, Intent.HELP, Intent.EXIT}
+
+HELP_TEXT = """\
+Avite commands
+  open <app>                 Launch an allowlisted app: {apps}
+  open <site | url>          Open a website: {sites}, or any http(s) URL/domain
+  remember <text>            Save something about you
+  memory [search text]       List saved memories (optionally filtered)
+  forget <id>                Delete a memory
+  draft email to <address> | Subject: <subject> | <body>
+                             Save a local email draft and queue it for approval
+                             (use \\n in the body for a line break)
+  queue [all]                Pending approval requests (or the full history)
+  show <id>                  Full content of an approval request
+  approve <id>               Review and approve one request (asks to confirm)
+  reject <id>                Reject one request
+  audit [n]                  Last n audit-log entries (default 20)
+  help                       This list
+  exit                       Quit
+
+Phase 1: approving a draft records your decision only. Avite cannot send email
+or any other message yet."""
+
+
+class Dispatcher:
+    def __init__(
+        self,
+        *,
+        router: Router,
+        policy: PolicyEngine,
+        audit: AuditLog,
+        memory: PersonalMemory,
+        approvals: ApprovalService,
+        email_drafts: EmailDraftService,
+        launcher: AppLauncher,
+        web: WebsiteOpener,
+        confirm: Confirm = deny_all,
+    ) -> None:
+        self.router = router
+        self.policy = policy
+        self.audit = audit
+        self.memory = memory
+        self.approvals = approvals
+        self.email_drafts = email_drafts
+        self.launcher = launcher
+        self.web = web
+        self.confirm = confirm
+        self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
+            Intent.EMPTY: lambda c, o: CommandResult(True, ""),
+            Intent.HELP: self._help,
+            Intent.EXIT: lambda c, o: CommandResult(True, "Goodbye.", should_exit=True),
+            Intent.OPEN_APP: self._open_app,
+            Intent.OPEN_WEBSITE: self._open_website,
+            Intent.REMEMBER: self._remember,
+            Intent.LIST_MEMORY: self._list_memory,
+            Intent.FORGET: self._forget,
+            Intent.DRAFT_EMAIL: self._draft_email,
+            Intent.QUEUE: self._queue,
+            Intent.SHOW: self._show,
+            Intent.APPROVE: self._approve,
+            Intent.REJECT: self._reject,
+            Intent.AUDIT: self._audit,
+        }
+
+    def handle(self, text: str, origin: Origin = Origin.USER) -> CommandResult:
+        command = self.router.parse(text)
+        decision = self.policy.evaluate(command, origin)
+        if not decision.allowed:
+            self.audit.record(
+                f"command.{command.intent}", origin=origin, outcome="blocked",
+                details={"reason": decision.reason, "input": command.raw[:120]},
+            )
+            return CommandResult(False, f"Blocked: {decision.reason}")
+
+        handler = self._handlers.get(command.intent)
+        if handler is None:  # policy allowed an intent with no handler: fail closed
+            self.audit.record(f"command.{command.intent}", origin=origin, outcome="blocked",
+                              details={"reason": "no handler"})
+            return CommandResult(False, "Blocked: this command is not implemented.")
+
+        try:
+            result = handler(command, origin)
+        except AviteError as exc:
+            result = CommandResult(False, str(exc), audit_details={"error": type(exc).__name__, "message": str(exc)})
+        except Exception as exc:  # a defect: record it fully, report it honestly
+            log.exception("Unhandled error while handling %s", command.intent)
+            self.audit.record(f"command.{command.intent}", origin=origin, outcome="error",
+                              details={"error": type(exc).__name__, "message": str(exc)})
+            return CommandResult(False, f"Internal error ({type(exc).__name__}: {exc}). Details were written to the log.")
+
+        if command.intent not in _UNAUDITED:
+            self.audit.record(
+                f"command.{command.intent}", origin=origin, outcome="ok" if result.ok else "failed",
+                details=dict(result.audit_details),
+            )
+        return result
+
+    # -- handlers ------------------------------------------------------------
+    def _help(self, command: Command, origin: Origin) -> CommandResult:
+        text = HELP_TEXT.replace("{apps}", ", ".join(sorted(self.launcher.apps))).replace(
+            "{sites}", ", ".join(sorted(self.web.sites))
+        )
+        return CommandResult(True, text.rstrip())
+
+    def _open_app(self, command: Command, origin: Origin) -> CommandResult:
+        name = self.launcher.launch(command.args["app"])
+        return CommandResult(True, f"Opening {name}.", audit_details={"app": name})
+
+    def _open_website(self, command: Command, origin: Origin) -> CommandResult:
+        if "site" in command.args:
+            url = self.web.open_site(command.args["site"])
+        else:
+            url = self.web.open_url(command.args["url"])
+        return CommandResult(True, f"Opening {url}", audit_details={"url": url})
+
+    def _remember(self, command: Command, origin: Origin) -> CommandResult:
+        memory, created = self.memory.remember(command.args["content"])
+        if not created:
+            return CommandResult(True, f"Already remembered as #{memory.id}.", data=memory,
+                                 audit_details={"memory_id": memory.id, "duplicate": True})
+        return CommandResult(True, f"Remembered (#{memory.id}).", data=memory, audit_details={"memory_id": memory.id})
+
+    def _list_memory(self, command: Command, origin: Origin) -> CommandResult:
+        query = command.args.get("query")
+        memories = self.memory.recall(query)
+        if not memories:
+            return CommandResult(True, "No matching memories." if query else "No memories saved yet.", data=[])
+        lines = [f"  #{m.id:<4} {m.content}" for m in memories]
+        header = f"Memories matching '{query}':" if query else "Memories:"
+        return CommandResult(True, "\n".join([header, *lines]), data=memories, audit_details={"count": len(memories)})
+
+    def _forget(self, command: Command, origin: Origin) -> CommandResult:
+        self.memory.forget(command.args["id"])
+        return CommandResult(True, f"Forgot memory #{command.args['id']}.", audit_details={"memory_id": command.args["id"]})
+
+    def _draft_email(self, command: Command, origin: Origin) -> CommandResult:
+        a = command.args
+        draft, req = self.email_drafts.create(a["to"], a["subject"], a["body"], origin=origin)
+        text = (
+            f"Draft #{draft.id} saved locally. Approval request #{req.id} queued (pending).\n"
+            f"{render_request(req, self.approvals)}\n"
+            f"Nothing has been sent. Review with 'queue', then 'approve {req.id}' or 'reject {req.id}'."
+        )
+        return CommandResult(True, text, data=req,
+                             audit_details={"draft_id": draft.id, "request_id": req.id, "payload_hash": req.payload_hash})
+
+    def _queue(self, command: Command, origin: Origin) -> CommandResult:
+        show_all = command.args.get("all", False)
+        requests = self.approvals.all() if show_all else self.approvals.pending()
+        if not requests:
+            return CommandResult(True, "No approval requests." if show_all else "No pending approval requests.", data=[])
+        blocks = [render_request(r, self.approvals, compact=True) for r in requests]
+        title = "All approval requests:" if show_all else f"Pending approval requests ({len(requests)}):"
+        return CommandResult(True, "\n".join([title, *blocks]), data=requests, audit_details={"count": len(requests)})
+
+    def _show(self, command: Command, origin: Origin) -> CommandResult:
+        req = self.approvals.get(command.args["id"])
+        return CommandResult(True, render_request(req, self.approvals), data=req, audit_details={"request_id": req.id})
+
+    def _approve(self, command: Command, origin: Origin) -> CommandResult:
+        req = self.approvals.verify(command.args["id"])  # integrity check before showing it
+        prompt = (
+            f"{render_request(req, self.approvals)}\n"
+            f"Approve request #{req.id} exactly as shown above?"
+        )
+        if not self.confirm(prompt):
+            return CommandResult(False, f"Not approved. Request #{req.id} is still pending.",
+                                 audit_details={"request_id": req.id, "confirmed": False})
+        req = self.approvals.approve(req.id, expected_hash=req.payload_hash, origin=origin)
+        return CommandResult(
+            True,
+            f"Approved request #{req.id}. Sending is not implemented in Phase 1: nothing was sent.",
+            data=req, audit_details={"request_id": req.id, "payload_hash": req.payload_hash},
+        )
+
+    def _reject(self, command: Command, origin: Origin) -> CommandResult:
+        req = self.approvals.reject(command.args["id"], origin=origin)
+        return CommandResult(True, f"Rejected request #{req.id}.", data=req, audit_details={"request_id": req.id})
+
+    def _audit(self, command: Command, origin: Origin) -> CommandResult:
+        entries = self.audit.recent(command.args["limit"])
+        if not entries:
+            return CommandResult(True, "Audit log is empty.", data=[])
+        lines = [
+            f"  {_local_time(e.ts)}  {e.origin:<6} {e.outcome:<7} {e.event}  {_brief(e.details)}" for e in entries
+        ]
+        return CommandResult(True, "\n".join(["Audit log (oldest first):", *lines]), data=entries)
+
+
+def render_request(req: ApprovalRequest, approvals: ApprovalService, *, compact: bool = False) -> str:
+    """Human-readable view of exactly what would be executed."""
+    payload = approvals.payload_of(req)
+    head = f"[#{req.id}] {req.action_type}  status={req.status}  created={_local_time(req.created_at)}"
+    if req.action_type == "email.send":
+        body = payload.get("body", "")
+        if compact and len(body) > 120:
+            body = body[:117] + "..."
+        lines = [
+            head,
+            f"    To:      {payload.get('to')}",
+            f"    Subject: {payload.get('subject')}",
+            "    Body:",
+            *[f"      {line}" for line in str(body).splitlines() or [""]],
+        ]
+    else:
+        lines = [head, f"    Payload: {req.payload_json}"]
+    if not compact:
+        lines.append(f"    Payload SHA-256: {req.payload_hash}")
+    if req.status is not ApprovalStatus.PENDING and req.status_reason:
+        lines.append(f"    Reason: {req.status_reason}")
+    return "\n".join(lines)
+
+
+def _local_time(iso_utc: str) -> str:
+    try:
+        return datetime.fromisoformat(iso_utc).astimezone().strftime("%Y-%m-%d %H:%M")
+    except ValueError:
+        return iso_utc
+
+
+def _brief(details: dict) -> str:
+    text = ", ".join(f"{k}={v}" for k, v in details.items())
+    return text if len(text) <= 100 else text[:97] + "..."

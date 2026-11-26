@@ -1,0 +1,50 @@
+"""Data contracts shared by the router, policy engine and dispatcher."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import StrEnum
+from typing import Any, Mapping
+
+
+class Intent(StrEnum):
+    EMPTY = "empty"
+    HELP = "help"
+    EXIT = "exit"
+    OPEN_APP = "open_app"
+    OPEN_WEBSITE = "open_website"
+    REMEMBER = "remember"
+    LIST_MEMORY = "list_memory"
+    FORGET = "forget"
+    DRAFT_EMAIL = "draft_email"
+    QUEUE = "queue"
+    SHOW = "show"
+    APPROVE = "approve"
+    REJECT = "reject"
+    AUDIT = "audit"
+    INVALID = "invalid"  # recognised verb, malformed arguments
+    UNKNOWN = "unknown"  # not a supported command
+
+
+class Origin(StrEnum):
+    """Who issued a command. Permissions depend on it."""
+
+    USER = "user"  # typed by the human at a local interface
+    MODEL = "model"  # proposed by a language model (Phase 2+); never trusted to approve
+    SYSTEM = "system"  # background/scheduled task (Phase 4+)
+
+
+@dataclass(frozen=True)
+class Command:
+    intent: Intent
+    raw: str
+    args: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class CommandResult:
+    ok: bool
+    message: str
+    should_exit: bool = False
+    data: Any = None  # structured result for non-text interfaces
+    audit_details: Mapping[str, Any] = field(default_factory=dict)

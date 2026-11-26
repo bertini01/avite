@@ -1,0 +1,57 @@
+# Avite
+
+A personal, local-first desktop assistant for Windows 11. Phase 1 (**Avite Core**) is a
+command-line assistant that launches allowlisted apps, opens websites, remembers things
+about you, and prepares email drafts that wait in an approval queue.
+
+**Nothing leaves your computer.** Phase 1 contains no code capable of sending email or
+messages; approving a draft only records your decision. All data stays in a local SQLite
+database.
+
+## Requirements
+
+- Windows 11
+- Python 3.11 or newer (developed on 3.12.1)
+- No third-party runtime packages (standard library only)
+
+## Run
+
+```powershell
+cd C:\Users\user\Desktop\avite
+py app.py                         # interactive
+py app.py -c "memory"             # run one or more commands and exit (-c is repeatable)
+py app.py --data-dir D:\AviteData # use another data directory
+```
+
+Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), unless
+`AVITE_DATA_DIR` is set (environment variable or `.env`; see `.env.example`).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `open notepad` / `open calculator` / `open file explorer` | Launch an allowlisted app |
+| `open youtube` / `open whatsapp` / `open gmail` / `open google` | Open a known website |
+| `open example.com`, `open https://...` | Open any http(s) website |
+| `remember I prefer concise email drafts` | Save a memory |
+| `memory` / `memory email` | List memories / search them |
+| `forget 3` | Delete memory #3 |
+| `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |
+| `queue` / `queue all` | Pending requests / full history |
+| `show 1` | Full content and SHA-256 of request #1 |
+| `approve 1` | Shows the exact request, asks you to type `yes` |
+| `reject 1` | Reject request #1 |
+| `audit` / `audit 50` | Recent audit-log entries |
+| `help`, `exit` | |
+
+## Safety model (short version)
+
+- Only allowlisted apps can launch, by absolute path, with no shell.
+- Only `http`/`https` URLs open; `file:`, `javascript:`, protocol handlers, embedded
+  credentials and non-ASCII hostnames are refused.
+- Approvals are bound to a SHA-256 of the exact payload. If the draft changes, the
+  request is permanently invalidated. Only you (not a future AI model) can approve.
+- Every action, refusal and error is written to an append-only audit log.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for details, [DEVELOPMENT.md](DEVELOPMENT.md) to
+work on the code and [TESTING.md](TESTING.md) for the test strategy.
