@@ -72,6 +72,10 @@ by name only if a name is given. End with a short sign-off; add the user's name 
 given in the preferences."""
 
 _PLACEHOLDER = re.compile(r"\[[^\]\n]{1,40}\]|<[A-Za-z ]{2,30}>|\{[A-Za-z ]{2,30}\}")
+# Name placeholders small models insist on ("Dear [Recipient's Name]", "[Your Name]").
+# Removing them invents nothing; any other placeholder is genuinely missing information.
+_NAME_PLACEHOLDER = re.compile(r"[\[<{][^\]>}\n]{0,25}\bname\b[^\]>}\n]{0,10}[\]>}]", re.I)
+_GREETING = re.compile(r"^(dear|hi|hello|hey|good (morning|afternoon|evening))\b", re.I)
 _NUMBER = re.compile(r"\d+")
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 _WORD = re.compile(r"[a-z0-9]+")
@@ -144,7 +148,12 @@ class EmailComposer:
                 messages = messages + [{"role": "user", "content": f"Rewrite it. Problem: {problem}"}]
             written = self.manager.generate(messages, max_tokens=350, temperature=0.4, timeout=180)
             seconds += written.seconds
-            body = _clean_body(written.text)
+            body = _clean_body(written.text, plan.recipient_name)
+            leftover = _PLACEHOLDER.search(body)
+            if leftover:  # e.g. [Date]: information the user has not given
+                return ComposeResult("clarify", plan=plan, notes=notes, seconds=seconds,
+                                     question=f"The email needs a detail you didn't give: what should replace "
+                                              f"{leftover.group(0)}?")
             problem = _body_problem(body, request, plan)
             if problem is None:
                 if attempt:
@@ -162,11 +171,21 @@ def _added_words(text: str, source: str) -> list[str]:
             if w not in said and w not in _GLUE and w[:5] not in stems and len(w) > 2]
 
 
-def _clean_body(text: str) -> str:
+def _clean_body(text: str, recipient_name: str | None = None) -> str:
     lines = text.replace("\r\n", "\n").strip().split("\n")
     if lines and lines[0].lower().startswith("subject:"):
         lines = lines[1:]
-    return "\n".join(lines).strip()
+    cleaned = []
+    for line in lines:
+        if _NAME_PLACEHOLDER.search(line):
+            if _GREETING.match(line.strip()):
+                line = f"Hello {recipient_name}," if recipient_name else "Hello,"
+            else:
+                line = _NAME_PLACEHOLDER.sub("", line).rstrip(" ,")
+                if not line.strip():
+                    continue  # a signature line that was only a placeholder
+        cleaned.append(line)
+    return "\n".join(cleaned).strip()
 
 
 def _body_problem(body: str, request: str, plan: EmailPlan) -> str | None:

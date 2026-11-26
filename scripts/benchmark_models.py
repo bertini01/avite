@@ -23,6 +23,8 @@ sys.path.insert(0, str(ROOT))
 
 from avite.config import DEFAULT_SITES, DEFAULT_APPS, Settings  # noqa: E402
 from avite.core.router import Router  # noqa: E402
+from avite.core.assistant import DETERMINISTIC_ONLY_VERBS  # noqa: E402
+from avite.intelligence.composer import EmailComposer  # noqa: E402
 from avite.intelligence.interpreter import Interpreter, PendingSummary, parse_interpretation  # noqa: E402
 from avite.intelligence.model_manager import ModelError, ModelManager  # noqa: E402
 from avite.intelligence.model_registry import get_model  # noqa: E402
@@ -72,6 +74,13 @@ def bench(key: str, memory_check: bool) -> dict:
     pending = [PendingSummary(2, "billing@example.com", "Invoice"), PendingSummary(4, "a@b.com", "Hello")]
     rows, latencies, valid, correct, fields_ok, wrong_cmd = [], [], 0, 0, 0, 0
     for case in eval_set:
+        if case["text"].split()[0].lower() in DETERMINISTIC_ONLY_VERBS:
+            rows.append({"text": case["text"], "note": "handled deterministically; never reaches the model"})
+            correct += 1
+            fields_ok += 1
+            valid += 1
+            print(f"  ok   n/a   {case['text'][:55]:<55} -> usage message (model not consulted)")
+            continue
         messages = interpreter.build_messages(case["text"], pending, [])
         t = time.perf_counter()
         try:
@@ -126,6 +135,32 @@ def bench(key: str, memory_check: bool) -> dict:
     report["writing_tokens_per_second"] = writing.tokens_per_second
     tps = f"{writing.tokens_per_second:.1f} tok/s" if writing.tokens_per_second else "n/a"
     print(f"writing sample ({report['writing_seconds']:.1f}s, {tps}):\n  {writing.text}")
+
+    composer = EmailComposer(manager)
+    email_rows = []
+    for request, to in [
+        ("send an email to john@example.com saying I'll be late for the 3 o'clock meeting", "john@example.com"),
+        ("write to hr@company.rw asking about the status of my application", "hr@company.rw"),
+        ("email jane.doe@uni.ac.rw to thank her for the reference letter", "jane.doe@uni.ac.rw"),
+        ("email sam@example.org to confirm the date we agreed on", "sam@example.org"),
+    ]:
+        t = time.perf_counter()
+        try:
+            r = composer.compose(request, to, ["Prefers concise professional email drafts"])
+            outcome = {"kind": r.kind, "subject": r.subject, "body": r.body, "question": r.question, "notes": r.notes}
+        except ModelError as exc:
+            outcome = {"kind": "error", "error": str(exc)}
+        outcome.update(request=request, seconds=round(time.perf_counter() - t, 1))
+        email_rows.append(outcome)
+        print(f"\n  EMAIL ({outcome['seconds']}s, {outcome['kind']}): {request}")
+        if outcome["kind"] == "draft":
+            print(f"    Subject: {outcome['subject']}")
+            print("    " + outcome["body"].replace("\n", "\n    "))
+        else:
+            print(f"    {outcome.get('question') or outcome.get('error')}")
+        if outcome.get("notes"):
+            print(f"    notes: {outcome['notes']}")
+    report["emails"] = email_rows
 
     manager.unload("benchmark done")
     time.sleep(2)

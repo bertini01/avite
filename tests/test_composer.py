@@ -54,10 +54,21 @@ def test_invented_facts_are_dropped_before_writing():
     assert "accident" not in stub.calls[1][0][-1]["content"]
 
 
-def test_placeholder_is_rewritten_once():
-    c, _ = composer(PLAN, "Dear [Name],\n\nI'll be late.\n\n[Your Name]", "Hello John,\n\nI'll be late.\n\nBest")
+@pytest.mark.parametrize("body", [
+    "Dear [Recipient's Name],\n\nI'll be late for the 3 o'clock meeting.\n\nBest regards,\n[Your Name]",
+    "Hi [Name],\nI'll be late for the 3 o'clock meeting.\nThanks, [User's Name]",
+])
+def test_name_placeholders_are_removed_without_inventing(body):
+    c, _ = composer({**PLAN, "recipient_name": None}, body)
     result = c.compose(REQUEST, "john@example.com")
-    assert result.kind == "draft" and "[" not in result.body and "rewritten once" in result.notes[0]
+    assert result.kind == "draft" and "[" not in result.body
+    assert result.body.startswith("Hello,") and "3 o'clock" in result.body
+
+
+def test_other_placeholders_become_a_focused_question():
+    c, _ = composer(PLAN, "Hello,\n\nCan we meet on [Date] instead?\n\nBest")
+    result = c.compose(REQUEST, "john@example.com")
+    assert result.kind == "clarify" and "[Date]" in result.question
 
 
 def test_invented_numbers_twice_fail_cleanly():

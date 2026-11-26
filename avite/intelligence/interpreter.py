@@ -174,7 +174,7 @@ class Interpreter:
     ) -> Proposal:
         result = self.manager.generate(
             self.build_messages(text, pending, recent),
-            json_schema=INTERPRETATION_GRAMMAR_SCHEMA, max_tokens=300, temperature=0.1, timeout=120,
+            json_schema=INTERPRETATION_GRAMMAR_SCHEMA, max_tokens=120, temperature=0.1, timeout=120,
         )
         interp = parse_interpretation(result.text)
         proposal = self.to_proposal(interp, text, pending)
@@ -184,6 +184,9 @@ class Interpreter:
     # -- validation, grounding, rendering ------------------------------------------------
     def to_proposal(self, interp: Interpretation, user_text: str, pending: Sequence[PendingSummary]) -> Proposal:
         _tidy(interp)
+        if interp.action == "show_request" and not _NUMBER.search(user_text):
+            # "show me what's waiting": no number typed -> the queue, not an id guessed from context
+            interp.action, interp.item_id = "show_queue", None
         if interp.action == "clarify":
             return Proposal("clarify", interp, message=interp.text or "Could you say a bit more about what you want?")
         if interp.action == "unsupported":
@@ -251,7 +254,7 @@ class Interpreter:
                 )
         if interp.item_id is not None:
             numbers = {int(n) for n in _NUMBER.findall(user_text)}
-            known = {p.id for p in pending} if interp.action in {"edit_draft", "show_request"} else set()
+            known = {p.id for p in pending} if interp.action == "edit_draft" else set()
             if interp.item_id not in numbers and interp.item_id not in known:
                 raise UngroundedProposalError(
                     f"The model referred to item #{interp.item_id}, which you did not mention. Please give the number."

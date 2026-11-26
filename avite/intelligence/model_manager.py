@@ -160,8 +160,12 @@ class ModelManager:
             raise ModelBusyError("The model is busy with another request. Try again in a moment.")
         try:
             self._cancel_idle_timer()
-            self._ensure_loaded()
+            # Clear before loading, so a cancel issued while the model is still
+            # loading is honoured instead of being wiped afterwards.
             self._cancel.clear()
+            self._ensure_loaded()
+            if self._cancel.is_set():
+                raise ModelCancelledError("Cancelled while the model was loading.")
             self._state = ModelState.BUSY
             self._conn.send((op, request))
             kind, payload = self._await_reply(timeout)
@@ -257,9 +261,14 @@ class ModelManager:
         child.close()
         self._process, self._conn = process, parent
         try:
-            if not parent.poll(self.load_timeout):
-                self.unload("load timeout")
-                raise ModelError(f"Loading {self.spec.key} took longer than {self.load_timeout:.0f}s and was aborted.")
+            deadline = time.monotonic() + self.load_timeout
+            while not parent.poll(0.1):
+                if self._cancel.is_set():  # the user cancelled while the model was still loading
+                    self.unload("load cancelled")
+                    raise ModelCancelledError(f"Cancelled while {self.spec.key} was loading.")
+                if time.monotonic() > deadline:
+                    self.unload("load timeout")
+                    raise ModelError(f"Loading {self.spec.key} took longer than {self.load_timeout:.0f}s and was aborted.")
             kind, payload = parent.recv()
         except (EOFError, OSError):
             self.unload("worker died during load")

@@ -50,6 +50,10 @@ class Assistant:
         return self.interpreter is not None and not self._is_exact(text)
 
     def handle(self, text: str) -> CommandResult:
+        if self.interpreter is not None and _mentions_approval(text) \
+                and self.dispatcher.router.parse(text).intent not in (Intent.APPROVE, Intent.REJECT):
+            return CommandResult(False, "Approvals are never interpreted. Type exactly 'approve <id>' or "
+                                        "'reject <id>' (see 'queue').")
         if self.interpreter is None:
             result = self.dispatcher.handle(text, Origin.USER)
             if self.dispatcher.router.parse(text).intent is Intent.UNKNOWN:
@@ -64,8 +68,8 @@ class Assistant:
         please' starts with a command word but is not exact: it goes to the
         interpreter instead of failing as an unknown application."""
         command = self.dispatcher.router.parse(text)
-        if command.intent is Intent.INVALID and _verb(text) in DETERMINISTIC_ONLY_VERBS:
-            return True  # "approve request 1": show the exact usage, never ask the model
+        if _mentions_approval(text):
+            return True  # "approve request 1", "yes approve it": exact usage only, never the model
         if command.intent in (Intent.UNKNOWN, Intent.INVALID):
             return False
         if command.intent is Intent.OPEN_APP:
@@ -159,6 +163,10 @@ class Assistant:
         take = getattr(self.interpreter.manager, "take_warning", None)
         warning = take() if take else None
         return f"\n(Warning: {warning})" if warning else ""
+
+
+def _mentions_approval(text: str) -> bool:
+    return bool(set(re.findall(r"[a-z]+", text.lower())) & DETERMINISTIC_ONLY_VERBS)
 
 
 def _verb(text: str) -> str:

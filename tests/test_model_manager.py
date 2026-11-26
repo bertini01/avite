@@ -191,3 +191,15 @@ def test_worker_refuses_foreign_backend_path():
 
     with pytest.raises(ValueError):
         _load_backend("os:system")
+
+
+def test_cancel_during_load_is_honoured(models_dir, managers):
+    """Regression: a cancel issued while the model was still loading used to be cleared and lost."""
+    m = make(models_dir, {"load_delay": 30, "delay": 30})
+    managers.append(m)
+    threading.Timer(0.5, m.cancel).start()
+    started = time.monotonic()
+    with pytest.raises(ModelCancelledError, match="loading"):
+        m.generate(MSG)
+    assert time.monotonic() - started < 10
+    assert m.status().state is ModelState.UNLOADED and m._process is None
