@@ -23,6 +23,8 @@ class Intent(StrEnum):
     APPROVE = "approve"
     REJECT = "reject"
     AUDIT = "audit"
+    MODEL_STATUS = "model_status"
+    MODEL_UNLOAD = "model_unload"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 

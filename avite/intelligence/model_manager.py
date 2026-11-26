@@ -1,0 +1,313 @@
+"""Model lifecycle manager: on-demand load, reuse, idle unload, memory guard,
+cancellation, timeouts and crash recovery for one local model.
+
+The manager never interprets model output; it returns text. Callers validate it.
+"""
+
+from __future__ import annotations
+
+import logging
+import multiprocessing as mp
+import threading
+import time
+from dataclasses import dataclass, field
+from enum import StrEnum
+from pathlib import Path
+from typing import Any, Callable
+
+from avite.errors import AviteError
+from avite.intelligence.model_registry import ModelSpec
+from avite.intelligence.sysinfo import available_memory, process_working_set
+from avite.intelligence.worker import worker_main
+
+log = logging.getLogger(__name__)
+
+LLAMA_BACKEND = "avite.intelligence.backends:LlamaCppBackend"
+
+
+class ModelError(AviteError):
+    """The local model is unavailable or failed. Deterministic commands still work."""
+
+
+class InsufficientMemoryError(ModelError):
+    pass
+
+
+class ModelBusyError(ModelError):
+    pass
+
+
+class ModelCancelledError(ModelError):
+    pass
+
+
+class ModelState(StrEnum):
+    UNLOADED = "unloaded"
+    LOADING = "loading"
+    READY = "ready"
+    BUSY = "busy"
+    UNLOADING = "unloading"
+
+
+@dataclass
+class GenerationResult:
+    text: str
+    finish_reason: str
+    tokens: int
+    seconds: float
+    first_token_seconds: float | None = None
+    tokens_per_second: float | None = None
+
+
+@dataclass
+class ModelStatus:
+    model: str
+    state: ModelState
+    pid: int | None = None
+    working_set: int | None = None
+    load_seconds: float | None = None
+    idle_seconds: float | None = None
+    loads: int = 0
+    last_error: str | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
+
+
+class ModelManager:
+    def __init__(
+        self,
+        spec: ModelSpec,
+        models_dir: Path,
+        *,
+        backend: str = LLAMA_BACKEND,
+        idle_unload_seconds: float = 300.0,
+        load_timeout: float = 180.0,
+        cancel_grace: float = 5.0,
+        memory_check: bool = True,
+        memory_probe: Callable[[], int | None] = available_memory,
+        verify_file: bool = True,
+        worker_spec_overrides: dict[str, Any] | None = None,
+    ) -> None:
+        self.spec = spec
+        self.models_dir = models_dir
+        self.backend = backend
+        self.idle_unload_seconds = idle_unload_seconds
+        self.load_timeout = load_timeout
+        self.cancel_grace = cancel_grace
+        self.memory_check = memory_check
+        self._memory_probe = memory_probe
+        self._verify_file = verify_file
+        self._overrides = worker_spec_overrides or {}
+        self._ctx = mp.get_context("spawn")
+        self._lock = threading.Lock()  # one load/generation at a time
+        self._cancel = self._ctx.Event()
+        self._process = None
+        self._conn = None
+        self._state = ModelState.UNLOADED
+        self._load_info: dict[str, Any] = {}
+        self._last_used: float | None = None
+        self._idle_timer: threading.Timer | None = None
+        self._loads = 0
+        self._last_error: str | None = None
+        self._verified = False
+
+    # -- public API ------------------------------------------------------------
+    def status(self) -> ModelStatus:
+        pid = self._process.pid if self._process is not None and self._process.is_alive() else None
+        return ModelStatus(
+            model=self.spec.key,
+            state=self._state,
+            pid=pid,
+            working_set=process_working_set(pid) if pid else None,
+            load_seconds=self._load_info.get("load_seconds"),
+            idle_seconds=(time.monotonic() - self._last_used) if self._last_used and pid else None,
+            loads=self._loads,
+            last_error=self._last_error,
+        )
+
+    def generate(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        json_schema: dict | None = None,
+        max_tokens: int = 256,
+        temperature: float = 0.2,
+        timeout: float = 120.0,
+    ) -> GenerationResult:
+        if not self._lock.acquire(blocking=False):
+            raise ModelBusyError("The model is busy with another request. Try again in a moment.")
+        try:
+            self._cancel_idle_timer()
+            self._ensure_loaded()
+            request = {"messages": messages, "json_schema": json_schema,
+                       "max_tokens": max_tokens, "temperature": temperature}
+            self._cancel.clear()
+            self._state = ModelState.BUSY
+            self._conn.send(("generate", request))
+            kind, payload = self._await_reply(timeout)
+            self._state = ModelState.READY
+            self._last_used = time.monotonic()
+            if kind == "error":
+                self._last_error = payload.splitlines()[0]
+                raise ModelError(f"Model generation failed: {self._last_error}")
+            if payload.get("cancelled"):
+                raise ModelCancelledError("Generation was cancelled.")
+            return GenerationResult(
+                text=payload["text"], finish_reason=payload["finish_reason"], tokens=payload["tokens"],
+                seconds=payload["seconds"], first_token_seconds=payload.get("first_token_seconds"),
+                tokens_per_second=payload.get("tokens_per_second"),
+            )
+        finally:
+            if self._state not in (ModelState.UNLOADED, ModelState.UNLOADING):
+                self._state = ModelState.READY
+                self._schedule_idle_unload()
+            self._lock.release()
+
+    def cancel(self) -> None:
+        """Ask a running generation to stop (safe to call from another thread)."""
+        self._cancel.set()
+
+    def unload(self, reason: str = "requested") -> bool:
+        """Stop the worker process. Returns True if a model was loaded."""
+        self._cancel_idle_timer()
+        process, conn = self._process, self._conn
+        self._process = self._conn = None
+        self._last_used = None
+        if process is None:
+            self._state = ModelState.UNLOADED
+            return False
+        self._state = ModelState.UNLOADING
+        try:
+            if process.is_alive() and conn is not None:
+                conn.send(("shutdown",))
+        except (OSError, EOFError):
+            pass
+        process.join(timeout=5)
+        if process.is_alive():
+            process.kill()
+            process.join(timeout=5)
+        if conn is not None:
+            conn.close()
+        self._state = ModelState.UNLOADED  # only once the process is really gone
+        log.info("Model %s unloaded (%s); worker exit code %s", self.spec.key, reason, process.exitcode)
+        return True
+
+    def close(self) -> None:
+        self.unload("shutdown")
+
+    # -- internals -------------------------------------------------------------------
+    def _ensure_loaded(self) -> None:
+        if self._process is not None and self._process.is_alive():
+            return
+        if self._process is not None:  # died since last use
+            self._last_error = f"worker exited unexpectedly (code {self._process.exitcode})"
+            self.unload("worker died")
+        path = self.spec.path(self.models_dir)
+        if not path.is_file():
+            raise ModelError(f"Model file not found: {path}. See DEVELOPMENT.md to download it.")
+        if self._verify_file and not self._verified:
+            self._check_file(path)
+        if self.memory_check:
+            available = self._memory_probe()
+            needed = self.spec.estimated_ram()
+            if available is not None and available < needed:
+                raise InsufficientMemoryError(
+                    f"Not enough free memory to load {self.spec.key}: needs about {needed / 1e9:.1f} GB, "
+                    f"{available / 1e9:.1f} GB available. Close some applications or use a smaller model."
+                )
+        self._state = ModelState.LOADING
+        parent, child = self._ctx.Pipe()
+        spec = {**self.spec.to_worker(self.models_dir), **self._overrides}
+        process = self._ctx.Process(
+            target=worker_main, args=(child, self._cancel, self.backend, spec), daemon=True, name="avite-model"
+        )
+        started = time.perf_counter()
+        process.start()
+        child.close()
+        self._process, self._conn = process, parent
+        try:
+            if not parent.poll(self.load_timeout):
+                self.unload("load timeout")
+                raise ModelError(f"Loading {self.spec.key} took longer than {self.load_timeout:.0f}s and was aborted.")
+            kind, payload = parent.recv()
+        except (EOFError, OSError):
+            self.unload("worker died during load")
+            raise ModelError(f"The model worker crashed while loading {self.spec.key}.") from None
+        except BaseException:  # e.g. Ctrl+C mid-load: never leave a half-started worker behind
+            self.unload("load interrupted")
+            raise
+        if kind != "ready":
+            self.unload("load error")
+            self._last_error = str(payload)
+            raise ModelError(f"Could not load {self.spec.key}: {payload}")
+        self._load_info = {**payload, "wall_seconds": time.perf_counter() - started}
+        self._loads += 1
+        self._last_used = time.monotonic()
+        self._state = ModelState.READY
+        log.info("Model %s loaded in %.1fs (pid %s)", self.spec.key, self._load_info["wall_seconds"], payload.get("pid"))
+
+    def _check_file(self, path: Path) -> None:
+        import hashlib
+
+        size = path.stat().st_size
+        if size != self.spec.size_bytes:
+            raise ModelError(f"{path.name} has the wrong size ({size} bytes, expected {self.spec.size_bytes}); "
+                             "it may be incomplete or corrupted.")
+        digest = hashlib.sha256()
+        with path.open("rb") as fh:
+            for block in iter(lambda: fh.read(8 * 1024 * 1024), b""):
+                digest.update(block)
+        if digest.hexdigest() != self.spec.sha256:
+            raise ModelError(f"{path.name} failed its SHA-256 check and will not be loaded.")
+        self._verified = True
+
+    def _await_reply(self, timeout: float) -> tuple[str, Any]:
+        """Wait for the worker. Ctrl+C or timeout cancels; a stuck worker is killed."""
+        conn = self._conn
+        deadline = time.monotonic() + timeout
+        try:
+            while not conn.poll(0.1):
+                if not self._process.is_alive():
+                    self._last_error = f"worker crashed (exit code {self._process.exitcode})"
+                    self.unload("worker crashed")
+                    raise ModelError("The model worker crashed during generation. It will restart on the next request.")
+                if time.monotonic() > deadline:
+                    return self._abort(f"Generation exceeded {timeout:.0f}s")
+        except KeyboardInterrupt:
+            self._abort("Cancelled by user")
+        try:
+            return conn.recv()
+        except (EOFError, OSError):
+            self._process.join(timeout=2)
+            code = self._process.exitcode
+            self._last_error = f"worker crashed (exit code {code})" if code is not None else "worker connection lost"
+            self.unload("worker connection lost")
+            raise ModelError("The model worker crashed during generation. It will restart on the next request.") from None
+
+    def _abort(self, why: str):
+        self._cancel.set()
+        if self._conn.poll(self.cancel_grace):  # cooperative stop between tokens
+            self._conn.recv()
+            raise ModelCancelledError(f"{why}; generation stopped.")
+        self.unload("unresponsive after cancel")  # native call stuck: kill the process
+        raise ModelCancelledError(f"{why}; the model did not respond and was unloaded.")
+
+    def _schedule_idle_unload(self) -> None:
+        if self.idle_unload_seconds <= 0:
+            return
+        timer = threading.Timer(self.idle_unload_seconds, self._idle_unload)
+        timer.daemon = True
+        self._idle_timer = timer
+        timer.start()
+
+    def _cancel_idle_timer(self) -> None:
+        if self._idle_timer is not None:
+            self._idle_timer.cancel()
+            self._idle_timer = None
+
+    def _idle_unload(self) -> None:
+        if self._lock.acquire(blocking=False):  # never unload mid-generation
+            try:
+                if self._state is ModelState.READY:
+                    self.unload(f"idle for {self.idle_unload_seconds:.0f}s")
+            finally:
+                self._lock.release()

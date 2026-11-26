@@ -35,6 +35,8 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.APPROVE: _USER,
     Intent.REJECT: _USER,
     Intent.AUDIT: _USER,
+    Intent.MODEL_STATUS: _USER,
+    Intent.MODEL_UNLOAD: _USER,
 }
 
 

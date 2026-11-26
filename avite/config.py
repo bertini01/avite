@@ -81,6 +81,8 @@ class Settings:
     apps: Mapping[str, str] = DEFAULT_APPS
     app_aliases: Mapping[str, str] = DEFAULT_APP_ALIASES
     sites: Mapping[str, str] = DEFAULT_SITES
+    model: str | None = None  # local AI model key (see intelligence/model_registry.py); None = AI off
+    model_idle_seconds: float = 300.0
 
     @property
     def db_path(self) -> Path:
@@ -89,6 +91,10 @@ class Settings:
     @property
     def log_dir(self) -> Path:
         return self.data_dir / "logs"
+
+    @property
+    def models_dir(self) -> Path:
+        return self.data_dir / "models"
 
     @classmethod
     def load(cls, data_dir: Path | str | None = None, *, env_file: Path | None = None) -> "Settings":
@@ -100,7 +106,12 @@ class Settings:
         log_level = env.get("AVITE_LOG_LEVEL", "INFO").upper()
         if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR"}:
             log_level = "INFO"
-        return cls(data_dir=Path(data_dir).expanduser().resolve(), log_level=log_level)
+        try:
+            idle = float(env.get("AVITE_MODEL_IDLE_SECONDS", "300"))
+        except ValueError:
+            idle = 300.0
+        return cls(data_dir=Path(data_dir).expanduser().resolve(), log_level=log_level,
+                   model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle)
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

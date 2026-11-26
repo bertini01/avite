@@ -12,7 +12,11 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0"]
+# Local AI (Milestone 2). llama-cpp-python publishes CPU wheels for Windows on its
+# own index; install with:
+#   pip install -e ".[ai]" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+ai = ["llama-cpp-python==0.3.38", "pydantic==2.14.4"]
+dev = ["pytest==9.2.0", "pydantic==2.14.4"]
 
 [project.scripts]
 avite = "avite.interface.cli:main"

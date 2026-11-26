@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from avite.config import Settings
+from avite.core.assistant import Assistant
 from avite.core.dispatcher import Confirm, Dispatcher, deny_all
 from avite.core.router import Router
 from avite.hands.browser.web import UrlOpener, WebsiteOpener, default_opener
@@ -35,8 +36,12 @@ class Avite:
     launcher: AppLauncher
     web: WebsiteOpener
     dispatcher: Dispatcher
+    assistant: Assistant
+    model_manager: object | None = None  # ModelManager when local AI is enabled
 
     def close(self) -> None:
+        if self.model_manager is not None:
+            self.model_manager.close()
         self.db.close()
 
 
@@ -47,7 +52,11 @@ def build_app(
     url_opener: UrlOpener = default_opener,
     confirm: Confirm = deny_all,
     platform: str | None = None,
+    model_manager=None,
 ) -> Avite:
+    """Build the app. With ``settings.model`` set (or a ``model_manager``
+    injected), natural-language input is interpreted by the local model;
+    otherwise Avite is purely deterministic and no AI code is imported."""
     settings.ensure_dirs()
     db = Database(settings.db_path)
     audit = AuditLog(db)
@@ -60,8 +69,15 @@ def build_app(
         launcher_kwargs["platform"] = platform
     launcher = AppLauncher(settings.apps, settings.app_aliases, settings.system_root, **launcher_kwargs)
     web = WebsiteOpener(settings.sites, opener=url_opener)
+    if model_manager is None and settings.model:
+        from avite.intelligence.model_manager import ModelManager
+        from avite.intelligence.model_registry import get_model
+
+        model_manager = ModelManager(get_model(settings.model), settings.models_dir,
+                                     idle_unload_seconds=settings.model_idle_seconds)
+    router = Router(is_site=web.has_site)
     dispatcher = Dispatcher(
-        router=Router(is_site=web.has_site),
+        router=router,
         policy=PolicyEngine(),
         audit=audit,
         memory=memory,
@@ -70,5 +86,13 @@ def build_app(
         launcher=launcher,
         web=web,
         confirm=confirm,
+        model_manager=model_manager,
     )
-    return Avite(settings, db, audit, memory, drafts, approvals, email_drafts, launcher, web, dispatcher)
+    interpreter = None
+    if model_manager is not None:
+        from avite.intelligence.interpreter import Interpreter
+
+        interpreter = Interpreter(model_manager, router, apps=launcher.apps, sites=web.sites)
+    assistant = Assistant(dispatcher, interpreter, confirm=confirm)
+    return Avite(settings, db, audit, memory, drafts, approvals, email_drafts, launcher, web, dispatcher,
+                 assistant, model_manager)

@@ -55,6 +55,8 @@ Avite commands
   approve <id>               Review and approve one request (asks to confirm)
   reject <id>                Reject one request
   audit [n]                  Last n audit-log entries (default 20)
+  model [status] | model unload
+                             Local AI model state / free its memory now
   help                       This list
   exit                       Quit
 
@@ -75,6 +77,7 @@ class Dispatcher:
         launcher: AppLauncher,
         web: WebsiteOpener,
         confirm: Confirm = deny_all,
+        model_manager=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -85,6 +88,7 @@ class Dispatcher:
         self.launcher = launcher
         self.web = web
         self.confirm = confirm
+        self.model_manager = model_manager  # optional; None when local AI is disabled
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
             Intent.HELP: self._help,
@@ -101,6 +105,8 @@ class Dispatcher:
             Intent.APPROVE: self._approve,
             Intent.REJECT: self._reject,
             Intent.AUDIT: self._audit,
+            Intent.MODEL_STATUS: self._model_status,
+            Intent.MODEL_UNLOAD: self._model_unload,
         }
 
     def handle(self, text: str, origin: Origin = Origin.USER) -> CommandResult:
@@ -233,6 +239,25 @@ class Dispatcher:
     def _reject(self, command: Command, origin: Origin) -> CommandResult:
         req = self.approvals.reject(command.args["id"], origin=origin)
         return CommandResult(True, f"Rejected request #{req.id}.", data=req, audit_details={"request_id": req.id})
+
+    def _model_status(self, command: Command, origin: Origin) -> CommandResult:
+        if self.model_manager is None:
+            return CommandResult(True, "Local AI is disabled. Start Avite with --ai to enable it.")
+        s = self.model_manager.status()
+        lines = [f"Model: {s.model}  state: {s.state}  loads this session: {s.loads}"]
+        if s.pid:
+            ram = f"{s.working_set / 1e6:.0f} MB" if s.working_set else "unknown"
+            lines.append(f"  worker pid {s.pid}, memory {ram}, loaded in {s.load_seconds or 0:.1f}s, "
+                         f"idle {s.idle_seconds or 0:.0f}s (auto-unload after {self.model_manager.idle_unload_seconds:.0f}s)")
+        if s.last_error:
+            lines.append(f"  last error: {s.last_error}")
+        return CommandResult(True, "\n".join(lines), data=s)
+
+    def _model_unload(self, command: Command, origin: Origin) -> CommandResult:
+        if self.model_manager is None:
+            return CommandResult(True, "Local AI is disabled; nothing to unload.")
+        unloaded = self.model_manager.unload("user request")
+        return CommandResult(True, "Model unloaded; its memory has been released." if unloaded else "No model was loaded.")
 
     def _audit(self, command: Command, origin: Origin) -> CommandResult:
         entries = self.audit.recent(command.args["limit"])

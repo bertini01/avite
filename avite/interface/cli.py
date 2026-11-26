@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import logging
 import sys
 import time
@@ -10,7 +11,7 @@ from typing import Callable, Sequence
 
 from avite import __version__
 from avite.config import Settings
-from avite.core.commands import Origin
+from avite.core.commands import CommandResult
 from avite.core.lifecycle import Avite, build_app
 from avite.errors import AviteError
 from avite.logging_setup import configure_logging
@@ -18,6 +19,7 @@ from avite.logging_setup import configure_logging
 log = logging.getLogger(__name__)
 
 PROMPT = "avite> "
+DEFAULT_MODEL = "qwen2.5-1.5b"
 
 
 def make_confirm(read: Callable[[str], str] = input, write: Callable[[str], None] = print) -> Callable[[str], bool]:
@@ -26,7 +28,7 @@ def make_confirm(read: Callable[[str], str] = input, write: Callable[[str], None
     def confirm(prompt: str) -> bool:
         write(prompt)
         try:
-            answer = read("Type 'yes' to approve, anything else to cancel: ")
+            answer = read("Type 'yes' to confirm, anything else to cancel: ")
         except (EOFError, KeyboardInterrupt):
             write("")
             return False
@@ -42,14 +44,24 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         "-c", "--command", action="append", default=[],
         help="Run a command and exit (repeatable). Without it, Avite starts interactively.",
     )
+    parser.add_argument("--ai", action="store_true",
+                        help=f"Enable natural-language requests with the local model (default: {DEFAULT_MODEL}).")
+    parser.add_argument("--model", help="Local model to use (implies --ai). See 'avite.intelligence.model_registry'.")
     parser.add_argument("--version", action="version", version=f"Avite {__version__}")
     return parser.parse_args(argv)
+
+
+def handle(app: Avite, text: str) -> CommandResult:
+    try:
+        return app.assistant.handle(text)
+    except KeyboardInterrupt:  # e.g. Ctrl+C while the model loads or thinks
+        return CommandResult(False, "Cancelled.")
 
 
 def run_commands(app: Avite, commands: Sequence[str]) -> int:
     status = 0
     for text in commands:
-        result = app.dispatcher.handle(text, Origin.USER)
+        result = handle(app, text)
         if result.message:
             print(result.message)
         if not result.ok:
@@ -70,7 +82,9 @@ def repl(app: Avite, read: Callable[[str], str] = input) -> int:
         except KeyboardInterrupt:
             print("\nGoodbye.")
             return 0
-        result = app.dispatcher.handle(text, Origin.USER)
+        if text.strip() and app.assistant.will_use_model(text):
+            print("(thinking...)", flush=True)
+        result = handle(app, text)
         if result.message:
             print(result.message)
         if result.should_exit:
@@ -83,9 +97,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         sys.stdout.reconfigure(errors="replace")  # never crash on unprintable characters
     args = _parse_args(argv)
     settings = Settings.load(args.data_dir)
+    if args.model or args.ai:
+        settings = dataclasses.replace(settings, model=args.model or settings.model or DEFAULT_MODEL)
     configure_logging(settings)
     try:
         app = build_app(settings, confirm=make_confirm())
+    except ImportError as exc:
+        print(f"Local AI needs optional packages ({exc.name}). Install them with: pip install -e \".[ai]\"",
+              file=sys.stderr)
+        return 2
+    except KeyError as exc:
+        print(f"Avite could not start: {exc.args[0]}", file=sys.stderr)
+        return 2
     except AviteError as exc:
         print(f"Avite could not start: {exc}", file=sys.stderr)
         return 2

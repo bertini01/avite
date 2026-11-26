@@ -61,6 +61,12 @@ class Router:
             return self._with_id(Intent.APPROVE, raw, rest, "Usage: approve <request id> (one request at a time)")
         if verb == "reject":
             return self._with_id(Intent.REJECT, raw, rest, "Usage: reject <request id>")
+        if verb == "model":
+            if rest.lower() in {"", "status"}:
+                return Command(Intent.MODEL_STATUS, raw)
+            if rest.lower() == "unload":
+                return Command(Intent.MODEL_UNLOAD, raw)
+            return _invalid(raw, "Usage: model [status]  |  model unload")
         if verb == "audit":
             if not rest:
                 return Command(Intent.AUDIT, raw, {"limit": 20})
