@@ -82,7 +82,7 @@ class ModelManager:
         idle_unload_seconds: float = 300.0,
         load_timeout: float = 180.0,
         cancel_grace: float = 5.0,
-        memory_check: bool = True,
+        memory_check: bool | str = True,  # True/"enforce": refuse; "warn": log and load anyway
         memory_probe: Callable[[], int | None] = available_memory,
         verify_file: bool = True,
         worker_spec_overrides: dict[str, Any] | None = None,
@@ -209,10 +209,14 @@ class ModelManager:
         if self.memory_check:
             available = self._memory_probe()
             needed = self.spec.estimated_ram()
-            if available is not None and available < needed:
+            if available is not None and available < needed and self.memory_check == "warn":
+                log.warning("Loading %s with %.1f GB available (needs ~%.1f GB): expect paging",
+                            self.spec.key, available / 1e9, needed / 1e9)
+            elif available is not None and available < needed:
                 raise InsufficientMemoryError(
                     f"Not enough free memory to load {self.spec.key}: needs about {needed / 1e9:.1f} GB, "
-                    f"{available / 1e9:.1f} GB available. Close some applications or use a smaller model."
+                    f"{available / 1e9:.1f} GB available. Close some applications, use a smaller model, or set "
+                    "AVITE_MODEL_MEMORY_CHECK=warn to load anyway (slower while Windows pages memory)."
                 )
         self._state = ModelState.LOADING
         parent, child = self._ctx.Pipe()

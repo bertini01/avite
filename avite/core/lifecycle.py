@@ -74,7 +74,8 @@ def build_app(
         from avite.intelligence.model_registry import get_model
 
         model_manager = ModelManager(get_model(settings.model), settings.models_dir,
-                                     idle_unload_seconds=settings.model_idle_seconds)
+                                     idle_unload_seconds=settings.model_idle_seconds,
+                                     memory_check=settings.model_memory_check)
     router = Router(is_site=web.has_site)
     dispatcher = Dispatcher(
         router=router,

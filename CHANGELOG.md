@@ -17,6 +17,15 @@
 - Natural-language interpretation with grammar-constrained JSON, validation, grounding checks
   and deterministic re-parsing; confirmation before user-only actions.
 - `model` / `model unload` commands; model benchmark script and evaluation set.
+- Real-model hardening from benchmarks:
+  - grammar schema without length limits (avoids a llama.cpp crash);
+  - details before `confidence`;
+  - cache-friendly prompt;
+  - deterministic hints for addresses and numbers;
+  - refusal of invented words in memories and edits;
+  - specific clarifying questions when details are missing;
+  - approve/reject never interpreted.
+- `AVITE_MODEL_MEMORY_CHECK=warn` to load despite low free RAM.
 
 ## 0.1.0 (2026-11-26): Phase 1, Avite Core
 

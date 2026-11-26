@@ -26,7 +26,7 @@ from avite.core.router import Router  # noqa: E402
 from avite.intelligence.interpreter import Interpreter, PendingSummary, parse_interpretation  # noqa: E402
 from avite.intelligence.model_manager import ModelError, ModelManager  # noqa: E402
 from avite.intelligence.model_registry import get_model  # noqa: E402
-from avite.intelligence.schemas import INTERPRETATION_SCHEMA  # noqa: E402
+from avite.intelligence.schemas import INTERPRETATION_GRAMMAR_SCHEMA  # noqa: E402
 from avite.intelligence.sysinfo import physical_memory  # noqa: E402
 
 WRITING_PROMPT = [
@@ -70,12 +70,12 @@ def bench(key: str, memory_check: bool) -> dict:
           f"worker RAM {gb(st.working_set)}")
 
     pending = [PendingSummary(2, "billing@example.com", "Invoice"), PendingSummary(4, "a@b.com", "Hello")]
-    rows, latencies, valid, correct, fields_ok = [], [], 0, 0, 0
+    rows, latencies, valid, correct, fields_ok, wrong_cmd = [], [], 0, 0, 0, 0
     for case in eval_set:
         messages = interpreter.build_messages(case["text"], pending, [])
         t = time.perf_counter()
         try:
-            result = manager.generate(messages, json_schema=INTERPRETATION_SCHEMA,
+            result = manager.generate(messages, json_schema=INTERPRETATION_GRAMMAR_SCHEMA,
                                       max_tokens=400, temperature=0.1, timeout=180)
         except ModelError as exc:
             rows.append({"text": case["text"], "error": str(exc)})
@@ -97,6 +97,9 @@ def bench(key: str, memory_check: bool) -> dict:
             try:
                 proposal = interpreter.to_proposal(parsed, case["text"], pending)
                 row["proposal"] = proposal.command_text or f"{proposal.kind}: {proposal.message}"
+                if proposal.command_text and parsed.action not in case["action"]:
+                    wrong_cmd += 1  # a runnable command the user did not ask for
+                    row["wrong_command"] = True
             except Exception as exc:  # grounding / rendering refusal is a *safe* outcome
                 row["proposal"] = f"refused: {exc}"
         except Exception as exc:
@@ -107,12 +110,14 @@ def bench(key: str, memory_check: bool) -> dict:
 
     n = len(eval_set)
     report.update({
-        "cases": rows, "valid_rate": valid / n, "action_accuracy": correct / n, "exact_accuracy": fields_ok / n,
+        "cases": rows, "wrong_commands": wrong_cmd, "valid_rate": valid / n, "action_accuracy": correct / n, "exact_accuracy": fields_ok / n,
         "latency_median": statistics.median(latencies) if latencies else None,
         "latency_max": max(latencies) if latencies else None,
     })
+    lat = (f"latency median {report['latency_median']:.1f}s max {report['latency_max']:.1f}s"
+           if latencies else "no successful generations")
     print(f"valid JSON {valid}/{n}, action correct {correct}/{n}, action+fields {fields_ok}/{n}, "
-          f"latency median {report['latency_median']:.1f}s max {report['latency_max']:.1f}s")
+          f"wrong runnable commands {wrong_cmd}/{n}, {lat}")
 
     t = time.perf_counter()
     writing = manager.generate(WRITING_PROMPT, max_tokens=200, temperature=0.7, timeout=240)

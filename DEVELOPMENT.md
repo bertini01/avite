@@ -34,6 +34,37 @@ py scripts\benchmark_models.py qwen2.5-1.5b     # memory, latency, accuracy on s
 
 Qwen2.5-3B-Instruct was not adopted: its licence (Qwen Research License) restricts use.
 
+### Model benchmark on the target machine (2026-11-26)
+
+i7-1165G7 (4 cores / 8 threads, AVX-512), **8 GB RAM** (7.8 GB usable), CPU only. During
+the runs, Edge, Chrome and VS Code were open; free RAM was 0.9-1.7 GB, so the models
+were loaded with the memory guard bypassed and Windows was paging. Times are therefore
+upper-range, and vary between runs.
+
+| | qwen2.5-1.5b | qwen3-4b |
+|---|---|---|
+| Worker RAM (measured) | 1.5-1.8 GB | 2.9 GB |
+| Load time | 3-6 s | 15 s |
+| Interpretation latency, median (first request) | 4-7 s (20-45 s) | 10.6 s (57 s) |
+| Worst case | 28-45 s | 173 s |
+| Valid JSON (20 requests) | 20/20 | 16/20 |
+| Exact action + fields | 16/20 | 14/20* |
+| Free-text reply (≈40 tokens) | 4-7 s, 7-14 tok/s | timed out (>240 s) |
+
+\* qwen3-4b was measured before the final prompt revision and was not re-run, because it is
+impractical on this machine either way. Raw results are in `data\benchmarks\`.
+
+**Default: qwen2.5-1.5b.** The 4B model would be the better choice on a 16 GB machine.
+
+Fixes driven by these runs:
+- Length limits in the grammar crashed llama.cpp, so they are now stripped from the grammar
+  and enforced by Pydantic.
+- `confidence` was moved last because the model stopped after it.
+- The static prompt prefix is now cached.
+- Email addresses, numbers and URLs are extracted deterministically and given to the model.
+- Words the user never said are refused in memories and edits.
+- Approve and reject inputs never reach the model.
+
 ## Conventions
 
 - Business rules live in services (`security/`, `memory/personal.py`, `hands/`);

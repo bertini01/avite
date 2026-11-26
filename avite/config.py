@@ -83,6 +83,7 @@ class Settings:
     sites: Mapping[str, str] = DEFAULT_SITES
     model: str | None = None  # local AI model key (see intelligence/model_registry.py); None = AI off
     model_idle_seconds: float = 300.0
+    model_memory_check: str = "enforce"  # enforce: refuse to load when RAM is short; warn: load anyway
 
     @property
     def db_path(self) -> Path:
@@ -110,8 +111,12 @@ class Settings:
             idle = float(env.get("AVITE_MODEL_IDLE_SECONDS", "300"))
         except ValueError:
             idle = 300.0
+        memory_check = env.get("AVITE_MODEL_MEMORY_CHECK", "enforce").lower()
+        if memory_check not in {"enforce", "warn"}:
+            memory_check = "enforce"
         return cls(data_dir=Path(data_dir).expanduser().resolve(), log_level=log_level,
-                   model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle)
+                   model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle,
+                   model_memory_check=memory_check)
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

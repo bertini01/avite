@@ -10,6 +10,7 @@ A backend has two methods:
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -29,6 +30,7 @@ class LlamaCppBackend:
     def __init__(self) -> None:
         self.llm = None
         self.spec: dict[str, Any] = {}
+        self._grammars: dict[str, Any] = {}  # compiled once per schema
 
     def load(self, spec: dict[str, Any]) -> dict[str, Any]:
         from llama_cpp import Llama  # imported only in the worker
@@ -45,6 +47,14 @@ class LlamaCppBackend:
         )
         return {"load_seconds": time.perf_counter() - started}
 
+    def _grammar(self, schema: dict[str, Any]):
+        from llama_cpp import LlamaGrammar
+
+        key = json.dumps(schema, sort_keys=True)
+        if key not in self._grammars:
+            self._grammars[key] = LlamaGrammar.from_json_schema(key, verbose=False)
+        return self._grammars[key]
+
     def generate(self, request: dict[str, Any], should_stop: Callable[[], bool]) -> dict[str, Any]:
         messages = [dict(m) for m in request["messages"]]
         if self.spec.get("disable_thinking") and messages and messages[-1]["role"] == "user":
@@ -58,7 +68,7 @@ class LlamaCppBackend:
         if request.get("json_schema"):
             # Grammar-constrained decoding: the model can only emit JSON that
             # matches the schema. Output is validated again by the caller.
-            kwargs["response_format"] = {"type": "json_object", "schema": request["json_schema"]}
+            kwargs["grammar"] = self._grammar(request["json_schema"])
 
         started = time.perf_counter()
         first_token_at = None

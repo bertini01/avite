@@ -64,7 +64,7 @@ def interp(*outputs):
         "", "not json", "[]", "{}",
         '{"action": "approve", "item_id": 1, "confidence": 0.9}',
         '{"action": "send_email", "confidence": 0.9}',
-        '{"action": "open_app", "target": "notepad"}',  # confidence missing
+        '{"target": "notepad", "confidence": 0.9}',  # action missing
         '{"action": "open_app", "target": "notepad", "confidence": 1.5}',
         '{"action": "open_app", "target": "notepad", "confidence": 0.9, "shell": "calc"}',  # extra field
         '{"action": "forget", "item_id": -1, "confidence": 0.9}',
@@ -127,6 +127,29 @@ def test_ungrounded_proposals_rejected(user, out):
         interpreter.interpret(user)
 
 
+@pytest.mark.parametrize(
+    "user, out",
+    [
+        # measured on qwen2.5-1.5b: context leaked into a memory
+        ("remember that my sister's birthday is on 12 March",
+         {"action": "remember", "text": "My sister's birthday is on 12 March 2023, approved by #2"}),
+        ("note that I like tea", {"action": "remember", "text": "I like green tea"}),
+        ("change the subject of request 2 to Invoice", {"action": "edit_draft", "item_id": 2,
+                                                        "edit_field": "subject", "text": "Invoice overdue"}),
+    ],
+)
+def test_invented_words_in_stated_text_are_refused(user, out):
+    interpreter, _ = interp(out)
+    with pytest.raises(UngroundedProposalError, match="added words"):
+        interpreter.interpret(user)
+
+
+def test_pronoun_shift_and_trailing_punctuation_are_fine():
+    interpreter, _ = interp({"action": "remember", "text": "I prefer short replies,"})
+    p = interpreter.interpret("please keep in mind that my preference is short replies, I prefer them")
+    assert p.command_text == "remember I prefer short replies"
+
+
 def test_request_id_from_pending_context_is_grounded():
     interpreter, _ = interp({"action": "edit_draft", "item_id": 7, "edit_field": "subject",
                              "text": "Shorter subject", "confidence": 0.8})
@@ -136,10 +159,22 @@ def test_request_id_from_pending_context_is_grounded():
 
 
 @pytest.mark.parametrize(
+    "out, needed",
+    [
+        ({"action": "open_app", "confidence": 0.9}, "what to open"),
+        ({"action": "draft_email", "email_to": "a@b.com", "confidence": 0.9}, "the subject and what the email should say"),
+        ({"action": "forget"}, "the item number"),
+    ],
+)
+def test_missing_details_become_a_specific_question(out, needed):
+    interpreter, _ = interp(out)
+    p = interpreter.interpret("write to a@b.com")
+    assert p.kind == "clarify" and needed in p.message and p.command is None
+
+
+@pytest.mark.parametrize(
     "out",
     [
-        {"action": "open_app", "confidence": 0.9},  # missing target
-        {"action": "draft_email", "email_to": "a@b.com", "confidence": 0.9},
         {"action": "draft_email", "email_to": "a@b.com", "email_subject": "x | y", "email_body": "b", "confidence": 0.9},
         {"action": "edit_draft", "item_id": 1, "edit_field": "subject", "text": "a\nb", "confidence": 0.9},
     ],
@@ -154,8 +189,9 @@ def test_prompt_contains_context_and_examples():
     interpreter, stub = interp({"action": "show_queue", "confidence": 0.9})
     interpreter.interpret("anything pending?", pending=[PendingSummary(3, "x@y.com", "Hello")])
     messages, kwargs = stub.calls[0]
-    assert '#3 to x@y.com "Hello"' in messages[0]["content"]
-    assert messages[-1] == {"role": "user", "content": "anything pending?"}
+    assert '#3 to x@y.com "Hello"' in messages[-1]["content"]
+    assert messages[-1]["content"].endswith("Request: anything pending?")
+    assert "x@y.com" not in messages[0]["content"]  # dynamic context stays out of the cached prefix
     assert kwargs["json_schema"]["properties"]["action"]["enum"]  # grammar-constrained decoding
 
 
@@ -250,8 +286,16 @@ def test_recent_turns_feed_the_next_prompt(build_ai, desktop):
     desktop.confirm_answers = [True]
     app.assistant.handle("open the calculator")
     app.assistant.handle("and what's pending?")
-    system_prompt = stub.calls[1][0][0]["content"]
-    assert 'user: "open the calculator" -> ran: open calculator' in system_prompt
+    last_turn = stub.calls[1][0][-1]["content"]
+    assert 'user: "open the calculator" -> ran: open calculator' in last_turn
+
+
+@pytest.mark.parametrize("text", ["approve request 1", "approve the first one", "reject it please"])
+def test_malformed_approve_reject_never_reach_the_model(build_ai, text):
+    app, stub = build_ai()
+    result = app.assistant.handle(text)
+    assert not result.ok and "Usage: " in result.message
+    assert stub.calls == []
 
 
 def test_command_word_with_natural_language_goes_to_model(build_ai):
@@ -274,3 +318,48 @@ def test_model_commands(build_ai, app):
     assert stub.unloaded == 1
     assert "disabled" in app.assistant.handle("model status").message
     assert not ai.dispatcher.handle("model unload", Origin.MODEL).ok
+
+
+# -- grammar schema (regression: 2000-char maxLength crashed llama.cpp) ------------------
+def test_grammar_schema_has_no_expanding_limits_but_keeps_structure():
+    from avite.intelligence.schemas import INTERPRETATION_GRAMMAR_SCHEMA as g
+
+    text = json.dumps(g)
+    for key in ("maxLength", "minLength", "maximum", "minimum"):
+        assert key not in text
+    assert g["additionalProperties"] is False
+    assert g["required"] == ["action"]
+    assert list(g["properties"])[-1] == "confidence"  # details are generated before confidence
+    assert "approve" not in g["properties"]["action"]["enum"]
+
+
+def test_grammar_schema_compiles_with_llama_cpp():
+    llama_cpp = pytest.importorskip("llama_cpp")
+    from avite.intelligence.schemas import INTERPRETATION_GRAMMAR_SCHEMA
+
+    assert llama_cpp.LlamaGrammar.from_json_schema(json.dumps(INTERPRETATION_GRAMMAR_SCHEMA), verbose=False)
+
+
+def test_prompt_prefix_is_identical_across_requests():
+    """Static prefix -> llama.cpp can reuse its KV cache between requests."""
+    interpreter, stub = interp({"action": "show_queue"}, {"action": "show_queue"})
+    interpreter.interpret("first", pending=[PendingSummary(1, "a@b.com", "A")])
+    interpreter.interpret("second", pending=[PendingSummary(9, "c@d.com", "B")])
+    first, second = stub.calls[0][0], stub.calls[1][0]
+    assert first[:-1] == second[:-1] and first[-1] != second[-1]
+
+
+def test_context_block_extracts_addresses_and_numbers():
+    from avite.intelligence.interpreter import user_turn
+
+    turn = user_turn("email john@example.com about item 3 and see github.com/x")
+    assert "Email addresses in the request: john@example.com" in turn
+    assert "Web addresses in the request: github.com/x" in turn
+    assert "Numbers in the request: 3" in turn
+
+
+@pytest.mark.parametrize("query, expected", [("me", "memory"), ("about my", "memory"), (None, "memory"),
+                                             ("birthday plans", "memory birthday plans")])
+def test_memory_query_of_only_glue_words_lists_everything(query, expected):
+    interpreter, _ = interp({"action": "list_memory", "text": query})
+    assert interpreter.interpret("what do you remember about me").command_text == expected

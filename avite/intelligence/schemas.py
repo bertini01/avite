@@ -43,7 +43,33 @@ class Interpretation(BaseModel):
     email_subject: str | None = Field(default=None, max_length=200)
     email_body: str | None = Field(default=None, max_length=20_000)
     edit_field: Literal["to", "subject", "body"] | None = None
-    confidence: float = Field(ge=0.0, le=1.0)
+    # Optional and last on purpose: with grammar-constrained decoding, required
+    # keys are emitted first, and a small model that has written "confidence"
+    # tends to close the object before the details (measured on qwen2.5-1.5b).
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
 
 
 INTERPRETATION_SCHEMA = Interpretation.model_json_schema()
+
+# Keys removed from the schema handed to llama.cpp's grammar compiler. Length
+# and range limits expand into thousands of nested grammar rules (a 2000-char
+# maxLength crashed llama.cpp with an access violation on 2026-11-26). The
+# limits are still enforced by Pydantic validation after generation.
+_GRAMMAR_UNSAFE_KEYS = {"maxLength", "minLength", "maximum", "minimum", "exclusiveMaximum",
+                        "exclusiveMinimum", "description", "title", "default"}
+
+
+def grammar_schema(schema: dict) -> dict:
+    """Copy of ``schema`` that is cheap for grammar-constrained decoding."""
+    return _strip(schema)
+
+
+def _strip(schema):
+    if isinstance(schema, dict):
+        return {k: _strip(v) for k, v in schema.items() if k not in _GRAMMAR_UNSAFE_KEYS}
+    if isinstance(schema, list):
+        return [_strip(v) for v in schema]
+    return schema
+
+
+INTERPRETATION_GRAMMAR_SCHEMA = grammar_schema(INTERPRETATION_SCHEMA)

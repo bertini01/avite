@@ -30,6 +30,9 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 NEVER_FROM_MODEL = {Intent.APPROVE, Intent.REJECT, Intent.EXIT}
+# Malformed commands with these verbs get the usage message, not interpretation:
+# measured on qwen2.5-1.5b, "approve request 1" was mapped to "open calculator".
+DETERMINISTIC_ONLY_VERBS = {"approve", "reject"}
 CONTEXT_TURNS = 4
 
 
@@ -59,6 +62,8 @@ class Assistant:
         please' starts with a command word but is not exact: it goes to the
         interpreter instead of failing as an unknown application."""
         command = self.dispatcher.router.parse(text)
+        if command.intent is Intent.INVALID and _verb(text) in DETERMINISTIC_ONLY_VERBS:
+            return True  # "approve request 1": show the exact usage, never ask the model
         if command.intent in (Intent.UNKNOWN, Intent.INVALID):
             return False
         if command.intent is Intent.OPEN_APP:
@@ -108,6 +113,11 @@ class Assistant:
             result = self.dispatcher.handle(proposal.command_text, Origin.USER)
         self.recent.append(Turn(text, f"ran: {proposal.command_text}" if result.ok else f"failed: {proposal.command_text}"))
         return CommandResult(result.ok, f"{shown}\n{result.message}", result.should_exit, result.data, result.audit_details)
+
+
+def _verb(text: str) -> str:
+    parts = text.split(None, 1)
+    return parts[0].lower() if parts else ""
 
 
 def _shown(command_text: str) -> str:

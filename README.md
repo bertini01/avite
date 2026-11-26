@@ -64,6 +64,10 @@ about my email preferences", "email jane@example.com and ask if Friday is still 
   addresses, websites or item numbers you did not mention.
 - `model` shows its state and memory use; `model unload` frees the memory immediately. It
   unloads by itself after 5 minutes idle (`AVITE_MODEL_IDLE_SECONDS`).
+- The model needs about 1.9 GB of free RAM. If less is free, Avite refuses to load it and
+  says so; set `AVITE_MODEL_MEMORY_CHECK=warn` to load anyway (slower while Windows pages).
+- Approving and rejecting are never interpreted: `approve request 1` just shows the exact
+  usage.
 
 ## Safety model (short version)
 

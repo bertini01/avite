@@ -28,8 +28,10 @@ class ModelSpec:
         return models_dir / self.filename
 
     def estimated_ram(self) -> int:
-        """Rough working-set estimate: weights + KV cache + runtime overhead."""
-        return self.size_bytes + self.kv_bytes_per_token * self.n_ctx + 250_000_000
+        """Working-set estimate: weights + KV cache + compute buffers/runtime.
+        The overhead was calibrated on the target machine: qwen2.5-1.5b at
+        n_ctx=4096 measured 1.84 GB (2026-11-26)."""
+        return self.size_bytes + self.kv_bytes_per_token * self.n_ctx + 650_000_000
 
     def to_worker(self, models_dir: Path) -> dict:
         data = asdict(self)

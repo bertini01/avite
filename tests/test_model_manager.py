@@ -92,6 +92,14 @@ def test_insufficient_memory_refuses_to_load(models_dir, managers):
     assert m.status().state is ModelState.UNLOADED and m._process is None
 
 
+def test_memory_check_warn_mode_loads_anyway(models_dir, managers, caplog):
+    m = make(models_dir, memory_check="warn", memory_probe=lambda: 100_000_000)
+    managers.append(m)
+    with caplog.at_level("WARNING", logger="avite"):
+        assert m.generate(MSG).text == "hello"
+    assert "expect paging" in caplog.text
+
+
 def test_missing_model_file(tmp_path, managers):
     m = make(tmp_path)
     managers.append(m)

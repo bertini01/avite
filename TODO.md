@@ -34,7 +34,9 @@
 - [x] Structured outputs (Pydantic + grammar)
 - [x] Natural-language command interpretation through the deterministic core
 - [x] Short-term conversation context (last 4 turns, in memory)
-- [ ] Benchmark candidate models on the target machine and pick the default
+- [x] Benchmark candidate models on the target machine (default: qwen2.5-1.5b; 8 GB RAM)
+- [ ] Two-stage email drafting (interpret recipient/intent, then write body as free text):
+      the 1.5B model rarely fills subject+body in one structured pass
 - [ ] Semantic memory retrieval (MiniLM) and memory categories/provenance
 - [ ] Persistent context engine (memory categories, expiry, provenance)
 
