@@ -174,6 +174,44 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         DROP TABLE _draft_seq;
         """,
     ),
+    (
+        4,
+        # Research R1: sources the user added by URL and their extracted text. Research
+        # data is separate from personal memory and never becomes a memory automatically.
+        """
+        CREATE TABLE research_sources (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            url            TEXT NOT NULL UNIQUE,  -- canonical form of the URL the user added (identity)
+            final_url      TEXT,                  -- canonical URL after redirects
+            title          TEXT,
+            status         TEXT NOT NULL CHECK (status IN
+                             ('ok', 'invalid_url', 'blocked_address', 'robots_disallowed', 'robots_unavailable', 'auth_required',
+                              'http_error', 'unreachable', 'timeout', 'too_large', 'unsupported_type',
+                              'too_many_redirects')),
+            extraction     TEXT NOT NULL DEFAULT 'not_attempted'
+                             CHECK (extraction IN ('ok', 'empty', 'not_attempted')),
+            http_status    INTEGER,
+            content_type   TEXT,
+            bytes          INTEGER NOT NULL DEFAULT 0 CHECK (bytes >= 0),
+            content_sha256 TEXT CHECK (content_sha256 IS NULL OR length(content_sha256) = 64),
+            detail         TEXT,
+            added_by       TEXT NOT NULL,
+            created_at     TEXT NOT NULL,
+            retrieved_at   TEXT NOT NULL
+        );
+        CREATE INDEX idx_research_sources_final_url ON research_sources (final_url);
+
+        CREATE TABLE research_documents (
+            source_id  INTEGER PRIMARY KEY REFERENCES research_sources (id) ON DELETE CASCADE,
+            text       TEXT NOT NULL CHECK (length(text) <= 500000),
+            chars      INTEGER NOT NULL CHECK (chars >= 0),
+            author     TEXT,
+            published  TEXT,
+            language   TEXT,
+            extractor  TEXT NOT NULL
+        );
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

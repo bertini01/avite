@@ -55,6 +55,14 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.MESSAGE_REVISE: _USER_MODEL,
     Intent.MESSAGE_USE: _USER,  # the user picks which suggestion becomes a draft
     Intent.MESSAGE_COPY: _USER,
+    # Research: every command can cause network requests or shows retrieved data, so
+    # only the user may issue it (R1). The model never triggers a request.
+    Intent.RESEARCH_ADD: _USER,
+    Intent.RESEARCH_PASTE: _USER,
+    Intent.RESEARCH_LIST: _USER,
+    Intent.RESEARCH_SHOW: _USER,
+    Intent.RESEARCH_REFRESH: _USER,
+    Intent.RESEARCH_FORGET: _USER,
 }
 
 # Extra per-argument conditions for specific (intent, origin) pairs.

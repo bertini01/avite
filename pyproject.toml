@@ -8,8 +8,10 @@ version = "0.1.0"
 description = "Avite: a local-first personal AI desktop assistant (Phase 1: core)."
 readme = "README.md"
 requires-python = ">=3.11"
-# Phase 1 has no runtime dependencies: it uses only the Python standard library.
-dependencies = []
+# Standard library only, plus truststore: research fetching verifies HTTPS certificates
+# through Windows itself (Python's own view of the Windows store missed GitHub's root CA,
+# measured 2026-11-27). Without it Avite falls back to the standard ssl module.
+dependencies = ["truststore==0.10.5"]
 
 [project.optional-dependencies]
 # Local AI (Milestone 2). llama-cpp-python publishes CPU wheels for Windows on its

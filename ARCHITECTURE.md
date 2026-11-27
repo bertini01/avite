@@ -283,7 +283,7 @@ service or an API key.** The only paid/key assumption was in this document: it r
 "free-tier search API (Brave) with a free key" for research. That recommendation has been
 removed, along with the matching TODO line.
 
-## Research engine (Milestone 4): zero-cost design, not implemented
+## Research engine (Milestone 4): zero-cost design; phase R1 implemented 2026-11-27
 
 ### Goals
 
@@ -303,11 +303,11 @@ It must never invent sources, quotations, statistics or URLs.
 | Proposed | Verdict | Why (verified 2026-11-27 unless marked) |
 |---|---|---|
 | **Discovery: key-free official APIs** | **adopt** | One anonymous request each returned results with no key: Wikipedia (MediaWiki API), arXiv (https), OpenAlex, Crossref, Hacker News (Algolia), Stack Exchange, GitHub. These are documented and stable, offered for programmatic use, and come with published rate limits. |
-| **Discovery: DuckDuckGo** (html./lite. endpoints) | **adopt as best-effort, replaceable, off-able** | No official search API. One honest request to each endpoint returned 10 results today, but nothing guarantees it tomorrow. **robots.txt conflicts:** `duckduckgo.com/robots.txt` disallows `/html`, `/lite` and all query URLs for every agent, while `html.duckduckgo.com` and `lite.duckduckgo.com` both serve `Allow: /`. The terms text I fetched has no explicit clause on automated use. Adapter limits: only the subdomains whose robots allow it, one query per 10 s, at most 8 queries per research task, an honest User-Agent, stop at the first non-200 or challenge, never solve or bypass a CAPTCHA. **PO to confirm acceptability.** |
+| **Discovery: DuckDuckGo** | **rejected (PO decision 2026-11-27)** | No official search API, conflicting robots signals (`duckduckgo.com/robots.txt` disallows `/html`, `/lite` and query URLs), unpredictable blocking and CAPTCHAs. Verified in R1: Avite's own fetcher refuses `duckduckgo.com/html/?q=...` because of that robots.txt. Not to be implemented. |
 | **Discovery: manual fallback** | **adopt** | Avite opens the search in the user's own browser and the user copies result URLs back (`research add`). Always works and costs nothing. |
-| **Page retrieval: HTTPX** | **not needed initially** | Low-volume, sequential fetching is covered by the standard library: `urllib.request` with timeouts and streamed reads with a byte cap, and `urllib.robotparser` for robots.txt. Windows certificates work through `ssl`. HTTPX (BSD, 5 extra packages) only if a concrete need appears. |
-| **Extraction: Trafilatura** | **adopt in R1 (first new dependency), measure before keeping** | Main-content extraction with title, author and date. Boilerplate (menus, cookie banners) would waste a 4 k-token context and mislead a 1.5B model. v2.4.0 is Apache-2.0 and brings about 10 permissively-licensed packages (lxml, htmldate → dateparser, regex, pytz, tzlocal, courlan, charset_normalizer, urllib3, certifi). Import RAM and time are **unmeasured**. Fallback when absent: a stdlib `html.parser` text extractor. |
-| **Extraction: BeautifulSoup4** | **not needed** | Trafilatura covers article extraction; DuckDuckGo result pages are simple enough for stdlib `html.parser` (or lxml, which comes with Trafilatura anyway). |
+| **Page retrieval: HTTPX** | **not needed (R1 uses the standard library)** | Low-volume, sequential fetching is covered by the standard library: `urllib.request` with timeouts and streamed reads with a byte cap, and `urllib.robotparser` for robots.txt. Windows certificates work through `ssl`. HTTPX (BSD, 5 extra packages) only if a concrete need appears. |
+| **Extraction: Trafilatura** | **evaluated in R1, not adopted** | On 11 real pages: same key-content recall as the built-in extractor (11/11), cleaner only on code-hosting and table-heavy pages, but **+76 MB RAM** (vs +4 MB), **8x slower** (6.3 s vs 0.8 s) and 14 extra packages (~40 MB). |
+| **Extraction: BeautifulSoup4** | **not needed** | The stdlib `html.parser` extractor reached 11/11 key-content recall on real pages at +4 MB RAM; no HTML search-result pages are parsed (no scraping). |
 | **Browser: Playwright** | **defer (not in R1-R4)** | 42.7 MB wheel plus a separate Chromium download (~150 MB, unmeasured). A headless browser typically needs 150-300 MB+ (**unmeasured here**), which cannot coexist with the 1.8 GB chat model on this machine. Only for JavaScript-only pages, opt-in, and never while the LLM is loaded. The user's own browser (manual fallback) covers most of these cases for free. |
 | **Persistence: SQLite** | **adopt** | New tables via migration v4: research tasks, sources, passages, claims. Research findings live there, *never* in personal memory (see rules). |
 | **Semantic retrieval: MiniLM** | **adopt** | Already in place (107 MB, ~20 ms/query): ranks extracted passages against each sub-question, so only the best few reach the LLM. |
@@ -319,11 +319,11 @@ It must never invent sources, quotations, statistics or URLs.
 request -> plan (LLM, validated JSON: sub-questions + queries)
         -> PLAN APPROVAL: show the queries and the providers they will go to; nothing leaves
            the PC before the user says yes (queries can contain personal information)
-        -> discovery: key-free APIs + DuckDuckGo (best effort) + URLs the user added
+        -> discovery: key-free official APIs + URLs the user added (manual browser fallback)
         -> fetch (one network module; robots.txt checked; 1 request/host every few s;
            10 s timeout; 2 MB cap; text/html and text/plain only; no cookies or credentials;
            redirects re-checked)
-        -> extract (Trafilatura or stdlib fallback) -> sources table (url, title, fetched_at,
+        -> extract (stdlib html.parser) -> sources table (url, final url, title, retrieved_at,
            sha256, status: ok | blocked-by-robots | unreachable | unsupported | too-large)
         -> passages ranked per sub-question (MiniLM)
         -> claims (LLM): {text, quote, source_id}; kept only if quote is an exact substring
@@ -354,9 +354,10 @@ request -> plan (LLM, validated JSON: sub-questions + queries)
   source URL in `source_ref`.
 * **Network module:** the existing no-network test is narrowed to allow exactly one module,
   `hands/research/fetch.py`; everything else stays network-free.
-* **Process and RAM:** fetching and extraction run in a research worker process (crash
-  isolation, cancellable). Research runs as a background task with progress and cancel.
-  Never run a browser and the LLM at the same time.
+* **Process and RAM:** R1 measured +14 MB peak and about 0.2 s CPU per page (0.6 s for a 2 MB page), so
+  fetching and extraction run in Avite's own process; a separate worker is not justified.
+  Multi-source research (R4) will run as a background task with progress and cancel. Never run a
+  browser and the LLM at the same time.
 * **Opt-in:** research is disabled until the user enables it. Each provider can be switched off.
 
 ### ChatGPT handoff (optional, never a dependency)
@@ -369,13 +370,17 @@ API, no session access, no credentials and no automation of ChatGPT's interface.
 
 ### Known limitations (honest expectations)
 
-* **Search reliability:** DuckDuckGo may throttle or block automated requests at any time;
-  key-free APIs have rate limits (e.g. GitHub search without auth: about 10 requests/min). When
-  discovery fails, the report says so, and the manual fallback remains available.
+* **Search reliability:** there is no general web search (DuckDuckGo rejected). Discovery is limited
+  to what key-free official APIs cover, plus links the user finds in their own browser. These
+  APIs have rate limits (e.g. GitHub search without auth: about 10 requests/min). When discovery
+  fails, the report says so.
 * **Accessibility:** JavaScript-only sites, paywalls, logins, robots restrictions and anti-bot
   pages will be unreadable. They are recorded as such, not worked around.
-* **Extraction quality:** news and blog pages extract well; tables, PDFs (no PDF support in
-  R1-R3), forums and single-page apps extract poorly or not at all.
+* **Extraction quality:** articles, documentation and news extract well. Code-hosting file listings
+  and some index pages keep navigation-like text. Tables come out as plain lines. PDFs are refused
+  (not supported). JavaScript-only pages yield little or no text.
+* **HTTPS:** certificates are verified through Windows (`truststore`), so they always are. A site
+  with a broken certificate chain is refused, never accepted.
 * **Model quality:** claim extraction and synthesis on Qwen2.5-1.5B will miss nuance, and
   sometimes extract nothing. The deterministic evidence table is the dependable output; the
   prose summary is secondary.
@@ -389,14 +394,50 @@ API, no session access, no credentials and no automation of ChatGPT's interface.
 
 | Phase | Scope | Acceptance criteria |
 |---|---|---|
-| **R1: source ingestion** | `research add <url>` (and URLs from the clipboard on request); fetch module (stdlib) with robots check, limits and per-host rate limit; Trafilatura extraction with stdlib fallback; migration v4 (sources); narrowed network test | Offline tests against a local `http.server` with recorded pages: robots disallow honoured, size and time caps, redirects re-checked, non-HTML refused, extraction quality on 10 saved pages. Trafilatura RAM and time measured before it is kept. Manual run on 5 real pages. |
-| **R2: discovery** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub, DuckDuckGo best-effort); plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
+| **R1: source ingestion (done 2026-11-27)** | `research add <url>` (and URLs from the clipboard on request); fetch module (stdlib) with robots check, limits and per-host rate limit; Trafilatura extraction with stdlib fallback; migration v4 (sources); narrowed network test | Offline tests against a local `http.server` with recorded pages: robots disallow honoured, size and time caps, redirects re-checked, non-HTML refused, extraction quality on 10 saved pages. Trafilatura RAM and time measured before it is kept. Manual run on 5 real pages. |
+| **R2: discovery** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub; no DuckDuckGo); manual browser fallback; plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
 | **R3: evidence** | Passage ranking (MiniLM); claim extraction with exact-quote verification; labels; numeric and date conflict detection | Fabricated quotes and URLs are rejected 100% in tests; conflicting figures are detected on fixtures. Real-model run on 3 topics reviewed by the PO. |
 | **R4: report and task** | Planner, background task with progress and cancel, report with citation enforcement and "incomplete research" section, history, ChatGPT handoff | No report sentence without a claim id or an `inference` label, in tests. Cancelling stops network and model work. End-to-end run on the PO's example topics, with timings. |
 | **R5 (optional)** | Playwright for JavaScript-only pages, opt-in, LLM unloaded first | Measured RAM and CPU on this machine before adoption. |
 
-New dependencies are added only in the phase that needs them, pinned and measured: Trafilatura
-(R1). HTTPX, BeautifulSoup4 and Playwright are not planned.
+New dependencies are added only in the phase that needs them, pinned and measured. R1 added one:
+`truststore==0.10.5` (MIT, 19 KB, no dependencies). It makes HTTPS verification use Windows'
+own certificate system, because Python's copy of the Windows store failed GitHub's certificate
+chain (measured). Trafilatura was evaluated and rejected. HTTPX, BeautifulSoup4 and Playwright are
+not planned.
+
+### R1 as implemented
+
+* `hands/research/fetch.py` is the **only** module that may use the network (static test with
+  prefix and from-import detection, plus a runtime test that disables sockets for everything else).
+  It:
+  - accepts http/https only, with no credentials;
+  - refuses private, loopback, link-local and CGNAT addresses on every redirect hop;
+  - honours robots.txt for the `Avite` agent (401/403: deny; 404: allow; 5xx/unreachable: don't
+    fetch), including Crawl-delay; it declines rather than requesting faster than a site asks;
+  - waits at least 3 s between requests to the same host;
+  - applies a 10 s socket timeout and a 30 s network deadline (polite waits excluded);
+  - caps responses at 2 MB, enforced while streaming;
+  - accepts HTML and plain text only;
+  - sends no cookies and no auth;
+  - follows at most 5 redirects, each re-validated;
+  - uses an honest User-Agent;
+  - verifies TLS through Windows.
+* `hands/research/extract.py`: stdlib `html.parser`, an element stack that also closes unclosed
+  children, `<main>`/`<article>` preference, and removal of boilerplate roles, classes and tags.
+* `hands/research/sources.py`: canonical URL identity (case, default port, fragment and tracking
+  parameters removed), stored once (UNIQUE), and redirects to a known page detected. Failures are
+  recorded with their status. A failed refresh never overwrites a good copy.
+* Commands (user only; the model can never cause a request):
+  - `research add <url>`
+  - `research paste` (links from the clipboard, confirmation first)
+  - `research sources`
+  - `research show|refresh|forget <id>`
+* Schema v4: `research_sources` (url, final_url, title, status, extraction, http_status,
+  content_type, bytes, content_sha256, detail, added_by, created_at, retrieved_at) and
+  `research_documents` (text, chars, author, published, language, extractor; cascade delete).
+* Retrieved text is displayed fenced as data, never interpreted, never written to the audit log
+  (which keeps only the host, outcome and sizes), and never saved to personal memory.
 
 ## Extension points for later phases
 

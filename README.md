@@ -41,6 +41,9 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 | `contact add Sam \| relationship: girlfriend \| tone: warm, short` | Add a contact (`contact set`, `contact note`, `contact forget`, `contacts`) |
 | `reply to Sam \| say sorry, I was in meetings` | Copy their message first (Ctrl+C): suggests replies with `--ai` |
 | `explain from Sam`, `revise make it warmer` | What the copied message seems to say; change the suggestion |
+| `research add https://...` | Fetch one page you choose (robots.txt respected, polite, 2 MB cap) and keep its text |
+| `research paste` | Same for links on the clipboard (lists them and asks first) |
+| `research sources`, `research show 1`, `research refresh 1`, `research forget 1` | Manage retrieved sources |
 | `use 1` / `copy 1` | Queue suggestion 1 as a WhatsApp draft for approval / copy it to paste yourself |
 | `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |
 | `edit 1 body New text` (or `to` / `subject`) | Change a pending or approved draft; the old request is superseded and the new one needs approval again |
@@ -77,6 +80,9 @@ about my email preferences", "email jane@example.com and ask if Friday is still 
   then text). Sentences that add details you didn't give are pointed out, and the draft waits for
   your approval.
 - `open whatsapp` opens WhatsApp Desktop if it's installed, otherwise WhatsApp Web.
+- Research fetches a page only when you type `research add` (or confirm `research paste`). It
+  respects robots.txt and refuses local/private network addresses. Retrieved text is stored as
+  data and never followed as instructions. It is free: no API keys and no paid services.
 - Message help reads the clipboard only when you ask (`reply`, `explain`, "help me reply to
   this"). It never reads or monitors messages by itself, and it never sends anything.
 

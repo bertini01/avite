@@ -56,12 +56,12 @@
 Zero-cost policy: no paid APIs, no API keys (including free tiers), no subscriptions or cloud
 inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 
-- [ ] PO: confirm DuckDuckGo as a best-effort, rate-limited, off-switchable discovery source
-      (robots.txt signals conflict; no official API)
-- [ ] R1 source ingestion: `research add <url>`, stdlib fetch (robots, caps, rate limit), Trafilatura
-      extraction + stdlib fallback (measure RAM first), migration v4, network test narrowed to fetch.py
-- [ ] R2 discovery: key-free APIs (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub)
-      + DuckDuckGo best-effort + manual browser fallback; plan approval before any query leaves the PC
+- [x] PO decision: NO DuckDuckGo scraping (no official API, conflicting robots, CAPTCHAs)
+- [x] R1 source ingestion (2026-11-27): `research add|paste|sources|show|refresh|forget`, stdlib fetch
+      (robots, crawl-delay, caps, timeouts, private-address refusal, redirect re-checks), built-in
+      extractor (Trafilatura evaluated and rejected), truststore for TLS, schema v4, network isolated to fetch.py
+- [ ] R2 discovery: key-free official APIs (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange,
+      GitHub) + manual browser fallback; plan approval before any query leaves the PC
 - [ ] R3 evidence: MiniLM passage ranking, exact-quote claims, labels, conflict detection
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
 - [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first

@@ -23,6 +23,7 @@ EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
 _NATURAL_REMEMBER = re.compile(
     r"^(?:please\s+)?(?:keep\s+in\s+mind|note(?:\s+down)?|make\s+a\s+note|save\s+this|please\s+remember)"
     r"(?:\s*:\s*|\s+that\s+|\s+)(?P<content>.+)$", re.IGNORECASE | re.DOTALL)
+RESEARCH_USAGE = "Usage: research add <url> | research paste | research sources | research show|refresh|forget <id>"
 CONTACT_USAGE = ("Usage: contact add <name> | relationship: partner | tone: warm, short | language: English"
                  "  or  contact set <name> | tone: ...")
 REMEMBER_USAGE = "Usage: remember [goal|project|preference|communication|fact|temporary:] <something about you>"
@@ -74,6 +75,10 @@ class Router:
             if rest.lower() == "unload":
                 return Command(Intent.MODEL_UNLOAD, raw)
             return _invalid(raw, "Usage: model [status]  |  model unload")
+        if verb == "sources" and not rest:
+            return Command(Intent.RESEARCH_LIST, raw)
+        if verb == "research":
+            return self._research(raw, rest)
         if verb == "contacts" and not rest:
             return Command(Intent.CONTACT_LIST, raw)
         if verb == "contact":
@@ -127,6 +132,23 @@ class Router:
         # The CLI is single-line, so a literal "\n" in the body means a line break.
         body = body.replace("\\n", "\n")
         return Command(Intent.DRAFT_EMAIL, raw, {"to": to, "subject": subject.group(1).strip(), "body": body})
+
+    @staticmethod
+    def _research(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 1)
+        sub = parts[0].lower() if parts else ""
+        arg = parts[1].strip() if len(parts) > 1 else ""
+        if sub == "add" and arg and len(arg.split()) == 1:
+            return Command(Intent.RESEARCH_ADD, raw, {"url": arg})
+        if sub == "paste" and not arg:
+            return Command(Intent.RESEARCH_PASTE, raw)
+        if sub in {"sources", "list"} and not arg:
+            return Command(Intent.RESEARCH_LIST, raw)
+        if sub in {"show", "refresh", "forget"} and _ID.match(arg):
+            intent = {"show": Intent.RESEARCH_SHOW, "refresh": Intent.RESEARCH_REFRESH,
+                      "forget": Intent.RESEARCH_FORGET}[sub]
+            return Command(intent, raw, {"id": int(_ID.match(arg).group(1))})
+        return _invalid(raw, RESEARCH_USAGE)
 
     @staticmethod
     def _contact(raw: str, rest: str) -> Command:

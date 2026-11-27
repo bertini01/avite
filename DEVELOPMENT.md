@@ -67,6 +67,15 @@ impractical on this machine either way. Raw results are in `data\benchmarks\`.
 | MiniLM-L6 F16 (semantic memory) | 107 MB worker, 0.14 s load, ~20 ms/query; top-1 16/16 vs keyword 2/16 |
 | Two-pass email | 15-21 s per draft (two generations), up to ~37 s with a rewrite |
 
+### Research R1 (2026-11-27, `scripts/benchmark_research.py`, real pages)
+
+| | Result |
+|---|---|
+| Peak working set, 5 pages incl. a 2 MB Wikipedia page | 41 MB (+14 MB over the bare interpreter) |
+| CPU (fetch + extract + store) | 1.14 s total; 0.62 s for the 2 MB page, under 0.2 s for typical pages |
+| Wall time per new page | ~3.5-7 s (mostly the polite 3 s gap after robots.txt) |
+| Built-in extractor vs Trafilatura (11 pages) | +4 MB vs +76 MB, 0.8 s vs 6.3 s, 11/11 vs 11/11 key content |
+
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 
 | Case | Outcome (31-77 s per task under memory pressure) |

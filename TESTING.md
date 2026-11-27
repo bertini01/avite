@@ -20,7 +20,8 @@ executables. Each test gets its own temporary data directory.
 | `test_lifecycle_m1.py` | draft editing (supersede, revoke approval, atomicity, tamper detection), approval expiry, v1->v2 schema migration |
 | `test_model_manager.py` | real worker processes with a fake backend: on-demand load and reuse, unload terminates the process, idle unload, memory guard, corrupt/missing file, load failure/timeout, crash recovery, cancel, timeout, killing a stuck worker, no concurrent loads |
 | `test_intelligence.py` | invalid model output rejected; grounding (no invented addresses/URLs/ids); round-trip through the router; exact commands bypass the model; user-only actions need confirmation; model drafts land in the queue; model cannot approve; failures degrade gracefully; no user text in the audit log |
-| `test_cli.py` | the real `app.py` in a subprocess (interactive and `-c`), exit codes, EOF handling, static check that no network modules are imported |
+| `test_research.py` | R1 against a local HTTP server: robots allow/deny/401/403/404/5xx, Avite-specific rules, redirects (relative, lower-case headers, into disallowed paths, to file:/javascript:/credentials, loops), size caps (declared and streamed), content types, HTTP errors, timeouts, unreachable, private and CGNAT addresses, DNS failure, charsets and malformed bytes, crawl delay; extraction (boilerplate, unclosed tags, malformed HTML, caps); canonical identity and duplicates; failure recording and refresh; model and natural-language cannot fetch; hostile page text never executed, remembered or audited; paste confirmation; v3->v4 migration; runtime network isolation |
+| `test_cli.py` | the real `app.py` in a subprocess (interactive and `-c`), exit codes, EOF handling, static check that only `hands/research/fetch.py` imports network modules (prefix, from-import and import_module aware) |
 
 ## Manual verification checklist
 

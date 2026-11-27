@@ -39,6 +39,12 @@ class Intent(StrEnum):
     MESSAGE_REVISE = "message_revise"
     MESSAGE_USE = "message_use"
     MESSAGE_COPY = "message_copy"
+    RESEARCH_ADD = "research_add"
+    RESEARCH_PASTE = "research_paste"
+    RESEARCH_LIST = "research_list"
+    RESEARCH_SHOW = "research_show"
+    RESEARCH_REFRESH = "research_refresh"
+    RESEARCH_FORGET = "research_forget"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 

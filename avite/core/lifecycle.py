@@ -20,6 +20,8 @@ from avite.hands.desktop.protocol_apps import ProtocolApps
 from avite.memory.database import Database
 from avite.memory.personal import PersonalMemory
 from avite.hands.communications.message_drafts import MessageDraftService
+from avite.hands.research.fetch import Fetcher
+from avite.hands.research.sources import ResearchLibrary, SourceRepository
 from avite.hands.desktop.clipboard import Clipboard
 from avite.memory.contacts import ContactBook
 from avite.memory.repositories import ApprovalRepository, ContactRepository, DraftRepository, MemoryRepository
@@ -64,6 +66,7 @@ def build_app(
     protocol_apps=None,
     embedding_manager=None,
     clipboard=None,
+    fetcher=None,
 ) -> Avite:
     """Build the app. With ``settings.model`` set (or a ``model_manager``
     injected), natural-language input is interpreted by the local model;
@@ -124,6 +127,7 @@ def build_app(
         message_drafts=message_drafts,
         message_assistant=message_assistant,
         clipboard=clipboard if clipboard is not None else Clipboard(),
+        research=ResearchLibrary(SourceRepository(db), fetcher if fetcher is not None else Fetcher()),
     )
     interpreter = composer = None
     if model_manager is not None:

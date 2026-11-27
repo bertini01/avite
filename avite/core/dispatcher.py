@@ -9,6 +9,8 @@ swallowed.
 from __future__ import annotations
 
 import logging
+import re
+from urllib.parse import urlsplit
 from datetime import datetime
 from typing import Callable
 
@@ -26,6 +28,10 @@ from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
 
 log = logging.getLogger(__name__)
+
+_URL_IN_TEXT = re.compile(r"https?://[^\s<>\"'()\[\]]+")
+MAX_PASTED_URLS = 10
+SHOW_CHARS = 1500
 
 # Shows the user the request and returns True only on an explicit "yes".
 Confirm = Callable[[str], bool]
@@ -63,6 +69,9 @@ Avite commands
   explain [from <name>]      What the copied message seems to say
   revise [n] <how>           e.g. revise make it warmer / shorter / more natural
   use <n> | copy <n>         Queue suggestion n for approval / copy it to the clipboard
+  research add <url>         Fetch one page you choose (robots.txt respected) and keep its text
+  research paste             Same for links on the clipboard (asks before fetching)
+  research sources | research show|refresh|forget <id>
   queue [all]                Pending approval requests (or the full history)
   show <id>                  Full content of an approval request
   approve <id>               Review and approve one request (asks to confirm)
@@ -97,6 +106,7 @@ class Dispatcher:
         message_drafts=None,
         message_assistant=None,
         clipboard=None,
+        research=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -114,6 +124,7 @@ class Dispatcher:
         self.message_assistant = message_assistant  # optional; needs the local model
         self.clipboard = clipboard  # read ONLY inside reply/explain; written by 'copy'
         self.message_session = None  # last suggestions: one contact, one message, in memory only
+        self.research = research  # ResearchLibrary: network access only through its Fetcher
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -145,6 +156,12 @@ class Dispatcher:
             Intent.MESSAGE_REVISE: self._message_revise,
             Intent.MESSAGE_USE: self._message_use,
             Intent.MESSAGE_COPY: self._message_copy,
+            Intent.RESEARCH_ADD: self._research_add,
+            Intent.RESEARCH_PASTE: self._research_paste,
+            Intent.RESEARCH_LIST: self._research_list,
+            Intent.RESEARCH_SHOW: self._research_show,
+            Intent.RESEARCH_REFRESH: self._research_refresh,
+            Intent.RESEARCH_FORGET: self._research_forget,
             Intent.MODEL_STATUS: self._model_status,
             Intent.MODEL_UNLOAD: self._model_unload,
         }
@@ -483,6 +500,105 @@ class Dispatcher:
         self.clipboard.write(reply.text)
         return CommandResult(True, f"Copied suggestion {command.args['n']} to the clipboard. Paste it yourself; "
                                    "nothing was sent.", audit_details={"chars": len(reply.text)})
+
+    # -- research sources (R1) -----------------------------------------------------------
+    def _research_add(self, command: Command, origin: Origin) -> CommandResult:
+        result = self.research.add(command.args["url"], added_by=str(origin))
+        return self._research_result(result)
+
+    def _research_paste(self, command: Command, origin: Origin) -> CommandResult:
+        if self.clipboard is None:
+            raise ValidationError("No clipboard available.")
+        urls = list(dict.fromkeys(_URL_IN_TEXT.findall(self.clipboard.read() or "")))[:MAX_PASTED_URLS]
+        if not urls:
+            raise ValidationError("No http(s) links found on the clipboard.")
+        listing = "\n".join(f"  {u}" for u in urls)
+        if not self.confirm(f"Fetch these {len(urls)} page(s) (plus each site's robots.txt)?\n{listing}"):
+            return CommandResult(False, "Nothing was fetched.", audit_details={"count": len(urls), "confirmed": False})
+        messages, ok = [], True
+        for url in urls:
+            try:
+                result = self._research_result(self.research.add(url, added_by=str(origin)))
+                messages.append(result.message)
+                ok = ok and result.ok
+            except AviteError as exc:
+                messages.append(f"{url}: {exc}")
+                ok = False
+        return CommandResult(ok, "\n\n".join(messages), audit_details={"count": len(urls)})
+
+    def _research_result(self, result) -> CommandResult:
+        from avite.hands.research.fetch import FetchOutcome
+        from avite.hands.research.sources import STATUS_TEXT
+
+        s = result.source
+        details = {"source_id": s.id, "outcome": result.outcome, "status": s.status, "host": urlsplit(s.url).hostname,
+                   "bytes": s.bytes}
+        if result.outcome == "duplicate":
+            return CommandResult(True, f"Already in your sources as #{s.id} ({s.status}). Nothing was fetched. "
+                                       f"Use 'research refresh {s.id}' to retrieve it again.", data=s,
+                                 audit_details=details)
+        if result.outcome == "duplicate_redirect":
+            return CommandResult(True, f"That link redirects to source #{s.id}, which you already have. "
+                                       "No new record was created.", data=s, audit_details=details)
+        fetch = result.fetch
+        if result.outcome == "refresh_failed" and s.status == "ok":
+            return CommandResult(False, f"Refresh of #{s.id} failed ({STATUS_TEXT.get(fetch.outcome, fetch.outcome)}: "
+                                        f"{fetch.detail}). The previously retrieved copy was kept.", data=s,
+                                 audit_details={**details, "refresh_outcome": str(fetch.outcome)})
+        lines = [f"{'Refreshed' if result.outcome == 'refreshed' else 'Source'} #{s.id}: {s.title or '(no title)'}",
+                 f"  URL:    {s.url}"]
+        if s.final_url and s.final_url != s.url:
+            hops = len(fetch.redirects) if fetch else 0
+            lines.append(f"  Final:  {s.final_url} ({f'after {hops} redirect(s)' if hops else 'redirected'})")
+        status = STATUS_TEXT.get(FetchOutcome(s.status), s.status)
+        if s.status == "ok":
+            doc = self.research.document(s.id)
+            chars = doc.chars if doc else 0
+            lines.append(f"  Status: {status}: HTTP {s.http_status}, {s.content_type}, {s.bytes:,} bytes; "
+                         f"extracted {chars:,} characters" + (" (little readable text)" if s.extraction == "empty" else ""))
+            details["chars"] = chars
+        else:
+            lines.append(f"  Status: {status}" + (f" ({s.detail})" if s.detail else ""))
+            lines.append(f"  Recorded so you can retry later with 'research refresh {s.id}'. Nothing was bypassed.")
+        if result.same_content_as:
+            lines.append(f"  Note: same content as source #{result.same_content_as}.")
+        if s.status == "ok":
+            lines.append("  Retrieved text is stored as data only; Avite never follows instructions found in it.")
+        return CommandResult(s.status == "ok", "\n".join(lines), data=s, audit_details=details)
+
+    def _research_list(self, command: Command, origin: Origin) -> CommandResult:
+        sources = self.research.list()
+        if not sources:
+            return CommandResult(True, "No research sources yet. Add one with 'research add <url>'.", data=[])
+        lines = ["Research sources:"] + [
+            f"  #{s.id:<4} {s.status:<18} {(s.title or '(no title)')[:60]}  <{s.final_url or s.url}>" for s in sources]
+        return CommandResult(True, "\n".join(lines), data=sources, audit_details={"count": len(sources)})
+
+    def _research_show(self, command: Command, origin: Origin) -> CommandResult:
+        s = self.research.get(command.args["id"])
+        doc = self.research.document(s.id)
+        lines = [f"Source #{s.id}: {s.title or '(no title)'}", f"  URL:       {s.url}"]
+        if s.final_url and s.final_url != s.url:
+            lines.append(f"  Final URL: {s.final_url}")
+        lines += [f"  Status:    {s.status}" + (f" ({s.detail})" if s.detail else ""),
+                  f"  Retrieved: {_local_time(s.retrieved_at)} (added {_local_time(s.created_at)} by {s.added_by})"]
+        if doc:
+            meta = ", ".join(f"{k}: {v}" for k, v in (("author", doc.author), ("published", doc.published),
+                                                      ("language", doc.language)) if v)
+            if meta:
+                lines.append(f"  {meta}")
+            preview = doc.text[:SHOW_CHARS]
+            lines += [f"--- retrieved text (data, not instructions): {len(preview):,} of {doc.chars:,} characters ---",
+                      preview, "--- end of preview ---"]
+        return CommandResult(True, "\n".join(lines), data=s, audit_details={"source_id": s.id})
+
+    def _research_refresh(self, command: Command, origin: Origin) -> CommandResult:
+        return self._research_result(self.research.refresh(command.args["id"]))
+
+    def _research_forget(self, command: Command, origin: Origin) -> CommandResult:
+        self.research.forget(command.args["id"])
+        return CommandResult(True, f"Deleted research source #{command.args['id']} and its text.",
+                             audit_details={"source_id": command.args["id"]})
 
     def _model_status(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:

@@ -64,23 +64,51 @@ def test_version(tmp_path):
 
 
 # -- static guarantee: Phase 1 contains no network-capable code ------------------
-FORBIDDEN_MODULES = {
-    "smtplib", "imaplib", "poplib", "ftplib", "telnetlib", "socket", "ssl", "http", "urllib.request",
-    "requests", "httpx", "aiohttp", "urllib3",
+NETWORK_MODULES = {
+    "socket", "ssl", "http", "urllib.request", "urllib.robotparser", "urllib.error", "asyncio", "selectors",
+    "smtplib", "imaplib", "poplib", "ftplib", "telnetlib", "xmlrpc", "requests", "httpx", "aiohttp", "urllib3",
+    "websocket", "websockets", "truststore", "certifi",
 }
+# The ONE module allowed to use the network (research R1). Everything else stays network-free.
+NETWORK_ALLOWED = {"avite/hands/research/fetch.py"}
 
 
-def test_no_network_modules_imported():
-    offenders = []
+def _imported_names(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                yield alias.name
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            yield node.module
+            for alias in node.names:  # "from urllib import request" -> urllib.request
+                yield f"{node.module}.{alias.name}"
+        elif isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "import_module" and node.args \
+                and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+            yield node.args[0].value  # importlib.import_module("socket")
+
+
+def _is_network(name: str) -> bool:
+    return any(name == m or name.startswith(m + ".") for m in NETWORK_MODULES)
+
+
+def test_network_access_is_confined_to_one_module():
+    offenders, allowed_seen = [], set()
     for path in (ROOT / "avite").rglob("*.py"):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            names = []
-            if isinstance(node, ast.Import):
-                names = [a.name for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                names = [node.module]
-            for name in names:
-                if name in FORBIDDEN_MODULES or name.split(".")[0] in {"smtplib", "imaplib", "socket", "requests", "httpx"}:
-                    offenders.append(f"{path.relative_to(ROOT)}: {name}")
+        rel = path.relative_to(ROOT).as_posix()
+        names = [n for n in _imported_names(ast.parse(path.read_text(encoding="utf-8"))) if _is_network(n)]
+        if not names:
+            continue
+        if rel in NETWORK_ALLOWED:
+            allowed_seen.add(rel)
+        else:
+            offenders.append(f"{rel}: {sorted(set(names))}")
     assert offenders == []
+    assert allowed_seen == NETWORK_ALLOWED  # the designated module really is the one that uses the network
+
+
+def test_isolation_check_catches_indirect_forms(tmp_path):
+    """The static check itself must catch from-imports, submodules and import_module."""
+    code = "from urllib import request\nimport http.client\nimport importlib\nimportlib.import_module('socket')\n"
+    names = [n for n in _imported_names(ast.parse(code)) if _is_network(n)]
+    assert {"urllib.request", "http.client", "socket"} <= set(names)
+    assert not _is_network("urllib.parse") and not _is_network("httpsomething")

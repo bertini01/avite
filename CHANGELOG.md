@@ -1,5 +1,19 @@
 # Changelog
 
+## Research R1 (2026-11-27): add sources by URL
+
+- `research add <url>`, `research paste` (confirmation), `research sources|show|refresh|forget`.
+- `hands/research/fetch.py`, the only network module, built on the standard library:
+  - robots.txt and Crawl-delay honoured; a site asking for over 60 s is declined;
+  - private and local addresses refused on every hop; redirects re-validated;
+  - 2 MB cap, 10 s timeout, 30 s deadline; HTML and text only; no cookies or auth.
+- Built-in extractor (stdlib). Trafilatura evaluated on 11 real pages and rejected (+76 MB RAM, 8x slower).
+- New dependency: truststore 0.10.5 (HTTPS verified by Windows; fixes GitHub's chain).
+- Schema v4: research_sources, research_documents. Canonical-URL identity, no duplicates.
+- Fixes found by real pages: case-sensitive headers, unclosed-tag navigation swallowing pages,
+  crawl delay counted as timeout, crawl delay capped instead of honoured.
+- Network isolation test strengthened (prefixes, from-imports, import_module) plus a runtime socket test.
+
 ## Documentation (2026-11-27): zero-cost research direction
 
 - Removed the only paid/API-key assumption (the "free-tier search API with a key" recommendation)
