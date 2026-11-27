@@ -360,6 +360,54 @@ request -> plan (LLM, validated JSON: sub-questions + queries)
   browser and the LLM at the same time.
 * **Opt-in:** research is disabled until the user enables it. Each provider can be switched off.
 
+### R2 as implemented (2026-11-27): source discovery
+
+```text
+research plan <question>                       (nothing is sent)
+  -> privacy screen: emails, phone numbers and links REMOVED from queries; contact names flagged
+  -> RuleSelector: keyword rules with stated reasons, at most 4 providers (replaceable component)
+  -> Planner: rule-based keywords, shaped per provider; optional model sub-questions and queries
+     (validated, re-screened, labelled [model-suggested])
+  -> plan shown: question, objective, sub-questions, sources + reasons, every exact request URL
+research query <n> <words> | drop <n> | providers a,b | cancel     (revise; back to draft)
+research run   -> confirmation (user types yes; the model can never approve) -> DiscoveryService:
+     one task at a time; Fetcher.fetch_api only (approved API hosts, https, no redirects, JSON/XML,
+     1 MB, gzip capped at 4 MB decompressed); per-provider spacing; session caps; 429/Retry-After,
+     X-RateLimit-Reset and Stack Exchange 'backoff' honoured; one retry on timeout/5xx only;
+     a failing provider never stops the others
+  -> parse (metadata copied, never invented; date kind kept) -> deduplicate (DOI, arXiv id,
+     canonical URL, title+year) -> numbered candidates with relevance signals and attribution
+research select 1,3  -> confirmation -> R1 ResearchLibrary.add (robots.txt, all R1 limits)
+                     -> research_discovery row (provider, identifier, authors, provider date + kind,
+                        abstract, query), kept separate from research_sources.retrieved_at
+```
+
+All discovery commands are user-only. Natural language cannot plan, run or select. Plans and
+candidates are held in memory for the session. The audit log keeps provider names and counts,
+never the question or the query text.
+
+#### R2 provider policies (verified from official documentation, 2026-11-27)
+
+| Provider | Key | Verified limits and conditions | Avite setting |
+|---|---|---|---|
+| Wikipedia (MediaWiki Action API) | no | A User-Agent is **required** and contact info is expected. Without contact info a client counts as "unidentified": 10 requests/min, and it may be blocked without notice. Requests should be sequential. CC BY-SA 4.0 | 6 s spacing; `maxlag=5`; contact only if `AVITE_RESEARCH_CONTACT` is set |
+| arXiv API | no | At most one request every 3 s, one connection. Acknowledgement requested. Metadata CC0. A 429 was observed live without Retry-After. | 3.5 s spacing; 60 s backoff on 429 |
+| OpenAlex | optional | Basic queries need no key. **Since June 2026 the keyless budget is about $0.10/day shared per IP (≈100 searches)**. There is no payment and no account; a free key would raise it, but keys are excluded. CC0 | session cap of 20 searches |
+| Crossref REST | no | Public pool: 1 query/s, concurrency 1. `mailto` is recommended, not required. Abstracts may be copyrighted. | 1.1 s spacing |
+| Hacker News (Algolia) | no | At most 10,000 requests/hour per IP. Terms page: not found (unverified). | 1 s spacing |
+| Stack Exchange API 2.3 | no | 300 requests/day per IP, shared. `backoff` must be honoured; no identical request twice within a minute; CC BY-SA. API terms page could not be read (Cloudflare): unverified. | session cap of 40; backoff honoured |
+| GitHub search | no | 10 requests/min per IP, unauthenticated. User-Agent **required**. On 403/429, wait for retry-after or the reset time. | 6 s spacing; session cap of 20 |
+
+Sources:
+- foundation.wikimedia.org: User-Agent Policy (27 Mar 2026)
+- mediawiki.org: API:Etiquette and Rate limits (Nov 2026)
+- info.arxiv.org/help/api/tou.html
+- help.openalex.org: rate limits (23 Nov 2026)
+- crossref.org: REST API access (Oct 2025)
+- hn.algolia.com/api
+- api.stackexchange.com/docs/throttle
+- docs.github.com: REST rate limits and search
+
 ### ChatGPT handoff (optional, never a dependency)
 
 `research handoff` builds a prompt from the collected findings and copies it to the clipboard.
@@ -395,7 +443,7 @@ API, no session access, no credentials and no automation of ChatGPT's interface.
 | Phase | Scope | Acceptance criteria |
 |---|---|---|
 | **R1: source ingestion (done 2026-11-27)** | `research add <url>` (and URLs from the clipboard on request); fetch module (stdlib) with robots check, limits and per-host rate limit; Trafilatura extraction with stdlib fallback; migration v4 (sources); narrowed network test | Offline tests against a local `http.server` with recorded pages: robots disallow honoured, size and time caps, redirects re-checked, non-HTML refused, extraction quality on 10 saved pages. Trafilatura RAM and time measured before it is kept. Manual run on 5 real pages. |
-| **R2: discovery** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub; no DuckDuckGo); manual browser fallback; plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
+| **R2: discovery (done 2026-11-27)** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub; no DuckDuckGo); manual browser fallback; plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
 | **R3: evidence** | Passage ranking (MiniLM); claim extraction with exact-quote verification; labels; numeric and date conflict detection | Fabricated quotes and URLs are rejected 100% in tests; conflicting figures are detected on fixtures. Real-model run on 3 topics reviewed by the PO. |
 | **R4: report and task** | Planner, background task with progress and cancel, report with citation enforcement and "incomplete research" section, history, ChatGPT handoff | No report sentence without a claim id or an `inference` label, in tests. Cancelling stops network and model work. End-to-end run on the PO's example topics, with timings. |
 | **R5 (optional)** | Playwright for JavaScript-only pages, opt-in, LLM unloaded first | Measured RAM and CPU on this machine before adoption. |

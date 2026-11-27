@@ -60,8 +60,10 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] R1 source ingestion (2026-11-27): `research add|paste|sources|show|refresh|forget`, stdlib fetch
       (robots, crawl-delay, caps, timeouts, private-address refusal, redirect re-checks), built-in
       extractor (Trafilatura evaluated and rejected), truststore for TLS, schema v4, network isolated to fetch.py
-- [ ] R2 discovery: key-free official APIs (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange,
-      GitHub) + manual browser fallback; plan approval before any query leaves the PC
+- [x] R2 discovery (2026-11-27): rule-based source selection, plans with exact queries and privacy
+      screening, approval before any request, 7 keyless providers within verified limits, dedup,
+      select -> R1 fetch with discovery metadata (schema v5)
+- [ ] PO: Wikipedia contact info (AVITE_RESEARCH_CONTACT) and OpenAlex's metered keyless budget
 - [ ] R3 evidence: MiniLM passage ranking, exact-quote claims, labels, conflict detection
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
 - [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first

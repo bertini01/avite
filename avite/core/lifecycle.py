@@ -21,6 +21,7 @@ from avite.memory.database import Database
 from avite.memory.personal import PersonalMemory
 from avite.hands.communications.message_drafts import MessageDraftService
 from avite.hands.research.fetch import Fetcher
+from avite.hands.research.discovery import DiscoveryService, Planner
 from avite.hands.research.sources import ResearchLibrary, SourceRepository
 from avite.hands.desktop.clipboard import Clipboard
 from avite.memory.contacts import ContactBook
@@ -109,6 +110,13 @@ def build_app(
         from avite.intelligence.message_assistant import MessageAssistant
 
         message_assistant = MessageAssistant(model_manager, memory)
+    research_fetcher = fetcher if fetcher is not None else Fetcher(contact=settings.research_contact)  # R1 + R2
+    research_library = ResearchLibrary(SourceRepository(db), research_fetcher)
+    research_model = None
+    if model_manager is not None:
+        from avite.intelligence.research_planner import LLMResearchPlanner
+
+        research_model = LLMResearchPlanner(model_manager)
     router = Router(is_site=web.has_site)
     dispatcher = Dispatcher(
         router=router,
@@ -127,7 +135,8 @@ def build_app(
         message_drafts=message_drafts,
         message_assistant=message_assistant,
         clipboard=clipboard if clipboard is not None else Clipboard(),
-        research=ResearchLibrary(SourceRepository(db), fetcher if fetcher is not None else Fetcher()),
+        research=research_library,
+        discovery=(Planner(model=research_model), DiscoveryService(research_fetcher)),
     )
     interpreter = composer = None
     if model_manager is not None:

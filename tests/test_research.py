@@ -529,7 +529,7 @@ def test_v3_database_upgrades_to_v4_preserving_data(tmp_path):
     conn.commit()
     conn.close()
     db = Database(path)
-    assert db.schema_version == SCHEMA_VERSION == 4
+    assert db.schema_version == SCHEMA_VERSION and SCHEMA_VERSION >= 4
     assert db.execute("SELECT content FROM memories").fetchone()[0] == "keep me"
     assert db.execute("SELECT name FROM contacts").fetchone()[0] == "Sam"
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}

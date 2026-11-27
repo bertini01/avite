@@ -27,6 +27,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.robotparser
+import zlib
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import StrEnum
@@ -41,6 +42,7 @@ USER_AGENT = (f"Avite/{__version__} (personal local research assistant; fetches 
               "explicitly adds; respects robots.txt)")
 ROBOTS_TOKEN = "Avite"
 ACCEPTED_TYPES = {"text/html", "application/xhtml+xml", "text/plain"}
+API_TYPES = {"application/json", "application/atom+xml", "application/xml", "text/xml"}
 REDIRECT_CODES = {301, 302, 303, 307, 308}
 MAX_CRAWL_DELAY = 60.0
 
@@ -58,6 +60,7 @@ class FetchOutcome(StrEnum):
     TOO_LARGE = "too_large"
     UNSUPPORTED_TYPE = "unsupported_type"
     TOO_MANY_REDIRECTS = "too_many_redirects"
+    RATE_LIMITED = "rate_limited"  # discovery APIs only (fetch_api); never stored as a page status
 
 
 @dataclass(frozen=True)
@@ -84,6 +87,7 @@ class FetchResult:
     bytes_read: int = 0
     detail: str = ""
     redirects: list[str] = field(default_factory=list)
+    retry_after: float | None = None  # seconds, when a provider asked us to slow down
 
     @property
     def ok(self) -> bool:
@@ -142,6 +146,29 @@ def _decode(body: bytes, header_charset: str | None) -> tuple[str, str]:
     return body.decode("utf-8", errors="replace"), "utf-8"
 
 
+def _gunzip(body: bytes, limit: int, status: int) -> bytes:
+    """Decompress with a hard cap on the OUTPUT size (protects against compression bombs)."""
+    inflater = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    try:
+        out = inflater.decompress(body, limit)
+    except zlib.error as exc:
+        raise _Stop(FetchOutcome.HTTP_ERROR, f"invalid compressed response: {exc}", status) from None
+    if inflater.unconsumed_tail:
+        raise _Stop(FetchOutcome.TOO_LARGE, f"decompressed response exceeds {limit:,} bytes", status)
+    return out
+
+
+def _retry_after(headers, now: float) -> float | None:
+    """Seconds to wait, from Retry-After or X-RateLimit-Reset (epoch seconds)."""
+    value = headers.get("Retry-After")
+    if value and value.strip().isdigit():
+        return float(value.strip())
+    reset = headers.get("X-RateLimit-Reset")
+    if reset and reset.strip().isdigit():
+        return max(0.0, float(reset.strip()) - now)
+    return None
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -156,17 +183,21 @@ class Fetcher:
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
         opener: urllib.request.OpenerDirector | None = None,
+        contact: str | None = None,  # opt-in (AVITE_RESEARCH_CONTACT); appended to the User-Agent
     ) -> None:
         self.limits = limits
+        self.user_agent = f"{USER_AGENT} contact: {contact}" if contact else USER_AGENT
         self.allow_private = allow_private
         self._resolve = resolver
         self._clock = clock
         self._sleep = sleep
+        self._wall_clock = time.time
         self._opener = opener or _build_opener()
         self._last_request: dict[str, float] = {}
         self._robots: dict[str, tuple[float, object]] = {}  # origin -> (expires, parser | "allow" | "deny")
         self._crawl_delay: dict[str, float] = {}  # host -> seconds requested by robots.txt
         self._waited = 0.0  # polite waiting in the current fetch (not counted as network time)
+        self._host_interval: dict[str, float] = {}  # per-host minimum spacing set by fetch_api callers
         self.requests_made: list[str] = []  # every URL actually requested (for transparency and tests)
 
     # -- public ---------------------------------------------------------------------
@@ -210,6 +241,48 @@ class Fetcher:
             result.http_status = stop.status
             result.fetched_at = _utc_now()
             return result
+
+    def fetch_api(self, url: str, *, allowed_hosts: frozenset[str] | set[str], min_interval: float,
+                  max_bytes: int = 1_000_000, user_agent: str | None = None) -> FetchResult:
+        """GET a documented discovery API (research R2). A controlled extension of this module:
+
+        * only hosts in ``allowed_hosts`` (the approved providers), never anything else;
+        * no redirects followed, JSON/XML only, size cap, same address checks and timeouts;
+        * ``min_interval`` seconds between requests to that host (the provider's published
+          limit); HTTP 429 or a GitHub "403 + X-RateLimit-Remaining: 0" -> RATE_LIMITED
+          with ``retry_after`` when the provider says how long to wait;
+        * robots.txt is not consulted: these are documented APIs governed by their own
+          API terms (arXiv and Wikipedia publish APIs on paths their robots.txt disallows).
+        """
+        started = self._clock()
+        self._waited = 0.0
+        try:
+            current = normalize_web_url(url)
+        except AviteError as exc:
+            return FetchResult(url, url, FetchOutcome.INVALID_URL, _utc_now(), detail=str(exc))
+        result = FetchResult(current, current, FetchOutcome.OK, _utc_now())
+        host = urlsplit(current).netloc
+        if urlsplit(current).hostname not in allowed_hosts or urlsplit(current).scheme != "https":
+            result.outcome, result.detail = FetchOutcome.INVALID_URL, f"{host} is not an approved discovery API"
+            return result
+        self._host_interval[host] = max(min_interval, self._host_interval.get(host, 0.0))
+        try:
+            self._check_address(current)
+            status, headers, body = self._get(current, started, max_bytes, accept_types=API_TYPES,
+                                              user_agent=user_agent)
+            if status in REDIRECT_CODES:
+                raise _Stop(FetchOutcome.HTTP_ERROR, "discovery API answered with a redirect; not followed", status)
+            if (headers.get("Content-Encoding") or "").strip().lower() == "gzip":  # Stack Exchange always compresses
+                body = _gunzip(body, max_bytes * 4, status)
+            content_type, _, params = (headers.get("Content-Type") or "").partition(";")
+            match = re.search(r"charset\s*=\s*\"?([^\s;\"]+)", params, re.I)
+            result.text, result.charset = _decode(body, match.group(1) if match else "utf-8")
+            result.http_status, result.content_type, result.bytes_read = status, content_type.strip().lower(), len(body)
+        except _Stop as stop:
+            result.outcome, result.detail, result.http_status = stop.outcome, stop.detail, stop.status
+            result.retry_after = getattr(stop, "retry_after", None)
+        result.fetched_at = _utc_now()
+        return result
 
     # -- checks -------------------------------------------------------------------------
     def _check_address(self, url: str) -> None:
@@ -277,7 +350,8 @@ class Fetcher:
 
     # -- transport ------------------------------------------------------------------------
     def _polite_wait(self, host: str, started: float) -> None:
-        interval = max(self.limits.per_host_interval, self._crawl_delay.get(host, 0.0))
+        interval = max(self.limits.per_host_interval, self._crawl_delay.get(host, 0.0),
+                       self._host_interval.get(host, 0.0))
         last = self._last_request.get(host)
         if last is not None:
             wait = interval - (self._clock() - last)
@@ -289,13 +363,14 @@ class Fetcher:
                 self._waited += wait
         self._last_request[host] = self._clock()
 
-    def _get(self, url: str, started: float, max_bytes: int, *, accept_types: bool) -> tuple[int, object, bytes]:
+    def _get(self, url: str, started: float, max_bytes: int, *, accept_types,
+             user_agent: str | None = None) -> tuple[int, object, bytes]:
         host = urlsplit(url).netloc
         self._polite_wait(host, started)
         if self._clock() - started - self._waited > self.limits.total_deadline:
             raise _Stop(FetchOutcome.TIMEOUT, "overall time limit reached")
         request = urllib.request.Request(url, headers={
-            "User-Agent": USER_AGENT,
+            "User-Agent": user_agent or self.user_agent,
             "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
             "Accept-Language": "en;q=1.0, fr;q=0.8, *;q=0.5",
             "Accept-Encoding": "identity",
@@ -310,6 +385,11 @@ class Fetcher:
                 return exc.code, headers, b""
             if exc.code in (401, 407):
                 raise _Stop(FetchOutcome.AUTH_REQUIRED, "the page requires a login; Avite does not log in", exc.code) from None
+            if accept_types is API_TYPES and (exc.code == 429 or (
+                    exc.code == 403 and headers.get("X-RateLimit-Remaining") == "0")):
+                stop = _Stop(FetchOutcome.RATE_LIMITED, "the provider asked Avite to slow down", exc.code)
+                stop.retry_after = _retry_after(headers, self._wall_clock())
+                raise stop from None
             raise _Stop(FetchOutcome.HTTP_ERROR, f"HTTP {exc.code}", exc.code) from None
         except urllib.error.URLError as exc:
             reason = exc.reason
@@ -327,10 +407,12 @@ class Fetcher:
             status = response.status
             headers = response.headers  # case-insensitive lookups ("content-type" == "Content-Type")
             if accept_types:
+                allowed = API_TYPES if accept_types is API_TYPES else ACCEPTED_TYPES
                 content_type = (headers.get("Content-Type") or "").partition(";")[0].strip().lower()
-                if content_type not in ACCEPTED_TYPES:
+                if content_type not in allowed:
                     raise _Stop(FetchOutcome.UNSUPPORTED_TYPE,
-                                f"content type '{content_type or 'unknown'}' is not supported (HTML or text only)", status)
+                                f"content type '{content_type or 'unknown'}' is not supported "
+                                f"({'JSON/XML' if allowed is API_TYPES else 'HTML or text'} only)", status)
             declared = headers.get("Content-Length")
             if declared and declared.isdigit() and int(declared) > max_bytes:
                 raise _Stop(FetchOutcome.TOO_LARGE, f"page is {int(declared):,} bytes (limit {max_bytes:,})", status)

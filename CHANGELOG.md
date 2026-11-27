@@ -1,5 +1,19 @@
 # Changelog
 
+## Research R2 (2026-11-27): intelligent source discovery
+
+- `research plan|run|results|select|query|drop|providers|cancel`. The plan shows the exact
+  outgoing queries, and nothing is sent before the user types `yes`. User-only.
+- Providers (keyless, limits verified from official docs): Wikipedia, arXiv, OpenAlex, Crossref,
+  Hacker News, Stack Exchange, GitHub. No DuckDuckGo.
+- Rule-based source selection; per-provider query shaping; optional validated model sub-questions.
+- Privacy: emails, phone numbers and links removed from outgoing queries; contact names flagged.
+- `Fetcher.fetch_api`: an approved-host allowlist, https only, no redirects, JSON/XML, capped gzip,
+  rate-limit handling. Still the only network module.
+- Cross-provider deduplication; metadata never invented; provider date and its kind kept apart
+  from retrieval time.
+- Schema v5: research_discovery. Opt-in `AVITE_RESEARCH_CONTACT`. No new dependencies.
+
 ## Research R1 (2026-11-27): add sources by URL
 
 - `research add <url>`, `research paste` (confirmation), `research sources|show|refresh|forget`.

@@ -45,6 +45,12 @@ class Intent(StrEnum):
     RESEARCH_SHOW = "research_show"
     RESEARCH_REFRESH = "research_refresh"
     RESEARCH_FORGET = "research_forget"
+    RESEARCH_PLAN = "research_plan"
+    RESEARCH_PLAN_EDIT = "research_plan_edit"
+    RESEARCH_RUN = "research_run"
+    RESEARCH_CANCEL = "research_cancel"
+    RESEARCH_RESULTS = "research_results"
+    RESEARCH_SELECT = "research_select"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 

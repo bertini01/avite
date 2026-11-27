@@ -23,7 +23,8 @@ EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
 _NATURAL_REMEMBER = re.compile(
     r"^(?:please\s+)?(?:keep\s+in\s+mind|note(?:\s+down)?|make\s+a\s+note|save\s+this|please\s+remember)"
     r"(?:\s*:\s*|\s+that\s+|\s+)(?P<content>.+)$", re.IGNORECASE | re.DOTALL)
-RESEARCH_USAGE = "Usage: research add <url> | research paste | research sources | research show|refresh|forget <id>"
+RESEARCH_USAGE = ("Usage: research plan <question> | research run | research results | research select <n,...> | "
+                  "research add <url> | research paste | research sources | research show|refresh|forget <id>")
 CONTACT_USAGE = ("Usage: contact add <name> | relationship: partner | tone: warm, short | language: English"
                  "  or  contact set <name> | tone: ...")
 REMEMBER_USAGE = "Usage: remember [goal|project|preference|communication|fact|temporary:] <something about you>"
@@ -144,6 +145,34 @@ class Router:
             return Command(Intent.RESEARCH_PASTE, raw)
         if sub in {"sources", "list"} and not arg:
             return Command(Intent.RESEARCH_LIST, raw)
+        if sub == "plan":
+            return Command(Intent.RESEARCH_PLAN, raw, {"question": arg or None})
+        if sub == "query":
+            pieces = arg.split(None, 1)
+            if len(pieces) == 2 and _ID.match(pieces[0]):
+                return Command(Intent.RESEARCH_PLAN_EDIT, raw, {"op": "query", "n": int(_ID.match(pieces[0]).group(1)),
+                                                                 "text": pieces[1]})
+            return _invalid(raw, "Usage: research query <n> <new search words>")
+        if sub == "drop":
+            if _ID.match(arg):
+                return Command(Intent.RESEARCH_PLAN_EDIT, raw, {"op": "drop", "n": int(_ID.match(arg).group(1))})
+            return _invalid(raw, "Usage: research drop <query number>")
+        if sub == "providers":
+            names = [n.strip().lower() for n in re.split(r"[,\s]+", arg) if n.strip()]
+            if names:
+                return Command(Intent.RESEARCH_PLAN_EDIT, raw, {"op": "providers", "names": names})
+            return _invalid(raw, "Usage: research providers wikipedia,openalex,...")
+        if sub == "run" and not arg:
+            return Command(Intent.RESEARCH_RUN, raw)
+        if sub == "cancel" and not arg:
+            return Command(Intent.RESEARCH_CANCEL, raw)
+        if sub == "results" and not arg:
+            return Command(Intent.RESEARCH_RESULTS, raw)
+        if sub == "select":
+            numbers = _parse_numbers(arg)
+            if numbers:
+                return Command(Intent.RESEARCH_SELECT, raw, {"numbers": numbers})
+            return _invalid(raw, "Usage: research select 1,3,5  or  research select 2-4")
         if sub in {"show", "refresh", "forget"} and _ID.match(arg):
             intent = {"show": Intent.RESEARCH_SHOW, "refresh": Intent.RESEARCH_REFRESH,
                       "forget": Intent.RESEARCH_FORGET}[sub]
@@ -274,6 +303,22 @@ class Router:
         if not match:
             return _invalid(raw, usage)
         return Command(intent, raw, {"id": int(match.group(1))})
+
+
+def _parse_numbers(text: str) -> list[int] | None:
+    """'1,3, 5' or '2-4' or '1 2' -> sorted unique numbers (at most 20); None if malformed."""
+    numbers: set[int] = set()
+    for part in re.split(r"[,\s]+", text.strip()):
+        if not part:
+            continue
+        match = re.fullmatch(r"(\d{1,3})(?:-(\d{1,3}))?", part)
+        if not match:
+            return None
+        low, high = int(match.group(1)), int(match.group(2) or match.group(1))
+        if low < 1 or high < low or high - low > 20:
+            return None
+        numbers.update(range(low, high + 1))
+    return sorted(numbers)[:20] if numbers else None
 
 
 def _invalid(raw: str, error: str) -> Command:

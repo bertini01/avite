@@ -86,6 +86,7 @@ class Settings:
     model_memory_check: str = "enforce"  # enforce: refuse to load when RAM is short; warn: load anyway
     semantic_memory: str = "auto"  # auto: use the embedding model with --ai if its file is present; off
     embedding_model: str = "minilm-l6"
+    research_contact: str | None = None  # opt-in contact for API User-Agents (Wikimedia asks for one)
 
     @property
     def db_path(self) -> Path:
@@ -119,7 +120,8 @@ class Settings:
         semantic = env.get("AVITE_SEMANTIC_MEMORY", "auto").lower()
         return cls(data_dir=Path(data_dir).expanduser().resolve(), log_level=log_level,
                    model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle,
-                   model_memory_check=memory_check, semantic_memory="off" if semantic == "off" else "auto")
+                   model_memory_check=memory_check, semantic_memory="off" if semantic == "off" else "auto",
+                   research_contact=(env.get("AVITE_RESEARCH_CONTACT") or "").strip()[:120] or None)
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

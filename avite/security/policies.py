@@ -63,6 +63,14 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.RESEARCH_SHOW: _USER,
     Intent.RESEARCH_REFRESH: _USER,
     Intent.RESEARCH_FORGET: _USER,
+    # R2 discovery: planning shows what WOULD be sent; running sends it. The model can neither
+    # build, edit, approve nor run a plan, nor select results.
+    Intent.RESEARCH_PLAN: _USER,
+    Intent.RESEARCH_PLAN_EDIT: _USER,
+    Intent.RESEARCH_RUN: _USER,
+    Intent.RESEARCH_CANCEL: _USER,
+    Intent.RESEARCH_RESULTS: _USER,
+    Intent.RESEARCH_SELECT: _USER,
 }
 
 # Extra per-argument conditions for specific (intent, origin) pairs.

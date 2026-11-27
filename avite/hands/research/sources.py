@@ -135,6 +135,22 @@ class SourceRepository:
                 )
         return source_id
 
+    def link_discovery(self, source_id: int, candidate) -> None:
+        import json
+
+        with self.db.transaction():
+            self.db.execute(
+                "INSERT OR IGNORE INTO research_discovery (source_id, provider, identifier, title, authors, published,"
+                " date_kind, abstract, query, discovered_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (source_id, candidate.provider, candidate.identifier, candidate.title,
+                 json.dumps(list(candidate.authors), ensure_ascii=False), candidate.published, candidate.date_kind,
+                 candidate.abstract, candidate.query, utc_now()),
+            )
+
+    def discovery(self, source_id: int) -> list[dict]:
+        rows = self.db.execute("SELECT * FROM research_discovery WHERE source_id = ? ORDER BY provider", (source_id,))
+        return [dict(r) for r in rows]
+
     def delete(self, source_id: int) -> bool:
         with self.db.transaction():
             cur = self.db.execute("DELETE FROM research_sources WHERE id = ?", (source_id,))

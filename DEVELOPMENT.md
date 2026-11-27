@@ -76,6 +76,18 @@ impractical on this machine either way. Raw results are in `data\benchmarks\`.
 | Wall time per new page | ~3.5-7 s (mostly the polite 3 s gap after robots.txt) |
 | Built-in extractor vs Trafilatura (11 pages) | +4 MB vs +76 MB, 0.8 s vs 6.3 s, 11/11 vs 11/11 key content |
 
+### Research R2, live (2026-11-27, real APIs, real CLI)
+
+| Question type | Providers chosen | Outcome |
+|---|---|---|
+| "research evidence ... mobile money adoption in Rwanda" | Wikipedia, OpenAlex, Crossref | OpenAlex and Crossref: highly relevant papers (e.g. "Mobile money adoption in rural Rwanda"). Wikipedia: related entities (MTN, Safaricom); weaker |
+| "fix sqlite database is locked error in python" | Stack Overflow, GitHub | Stack Overflow relevant. GitHub returned 0 for a 6-word query, so queries are now shaped to 3 topic words; results became mixed |
+| "Fintech startups in Rwanda and their founders" | Wikipedia, Hacker News | Wikipedia partly relevant. Hacker News returned 0 (AND search), so it now gets 3 words |
+| "transformer language models for low-resource African languages" | Wikipedia, arXiv, OpenAlex, Crossref | OpenAlex and Crossref excellent, one cross-provider duplicate merged. **arXiv returned 429 on its first request** (also seen by the policy check): reported, backed off, others continued |
+
+`research select` fetched a candidate through R1 and stored its discovery metadata ("last edited"
+date kept apart from retrieval time).
+
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 
 | Case | Outcome (31-77 s per task under memory pressure) |

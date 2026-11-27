@@ -212,6 +212,28 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         );
         """,
     ),
+    (
+        5,
+        # Research R2: how an added source was discovered. Provider metadata (authors, the
+        # provider's date and what kind of date it is) is kept separate from Avite's own
+        # retrieval time in research_sources.retrieved_at.
+        """
+        CREATE TABLE research_discovery (
+            source_id     INTEGER NOT NULL REFERENCES research_sources (id) ON DELETE CASCADE,
+            provider      TEXT NOT NULL CHECK (provider IN
+                            ('wikipedia', 'arxiv', 'openalex', 'crossref', 'hackernews', 'stackexchange', 'github')),
+            identifier    TEXT,
+            title         TEXT NOT NULL,
+            authors       TEXT NOT NULL DEFAULT '[]',  -- JSON list, exactly as the provider gave them
+            published     TEXT,
+            date_kind     TEXT CHECK (date_kind IS NULL OR date_kind IN ('published', 'created', 'last edited')),
+            abstract      TEXT,
+            query         TEXT NOT NULL,
+            discovered_at TEXT NOT NULL,
+            PRIMARY KEY (source_id, provider)
+        );
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

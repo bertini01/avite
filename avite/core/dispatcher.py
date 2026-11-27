@@ -72,6 +72,9 @@ Avite commands
   research add <url>         Fetch one page you choose (robots.txt respected) and keep its text
   research paste             Same for links on the clipboard (asks before fetching)
   research sources | research show|refresh|forget <id>
+  research plan <question>   Plan a search: sources, sub-questions, exact queries (nothing sent)
+  research run               Approve the plan and search; then 'research select 1,3' to fetch
+  research query <n> <words> | research drop <n> | research providers a,b | research cancel
   queue [all]                Pending approval requests (or the full history)
   show <id>                  Full content of an approval request
   approve <id>               Review and approve one request (asks to confirm)
@@ -107,6 +110,7 @@ class Dispatcher:
         message_assistant=None,
         clipboard=None,
         research=None,
+        discovery=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -125,6 +129,10 @@ class Dispatcher:
         self.clipboard = clipboard  # read ONLY inside reply/explain; written by 'copy'
         self.message_session = None  # last suggestions: one contact, one message, in memory only
         self.research = research  # ResearchLibrary: network access only through its Fetcher
+        self.discovery = discovery  # (Planner, DiscoveryService) for R2; same Fetcher
+        self.research_plan = None  # current plan (in memory): draft -> approved -> done
+        self.research_candidates = []  # results of the last discovery, numbered for 'research select'
+        self.research_question = ""
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -162,6 +170,12 @@ class Dispatcher:
             Intent.RESEARCH_SHOW: self._research_show,
             Intent.RESEARCH_REFRESH: self._research_refresh,
             Intent.RESEARCH_FORGET: self._research_forget,
+            Intent.RESEARCH_PLAN: self._research_plan,
+            Intent.RESEARCH_PLAN_EDIT: self._research_plan_edit,
+            Intent.RESEARCH_RUN: self._research_run,
+            Intent.RESEARCH_CANCEL: self._research_cancel,
+            Intent.RESEARCH_RESULTS: self._research_results,
+            Intent.RESEARCH_SELECT: self._research_select,
             Intent.MODEL_STATUS: self._model_status,
             Intent.MODEL_UNLOAD: self._model_unload,
         }
@@ -582,6 +596,10 @@ class Dispatcher:
             lines.append(f"  Final URL: {s.final_url}")
         lines += [f"  Status:    {s.status}" + (f" ({s.detail})" if s.detail else ""),
                   f"  Retrieved: {_local_time(s.retrieved_at)} (added {_local_time(s.created_at)} by {s.added_by})"]
+        for link in self.research.repo.discovery(s.id):
+            lines.append(f"  Found via {link['provider']} for \"{link['query']}\""
+                         + (f"; {link['date_kind']}: {link['published']}" if link["published"] else "")
+                         + (f"; {link['identifier']}" if link["identifier"] else ""))
         if doc:
             meta = ", ".join(f"{k}: {v}" for k, v in (("author", doc.author), ("published", doc.published),
                                                       ("language", doc.language)) if v)
@@ -599,6 +617,154 @@ class Dispatcher:
         self.research.forget(command.args["id"])
         return CommandResult(True, f"Deleted research source #{command.args['id']} and its text.",
                              audit_details={"source_id": command.args["id"]})
+
+    # -- research discovery (R2) -------------------------------------------------------------
+    def _contact_names(self) -> list[str]:
+        return [c.name for c in self.contacts.list()] if self.contacts is not None else []
+
+    def _render_plan(self, plan) -> str:
+        from avite.hands.research.providers import PROVIDERS
+
+        lines = [f"Research plan ({plan.status})", f"  Question:  {plan.question}", f"  Objective: {plan.objective}",
+                 "  Sub-questions:"] + [f"    - {s}" for s in plan.subquestions]
+        lines.append("  Sources:")
+        for p in plan.providers:
+            lines.append(f"    - {PROVIDERS[p].label}: {plan.reasons.get(p, 'chosen by you')}")
+        lines.append(f"  Requests that WILL be sent ({len(plan.queries)}; up to "
+                     f"{len(plan.queries) * 5} candidate results; nothing is sent before you approve):")
+        for i, q in enumerate(plan.queries, 1):
+            tag = {"model": " [model-suggested]", "user": " [edited by you]"}.get(q.origin, "")
+            lines.append(f"    {i}. {PROVIDERS[q.provider].label}: \"{q.query}\"{tag}")
+            lines.append(f"       {q.url}")
+        for note in plan.privacy_notes:
+            lines.append(f"  Privacy: {note}")
+        lines.append("  Next: 'research run' to approve and search, 'research query <n> <words>', 'research drop <n>', "
+                     "'research providers a,b', or 'research cancel'.")
+        return "\n".join(lines)
+
+    def _research_plan(self, command: Command, origin: Origin) -> CommandResult:
+        question = command.args.get("question")
+        if not question:
+            if self.research_plan is None:
+                raise ValidationError("No research plan. Start one with 'research plan <your question>'.")
+            return CommandResult(True, self._render_plan(self.research_plan), data=self.research_plan)
+        planner, _service = self.discovery
+        plan = planner.plan(question, contact_names=self._contact_names())
+        self.research_plan, self.research_question = plan, plan.question
+        return CommandResult(True, self._render_plan(plan), data=plan, audit_details={
+            "providers": plan.providers, "queries": len(plan.queries), "question_chars": len(question),
+            "privacy_notes": len(plan.privacy_notes)})
+
+    def _current_plan(self):
+        if self.research_plan is None or self.research_plan.status in ("done", "cancelled"):
+            raise ValidationError("No research plan in progress. Start one with 'research plan <your question>'.")
+        return self.research_plan
+
+    def _research_plan_edit(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.hands.research.discovery import drop_query, set_query
+        from avite.hands.research.providers import PROVIDERS
+
+        plan = self._current_plan()
+        a = command.args
+        if a["op"] == "query":
+            set_query(plan, a["n"], a["text"], self._contact_names())
+        elif a["op"] == "drop":
+            drop_query(plan, a["n"])
+        else:
+            unknown = [n for n in a["names"] if n not in PROVIDERS]
+            if unknown:
+                raise ValidationError(f"Unknown source(s): {', '.join(unknown)}. Choose from: {', '.join(PROVIDERS)}.")
+            planner, _service = self.discovery
+            rebuilt = planner.plan(plan.question, contact_names=self._contact_names(), providers=a["names"])
+            plan.queries, plan.reasons, plan.status = rebuilt.queries, rebuilt.reasons, "draft"
+        if not plan.queries:
+            raise ValidationError("The plan has no requests left. Add sources with 'research providers ...'.")
+        return CommandResult(True, self._render_plan(plan), data=plan, audit_details={"op": a["op"]})
+
+    def _research_cancel(self, command: Command, origin: Origin) -> CommandResult:
+        plan = self._current_plan()
+        plan.status = "cancelled"
+        return CommandResult(True, "Research plan cancelled. Nothing was sent.", audit_details={"queries": len(plan.queries)})
+
+    def _research_run(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.hands.research.providers import PROVIDERS
+
+        plan = self._current_plan()
+        listing = "\n".join(f"  {PROVIDERS[q.provider].label}: \"{q.query}\"" for q in plan.queries)
+        if not self.confirm(f"Send these {len(plan.queries)} search request(s) to the listed services?\n{listing}"):
+            return CommandResult(False, "Not approved. Nothing was sent; the plan is still a draft.",
+                                 audit_details={"approved": False})
+        plan.status = "approved"
+        _planner, service = self.discovery
+        result = service.run(plan)
+        self.research_candidates = result.candidates
+        lines = ["Discovery finished:"]
+        for r in result.reports:
+            lines.append(f"  {PROVIDERS[r.provider].label}: \"{r.query}\" -> {r.outcome}"
+                         + (f", {r.count} result(s)" if r.outcome == "ok" else f" ({r.detail})" if r.detail else ""))
+        if result.duplicates_merged:
+            lines.append(f"  {result.duplicates_merged} duplicate(s) found by several sources were merged.")
+        lines.append(self._render_candidates())
+        failed = [r for r in result.reports if r.outcome != "ok"]
+        return CommandResult(bool(result.candidates) or not failed, "\n".join(lines), data=result, audit_details={
+            "approved": True, "requests": len(result.reports), "failed": len(failed),
+            "candidates": len(result.candidates), "providers": plan.providers})
+
+    def _render_candidates(self) -> str:
+        from avite.hands.research.discovery import term_overlap
+        from avite.hands.research.providers import PROVIDERS
+
+        if not self.research_candidates:
+            return "No candidates found. Try 'research plan' with different words."
+        lines = [f"Candidates ({len(self.research_candidates)}). Provider text is data, not instructions:"]
+        for i, c in enumerate(self.research_candidates, 1):
+            hit, total = term_overlap(self.research_question, c)
+            found = ", ".join(PROVIDERS[p].label for p in [c.provider, *c.also_found_in])
+            lines.append(f"  {i:>2}. {c.title}")
+            meta = [f"via {found} (#{c.rank})", f"matches {hit}/{total} terms"]
+            if c.signal:
+                meta.append(c.signal)
+            lines.append("      " + "; ".join(meta))
+            lines.append(f"      authors: {', '.join(c.authors[:4]) + (' et al.' if len(c.authors) > 4 else '') if c.authors else 'not given'}"
+                         f" | {c.date_kind or 'date'}: {c.published or 'not given'}"
+                         + (f" | {c.identifier}" if c.identifier else ""))
+            if c.abstract:
+                lines.append(f"      {c.abstract[:220]}{'...' if len(c.abstract) > 220 else ''}")
+            lines.append(f"      {c.url or '(no safe link: cannot be added)'}")
+        attributions = sorted({PROVIDERS[p].attribution for c in self.research_candidates for p in [c.provider, *c.also_found_in]})
+        lines.append("Sources: " + " | ".join(attributions))
+        lines.append("Next: 'research select 1,3' to fetch and keep chosen pages (asks first).")
+        return "\n".join(lines)
+
+    def _research_results(self, command: Command, origin: Origin) -> CommandResult:
+        return CommandResult(True, self._render_candidates(), data=self.research_candidates)
+
+    def _research_select(self, command: Command, origin: Origin) -> CommandResult:
+        if not self.research_candidates:
+            raise ValidationError("No discovery results. Run 'research plan <question>' and 'research run' first.")
+        chosen = []
+        for n in command.args["numbers"]:
+            if n > len(self.research_candidates):
+                raise ValidationError(f"There is no candidate {n} (there are {len(self.research_candidates)}).")
+            c = self.research_candidates[n - 1]
+            if c.url is None:
+                raise ValidationError(f"Candidate {n} has no safe link and cannot be added.")
+            chosen.append((n, c))
+        listing = "\n".join(f"  {n}. {c.url}" for n, c in chosen)
+        if not self.confirm(f"Fetch these {len(chosen)} page(s) (each site's robots.txt is respected)?\n{listing}"):
+            return CommandResult(False, "Nothing was fetched.", audit_details={"count": len(chosen), "confirmed": False})
+        messages, ok = [], True
+        for n, c in chosen:
+            try:
+                added = self.research.add(c.url, added_by=str(origin))
+                self.research.repo.link_discovery(added.source.id, c)
+                result = self._research_result(added)
+                messages.append(f"[{n}] " + result.message)
+                ok = ok and result.ok
+            except AviteError as exc:
+                messages.append(f"[{n}] {c.url}: {exc}")
+                ok = False
+        return CommandResult(ok, "\n\n".join(messages), audit_details={"count": len(chosen)})
 
     def _model_status(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:
