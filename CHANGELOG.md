@@ -1,5 +1,14 @@
 # Changelog
 
+## Documentation (2026-11-27): zero-cost research direction
+
+- Removed the only paid/API-key assumption (the "free-tier search API with a key" recommendation)
+  from the architecture and roadmap.
+- Research engine redesigned for zero cost: key-free official APIs, best-effort DuckDuckGo,
+  manual browser fallback, stdlib fetching, Trafilatura extraction, MiniLM ranking,
+  exact-quote evidence, plan approval before queries leave the PC. Phased plan R1-R5.
+- No code, dependency or database changes.
+
 ## 0.2.0 (unreleased): Milestone 1, core stabilization
 
 - `edit <id> to|subject|body <value>`: safe draft editing. The old request becomes `superseded`,

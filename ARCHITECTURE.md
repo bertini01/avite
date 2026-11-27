@@ -267,41 +267,136 @@ model workers (separate processes, already implemented): chat LLM, embeddings
 
 Voice is never mandatory, and microphone capture happens only while the push-to-talk key is held.
 
-## Research engine (Milestone 4; design)
+## Zero-cost policy (PO directive, 2026-11-27)
+
+Avite must cost nothing to run:
+- no paid APIs, no API keys (even for free tiers), no subscriptions;
+- no cloud inference, no hosted databases;
+- nothing that asks for payment details.
+
+Any external service it uses must answer anonymous, key-free requests. Avite must also work
+when that service disappears. The research engine must not depend on ChatGPT or any other
+external AI.
+
+Audit of the repository on 2026-11-27: **no code, dependency or configuration uses a paid
+service or an API key.** The only paid/key assumption was in this document: it recommended a
+"free-tier search API (Brave) with a free key" for research. That recommendation has been
+removed, along with the matching TODO line.
+
+## Research engine (Milestone 4): zero-cost design, not implemented
+
+### Goals
+
+The engine should handle research end to end:
+- understand a request and break it into sub-questions and a plan;
+- discover several sources, then fetch and extract the accessible pages, keeping URL, title and
+  retrieval metadata;
+- extract evidence and compare it across independent sources;
+- surface disagreement, gaps and uncertainty;
+- produce a report in which every factual statement is traceable to a source, and evidence is
+  kept separate from inference and from unsupported claims.
+
+It must never invent sources, quotations, statistics or URLs.
+
+### Components: evaluation against this machine (8 GB RAM, CPU only, ~1 GB free)
+
+| Proposed | Verdict | Why (verified 2026-11-27 unless marked) |
+|---|---|---|
+| **Discovery: key-free official APIs** | **adopt** | One anonymous request each returned results with no key: Wikipedia (MediaWiki API), arXiv (https), OpenAlex, Crossref, Hacker News (Algolia), Stack Exchange, GitHub. These are documented and stable, offered for programmatic use, and come with published rate limits. |
+| **Discovery: DuckDuckGo** (html./lite. endpoints) | **adopt as best-effort, replaceable, off-able** | No official search API. One honest request to each endpoint returned 10 results today, but nothing guarantees it tomorrow. **robots.txt conflicts:** `duckduckgo.com/robots.txt` disallows `/html`, `/lite` and all query URLs for every agent, while `html.duckduckgo.com` and `lite.duckduckgo.com` both serve `Allow: /`. The terms text I fetched has no explicit clause on automated use. Adapter limits: only the subdomains whose robots allow it, one query per 10 s, at most 8 queries per research task, an honest User-Agent, stop at the first non-200 or challenge, never solve or bypass a CAPTCHA. **PO to confirm acceptability.** |
+| **Discovery: manual fallback** | **adopt** | Avite opens the search in the user's own browser and the user copies result URLs back (`research add`). Always works and costs nothing. |
+| **Page retrieval: HTTPX** | **not needed initially** | Low-volume, sequential fetching is covered by the standard library: `urllib.request` with timeouts and streamed reads with a byte cap, and `urllib.robotparser` for robots.txt. Windows certificates work through `ssl`. HTTPX (BSD, 5 extra packages) only if a concrete need appears. |
+| **Extraction: Trafilatura** | **adopt in R1 (first new dependency), measure before keeping** | Main-content extraction with title, author and date. Boilerplate (menus, cookie banners) would waste a 4 k-token context and mislead a 1.5B model. v2.4.0 is Apache-2.0 and brings about 10 permissively-licensed packages (lxml, htmldate → dateparser, regex, pytz, tzlocal, courlan, charset_normalizer, urllib3, certifi). Import RAM and time are **unmeasured**. Fallback when absent: a stdlib `html.parser` text extractor. |
+| **Extraction: BeautifulSoup4** | **not needed** | Trafilatura covers article extraction; DuckDuckGo result pages are simple enough for stdlib `html.parser` (or lxml, which comes with Trafilatura anyway). |
+| **Browser: Playwright** | **defer (not in R1-R4)** | 42.7 MB wheel plus a separate Chromium download (~150 MB, unmeasured). A headless browser typically needs 150-300 MB+ (**unmeasured here**), which cannot coexist with the 1.8 GB chat model on this machine. Only for JavaScript-only pages, opt-in, and never while the LLM is loaded. The user's own browser (manual fallback) covers most of these cases for free. |
+| **Persistence: SQLite** | **adopt** | New tables via migration v4: research tasks, sources, passages, claims. Research findings live there, *never* in personal memory (see rules). |
+| **Semantic retrieval: MiniLM** | **adopt** | Already in place (107 MB, ~20 ms/query): ranks extracted passages against each sub-question, so only the best few reach the LLM. |
+| **Reasoning: Qwen2.5-1.5B** | **adopt with narrow jobs** | Measured weak at free writing. It is given small, checkable tasks: sub-question planning (validated JSON), claim extraction with an **exact quote** (verified by substring match), and short summaries made only of verified claims. Report structure, citations and conflict detection on numbers and dates are deterministic. |
+
+### Pipeline
 
 ```text
-hands/research/
-  planner.py        objective -> sub-questions -> search queries (LLM, validated JSON)
-  search.py         search provider adapter (see decision below)
-  fetch.py          the ONLY network module: http(s) GET, timeouts, size cap, content-type allowlist,
-                    no cookies or credentials, polite rate limit; runs in a worker
-  extract.py        HTML/PDF -> readable text (title, date, author where present)
-  sources.py        Source(id, url, fetched_at, sha256, title, publisher, excerpt) in SQLite
-  evidence.py       Claim(text, kind, source_ids, quote) with kind = verified | source_claim |
-                    inference | unverified | conflicting
-  compare.py        groups claims, detects contradictions across sources
-  report.py         structured report; every factual sentence must cite source ids, and the
-                    generator drops sentences without one; inferences are labelled as such
+request -> plan (LLM, validated JSON: sub-questions + queries)
+        -> PLAN APPROVAL: show the queries and the providers they will go to; nothing leaves
+           the PC before the user says yes (queries can contain personal information)
+        -> discovery: key-free APIs + DuckDuckGo (best effort) + URLs the user added
+        -> fetch (one network module; robots.txt checked; 1 request/host every few s;
+           10 s timeout; 2 MB cap; text/html and text/plain only; no cookies or credentials;
+           redirects re-checked)
+        -> extract (Trafilatura or stdlib fallback) -> sources table (url, title, fetched_at,
+           sha256, status: ok | blocked-by-robots | unreachable | unsupported | too-large)
+        -> passages ranked per sub-question (MiniLM)
+        -> claims (LLM): {text, quote, source_id}; kept only if quote is an exact substring
+        -> compare: same subject with different numbers or dates -> "conflicting";
+           one source only -> "single-source"
+        -> report: each sentence carries claim/source ids or is labelled as inference;
+           unsupported sentences are dropped; unreachable sources and unanswered
+           sub-questions are listed ("incomplete research" stated plainly)
 ```
 
-* **Rules:**
-  - Quotations are only exact substrings of fetched text, checked deterministically.
-  - URLs only come from fetched search results, never from the model.
-  - Statistics must appear in a cited source.
-  - Unreachable sites are recorded, not hidden, and incomplete research is reported as incomplete.
-* **Network:** Phase 1-3 has a test that forbids network modules. Milestone 4 will relax it to
-  allow exactly one module (`hands/research/fetch.py`), and that test will enforce it.
-* **ChatGPT handoff (optional, no API key):** `research handoff <topic>` builds a structured
-  prompt, copies it to the clipboard and opens `https://chatgpt.com/`. The user submits it with
-  their own account. `research import` reads the answer from the clipboard and stores it as
-  `external_ai` (unverified). Its claims are only verification leads, never evidence.
-  There is no session scraping, no credentials and no automation of ChatGPT's interface.
-* **Open decision (PO):** the search provider. Options without paid AI APIs are:
-  - (a) a browser-driven search with Playwright, which is fragile and has terms-of-service concerns;
-  - (b) a search API with a free tier, such as Brave Search, which needs a free key;
-  - (c) a self-hosted SearXNG instance, which is heavy for this PC.
+### Rules
 
-  Recommendation: (b), with (a) as a manual fallback.
+* **No inventions:**
+  - URLs come only from discovery results or the user, never from the model.
+  - Quotations are exact substrings of fetched text.
+  - Statistics must appear in a cited passage.
+* **Labels:** every claim is marked
+  - `verified-quote` (an exact quote from a fetched source),
+  - `source-claim` (what a source asserts),
+  - `inference` (the model's reasoning, marked as such),
+  - `unverified` (from a ChatGPT import or the user), or
+  - `conflicting`.
+* **Access:** respect robots.txt for crawling. Documented APIs are used under their own API
+  terms and rate limits; arXiv and Wikipedia publish APIs on hosts whose robots.txt
+  disallows crawling. No CAPTCHA solving, no logins, no paywall bypass, no cookies.
+* **Memory separation:** research findings never become personal memories automatically.
+  Saving one to memory is an explicit user action, and it is stored as `user_content` with the
+  source URL in `source_ref`.
+* **Network module:** the existing no-network test is narrowed to allow exactly one module,
+  `hands/research/fetch.py`; everything else stays network-free.
+* **Process and RAM:** fetching and extraction run in a research worker process (crash
+  isolation, cancellable). Research runs as a background task with progress and cancel.
+  Never run a browser and the LLM at the same time.
+* **Opt-in:** research is disabled until the user enables it. Each provider can be switched off.
+
+### ChatGPT handoff (optional, never a dependency)
+
+`research handoff` builds a prompt from the collected findings and copies it to the clipboard.
+It opens `https://chatgpt.com/` in the user's browser, and the user submits the prompt with
+their own account. `research import` reads the answer from the clipboard and stores it as
+`unverified`. Its claims only become evidence if a fetched source supports them. There is no
+API, no session access, no credentials and no automation of ChatGPT's interface.
+
+### Known limitations (honest expectations)
+
+* **Search reliability:** DuckDuckGo may throttle or block automated requests at any time;
+  key-free APIs have rate limits (e.g. GitHub search without auth: about 10 requests/min). When
+  discovery fails, the report says so, and the manual fallback remains available.
+* **Accessibility:** JavaScript-only sites, paywalls, logins, robots restrictions and anti-bot
+  pages will be unreadable. They are recorded as such, not worked around.
+* **Extraction quality:** news and blog pages extract well; tables, PDFs (no PDF support in
+  R1-R3), forums and single-page apps extract poorly or not at all.
+* **Model quality:** claim extraction and synthesis on Qwen2.5-1.5B will miss nuance, and
+  sometimes extract nothing. The deterministic evidence table is the dependable output; the
+  prose summary is secondary.
+* **Time:** an estimate, not yet measured. On this machine, a 5-sub-question task is likely to
+  take about 5-15 minutes: about 2-4 minutes of polite network fetching, plus LLM claim
+  extraction at about 10-20 s per passage under memory pressure. It must run in the background.
+* **Language:** discovery and extraction work best for English. Kinyarwanda and French
+  coverage is unknown and needs evaluation.
+
+### Phased plan
+
+| Phase | Scope | Acceptance criteria |
+|---|---|---|
+| **R1: source ingestion** | `research add <url>` (and URLs from the clipboard on request); fetch module (stdlib) with robots check, limits and per-host rate limit; Trafilatura extraction with stdlib fallback; migration v4 (sources); narrowed network test | Offline tests against a local `http.server` with recorded pages: robots disallow honoured, size and time caps, redirects re-checked, non-HTML refused, extraction quality on 10 saved pages. Trafilatura RAM and time measured before it is kept. Manual run on 5 real pages. |
+| **R2: discovery** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub, DuckDuckGo best-effort); plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
+| **R3: evidence** | Passage ranking (MiniLM); claim extraction with exact-quote verification; labels; numeric and date conflict detection | Fabricated quotes and URLs are rejected 100% in tests; conflicting figures are detected on fixtures. Real-model run on 3 topics reviewed by the PO. |
+| **R4: report and task** | Planner, background task with progress and cancel, report with citation enforcement and "incomplete research" section, history, ChatGPT handoff | No report sentence without a claim id or an `inference` label, in tests. Cancelling stops network and model work. End-to-end run on the PO's example topics, with timings. |
+| **R5 (optional)** | Playwright for JavaScript-only pages, opt-in, LLM unloaded first | Measured RAM and CPU on this machine before adoption. |
+
+New dependencies are added only in the phase that needs them, pinned and measured: Trafilatura
+(R1). HTTPX, BeautifulSoup4 and Playwright are not planned.
 
 ## Extension points for later phases
 

@@ -51,11 +51,20 @@
 - [ ] Optional: AI-suggested contact notes after a conversation (stored unconfirmed, respects retain)
 - [ ] Sending integration (only after a security review of the approval/executor path)
 
-## Milestone 4: Independent research (designed, not started)
+## Milestone 4: Independent research (zero-cost design agreed 2026-11-27; not implemented)
 
-- [ ] PO decision: search provider (recommended: free-tier search API, manual browser fallback)
-- [ ] fetch (single network module), extract, sources, evidence, compare, report
-- [ ] ChatGPT handoff: prompt to clipboard + open chatgpt.com; import answer as unverified
+Zero-cost policy: no paid APIs, no API keys (including free tiers), no subscriptions or cloud
+inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
+
+- [ ] PO: confirm DuckDuckGo as a best-effort, rate-limited, off-switchable discovery source
+      (robots.txt signals conflict; no official API)
+- [ ] R1 source ingestion: `research add <url>`, stdlib fetch (robots, caps, rate limit), Trafilatura
+      extraction + stdlib fallback (measure RAM first), migration v4, network test narrowed to fetch.py
+- [ ] R2 discovery: key-free APIs (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub)
+      + DuckDuckGo best-effort + manual browser fallback; plan approval before any query leaves the PC
+- [ ] R3 evidence: MiniLM passage ranking, exact-quote claims, labels, conflict detection
+- [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
+- [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first
 
 ## Milestone 5: Career and productivity (not started)
 
