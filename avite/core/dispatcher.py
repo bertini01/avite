@@ -817,7 +817,8 @@ class Dispatcher:
             lines.append(f"  {report.model_failures} model judgement(s) were unusable; those passages are marked 'context'.")
         if report.sources_examined == 0:
             lines.append("  No stored sources with text. Add some with 'research add' or 'research select'.")
-        lines.append(f"Review with 'research evidence {report.claim.id}'. Classifications by the model are provisional.")
+        lines.append(f"Review with 'research evidence {report.claim.id}'. Relations suggested by the model are unverified: "
+                     "read the quotations before relying on them.")
         return CommandResult(True, "\n".join(lines), data=report, audit_details={
             "claim_id": report.claim.id, "sources": report.sources_examined, "added": len(report.added),
             "quotes_rejected": report.model_quotes_rejected, "model_unavailable": report.model_unavailable is not None})
@@ -838,7 +839,20 @@ class Dispatcher:
             info[sid] = {"sha": s.content_sha256,
                          "date": (dated["published"] if dated else None) or (doc.published if doc else None)}
         comparison = compare(items, info)
-        lines = [f"Claim #{claim.id}: {claim.text}", f"Status: {comparison.status}"]
+        # R3 is an evidence finder, not a fact checker (PO decision after evaluation/r3/post): an automatic
+        # verdict is always shown as unverified; only classifications the user confirmed are not.
+        active = [e for e in items if e.status != "rejected" and e.classification != "unrelated"]
+        if active and all(e.status == "confirmed" for e in active):
+            lines = [f"Claim #{claim.id}: {claim.text}",
+                     f"Status (from classifications you confirmed): {comparison.status}"]
+        elif active:
+            lines = [f"Claim #{claim.id}: {claim.text}",
+                     f"Status (UNVERIFIED automatic suggestion, not a fact check): {comparison.status}",
+                     "  Automatic verdicts are unreliable: on real sources they missed most contradictions and "
+                     "sometimes called a contradicting passage support. Read the quotations below; confirm or "
+                     "correct each with 'research mark <id> <relation>'."]
+        else:
+            lines = [f"Claim #{claim.id}: {claim.text}", f"Status: {comparison.status}"]
         if not items:
             lines.append("No evidence recorded. Run 'research extract " + str(claim.id) + "'.")
         labels = {"supports": "Supports", "contradicts": "Contradicts", "context": "Context",
@@ -856,8 +870,8 @@ class Dispatcher:
                          "quote verified (source refreshed since)" if ok else
                          "STALE: the source text changed; re-run extraction")
                 computed = e.classified_by == "rule" and e.classification in ("supports", "contradicts")
-                who = ("computed by rule (provisional)" if computed else
-                       {"model": "model suggestion (provisional)", "user": "confirmed by you",
+                who = ("computed by rule from stated figures (unverified)" if computed else
+                       {"model": "model suggestion (unverified)", "user": "confirmed by you",
                         "rule": "relevance only (not judged)"}[e.classified_by])
                 lines.append(f"  [E{e.id}] \"{e.quote[:400]}{'...' if len(e.quote) > 400 else ''}\"")
                 lines.append(f"        source #{s.id}: {s.title or '(no title)'} <{s.final_url or s.url}>")

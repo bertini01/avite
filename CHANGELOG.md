@@ -1,5 +1,15 @@
 # Changelog
 
+## Research output: automatic verdicts marked unverified (2026-11-28)
+
+- PO decision after the R3 post-validation: R3 is an evidence finder, not a fact checker.
+- `research evidence` now labels the status "UNVERIFIED automatic suggestion, not a fact check",
+  with one line explaining why, until the user has confirmed or rejected every item. Each model or
+  rule relation is labelled "unverified". `research extract` says the same.
+- Display only: evidence, quotations, provenance, stored classifications, audit and approval
+  behaviour are unchanged. The rules-only evaluation gives identical results on all 58 cases.
+  1 test.
+
 ## R3 C50 order experiment (2026-11-28)
 
 - `scripts/r3_c50_order.py`: exact classifier call lists (MiniLM only), then a replay through the

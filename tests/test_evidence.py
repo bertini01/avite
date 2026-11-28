@@ -314,6 +314,31 @@ def test_claim_extract_evidence_mark_reject_flow(rapp):
     assert "1 evidence item" in run(app, "research claims").message
 
 
+def test_automatic_verdicts_are_shown_as_unverified_until_confirmed(rapp):
+    """PO decision after the R3 post-validation: R3 is an evidence finder, not a fact checker."""
+    app, _ = rapp
+    store, extractor = app.dispatcher.evidence
+    extractor.classifier = StubClassifier([
+        ("93%", Judgement("supports", "93% of adults in Rwanda had access to a mobile money account", "survey")),
+        ("41%", Judgement("contradicts", "Only 41% of adults in Rwanda used mobile money in 2023", "lower figure"))])
+    run(app, f"research claim {CLAIM}")
+    assert "Relations suggested by the model are unverified" in run(app, "research extract 1").message
+    ledger = run(app, "research evidence 1").message
+    assert "Status (UNVERIFIED automatic suggestion, not a fact check): Contested" in ledger
+    assert "Automatic verdicts are unreliable" in ledger
+    assert ledger.count("model suggestion (unverified)") == 2 and "(provisional)" not in ledger
+    # evidence, quotations and provenance are all still shown, and nothing stored was changed by displaying it
+    assert ledger.count("quote verified against stored text") == 2 and "source #1" in ledger and "source #2" in ledger
+    items = store.for_claim(1)
+    assert {(e.classified_by, e.status) for e in items} == {("model", "provisional")}
+    # once the user has confirmed or rejected every item, the status is theirs and is not marked unverified
+    sup = next(e for e in items if e.classification == "supports")
+    con = next(e for e in items if e.classification == "contradicts")
+    assert run(app, f"research mark {sup.id} supports").ok and run(app, f"research reject {con.id}").ok
+    ledger = run(app, "research evidence 1").message
+    assert "Status (from classifications you confirmed): Supported by 1" in ledger and "UNVERIFIED" not in ledger
+
+
 def test_stale_quotes_are_detected(rapp):
     app, _ = rapp
     run(app, f"research claim {CLAIM}")

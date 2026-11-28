@@ -443,7 +443,10 @@ research evidence <claim id>  ->  ledger: re-verifies every quote against the st
      the source changed); comparison (independent source groups; syndicated or identical text counted
      once; differing figures with dates; different years; competing definitions); status in words
      only (supported / contradicted / contested / insufficient; "single source: weak"); separate
-     source facts (type, date and its kind, authors, retrieval date), with no scores
+     source facts (type, date and its kind, authors, retrieval date), with no scores. Until the user has
+     confirmed or rejected every item, the status is labelled "UNVERIFIED automatic suggestion, not a
+     fact check" and each model or rule relation "unverified" (PO decision after evaluation/r3/post:
+     R3 is an evidence finder, not a fact checker)
 research mark <E id> <class> | research reject <E id>   (user only; confirms or removes)
 ```
 

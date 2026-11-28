@@ -600,7 +600,7 @@ def compare(evidence: Sequence[Evidence], source_info: dict[int, dict]) -> Compa
         status = "Insufficient evidence: no stored passage clearly supports or contradicts the claim."
     notes = []
     if any(e.status == "provisional" and e.classified_by == "model" for e in active):
-        notes.append("Some classifications are model suggestions (provisional) until you confirm them with 'research mark'.")
+        notes.append("Some classifications are model suggestions (unverified) until you confirm them with 'research mark'.")
     if any(e.classified_by == "rule" for e in active):
         notes.append("Passages marked 'context' were found relevant, but whether they support the claim was not judged.")
 
