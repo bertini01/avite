@@ -68,8 +68,12 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
       source facts; OpenAlex persistent daily ledger
 - [x] R3 validation on real sources (2026-11-28): 58 claims, 26 pages, two AI annotators (evaluation/r3/)
 - [ ] PO: review the 41 queued cases (evaluation/r3/review_queue.json), starting with the 5 disagreements
-- [ ] PO decision on proposed corrections P1-P4 (evaluation/r3/README.md); none applied. P1 must not ship alone
-- [ ] R3 weakness: false support 15/33 and contradicted recall 1/25 on real sources (qwen2.5-1.5b "supports" bias)
+- [x] R3 post-validation investigation (2026-11-28, evaluation/r3/post/): P2 applied (reference lists are not
+      evidence), repeatability and memory measured, structured extraction designed (not built)
+- [ ] PO decision on P1, P3 (structured extraction, evaluation/r3/post/structured-extraction-proposal.md) and P4;
+      none applied. P1 must not ship alone
+- [ ] R3 weakness: false support 12/33 and contradicted recall 1/25 on real sources after P2 (qwen2.5-1.5b
+      "supports" bias); verdicts not repeatable across call order (evaluation/r3/post/README.md section 4)
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
 - [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first
 

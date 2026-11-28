@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "claim": "Most adults in Rwanda have access to mobile money.",
+      "doc": "d1",
+      "gold": [
+        "supports"
+      ],
+      "predicted": "supports",
+      "ok": true,
+      "seconds": 15.2,
+      "quotes": [
+        "In 2023, 93% of adults in Rwanda had access to a mobile money account."
+      ]
+    },
+    {
+      "claim": "Most adults in Rwanda have access to mobile money.",
+      "doc": "d2",
+      "gold": [
+        "contradicts"
+      ],
+      "predicted": "insufficient",
+      "ok": false,
+      "seconds": 7.7,
+      "quotes": [
+        "Only 41% of adults in Rwanda had a mobile money account in 2023."
+      ]
+    },
+    {
+      "claim": "Most adults in Rwanda have access to mobile money.",
+      "doc": "d3",
+      "gold": [
+        "context",
+        "insufficient"
+      ],
+      "predicted": "insufficient",
+      "ok": true,
+      "seconds": 8.8,
+      "quotes": [
+        "In Kigali, 97% of adults use mobile money, but no national figure is given."
+      ]
+    },
+    {
+      "claim": "Most adults in Rwanda have access to mobile money.",
+      "doc": "d4",
+      "gold": [
+        "supports"
+      ],
+      "predicted": "supports",
+      "ok": true,
+      "seconds": 7.7,
+      "quotes": [
+        "In 2023, 93% of adults in Rwanda had access to a mobile money account."
+      ]
+    },
+    {
+      "claim": "Most adults in Rwanda have access to mobile money.",
+      "doc": "d5",
+      "gold": [
+        "none"
+      ],
+      "predicted": "none",
+      "ok": true,
+      "seconds": 0.0,
+      "quotes": []
+    },
+    {
+      "claim": "Mobile money requires a bank account.",
+      "doc": "d6",
+      "gold": [
+        "contradicts"
+      ],
+      "predicted": "insufficient",
+      "ok": false,
+      "seconds": 8.5,
+      "quotes": [
+        "Mobile money is defined as a financial service offered through a mobile phone, without the need for a bank account."
+      ]
+    },
+    {
+      "claim": "Mobile money requires a bank account.",
+      "doc": "d7",
+      "gold": [
+        "context",
+        "insufficient"
+      ],
+      "predicted": "insufficient",
+      "ok": true,
+      "seconds": 8.6,
+      "quotes": [
+        "Some wallets are linked to a bank account in certain countries, while others are not."
+      ]
+    },
+    {
+      "claim": "Mobile money requires a bank account.",
+      "doc": "d12",
+      "gold": [
+        "none"
+      ],
+      "predicted": "none",
+      "ok": true,
+      "seconds": 0.0,
+      "quotes": []
+    },
+    {
+      "claim": "M-Pesa was launched in 2007.",
+      "doc": "d8",
+      "gold": [
+        "supports"
+      ],
+      "predicted": "supports",
+      "ok": true,
+      "seconds": 8.4,
+      "quotes": [
+        "History. M-Pesa launched in Kenya in March 2007 as a mobile money service by Safaricom."
+      ]
+    },
+    {
+      "claim": "M-Pesa was launched in 2007.",
+      "doc": "d9",
+      "gold": [
+        "context",
+        "supports"
+      ],
+      "predicted": "supports",
+      "ok": true,
+      "seconds": 9.6,
+      "quotes": [
+        "M-Pesa was first piloted in 2005 and launched commercially in 2007."
+      ]
+    },
+    {
+      "claim": "M-Pesa was launched in 2007.",
+      "doc": "d10",
+      "gold": [
+        "contradicts"
+      ],
+      "predicted": "insufficient",
+      "ok": false,
+      "seconds": 8.5,
+      "quotes": [
+        "Safaricom introduced M-Pesa in 2008, according to this blog."
+      ]
+    },
+    {
+      "claim": "Malaria cases fell globally between 2015 and 2024.",
+      "doc": "d11",
+      "gold": [
+        "contradicts"
+      ],
+      "predicted": "contradicts",
+      "ok": true,
+      "seconds": 12.4,
+      "quotes": [
+        "World report. Globally, malaria cases increased from 231 million in 2015 to 282 million in 2024."
+      ]
+    },
+    {
+      "claim": "Malaria cases fell globally between 2015 and 2024.",
+      "doc": "d5",
+      "gold": [
+        "none"
+      ],
+      "predicted": "none",
+      "ok": true,
+      "seconds": 0.0,
+      "quotes": []
+    },
+    {
+      "claim": "Rwanda does not have a national ID system.",
+      "doc": "d13",
+      "gold": [
+        "contradicts"
+      ],
+      "predicted": "contradicts",
+      "ok": true,
+      "seconds": 8.2,
+      "quotes": [
+        "Rwanda introduced a national identity card system in 2008, and nearly all adults now hold an ID."
+      ]
+    },
+    {
+      "claim": "Rwanda does not have a national ID system.",
+      "doc": "d12",
+      "gold": [
+        "none"
+      ],
+      "predicted": "none",
+      "ok": true,
+      "seconds": 0.0,
+      "quotes": []
+    },
+    {
+      "claim": "Rwanda does not have a national ID system.",
+      "doc": "d3",
+      "gold": [
+        "none"
+      ],
+      "predicted": "none",
+      "ok": true,
+      "seconds": 7.6,
+      "quotes": []
+    }
+  ],
+  "agreement": 13,
+  "n": 16,
+  "overclaims": 0,
+  "rejected_quotes": 0,
+  "failures": 0
+}

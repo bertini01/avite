@@ -1,0 +1,122 @@
+{
+  "labels": "cases_proposed.json",
+  "before": {
+    "cases": 58,
+    "accuracy": "9/58",
+    "confusion (rows=label, cols=Avite)": {
+      "supported": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 17
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 1,
+        "contested": 0,
+        "insufficient": 24
+      },
+      "contested": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 8
+      },
+      "insufficient": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 8
+      }
+    },
+    "per_class": {
+      "supported": {
+        "precision": "0/0",
+        "recall": "0/17"
+      },
+      "contradicted": {
+        "precision": "1/1",
+        "recall": "1/25"
+      },
+      "contested": {
+        "precision": "0/0",
+        "recall": "0/8"
+      },
+      "insufficient": {
+        "precision": "8/57",
+        "recall": "8/8"
+      }
+    },
+    "claim_level": {
+      "false_support": "0/33 (cases labelled contradicted or insufficient)",
+      "false_contradiction": "0/25 (cases labelled supported or insufficient)",
+      "contradicted_recall": "1/25 (cases labelled contradicted)"
+    },
+    "source_level": {
+      "contradicts_found": "1/39 ((case, source) pairs labelled contradicts)"
+    },
+    "evidence_items": 236,
+    "quotes_verified": "236/236",
+    "citation_items": 0
+  },
+  "after": {
+    "cases": 58,
+    "accuracy": "9/58",
+    "confusion (rows=label, cols=Avite)": {
+      "supported": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 17
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 1,
+        "contested": 0,
+        "insufficient": 24
+      },
+      "contested": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 8
+      },
+      "insufficient": {
+        "supported": 0,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 8
+      }
+    },
+    "per_class": {
+      "supported": {
+        "precision": "0/0",
+        "recall": "0/17"
+      },
+      "contradicted": {
+        "precision": "1/1",
+        "recall": "1/25"
+      },
+      "contested": {
+        "precision": "0/0",
+        "recall": "0/8"
+      },
+      "insufficient": {
+        "precision": "8/57",
+        "recall": "8/8"
+      }
+    },
+    "claim_level": {
+      "false_support": "0/33 (cases labelled contradicted or insufficient)",
+      "false_contradiction": "0/25 (cases labelled supported or insufficient)",
+      "contradicted_recall": "1/25 (cases labelled contradicted)"
+    },
+    "source_level": {
+      "contradicts_found": "1/39 ((case, source) pairs labelled contradicts)"
+    },
+    "evidence_items": 228,
+    "quotes_verified": "228/228",
+    "citation_items": 0
+  },
+  "changed_cases": []
+}

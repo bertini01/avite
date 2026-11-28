@@ -1,0 +1,21 @@
+  ok supports     gold=supports             d1   Most adults in Rwanda have access to mobile money.
+  XX insufficient gold=contradicts          d2   Most adults in Rwanda have access to mobile money.
+  ok insufficient gold=context/insufficient d3   Most adults in Rwanda have access to mobile money.
+  ok supports     gold=supports             d4   Most adults in Rwanda have access to mobile money.
+  ok none         gold=none                 d5   Most adults in Rwanda have access to mobile money.
+  XX insufficient gold=contradicts          d6   Mobile money requires a bank account.
+  ok insufficient gold=context/insufficient d7   Mobile money requires a bank account.
+  ok none         gold=none                 d12  Mobile money requires a bank account.
+  ok supports     gold=supports             d8   M-Pesa was launched in 2007.
+  ok supports     gold=context/supports     d9   M-Pesa was launched in 2007.
+  XX insufficient gold=contradicts          d10  M-Pesa was launched in 2007.
+  ok contradicts  gold=contradicts          d11  Malaria cases fell globally between 2015 and 2024.
+  ok none         gold=none                 d5   Malaria cases fell globally between 2015 and 2024.
+  ok contradicts  gold=contradicts          d13  Rwanda does not have a national ID system.
+  ok none         gold=none                 d12  Rwanda does not have a national ID system.
+  ok none         gold=none                 d3   Rwanda does not have a national ID system.
+
+mode: MiniLM + Qwen | agreement 13/16 | overclaims (support/contradict where neither is right) 0
+  supports    precision 4/4 (1.00)  recall 4/4 (1.00)
+  contradicts precision 2/2 (1.00)  recall 2/5 (0.40)
+  stored quotations verified: all | model quotes rejected: 0 | unusable model outputs: 0 | total 112s

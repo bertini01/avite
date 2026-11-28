@@ -1,5 +1,18 @@
 # Changelog
 
+## R3 post-validation investigation (2026-11-28)
+
+- `evaluation/r3/post/`: P2 before/after on the 58 real cases (3 label sets) and the 16 synthetic
+  cases; failure breakdown after P2; C50 repeatability diagnosis; memory and runtime; structured
+  extraction design (not implemented). New results in `evaluation/r3/post/results/`. The committed
+  R3 results, labels and review queue are unchanged.
+- `scripts/r3_compare.py` (before/after with exact P2 attribution) and
+  `scripts/r3_repeatability.py` (in-process copy of the classifier call: reuse vs reset, value
+  margins).
+- Measured, model mode on the same engine runs: false support 14/33 → 12/33; accuracy 12/58 →
+  12/58. The changes are C55, C57 and C26 (false support removed), C28 (a labelled regression
+  whose only support was a cited headline), and C50 (run-to-run variation, not P2).
+
 ## R3 fix P2: reference lists are not evidence (2026-11-28)
 
 - `evidence_passages()` / `reference_spans()` in `avite/hands/research/evidence.py`. The extractor

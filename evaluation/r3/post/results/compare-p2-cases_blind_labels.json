@@ -1,0 +1,190 @@
+{
+  "labels": "cases_blind_labels.json",
+  "before": {
+    "cases": 58,
+    "accuracy": "16/58",
+    "confusion (rows=label, cols=Avite)": {
+      "supported": {
+        "supported": 11,
+        "contradicted": 0,
+        "contested": 2,
+        "insufficient": 9
+      },
+      "contradicted": {
+        "supported": 7,
+        "contradicted": 2,
+        "contested": 3,
+        "insufficient": 13
+      },
+      "contested": {
+        "supported": 4,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "supported": 3,
+        "contradicted": 1,
+        "contested": 0,
+        "insufficient": 3
+      }
+    },
+    "per_class": {
+      "supported": {
+        "precision": "11/25",
+        "recall": "11/22"
+      },
+      "contradicted": {
+        "precision": "2/3",
+        "recall": "2/25"
+      },
+      "contested": {
+        "precision": "0/5",
+        "recall": "0/4"
+      },
+      "insufficient": {
+        "precision": "3/25",
+        "recall": "3/7"
+      }
+    },
+    "claim_level": {
+      "false_support": "13/32 (cases labelled contradicted or insufficient)",
+      "false_contradiction": "3/29 (cases labelled supported or insufficient)",
+      "contradicted_recall": "2/25 (cases labelled contradicted)"
+    },
+    "source_level": {
+      "contradicts_found": "5/35 ((case, source) pairs labelled contradicts)"
+    },
+    "evidence_items": 347,
+    "quotes_verified": "347/347",
+    "citation_items": 16
+  },
+  "after": {
+    "cases": 58,
+    "accuracy": "16/58",
+    "confusion (rows=label, cols=Avite)": {
+      "supported": {
+        "supported": 10,
+        "contradicted": 0,
+        "contested": 2,
+        "insufficient": 10
+      },
+      "contradicted": {
+        "supported": 7,
+        "contradicted": 1,
+        "contested": 3,
+        "insufficient": 14
+      },
+      "contested": {
+        "supported": 4,
+        "contradicted": 0,
+        "contested": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "supported": 1,
+        "contradicted": 1,
+        "contested": 0,
+        "insufficient": 5
+      }
+    },
+    "per_class": {
+      "supported": {
+        "precision": "10/22",
+        "recall": "10/22"
+      },
+      "contradicted": {
+        "precision": "1/2",
+        "recall": "1/25"
+      },
+      "contested": {
+        "precision": "0/5",
+        "recall": "0/4"
+      },
+      "insufficient": {
+        "precision": "5/29",
+        "recall": "5/7"
+      }
+    },
+    "claim_level": {
+      "false_support": "11/32 (cases labelled contradicted or insufficient)",
+      "false_contradiction": "3/29 (cases labelled supported or insufficient)",
+      "contradicted_recall": "1/25 (cases labelled contradicted)"
+    },
+    "source_level": {
+      "contradicts_found": "4/35 ((case, source) pairs labelled contradicts)"
+    },
+    "evidence_items": 327,
+    "quotes_verified": "327/327",
+    "citation_items": 1
+  },
+  "changed_cases": [
+    {
+      "id": "C26",
+      "label": "contradicted",
+      "before": "supported",
+      "after": "insufficient",
+      "excluded_items_before": [
+        "Rwanda launches 5G internet",
+        "↑ \"Population size and Population characteristics\". National Institute of Statistics of Rwanda (NISR). Retrieved 23 Dece",
+        "Rwanda Launches Starlink Satellite Internet"
+      ],
+      "citation_items_after": [],
+      "attributable_to_P2": true,
+      "better": false,
+      "worse": false
+    },
+    {
+      "id": "C28",
+      "label": "supported",
+      "before": "supported",
+      "after": "insufficient",
+      "excluded_items_before": [
+        "Rwanda launches 5G internet"
+      ],
+      "citation_items_after": [],
+      "attributable_to_P2": true,
+      "better": false,
+      "worse": true
+    },
+    {
+      "id": "C50",
+      "label": "contradicted",
+      "before": "contradicted",
+      "after": "supported",
+      "excluded_items_before": [],
+      "citation_items_after": [],
+      "attributable_to_P2": false,
+      "better": false,
+      "worse": true
+    },
+    {
+      "id": "C55",
+      "label": "insufficient",
+      "before": "supported",
+      "after": "insufficient",
+      "excluded_items_before": [
+        "Rwanda: Volcanoes Park to be expanded by 23% with $255 million investment",
+        "↑ Ntirenganya, E. (2023). \"Rwf317b Volcanoes National Park expansion to be piloted in 2024\". The New Times. Retrieved 20"
+      ],
+      "citation_items_after": [],
+      "attributable_to_P2": true,
+      "better": true,
+      "worse": false
+    },
+    {
+      "id": "C57",
+      "label": "insufficient",
+      "before": "supported",
+      "after": "insufficient",
+      "excluded_items_before": [
+        "↑ \"Institute of National Museums of Rwanda\". National Museums of Rwanda. Archived from the original on 9 December 2008. ",
+        "↑ \"Sharing the burden of sickness: mutual health insurance in Rwanda\". Bulletin of the World Health Organization. 86 (11"
+      ],
+      "citation_items_after": [],
+      "attributable_to_P2": true,
+      "better": true,
+      "worse": false
+    }
+  ]
+}

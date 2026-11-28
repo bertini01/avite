@@ -1,0 +1,63 @@
+Loading qwen2.5-1.5b with 1.7 GB available (needs ~1.9 GB): expect paging
+  ok C01   expected=supported     predicted=supported     Malaria caused roughly 282 million cases and about 610,000 d
+  XX C07   expected=contested     predicted=supported     WHO has certified 47 countries as malaria-free.
+  XX C08   expected=supported     predicted=contested     There were about 229 million malaria cases and roughly 409,0
+  XX C10   expected=supported     predicted=insufficient  WHO's E-2025 initiative, launched in 2021, aims to halt mala
+  ok C11   expected=supported     predicted=supported     Tuberculosis is the leading cause of death from a single inf
+  XX C14   expected=contested     predicted=supported     HIV has caused more than 44 million deaths worldwide.
+  ok C16   expected=supported     predicted=supported     Measles vaccination averted more than 60 million deaths betw
+  XX C18   expected=insufficient  predicted=contradicted  Rwanda has reached more than 95% two-dose measles vaccinatio
+  XX C19   expected=contradicted  predicted=insufficient  M-Pesa's full commercial launch in Kenya took place in 2005.
+  ok C22   expected=insufficient  predicted=insufficient  M-Pesa operates in Rwanda.
+  XX C23   expected=supported     predicted=contested     Python was first publicly released in 1991.
+  ok C25   expected=supported     predicted=supported     Python 3.0 was released in December 2008 and was not fully b
+  ok C28   expected=supported     predicted=supported     Rwanda commercially launched 5G services in June 2025.
+  XX C31   expected=contested     predicted=insufficient  Kenya is the main destination for Rwanda's exports.
+  XX C35   expected=supported     predicted=insufficient  Services account for just over half of Rwanda's GDP.
+  XX C36   expected=supported     predicted=insufficient  Rwanda's poverty rate fell from 57% to 45% between 2006 and 
+  ok C38   expected=insufficient  predicted=insufficient  Kenya has a lower poverty rate than Rwanda.
+  ok C40   expected=supported     predicted=supported     Rwanda adopted English as its national language of instructi
+  XX C43   expected=supported     predicted=insufficient  Rwanda's adult literacy rate was 71% in 2009, up from 38% in
+  XX C45   expected=supported     predicted=insufficient  Roughly two-thirds of the world's illiterate adults are wome
+  XX C47   expected=supported     predicted=insufficient  Earth's average surface temperature has risen by about 1°C (
+  ok C49   expected=contradicted  predicted=contradicted  Global warming has slowed since 1975 compared with the long-
+  XX C52   expected=supported     predicted=insufficient  Around 420 million hectares of forest have been lost to defo
+  ok C53   expected=supported     predicted=supported     Renewables generated about a third of the world's electricit
+  XX C56   expected=supported     predicted=insufficient  Kigali became Rwanda's capital when the country gained indep
+  ok C58   expected=insufficient  predicted=insufficient  Rwanda's national forest cover grew by about 10% between 201
+{
+  "mode": "MiniLM + Qwen + checks",
+  "cases": 26,
+  "accuracy": 0.423,
+  "seconds": 2370,
+  "supported": {
+    "precision": "7/9",
+    "recall": "7/17"
+  },
+  "contradicted": {
+    "precision": "1/2",
+    "recall": "1/2"
+  },
+  "insufficient": {
+    "precision": "3/13",
+    "recall": "3/4"
+  },
+  "contested_accuracy": "0/3",
+  "false_support_rate": "0/6",
+  "false_contradiction_rate": "3/21",
+  "quotation_verification": "171/171",
+  "provenance_accuracy": "171/171",
+  "per_source_contradiction_misses": {
+    "retrieval": 5
+  },
+  "errors_expected_to_predicted": {
+    "contested->supported": 2,
+    "supported->contested": 2,
+    "supported->insufficient": 8,
+    "insufficient->contradicted": 1,
+    "contradicted->insufficient": 1,
+    "contested->insufficient": 1
+  },
+  "model_unavailable_cases": 0
+}
+saved data\eval\r3\post\before-26.json

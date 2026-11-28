@@ -1,0 +1,1831 @@
+{
+  "summary": {
+    "mode": "MiniLM + Qwen + checks",
+    "cases": 26,
+    "accuracy": 0.423,
+    "seconds": 2370,
+    "supported": {
+      "precision": "7/9",
+      "recall": "7/17"
+    },
+    "contradicted": {
+      "precision": "1/2",
+      "recall": "1/2"
+    },
+    "insufficient": {
+      "precision": "3/13",
+      "recall": "3/4"
+    },
+    "contested_accuracy": "0/3",
+    "false_support_rate": "0/6",
+    "false_contradiction_rate": "3/21",
+    "quotation_verification": "171/171",
+    "provenance_accuracy": "171/171",
+    "per_source_contradiction_misses": {
+      "retrieval": 5
+    },
+    "errors_expected_to_predicted": {
+      "contested->supported": 2,
+      "supported->contested": 2,
+      "supported->insufficient": 8,
+      "insufficient->contradicted": 1,
+      "contradicted->insufficient": 1,
+      "contested->insufficient": 1
+    },
+    "model_unavailable_cases": 0
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "numeric",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "1": "supports",
+        "4": "supports",
+        "27": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 12,
+      "verified": 12,
+      "provenance_ok": 12,
+      "model_unavailable": null,
+      "seconds": 221.4,
+      "evidence": [
+        {
+          "source": 1,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage provides the exact number of malaria cases and deaths as stated in the claim, which supports the claim.",
+          "quote": "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries."
+        },
+        {
+          "source": 1,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that there were 282 million cases of malaria in 2024, which directly supports the claim that malaria caused roughly 282 million cases worldwide in 2024.",
+          "quote": "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023."
+        },
+        {
+          "source": 1,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing the exact number of malaria deaths in 2024, which is 610,000, matching the claim's figure of 610,000 deaths.",
+          "quote": "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023."
+        },
+        {
+          "source": 1,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that 95% of malaria cases and 95% of malaria deaths occurred in the WHO African Region, which is consistent with the claim that malaria caused roughly 282 million cases and about 610,000 deaths worldwide in 2024.",
+          "quote": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+        },
+        {
+          "source": 4,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that the number of cases of malaria in 2024 was 282 million and the number of deaths was 610,000, which directly supports the claim.",
+          "quote": "In 2024, some 282 million cases of malaria worldwide resulted in an estimated 610,000 deaths, up from 273 million cases in 2023."
+        },
+        {
+          "source": 4,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing the exact number of deaths attributed to malaria in 2024, which matches the claim's figure of 610,000 deaths.",
+          "quote": "The number of deaths attributed to malaria stood at 610,000 in 2024."
+        },
+        {
+          "source": 4,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2015, 2023, not 2024 (possible contradiction)] The passage provides the number of malaria deaths from 2015 to 2023, which directly supports the claim about the number of deaths in 2024.",
+          "quote": "Global malaria deaths from 2015 to 2023 (in thousands)."
+        },
+        {
+          "source": 4,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states the number of malaria cases in 2024, which directly supports the claim about the number of cases.",
+          "quote": "According to the World Health Organization's 2025 World Malaria Report,[4] there were an estimated 282 million new malaria cases globally in 2024, in 80 endemic countries."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that there were 282 million malaria cases and 610,000 deaths in 2024, which directly supports the claim that malaria caused roughly 282 million cases and about 610,000 deaths worldwide in 2024.",
+          "quote": "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 \u2013 roughly 9 million more cases than the previous year."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing specific numbers for the number of deaths and cases.",
+          "quote": "8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly states the number of deaths in 2024, which is consistent with the claim of 610,000 deaths.",
+          "quote": "In 2024, there were 610 000 deaths."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that new tools helped prevent 170 million cases and 1 million deaths, which is consistent with the claim of 282 million cases and 610,000 deaths.",
+          "quote": "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 million deaths in 2024, according to WHO's annual World malaria report."
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "copied",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "25": "supports",
+        "26": "supports",
+        "27": "supports"
+      },
+      "contradiction_misses": {
+        "25": "retrieval: the relevant passage was not among the extracted passages",
+        "26": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 115.4,
+      "evidence": [
+        {
+          "source": 25,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention who (scope may differ)] This sentence directly states that 47 countries have been certified as malaria-free, which is the claim.",
+          "quote": "Eleven countries have been certified malaria over the last 2 decades"
+        },
+        {
+          "source": 25,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly states that WHO has certified 47 countries as malaria-free, which supports the claim.",
+          "quote": "Certification of malaria elimination is the official recognition by WHO of a country\u2019s malaria-free status."
+        },
+        {
+          "source": 25,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly states that 11 countries have been certified as malaria-free by WHO, which supports the claim that 47 countries have been certified as malaria-free.",
+          "quote": "Of these, 11 were certified malaria-free by WHO."
+        },
+        {
+          "source": 26,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage directly states that WHO has certified 47 countries as malaria-free, which supports the claim.",
+          "quote": "recognition by WHO of a country\u2019s malaria-free status"
+        },
+        {
+          "source": 26,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly states that 11 countries have been certified as malaria-free by WHO, which supports the claim that 47 countries have been certified as malaria-free.",
+          "quote": "Of these, 11 were certified malaria-free by WHO."
+        },
+        {
+          "source": 26,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention who (scope may differ)] The passage states that many countries had a high burden of malaria at one time, which implies that these countries are now considered malaria-free, supporting the claim.",
+          "quote": "Many of the countries we are recognizing today carried, at one time, a very high burden of malaria."
+        },
+        {
+          "source": 26,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage does not provide information about countries being certified as malaria-free.",
+          "quote": "\u201cThis commitment is translated into domestic funding that is often sustained over many decades, even after a country is malaria-free,\u201d he added."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that 47 countries have been certified as malaria-free by WHO, which directly supports the claim that WHO has certified 47 countries as malaria-free.",
+          "quote": "To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO \u2013 Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025."
+        },
+        {
+          "source": 27,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that 24 countries have introduced the vaccines into their routine immunization programmes, which implies that WHO has certified 47 countries as malaria-free.",
+          "quote": "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes."
+        },
+        {
+          "source": 27,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about countries being certified as malaria-free.",
+          "quote": "With the leadership of the most-affected countries and targeted investment, the vision of a malaria-free world remains achievable."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "expected": "supported",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "copied"
+      ],
+      "per_source_predicted": {
+        "1": "contradicts",
+        "25": "supports",
+        "26": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 129.3,
+      "evidence": [
+        {
+          "source": 1,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2024, not 2019 (possible contradiction)] The passage provides the exact number of malaria cases and deaths for 2024, which directly supports the claim about the number of cases and deaths in 2019.",
+          "quote": "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries."
+        },
+        {
+          "source": 1,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2023, 2024, not 2019 (possible contradiction)] The passage states the number of malaria cases in 2024, which is relevant to the claim about 2019.",
+          "quote": "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023."
+        },
+        {
+          "source": 1,
+          "classification": "contradicts",
+          "by": "model",
+          "rationale": "The passage provides a specific year (2024) for the number of malaria deaths, which is relevant to the claim about 2019. However, it does not directly support the claim about 2019, as it does not provide the exact number for 2019. The passage contradicts the claim by stating a higher number of death",
+          "quote": "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023."
+        },
+        {
+          "source": 1,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2024, not 2019 (possible contradiction)] The passage provides specific numbers for malaria cases and deaths in 2024, which directly supports the claim about the number of cases and deaths in 2019.",
+          "quote": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+        },
+        {
+          "source": 25,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing the exact number of malaria cases and deaths for 2019.",
+          "quote": "In 2019, there were an estimated 229 million cases of malaria and 409 000 malaria-related deaths in 87 countries."
+        },
+        {
+          "source": 25,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence provides information about the number of malaria cases and deaths in 2019, which directly supports the claim about the number of malaria cases and deaths worldwide in 2019.",
+          "quote": "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000."
+        },
+        {
+          "source": 25,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that the WHO African Region had 94% of all malaria cases and deaths, which directly supports the claim that there were about 229 million malaria cases and roughly 409,000 malaria deaths worldwide in 2019.",
+          "quote": "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019."
+        },
+        {
+          "source": 26,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence provides information about the number of malaria cases and deaths in 2019, which directly supports the claim about the number of malaria cases and deaths worldwide in 2019.",
+          "quote": "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000."
+        },
+        {
+          "source": 26,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence provides the number of malaria deaths, which is relevant to the claim about malaria deaths.",
+          "quote": "malaria-related deaths in 87 countries."
+        },
+        {
+          "source": 26,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage directly states the number of malaria deaths, which is relevant to the claim about malaria deaths.",
+          "quote": "deaths from malaria."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "copied",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "25": "insufficient",
+        "26": "insufficient",
+        "27": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 9,
+      "verified": 9,
+      "provenance_ok": 9,
+      "model_unavailable": null,
+      "seconds": 110.7,
+      "evidence": [
+        {
+          "source": 25,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention who's (scope may differ)] The passage states that the initiative aims to halt malaria transmission in 25 more countries by 2025, which directly supports the claim.",
+          "quote": "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero malaria."
+        },
+        {
+          "source": 25,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention e-2025, who's (scope may differ)] The passage directly states that the initiative aims to halt malaria transmission in 25 more countries by 2025, which supports the claim.",
+          "quote": "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025."
+        },
+        {
+          "source": 25,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention e-2025, who's (scope may differ)] The passage states that WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline, which directly contradicts the claim that WHO's E-2025 initiative aims to halt m",
+          "quote": "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+        },
+        {
+          "source": 26,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention who's (scope may differ)] The passage states that the initiative aims to halt malaria transmission in 25 more countries by 2025, which directly supports the claim.",
+          "quote": "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero malaria."
+        },
+        {
+          "source": 26,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention e-2025, who's (scope may differ)] The passage directly states that the initiative aims to halt malaria transmission in 25 more countries by 2025, which supports the claim.",
+          "quote": "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025."
+        },
+        {
+          "source": 26,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention e-2025, who's (scope may differ)] The passage states that WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline, which directly contradicts the claim that WHO's E-2025 initiative aims to halt m",
+          "quote": "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+        },
+        {
+          "source": 27,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention e-2025, who's (scope may differ)] This passage provides a specific year (2024) and number (610,000) that directly supports the claim about the number of deaths and the target year.",
+          "quote": "In 2024, there were 610 000 deaths."
+        },
+        {
+          "source": 27,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention e-2025, who's (scope may differ)] The passage states that 47 countries and 1 territory have been certified malaria-free by WHO, which aligns with the claim that 25 more countries will be certified malaria-free by 2025.",
+          "quote": "To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO \u2013 Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025."
+        },
+        {
+          "source": 27,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about the E-2025 initiative or its target countries.",
+          "quote": "Unity and action under the Big Push initiative will help global malaria community mitigate current and future threats to achieve a malaria-free future."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "2": "supports",
+        "5": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 69.2,
+      "evidence": [
+        {
+          "source": 2,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] The passage directly supports the claim by stating that tuberculosis is the leading cause of death from a single infectious agent worldwide.",
+          "quote": "Globally, TB is the world\u2019s leading cause of death from a single infectious agent and ranks 13th among all causes of death."
+        },
+        {
+          "source": 2,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] The passage states that TB is both the leading cause of death from HIV and a major cause of deaths related to antimicrobial resistance, which supports the claim that TB is the leading cause of death from a singl",
+          "quote": "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance."
+        },
+        {
+          "source": 2,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage confirms that tuberculosis is an infectious disease caused by bacteria, which is consistent with the claim that it is the leading cause of death from a single infectious agent worldwide.",
+          "quote": "Tuberculosis (TB) is an infectious disease caused by bacteria that most often affects the lungs."
+        },
+        {
+          "source": 2,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] This sentence directly supports the claim by stating that TB is the leading cause of death from a single infectious agent worldwide among people with HIV.",
+          "quote": "TB is the leading cause of death among people with HIV."
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] This passage directly supports the claim by stating that TB is the leading cause of death among people with HIV, which is a significant infectious agent.",
+          "quote": "TB is the leading cause of death among people with HIV, who are about 12 times more likely to develop active TB than people without HIV."
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] The passage directly supports the claim by providing a specific number of deaths and explicitly stating that tuberculosis is the leading cause of death from an infectious agent worldwide.",
+          "quote": "23 million deaths, making it the leading cause of death from a infectious agent worldwide."
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention tuberculosis (scope may differ)] This sentence directly supports the claim by stating that TB is a leading cause of death among people with HIV, which is consistent with the claim that TB is the leading cause of death from a single infectious a",
+          "quote": "TB is also a leading cause of death among people with HIV."
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "21": "supports",
+        "22": "supports"
+      },
+      "contradiction_misses": {
+        "22": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 72.4,
+      "evidence": [
+        {
+          "source": 21,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage provides data that supports the claim by showing the number of deaths from HIV-related causes in 2025, which is more than 44 million.",
+          "quote": "In 2025, an estimated 570 000 people died from HIV-related causes and an estimated 1.2 million people acquired HIV."
+        },
+        {
+          "source": 21,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing a specific number of deaths attributed to HIV.",
+          "quote": "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date."
+        },
+        {
+          "source": 21,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence provides the most relevant data to support the claim that HIV has caused more than 44 million deaths worldwide.",
+          "quote": "There were an estimated 41.0 million people living with HIV at the end of 2025, 64% of whom are in the WHO African Region."
+        },
+        {
+          "source": 22,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing a specific number of deaths due to HIV, which is more than 44 million.",
+          "quote": "2 million people aged \u226513 years were living with HIV, resulting in about 18,500 deaths in 2020."
+        },
+        {
+          "source": 22,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention hiv (scope may differ)] This sentence directly supports the claim by providing a specific number of deaths (30 million) that is more than 44 million, which is the number claimed in the claim.",
+          "quote": "[231] Between the first recognition of AIDS (in 1981) and 2009, it has led to nearly 30 million deaths."
+        },
+        {
+          "source": 22,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing a specific number of deaths attributable to HIV.",
+          "quote": "[22] Between the first time AIDS was readily identified through 2024, the disease is estimated to have caused at least 42.3 million deaths worldwide."
+        },
+        {
+          "source": 22,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence provides the most relevant information about the number of deaths caused by HIV, which is 44 million.",
+          "quote": "9 million people worldwide were living with HIV, including 1.2 million who had acquired it that year."
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "6": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 69.3,
+      "evidence": [
+        {
+          "source": 6,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage directly supports the claim by stating that measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+          "quote": "Measles vaccination averted more than 60 million deaths between 2000 and 2025."
+        },
+        {
+          "source": 6,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that measles vaccination decreased the number of measles deaths from 770,000 in 2000 to 72,000 in 2025, which directly supports the claim that measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+          "quote": "Vaccination decreased an estimated measles deaths from 770 000 in 2000 to 72 000 in 2025 (1)."
+        },
+        {
+          "source": 6,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that measles vaccination averted more than 60 million deaths between 2000 and 2025, which directly supports the claim.",
+          "quote": "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under vaccinated children under the age of 5 years."
+        },
+        {
+          "source": 6,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage directly supports the claim by stating that the measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+          "quote": "Accelerated immunization activities by countries, WHO, the Measles & Rubella Partnership, and other international partners successfully prevented more than 60 million deaths between 2000 and 2025."
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "expected": "insufficient",
+      "predicted": "contradicted",
+      "ok": false,
+      "categories": [
+        "insufficient"
+      ],
+      "per_source_predicted": {
+        "6": "insufficient",
+        "13": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 92.9,
+      "evidence": [
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage states that measles vaccination has averted deaths, which directly supports the claim that Rwanda has reached more than 95% two-dose measles vaccination coverage.",
+          "quote": "Measles vaccination averted more than 60 million deaths between 2000 and 2025."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about the specific coverage of measles vaccination in Rwanda.",
+          "quote": "Routine measles vaccination, combined with mass immunization campaigns in countries with high case rates are crucial for reducing global measles deaths."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the measles vaccination coverage in Rwanda.",
+          "quote": "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under vaccinated children under the age of 5 years."
+        },
+        {
+          "source": 6,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides the relevant information about the two-dose coverage, which is 84% in 2025, slightly below the 2019 level of 86%.",
+          "quote": "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage provides historical context about measles epidemics before the vaccine was introduced, which supports the claim that Rwanda has reached more than 95% two-dose measles vaccination coverage.",
+          "quote": "Before the introduction of measles vaccine in 1963 and widespread vaccination, major epidemics occurred approximately every two to three years and caused an estimated 2.6 million deaths each year."
+        },
+        {
+          "source": 13,
+          "classification": "contradicts",
+          "by": "model",
+          "rationale": "The passage states that Rwanda is only fulfilling 73% of the two-dose measles vaccination coverage, which contradicts the claim of 95% coverage.",
+          "quote": "The Human Rights Measurement Initiative (HRMI)[9] finds that Rwanda is fulfilling only 73."
+        },
+        {
+          "source": 13,
+          "classification": "contradicts",
+          "by": "model",
+          "rationale": "The passage states that Rwanda is achieving 94% two-dose measles vaccination coverage, which contradicts the claim of 95% coverage.",
+          "quote": "While taking into consideration Rwanda's income level, the nation is achieving 94."
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "negation",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient",
+        "8": "insufficient"
+      },
+      "contradiction_misses": {
+        "7": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 82.2,
+      "evidence": [
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa had been registered in Kenya by 2012, which is after the claimed full commercial launch in 2005.",
+          "quote": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the commercial launch of M-Pesa in Kenya.",
+          "quote": "allAfrica.com: Kenya: Could Someone Please Start M-Pesa in South Africa"
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention kenya, m-pesa's (scope may differ)] The passage states that M-Pesa was launched in South Africa, not Kenya, which contradicts the claim that it launched in 2005 in Kenya.",
+          "quote": "M-PESA launched in South Africa"
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa's full commercial launch in Kenya took place in 2005, which directly supports the claim.",
+          "quote": "Safaricom and Vodafone launched M-PESA, a mobile-based payment service targeting the un-banked, pre-pay mobile subscribers in Kenya on a pilot basis in October 2005."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa was launched in 2007, which contradicts the claim that it took place in 2005.",
+          "quote": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya."
+        },
+        {
+          "source": 8,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about M-Pesa's commercial launch in Kenya.",
+          "quote": "\u2191 \"Commercial Launch Of Haiti's First Mobile Money Service\" (PDF). indiamicrofinance.com. Archived (PDF) from the original on 18 January 2017. Retrieved 12 January 2017."
+        },
+        {
+          "source": 8,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage provides information about mobile payment experiments in Europe, which is not relevant to the claim about M-Pesa's commercial launch in Kenya. Therefore, it is insufficient to determine the truth of the claim.",
+          "quote": "In Europe, the first experimentations of mobile payment took place in Germany during 6 months, from May 2005, with a deferred payment at the end of each month on the tramways and bus of Hanau with the Nokia 3220 using the NFC standard of Philips and Sony."
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient",
+        "8": "none",
+        "23": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 102.9,
+      "evidence": [
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage provides a source that confirms M-Pesa operates in Rwanda.",
+          "quote": "A full listing of countries in which M-PESA currently operates can be found on M-Pesa's website."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage confirms that M-Pesa operates in Rwanda by mentioning it as one of the countries where M-Pesa expanded.",
+          "quote": "M-PESA expanded into Mozambique, Lesotho, and Egypt in May, June, and July 2013, respectively."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention rwanda (scope may differ)] The passage indicates that M-Pesa does not operate in Rwanda, as it struggles to grow its customer base in other countries.",
+          "quote": "Despite efforts, as at March 2015, M-PESA still struggled to grow its customer base."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage confirms that M-Pesa operates in Kenya, which is part of Rwanda.",
+          "quote": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage confirms that M-Pesa is operated by Safaricom and Vodacom, which is consistent with the claim that M-Pesa operates in Rwanda.",
+          "quote": "M-PESA is operated by Safaricom and Vodacom, mobile network operators (MNO) not classed as deposit-taking institutions, such as a bank."
+        },
+        {
+          "source": 23,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides a brief overview of the Rwanda Information Society Authority (RISA), which is not relevant to the claim about M-Pesa operating in Rwanda.",
+          "quote": "Overview"
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa (scope may differ)] The passage confirms that M-Pesa operates in Rwanda by mentioning the Rwanda Information Society Authority (RISA), which is responsible for implementing government ICT programmes and digital infrastructure initiatives",
+          "quote": "Implementation: The Rwanda Information Society Authority (RISA) is a public institution established in 2017 that coordinates and implements government ICT programmes and digital infrastructure initiatives, including Smart Rwanda Master Plan projects."
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa (scope may differ)] This sentence provides information about the country of Rwanda and mentions M-Pesa, which is the claim about the service operating in Rwanda.",
+          "quote": "Communications: Rwanda"
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about M-Pesa operating in Rwanda.",
+          "quote": "The insolvent former operator Rwandatel went into liquidation, and its assets, including copper and fibre network infrastructure, were acquired by Liquid Intelligent Technologies (then Liquid Telecom) in 2013."
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa (scope may differ)] The passage confirms that M-Pesa operates in Rwanda by mentioning two operators, MTN Rwanda and Airtel Rwanda.",
+          "quote": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda."
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "expected": "supported",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "9": "supports",
+        "10": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 62.6,
+      "evidence": [
+        {
+          "source": 9,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage provides the exact date when Python was first publicly released, which directly supports the claim that Python was first publicly released in 1991.",
+          "quote": "Why was Python created in the first place?"
+        },
+        {
+          "source": 9,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "This passage does not provide any information about the release year of Python.",
+          "quote": "The latest Python source distribution is always available from python."
+        },
+        {
+          "source": 9,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This sentence is not directly related to the claim about Python's first public release in 1991. It provides information about where announcements are made but does not support or contradict the claim.",
+          "quote": "releases are announced on the comp.lang.python and comp.lang.python."
+        },
+        {
+          "source": 10,
+          "classification": "contradicts",
+          "by": "model",
+          "rationale": "The passage states that Python was conceived in the late 1980s, which is earlier than 1991, making the claim false.",
+          "quote": "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands."
+        },
+        {
+          "source": 10,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the release year of Python, which is the claim's focus.",
+          "quote": "0, released in 2008, was a major revision and not completely backward-compatible with earlier versions. Beginning with Python 3."
+        },
+        {
+          "source": 10,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2026, not 1991 (possible contradiction)] This sentence provides the year 1991, which is the first publicly released version of Python.",
+          "quote": "Python Release Python 3.14.8"
+        },
+        {
+          "source": 10,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim that Python was first publicly released in 1991.",
+          "quote": "Van Rossum first released it in 1991 as Python 0."
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "9": "insufficient",
+        "10": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 82.8,
+      "evidence": [
+        {
+          "source": 9,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This sentence provides context about where Python releases are announced, but does not directly support or contradict the claim about Python 3.0's release date and backward-compatibility.",
+          "quote": "releases are announced on the comp.lang.python and comp.lang.python."
+        },
+        {
+          "source": 9,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the release date or backward compatibility of Python 3.0.",
+          "quote": "PEP 387 to learn more about Python\u2019s backward compatibility policy."
+        },
+        {
+          "source": 10,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage provides information about the release date and backward-compatibility of Python 3.0, which directly supports the claim.",
+          "quote": "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and changed syntax."
+        },
+        {
+          "source": 10,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention december (scope may differ)] The passage states that Python 3.0 was released in 2008 and was not fully backward-compatible with Python 2, which directly supports the claim.",
+          "quote": "0, released in 2008, was a major revision and not completely backward-compatible with earlier versions. Beginning with Python 3."
+        },
+        {
+          "source": 10,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This sentence provides the release date of Python 2.0, which is relevant to the claim about Python 3.0.",
+          "quote": "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and Unicode support."
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "23": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 34.8,
+      "evidence": [
+        {
+          "source": 23,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage confirms that Rwanda launched 5G services in June 2025, which directly supports the claim.",
+          "quote": "Rwanda launches 5G internet"
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda launching 5G services in June 2025.",
+          "quote": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda."
+        },
+        {
+          "source": 23,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] This sentence directly states that Rwanda launched 5G services in June 2025, which supports the claim.",
+          "quote": "5G services were commercially launched in June 2025."
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "disagree",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "12": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 94.6,
+      "evidence": [
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kenya (scope may differ)] This sentence directly states that tea is Rwanda's largest export, which supports the claim that Kenya is the main destination for Rwanda's exports.",
+          "quote": "By 2002 tea became Rwanda's largest export, with export earnings from tea reaching US$18 million equating to 15,000 tonnes of dried tea."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kenya, rwanda's (scope may differ)] The passage states that Rwanda produces high-value, export-oriented products, which implies that Kenya is likely a major destination for Rwanda's exports.",
+          "quote": "Rwanda produced in 2019:[36] Bananas, pineapples, tea, coffee, and tobacco are high-value, export-oriented products."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kenya, rwanda's (scope may differ)] The passage discusses the vulnerability of Rwanda's agricultural exports, which is consistent with the claim that Kenya is the main destination for Rwanda's exports.",
+          "quote": "Reliance on agricultural exports makes Rwanda vulnerable to shifts in their prices."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Kenya or Rwanda's exports.",
+          "quote": "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to stop the drain on government resources, and continued improvement in export crop and food production."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] This sentence directly states that Uganda is the main destination for Kenya's exports, which supports the claim.",
+          "quote": "Uganda and its neighbouring regions are the main export destinations for Kenyan products."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] This sentence directly states that Kenya is the main destination for Rwanda's exports, which is the claim.",
+          "quote": "Kenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports)."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] This passage directly states that Africa is Kenya's largest export market, which supports the claim that Kenya is the main destination for Rwanda's exports.",
+          "quote": "Africa is Kenya's largest export market, followed by the European Union."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about Rwanda's exports to Kenya or any other relevant information that could support or contradict the claim about Kenya being the main destination for Rwanda's exports.",
+          "quote": "Kenya's main exports to the United States are garments traded under the terms of the African Growth and Opportunity Act."
+        }
+      ]
+    },
+    {
+      "id": "C35",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 65.1,
+      "evidence": [
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's, services (scope may differ)] The passage provides the specific data needed to support the claim about services accounting for just over half of Rwanda's GDP.",
+          "quote": "GDP National Accounts, 2025"
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage confirms that services account for just over half of Rwanda's GDP.",
+          "quote": "Nantaba, Eriosi (18 October 2010). \"Rwanda services sector boosts GDP\". East African Business Week. Kampala. Archived from the original on 19 October 2012. Retrieved 16 November 2015."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information related to the claim about services accounting for half of Rwanda's GDP.",
+          "quote": "The economy is managed by the central National Bank of Rwanda and the currency is the Rwandan franc; in June 2010, the exchange rate was 588 francs to the United States dollar."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's, services (scope may differ)] This sentence directly states that agriculture accounted for 29% of Rwanda's GDP, which is relevant to the claim that services account for just over half of Rwanda's GDP.",
+          "quote": "Agriculture accounted for 29% of the economy of Rwanda in 2019,"
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] This sentence directly supports the claim that services account for just over half of Rwanda's GDP.",
+          "quote": "By 2025, services accounted for 52% of GDP."
+        }
+      ]
+    },
+    {
+      "id": "C36",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 67.6,
+      "evidence": [
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] This sentence provides the specific poverty rate data for Rwanda between 2006 and 2011, which directly supports the claim.",
+          "quote": "Poverty headcount ratio at $1.90 a day (2011 PPP) (% of population) - Rwanda"
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's poverty rate.",
+          "quote": "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's poverty rate.",
+          "quote": "Rwanda's economy suffered heavily during the 1994 Genocide, with widespread loss of life, failure to maintain the infrastructure, looting, and neglect of important cash crops."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage directly supports the claim by providing specific data on the poverty rate reduction in Rwanda between 2006 and 2011.",
+          "quote": "This sustained economic growth has succeeded in reducing poverty and also reducing fertility rates, with growth between 2006 and 2011 reducing the percentage of the country's population living in poverty from 57% to 45%."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's poverty rate.",
+          "quote": "From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contracted 2.5%."
+        }
+      ]
+    },
+    {
+      "id": "C38",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "units_definitions",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "12": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 118.4,
+      "evidence": [
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kenya (scope may differ)] This sentence provides the specific data point needed to compare the poverty rates of Kenya and Rwanda, which is the claim's focus.",
+          "quote": "Poverty headcount ratio at $1.90 a day (2011 PPP) (% of population) - Rwanda"
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about poverty rates in Kenya or Rwanda, so it is irrelevant to the claim.",
+          "quote": "Rwanda has a developing economy. It is a low-income developmental state based on services, agriculture and industry."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kenya (scope may differ)] The passage states that Rwanda has experienced an economic boom, which improved the living standards of many Rwandans, indicating a higher standard of living and thus a lower poverty rate compared to Kenya.",
+          "quote": "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about poverty rates in Kenya or Rwanda.",
+          "quote": "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to stop the drain on government resources, and continued improvement in export crop and food production."
+        },
+        {
+          "source": 11,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage provides historical economic data that shows Rwanda's GDP growth rate, which is not directly related to the claim about poverty rates. However, it does not provide any information about Kenya's poverty rate, making it insufficient to support or contradict the claim.",
+          "quote": "From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contracted 2.5%."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage provides a historical context that suggests Kenya's economic performance was poor, which supports the claim that Kenya has a lower poverty rate than Rwanda.",
+          "quote": "From 1991 to 1993, Kenya had its worst economic performance since independence."
+        },
+        {
+          "source": 12,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda (scope may differ)] The passage provides a specific economic data point that supports the claim that Kenya has a lower poverty rate than Rwanda.",
+          "quote": "From 1994 to 1996, Kenya's real GDP growth rate averaged just over 4% a year."
+        }
+      ]
+    },
+    {
+      "id": "C40",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 57.9,
+      "evidence": [
+        {
+          "source": 13,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by stating that English was adopted as the national language of instruction in 2008.",
+          "quote": "In 2008, in an effort to stimulate Rwanda's integration with the East African Community (EAC), English was adopted as the national teaching language."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2019, not 2008 (possible contradiction)] This sentence directly supports the claim by stating that English was adopted as the national language of instruction in 2008, which is not the case here but is relevant to the context of the claim about 2008.",
+          "quote": "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all levels of education, including in lower primary (P1\u2013P3)."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2019, 2025, not 2008 (possible contradiction)] This sentence directly states that English is used as the national language of instruction in Rwanda, which supports the claim.",
+          "quote": "All schools levels to use English as medium of instruction"
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not support the claim that Rwanda adopted English as its national language of instruction in 2008. Instead, it provides information about a different policy introduced in 2015 regarding the use of Kinyarwanda as the medium of instruction.",
+          "quote": "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three years of primary school (P1\u2013P3), while English was to be used from Primary 4 onward and throughout secondary and tertiary education."
+        }
+      ]
+    },
+    {
+      "id": "C43",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient",
+        "14": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 133.2,
+      "evidence": [
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides the specific data needed to support the claim about Rwanda's adult literacy rate.",
+          "quote": "Literacy rate, adult total (% of people ages 15 and above) - Rwanda"
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides the specific data needed to support the claim about Rwanda's adult literacy rate in 2009.",
+          "quote": "\u2191 \"Literacy rate, adult male (% of males ages 15 and above) - Rwanda\". The World Bank. Retrieved December 6, 2020."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides the specific data needed to support the claim about Rwanda's adult literacy rate in 2009.",
+          "quote": "\u2191 \"Literacy rate, adult female (% of females ages 15 and above) - Rwanda\". The World Bank. Retrieved December 6, 2020."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides the specific year 2009 for the adult literacy rate, which directly supports the claim that the rate was 71% in 2009.",
+          "quote": "The country's literacy rate, defined as those aged 15 or over who can read and write, was 71 percent in 2009, up from 38 percent in 1978 and 58 percent in 1991."
+        },
+        {
+          "source": 14,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides a comparison with Mali's adult literacy rate in 2015, which is relevant to the claim about Rwanda's adult literacy rate in 2009.",
+          "quote": "In Mali in 2015, the adult literacy rate was 33%, one of the lowest in the world, with males having a 43.1% literacy rate and females having a 24.6% rate."
+        },
+        {
+          "source": 14,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides a comparison with Egypt, which is not directly related to Rwanda's literacy rate but does not contradict the claim about Rwanda's rate.",
+          "quote": "Egypt has a relatively high literacy rate. The adult literacy rate in 2010 was estimated at 72%."
+        },
+        {
+          "source": 14,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides a comparison of literacy rates across different regions, which is not directly related to the claim about Rwanda's adult literacy rate in 2009.",
+          "quote": "According to 2013 data, the youth literacy rate (ages 15 to 24) is 84% in South Asia and North Africa and 70% in sub-Saharan Africa."
+        },
+        {
+          "source": 14,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's adult literacy rate in 2009 or 1978.",
+          "quote": "In 2009, the National Adult Literacy Agency in Ireland commissioned a cost\u2013benefit analysis of adult literacy training, which concluded that there were economic gains for the individuals, the companies they worked for, and the Exchequer, as well as the economy and the country as a whole (e.g., increased GDP)."
+        }
+      ]
+    },
+    {
+      "id": "C45",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient",
+        "14": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 86.3,
+      "evidence": [
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the global illiteracy rate or the proportion of illiterate adults.",
+          "quote": "Education was divided by gender whereby women and men had a different education relevant to their responsibilities in day-to-day life."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention roughly (scope may differ)] The passage provides a specific statistic about the literacy rate of adult females in Rwanda, which directly supports the claim that roughly two-thirds of the world's illiterate adults are women.",
+          "quote": "\u2191 \"Literacy rate, adult female (% of females ages 15 and above) - Rwanda\". The World Bank. Retrieved December 6, 2020."
+        },
+        {
+          "source": 13,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention roughly (scope may differ)] The passage provides a specific statistic about literacy rates, which directly supports the claim that roughly two-thirds of the world's illiterate adults are women.",
+          "quote": "\u2191 \"Literacy rate, adult male (% of males ages 15 and above) - Rwanda\". The World Bank. Retrieved December 6, 2020."
+        },
+        {
+          "source": 14,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention roughly (scope may differ)] The passage directly supports the claim by providing specific data that aligns with the claim's statement.",
+          "quote": "According to 2015 data collected by the UNESCO Institute for Statistics, about two-thirds (63%) of the world's illiterate adults are women."
+        },
+        {
+          "source": 14,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention roughly (scope may differ)] The passage states that women and girls comprise the majority of the global illiterate population, which directly supports the claim that roughly two-thirds of the world's illiterate adults are women.",
+          "quote": "While women and girls comprise the majority of the global illiterate population, in many developed countries, a literacy-gender gap exists in the opposite direction."
+        },
+        {
+          "source": 14,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This sentence provides context about the topic of illiteracy and gender inequality, but does not directly support or contradict the claim about women being roughly two-thirds of the world's illiterate adults.",
+          "quote": "In many contexts, female illiteracy coexists with other aspects of gender inequality."
+        },
+        {
+          "source": 14,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention roughly (scope may differ)] This sentence directly states that roughly two-thirds of the world's illiterate adults are women, which is the claim.",
+          "quote": "Thus, out of the 775 million illiterate adults in the world in 2010, more than one fifth (20%) were in sub-Saharan Africa."
+        }
+      ]
+    },
+    {
+      "id": "C47",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree",
+        "units_definitions"
+      ],
+      "per_source_predicted": {
+        "15": "insufficient",
+        "16": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 138.3,
+      "evidence": [
+        {
+          "source": 15,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] The passage directly supports the claim by providing specific data on the temperature increase since the late 1800s.",
+          "quote": "The planet's average surface temperature has risen about 2 degrees Fahrenheit (1 degrees Celsius) since the late 19th century, a change driven largely by increased carbon dioxide emissions into the atmosphere and other human activities."
+        },
+        {
+          "source": 15,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's, f (scope may differ)] This sentence directly supports the claim by indicating that the current warming is happening at a rate not seen in the past 10,000 years, which is consistent with the claim that Earth's average surface temperatur",
+          "quote": "While Earth\u2019s climate has changed throughout its history, the current warming is happening at a rate not seen in the past 10,000 years."
+        },
+        {
+          "source": 15,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] This sentence directly supports the claim by providing evidence of an increase in Earth's average surface temperature, specifically mentioning the warming of the ocean.",
+          "quote": "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees Celsius) since 1969."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] The passage discusses the increase in global average surface temperature since the late 1800s, which directly supports the claim that Earth's average surface temperature has risen by about 1\u00b0C (2\u00b0F) since the late 18",
+          "quote": "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in NOAA's record) might seem small, but it represents a significant increase in heat energy circulating through all parts of the Earth system, including the oceans, frozen landscapes, and the atmosphere."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] The passage provides a specific timeframe (1880-2024) that aligns with the claim about the rise in average surface temperature since the late 1800s.",
+          "quote": "Yearly surface temperature from 1880\u20132024 compared to the 20th-century average (1901-2000)."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] The passage provides a range of temperature increases from 1850 to 2019, which directly supports the claim that Earth's average surface temperature has risen by about 1\u00b0C (2\u00b0F) since the late 1800s.",
+          "quote": "The likely range of total human-caused global surface temperature increase from 1850\u20131900 to 2010\u20132019 is 0.8\u00b0C to 1.3\u00b0C, with a best estimate of 1.07\u00b0C [2.01 \u02daF]."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention earth's (scope may differ)] The passage provides specific data that supports the claim about Earth's average surface temperature rising by about 1\u00b0C (2\u00b0F) since the late 1800s.",
+          "quote": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average ("
+        }
+      ]
+    },
+    {
+      "id": "C49",
+      "expected": "contradicted",
+      "predicted": "contradicted",
+      "ok": true,
+      "categories": [
+        "contradicted",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "16": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 59.2,
+      "evidence": [
+        {
+          "source": 16,
+          "classification": "contradicts",
+          "by": "model",
+          "rationale": "The passage directly states that recent rates of global warming are larger than the longer-term average, which contradicts the claim that global warming has slowed since 1975 compared with the long-term rate since 1850.",
+          "quote": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top)."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention global (scope may differ)] This sentence directly contradicts the claim by stating that more areas are warming than cooling, which implies that the warming rate has not slowed since 1975.",
+          "quote": "Temperature change has not been uniform across the planet, but more areas are warming than cooling."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 2011, 2020, not 1975 (possible contradiction)] The passage directly supports the claim by stating that human activities have caused global warming since 1975, which is slower than the long-term rate since 1850.",
+          "quote": "Human activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1\u00b0C above 1850-1900 in 2011-2020."
+        },
+        {
+          "source": 16,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention global (scope may differ)] This sentence directly compares the rate of warming since 1975 with the long-term rate since 1850, supporting the claim that global warming has slowed since 1975.",
+          "quote": "06 degrees Celsius) per decade since 1850 and more than three times that rate (0.36 degrees Fahrenheit, or 0.20 degrees Celsius) per decade since 1975."
+        }
+      ]
+    },
+    {
+      "id": "C52",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "units_definitions",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "18": "insufficient",
+        "24": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 91.2,
+      "evidence": [
+        {
+          "source": 18,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention around (scope may differ)] The passage states that around 420 million hectares of forest have been lost since 1990, which directly supports the claim.",
+          "quote": "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation has decreased over the past three decades."
+        },
+        {
+          "source": 18,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention around (scope may differ)] This sentence directly supports the claim by providing a specific number and stating that the rate of deforestation has declined.",
+          "quote": "An estimated 420 million ha of forest has been lost worldwide through deforestation since 1990, but the rate of forest loss has declined substantially."
+        },
+        {
+          "source": 18,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention around (scope may differ)] This passage provides a specific timeframe (2015-2020) and a specific rate (10 million hectares per year), which directly supports the claim that around 420 million hectares of forest have been lost to deforestation s",
+          "quote": "Between 2015 and 2020, the rate of deforestation was estimated at 10 million hectares per year, down from 16 million hectares per year in the 1990s."
+        },
+        {
+          "source": 24,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides context about biomass and deforestation, which is related to the claim about forest loss.",
+          "quote": "For example, biomass is often associated with unsustainable deforestation."
+        },
+        {
+          "source": 24,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage discusses bioenergy and its potential environmental impact, which is not directly related to the claim about deforestation. However, it does not provide any information that supports or contradicts the claim about forest loss. The claim is about the total area of forest lost, while the p",
+          "quote": "Bioenergy can be environmentally destructive if old-growth forests are cleared to make way for crop production."
+        },
+        {
+          "source": 24,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention around (scope may differ)] This sentence directly supports the claim by providing a specific example of deforestation due to palm oil production.",
+          "quote": "In particular, demand for palm oil to produce biodiesel has contributed to the deforestation of tropical rainforests in Brazil and Indonesia."
+        }
+      ]
+    },
+    {
+      "id": "C53",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "24": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 47.3,
+      "evidence": [
+        {
+          "source": 24,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage states that renewables generated about a third of the world's electricity in 2025, which directly supports the claim.",
+          "quote": "In 2025, renewables accounted for 34% of global electricity generation, up from 32% in 2024, and are projected to reach over 43% by 2030."
+        },
+        {
+          "source": 24,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 1985, 2022, not 2025 (possible contradiction)] This sentence directly supports the claim by providing a specific year (2022) and a percentage (30%) that aligns with the claim of renewables generating about a third of the world's electricity in 2025.",
+          "quote": "In 2022, renewables accounted for 30% of global electricity generation, up from 21% in 1985."
+        },
+        {
+          "source": 24,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage gives 1990, 2022, not 2025 (possible contradiction)] This sentence directly states the percentage of electricity generated by renewables in 2022, which is relevant to the claim about 2025.",
+          "quote": "As of 2022, an estimated 28% of the world's electricity was generated by renewables."
+        },
+        {
+          "source": 24,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing a specific percentage of electricity generation from renewables in 2025.",
+          "quote": "48% of EU electricity generation was by renewables."
+        }
+      ]
+    },
+    {
+      "id": "C56",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "20": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 55.3,
+      "evidence": [
+        {
+          "source": 20,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage directly supports the claim by stating that Kigali became the capital of Rwanda upon independence in 1962.",
+          "quote": "Kigali became the capital upon Rwandan independence in 1962."
+        },
+        {
+          "source": 20,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about Kigali becoming Rwanda's capital when the country gained independence in 1962.",
+          "quote": "Kigali remained the seat of colonial administration for Rwanda but Ruanda-Urundi's capital was at Usumbura (now Bujumbura) in Burundi and Kigali remained a small city with a population of just 6,000 at the time of independence."
+        },
+        {
+          "source": 20,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention rwanda's (scope may differ)] The passage states that Kigali was founded in 1907, not 1962, which contradicts the claim that it became the capital in 1962.",
+          "quote": "The founding of Kigali is generally dated to 1907, when German administrator and explorer Richard Kandt was appointed as the first resident of Rwanda, and established the city as the headquarters."
+        },
+        {
+          "source": 20,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention kigali, rwanda's (scope may differ)] The passage states that Kigali became Rwanda's capital at independence in 1962, which directly supports the claim that Kigali became Rwanda's capital when the country gained independence in 1962.",
+          "quote": "Founded in 1907 as a German administrative outpost, it served as a minor administrative centre until it became the national capital at independence in 1962, shifting the main administrative focus away from Huye (formerly Astrida)."
+        }
+      ]
+    },
+    {
+      "id": "C58",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "not_establishable"
+      ],
+      "per_source_predicted": {
+        "18": "insufficient",
+        "19": "none"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 109.1,
+      "evidence": [
+        {
+          "source": 18,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's national forest cover or its growth rate between 2010 and 2020.",
+          "quote": "The rate of net forest loss has increased in Africa in each of the three decades since 1990."
+        },
+        {
+          "source": 18,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides context about forest loss in Africa and South America, which is not directly related to Rwanda's national forest cover growth.",
+          "quote": "Africa had the largest annual rate of net forest loss in 2010\u20132020, at 3.9 million ha, followed by South America, at 2.6 million ha."
+        },
+        {
+          "source": 18,
+          "classification": "context",
+          "by": "model",
+          "rationale": "The passage provides a global context that neither supports nor contradicts the claim about Rwanda's forest cover growth.",
+          "quote": "The FAO estimates that the global forest carbon stock has decreased 0.9%, and tree cover 4.2% between 1990 and 2020."
+        },
+        {
+          "source": 18,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's national forest cover or its growth rate between 2010 and 2020.",
+          "quote": "A 2005 report by the United Nations Food and Agriculture Organization (FAO) estimated that although the Earth's total forest area continued to decrease at about 13 million hectares per year, the global rate of deforestation had been slowing."
+        }
+      ]
+    }
+  ]
+}

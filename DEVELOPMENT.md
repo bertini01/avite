@@ -100,6 +100,18 @@ Real-source validation: `py scripts\r3_validation.py --cases evaluation\r3\cases
   work.
 - Close other applications first: one run was stopped by the OS for low memory.
 
+Post-validation investigation (`evaluation/r3/post/README.md`):
+- `py scripts\r3_compare.py --labels L.json --before a.json [b.json] --after c.json
+  [--snapshot data\eval\r3\avite.db] [--out x.json]` prints before/after confusion matrices,
+  claim-level and source-level rates, and every changed case. With `--snapshot`, it states whether
+  P2 caused each change, by testing the earlier quotes against the excluded spans.
+- `py scripts\r3_repeatability.py --cases L.json --sequence C48,C50 --mode reuse|reset [--margin]`
+  runs an in-process copy of the production classifier call.
+  - `reuse` keeps llama.cpp's KV-cache prefix reuse, as production does.
+  - `reset` evaluates every prompt in full.
+  - `--margin` re-scores each relation value afterwards, with a second instance that has
+    logits_all, a small context and one model at a time.
+
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 
 | Case | Outcome (31-77 s per task under memory pressure) |

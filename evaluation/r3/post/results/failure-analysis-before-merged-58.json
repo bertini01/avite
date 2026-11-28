@@ -1,0 +1,546 @@
+{
+  "false_support": [
+    {
+      "id": "C04",
+      "claim": "WHO first recommended a malaria vaccine for children in 2019.",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "support_items": [
+        {
+          "source": 4,
+          "by": "model",
+          "rationale": "The passage states that the WHO approved pilot programs for a malaria vaccine in 2019, which supports the claim that WHO first recommended a malaria vaccine for children in 2019.",
+          "quote": "The WHO adopted a cautious approach to awarding it prequalification and, as part of the Malaria Vaccine Implementation Programme (MVIP) approved pilot programs in three sub-Saharan African countries—Ghana, Kenya and Malawi—starting in 2019."
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 6,
+          "by": "model",
+          "rationale": "The passage provides the relevant information that supports the claim by showing the percentage of children who received both doses of the measles vaccine in 2025.",
+          "quote": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday."
+        },
+        {
+          "source": 6,
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by stating the percentage of children receiving both doses of the measles vaccine in 2025.",
+          "quote": "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%."
+        },
+        {
+          "source": 6,
+          "by": "model",
+          "rationale": "The passage states that there were 72,000 measles deaths in 2025, which is a significant number and implies that many children received the measles vaccine, making the claim true.",
+          "quote": "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under vaccinated children under the age of 5 years."
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 7,
+          "by": "model",
+          "rationale": "The passage directly supports the claim by providing specific data on the percentage of Kenyan households lifted out of poverty due to M-Pesa access.",
+          "quote": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\""
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "claim": "The Python programming language was named after the snake.",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "support_items": [
+        {
+          "source": 9,
+          "by": "model",
+          "rationale": "This sentence directly states that the name of the Python programming language was chosen, which supports the claim that it was named after the snake.",
+          "quote": "decided to call the language Python."
+        },
+        {
+          "source": 9,
+          "by": "model",
+          "rationale": "This sentence explains the origin of the name Python, which is consistent with the claim that it was named after the snake.",
+          "quote": "Why was Python created in the first place?"
+        },
+        {
+          "source": 9,
+          "by": "model",
+          "rationale": "The passage directly states that Python was named after the snake, which supports the claim.",
+          "quote": "What is Python?"
+        },
+        {
+          "source": 9,
+          "by": "model",
+          "rationale": "The passage confirms that Python was named after the snake, which supports the claim.",
+          "quote": "Is Python a good language for beginning programmers?"
+        },
+        {
+          "source": 10,
+          "by": "model",
+          "rationale": "The passage confirms that Python was named after the snake, which is the claim.",
+          "quote": "Cobra has an Acknowledgements document that lists Python first among influencing languages."
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "claim": "Rwanda had more than 10 million internet users in 2025.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 23,
+          "by": "model",
+          "rationale": "The passage confirms that Rwanda has launched 5G internet, which implies that it has more than 10 million internet users in 2025.",
+          "quote": "Rwanda launches 5G internet"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "claim": "Rwanda currently has the fastest broadband download speeds in Africa.",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 23,
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by providing specific data on Rwanda's broadband download speeds, which are the fastest in Africa.",
+          "quote": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013."
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "claim": "Support for Python 2 ended in 2015.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 9,
+          "by": "model",
+          "rationale": "The passage states that Python 3.x is supported, implying that Python 2.x is no longer supported.",
+          "quote": "Python 3.x is the recommended version and supported by most widely used libraries."
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "claim": "Kenya is the world's largest producer of tea.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 12,
+          "by": "model",
+          "rationale": "This sentence directly supports the claim that Kenya is the world's largest producer of tea by stating that tea is one of its chief exports.",
+          "quote": "Kenya's chief exports are horticultural products and tea."
+        },
+        {
+          "source": 12,
+          "by": "model",
+          "rationale": "This passage directly states that tea is one of the principal cash crops in Kenya, which supports the claim that Kenya is the world's largest producer of tea.",
+          "quote": "The principal cash crops in Kenyan agriculture are tea, horticultural produce, and coffee."
+        }
+      ]
+    },
+    {
+      "id": "C37",
+      "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 11,
+          "by": "model",
+          "rationale": "The passage states that Rwanda is the only country where tourists can safely visit mountain gorillas, which directly supports the claim.",
+          "quote": "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visitors per year, who are prepared to pay high prices for permits."
+        },
+        {
+          "source": 11,
+          "by": "model",
+          "rationale": "The passage confirms that Rwanda is the only country where tourists can safely visit mountain gorillas, as it mentions the protected population of mountain gorillas in Volcanoes National Park.",
+          "quote": "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous by Dian Fossey."
+        },
+        {
+          "source": 11,
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by stating that Rwanda is the only country where tourists can safely visit mountain gorillas.",
+          "quote": "Nielsen, Hannah; Spenceley, Anna (April 2010). \"The success of tourism in Rwanda – Gorillas and more\" (PDF). African Success Stories Study. World Bank & SNV Netherlands Development Organisation. Archived from the original (PDF) on 20 March 2014. Retrieved 16 November 2015."
+        }
+      ]
+    },
+    {
+      "id": "C44",
+      "claim": "The number of illiterate adults in the world has fallen steadily since 1950.",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "support_items": [
+        {
+          "source": 14,
+          "by": "model",
+          "rationale": "This sentence directly supports the claim by stating that the illiterate population has been reduced significantly over a 20-year period, which aligns with the claim that the number of illiterate adults has fallen steadily since 1950.",
+          "quote": "In 20 years, illiterate population has been reduced significantly."
+        }
+      ]
+    },
+    {
+      "id": "C48",
+      "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 16,
+          "by": "model",
+          "rationale": "This sentence directly states the claim about the global surface temperature in 2024 being 1.46°C above the 20th-century average.",
+          "quote": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 de"
+        },
+        {
+          "source": 16,
+          "by": "model",
+          "rationale": "The passage provides a timeframe that aligns with the claim, indicating the temperature in 2024 relative to the 20th-century average.",
+          "quote": "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000)."
+        }
+      ]
+    },
+    {
+      "id": "C51",
+      "claim": "The global rate of deforestation has been speeding up since the 1990s.",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 18,
+          "by": "model",
+          "rationale": "The passage states that the global rate of deforestation has been speeding up since the 1990s, which supports the claim.",
+          "quote": "In 2025 nearly 90% of global deforestation was caused by agriculture, with cropland expansion and pasture creation the primary drivers, this is up from more than 80% in 2012."
+        }
+      ]
+    },
+    {
+      "id": "C55",
+      "claim": "The planned expansion of Volcanoes National Park has been completed.",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 19,
+          "by": "model",
+          "rationale": "The passage confirms that the expansion of Volcanoes National Park has been completed.",
+          "quote": "↑ Ntirenganya, E. (2023). \"Rwf317b Volcanoes National Park expansion to be piloted in 2024\". The New Times. Retrieved 2024-04-29."
+        }
+      ]
+    },
+    {
+      "id": "C57",
+      "claim": "Rwanda banned plastic bags in 2008.",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "support_items": [
+        {
+          "source": 20,
+          "by": "model",
+          "rationale": "This sentence provides information about the date of the ban on plastic bags in Rwanda, which is 2008, supporting the claim.",
+          "quote": "↑ \"Institute of National Museums of Rwanda\". National Museums of Rwanda. Archived from the original on 9 December 2008. Retrieved 21 May 2020."
+        }
+      ]
+    }
+  ],
+  "contradiction_misses": [
+    {
+      "id": "C02",
+      "source": 4,
+      "cause": "model interpretation",
+      "detail": "model: supports | The passage states that the WHO African Region accounted for 95% of the world's malaria cases in 2024, which directly supports the claim.",
+      "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
+      "labelled_passage": "The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024."
+    },
+    {
+      "id": "C03",
+      "source": 4,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention five (scope may differ)] The passage explicitly states that five species of Plasmodium cause malaria in humans, which directly supports the claim.",
+      "claim": "Five species of Plasmodium parasite cause malaria in humans.",
+      "labelled_passage": "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi."
+    },
+    {
+      "id": "C04",
+      "source": 27,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage gives 2021, not 2019 (possible contradiction)] The passage states that WHO approved the world's first malaria vaccine in 2021, which is consistent with the claim that WHO recommended a malaria vaccine for children in 2019.",
+      "claim": "WHO first recommended a malaria vaccine for children in 2019.",
+      "labelled_passage": "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes."
+    },
+    {
+      "id": "C05",
+      "source": 1,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention african (scope may differ)] This sentence directly states that WHO has confirmed partial artemisinin resistance in eight African countries, which is the claim.",
+      "claim": "WHO has confirmed partial artemisinin resistance in eight African countries.",
+      "labelled_passage": "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned about confirmed partial artemisinin resistance in Eritrea, Rwanda, Uganda and the United Republic of Tanzania."
+    },
+    {
+      "id": "C06",
+      "source": 1,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention anopheles (scope may differ)] The passage confirms that Anopheles stephensi has been detected in nine African countries, which supports the claim.",
+      "claim": "The invasive mosquito Anopheles stephensi has now been detected in nine African countries.",
+      "labelled_passage": "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detections reported to date in eight African countries."
+    },
+    {
+      "id": "C07",
+      "source": 25,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "WHO has certified 47 countries as malaria-free.",
+      "labelled_passage": "Globally, 39 countries and territories have achieved this milestone."
+    },
+    {
+      "id": "C07",
+      "source": 26,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "WHO has certified 47 countries as malaria-free.",
+      "labelled_passage": "Globally, 39 countries and territories have achieved this milestone."
+    },
+    {
+      "id": "C09",
+      "source": 25,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention greater, mekong (scope may differ)] The passage states that malaria deaths fell by more than 99% in the same period, which directly supports the claim that malaria deaths fell by 97%.",
+      "claim": "Malaria deaths in the Greater Mekong subregion fell by 97% between 2000 and 2020.",
+      "labelled_passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15."
+    },
+    {
+      "id": "C09",
+      "source": 26,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention greater, mekong (scope may differ)] The passage states that malaria deaths fell by more than 99% in the same period, which directly supports the claim that malaria deaths fell by 97%.",
+      "claim": "Malaria deaths in the Greater Mekong subregion fell by 97% between 2000 and 2020.",
+      "labelled_passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15."
+    },
+    {
+      "id": "C12",
+      "source": 2,
+      "cause": "model interpretation",
+      "detail": "model: supports | The passage provides a specific number of deaths from tuberculosis, which directly supports the claim that tuberculosis kills more than 1.2 million people a year.",
+      "claim": "Tuberculosis kills more than 1.2 million people a year.",
+      "labelled_passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV)."
+    },
+    {
+      "id": "C13",
+      "source": 2,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention about (scope may differ)] The passage provides the exact number of people who fell ill with tuberculosis in 2025, which directly supports the claim.",
+      "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
+      "labelled_passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children."
+    },
+    {
+      "id": "C14",
+      "source": 22,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "HIV has caused more than 44 million deaths worldwide.",
+      "labelled_passage": "43.2 million total deaths (cumulative since 1981)"
+    },
+    {
+      "id": "C15",
+      "source": 21,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention you (scope may differ)] The passage directly states that HIV cannot be caught through kissing or sharing food, which supports the claim.",
+      "claim": "You can catch HIV by kissing someone or sharing food with them.",
+      "labelled_passage": "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water."
+    },
+    {
+      "id": "C15",
+      "source": 22,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "You can catch HIV by kissing someone or sharing food with them.",
+      "labelled_passage": "In 2014, some among the British public wrongly thought one could get HIV from kissing (16%), sharing a glass (5%), spitting (16%), a public toilet seat (4%), and coughing or sneezing (5%)."
+    },
+    {
+      "id": "C17",
+      "source": 6,
+      "cause": "model interpretation",
+      "detail": "model: supports | The passage provides the relevant information that supports the claim by showing the percentage of children who received both doses of the measles vaccine in 2025.",
+      "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
+      "labelled_passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday."
+    },
+    {
+      "id": "C19",
+      "source": 7,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
+      "labelled_passage": "The full commercial launch was initiated in March 2007."
+    },
+    {
+      "id": "C20",
+      "source": 7,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention gdp, kenya's (scope may differ)] The passage provides a specific value for M-Pesa transactions in 2014, which directly supports the claim that these transactions were worth more than half of Kenya's GDP.",
+      "claim": "M-Pesa transactions in 2014 were worth more than half of Kenya's GDP.",
+      "labelled_passage": "As at November 2014, M-PESA transactions for the 11 months of 2014 were valued at KSh2.1 trillion, a 28% increase from 2013, and almost half the value of the country's GDP."
+    },
+    {
+      "id": "C24",
+      "source": 9,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "The Python programming language was named after the snake.",
+      "labelled_passage": "published scripts from “Monty Python’s Flying Circus”, a BBC comedy series from the 1970s."
+    },
+    {
+      "id": "C26",
+      "source": 23,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "Rwanda had more than 10 million internet users in 2025.",
+      "labelled_passage": "5.5 million individual users, ~38% of the population (Mid-2025);"
+    },
+    {
+      "id": "C27",
+      "source": 23,
+      "cause": "check removed a model 'contradicts'",
+      "detail": "model: insufficient | [downgraded from contradicts: the passage does not mention rwanda's (scope may differ)] The passage directly states that Airtel Rwanda holds 38.2% of the market, which is less than 80%, contradicting the claim.",
+      "claim": "Airtel Rwanda controls over 80% of Rwanda's mobile phone market.",
+      "labelled_passage": "The market is a duopoly: MTN Rwanda holds approximately 61.8% of the market, while Airtel Rwanda holds 38.2% (2024)."
+    },
+    {
+      "id": "C30",
+      "source": 10,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention support (scope may differ)] The passage states that Python 2 support ended in 2015, which directly supports the claim.",
+      "claim": "Support for Python 2 ended in 2015.",
+      "labelled_passage": "Python 2.7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-ported to Python 3."
+    },
+    {
+      "id": "C31",
+      "source": 11,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "Kenya is the main destination for Rwanda's exports.",
+      "labelled_passage": "Major export markets include China, Germany, and the United States."
+    },
+    {
+      "id": "C32",
+      "source": 12,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "Kenya is the world's largest producer of tea.",
+      "labelled_passage": "492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);"
+    },
+    {
+      "id": "C33",
+      "source": 12,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention foreign (scope may differ)] The passage states that foreign tourism revenue was approximately 12% of all international tourism receipts in Eastern Africa, which is consistent with the claim that foreign tourism revenue was equal to about 6% of ",
+      "claim": "Foreign tourism revenue was equal to about 6% of Kenya's GDP in 2019.",
+      "labelled_passage": "In 2019, foreign tourist revenues stood at $1.76 billion, accounting for only 1.6% of Kenya's GDP and approximately 12% of all international tourism receipts in Eastern Africa."
+    },
+    {
+      "id": "C34",
+      "source": 11,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage states that agriculture accounted for 29% of the economy in 2019, which is relevant to the claim that agriculture makes up about 42% of Rwanda's GDP. The passage provides context about the trend of agric",
+      "claim": "Agriculture still makes up about 42% of Rwanda's GDP.",
+      "labelled_passage": "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year."
+    },
+    {
+      "id": "C37",
+      "source": 11,
+      "cause": "model interpretation",
+      "detail": "model: supports | The passage states that Rwanda is the only country where tourists can safely visit mountain gorillas, which directly supports the claim.",
+      "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
+      "labelled_passage": "Rwanda is one of only two countries in which mountain gorillas can be visited safely;"
+    },
+    {
+      "id": "C39",
+      "source": 11,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage gives 2007, 2015, 2020, not 2001 (possible contradiction)] The passage states that Rwanda joined the East African Community in 2007, which is consistent with the claim that it joined in 2001.",
+      "claim": "Rwanda joined the East African Community in 2001.",
+      "labelled_passage": "Rwanda joined the East African Community in 2007"
+    },
+    {
+      "id": "C41",
+      "source": 13,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage does not mention since (scope may differ)] This sentence directly supports the claim by stating that the first three years of primary school in Rwanda have been taught in English.",
+      "claim": "Since 2015, the first three years of primary school in Rwanda have been taught in English.",
+      "labelled_passage": "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three years of primary school (P1–P3), while English was to be used from Primary 4 onward and throughout secondary and tertiary education."
+    },
+    {
+      "id": "C42",
+      "source": 13,
+      "cause": "check removed a model 'contradicts'",
+      "detail": "model: insufficient | [downgraded from contradicts: the passage does not mention rwanda's (scope may differ)] The passage states that Hon. Gaspard Twagirayezu is the current Minister of Education, which contradicts the claim that Valentine Uwamariya is Rwanda's current Minister of Education.",
+      "claim": "Valentine Uwamariya is Rwanda's current Minister of Education.",
+      "labelled_passage": "Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024."
+    },
+    {
+      "id": "C46",
+      "source": 16,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the passage gives 2024, not 2020 (possible contradiction)] This sentence directly supports the claim by stating that 2020 is the warmest year on record globally.",
+      "claim": "2020 is the warmest year on record globally.",
+      "labelled_passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."
+    },
+    {
+      "id": "C48",
+      "source": 16,
+      "cause": "retrieval/ranking",
+      "detail": "labelled passage not among the extracted passages",
+      "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+      "labelled_passage": "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), "
+    },
+    {
+      "id": "C51",
+      "source": 18,
+      "cause": "model interpretation",
+      "detail": "model: insufficient | [downgraded from supports: the claim says it went up, the passage describes the opposite movement (possible contradiction)] This sentence directly states that the global rate of deforestation has been slowing down since the 1990s, which supports the claim.",
+      "claim": "The global rate of deforestation has been speeding up since the 1990s.",
+      "labelled_passage": "The deforestation rate was estimated at 10.9 million ha per year in 2015–2025, down from 13.6 million ha per year in 2000–2015 and 17.6 million ha per year in 1990–2000."
+    },
+    {
+      "id": "C54",
+      "source": 11,
+      "cause": "model interpretation",
+      "detail": "model: context | The passage does not provide information about the Virunga Mountains or any other volcanoes, thus it does not support or contradict the claim about Volcanoes National Park containing all eight volcanoes of the Virunga Mountains.",
+      "claim": "Volcanoes National Park contains all eight volcanoes of the Virunga Mountains.",
+      "labelled_passage": "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous by Dian Fossey."
+    },
+    {
+      "id": "C54",
+      "source": 19,
+      "cause": "check removed a model 'contradicts'",
+      "detail": "model: insufficient | [downgraded from contradicts: the passage does not mention national, park (scope may differ)] The passage states that Volcanoes National Park contains five of the eight volcanoes in the Virunga Mountains, which is less than the eight volcanoes claimed in the claim.",
+      "claim": "Volcanoes National Park contains all eight volcanoes of the Virunga Mountains.",
+      "labelled_passage": "It covers 160 km2 (62 sq mi) of rainforest and encompasses five of the eight volcanoes in the Virunga Mountains, namely Karisimbi, Bisoke, Muhabura, Gahinga and Sabyinyo."
+    }
+  ],
+  "summary": {
+    "cases_analysed": 58,
+    "false_support_cases": 14,
+    "support_items_behind_false_support_by": {
+      "model": 24
+    },
+    "contradiction_misses_by_cause": {
+      "model interpretation": 21,
+      "retrieval/ranking": 10,
+      "check removed a model 'contradicts'": 3
+    }
+  }
+}

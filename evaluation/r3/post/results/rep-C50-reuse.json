@@ -1,0 +1,163 @@
+{
+  "mode": "reuse",
+  "sequence": "C50",
+  "log": [
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+      "text": "{ \"quote\": \"Global sea level rose about 8 inches (20 centimeters) in the last century.\", \"reason\": \"The passage directly states the amount of sea level rise over the last century, which is exactly what the claim claims.\" , \"relation\": \"supports\"}",
+      "tokens_in_cache_before_call": 0,
+      "raw": "supports",
+      "value_logprob": {
+        "supports": -0.346,
+        "contradicts": -8.524,
+        "context": -8.182,
+        "insufficient": -10.356,
+        "unrelated": -9.674
+      },
+      "best": "supports",
+      "gap_best_vs_runner_up": 7.836
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "Mitchum, \"Climate-change–driven accelerated sea-level rise detected in the altimeter era.\" PNAS 15, no. 9 (12 Feb. 2018): 2022-2025. https://doi.org/10.1073/pnas.1717312115.",
+      "text": "{ \"quote\": \"Mitchum, \\\"Climate-change–driven accelerated sea-level rise detected in the altimeter era.\\\" PNAS 15, no. 9 (12 Feb. 2018): 2022-2025. https://doi.org/10.1073/pnas.1717312115.\" , \"reason\": \"The passage provides a specific reference to a study that supports the claim by stating that global sea level rose by about 20 inches over the last century.\" , \"relation\": \"supports\"}",
+      "tokens_in_cache_before_call": 254,
+      "raw": "supports",
+      "value_logprob": {
+        "supports": -0.138,
+        "contradicts": -17.657,
+        "context": -10.551,
+        "insufficient": -14.834,
+        "unrelated": -14.51
+      },
+      "best": "supports",
+      "gap_best_vs_runner_up": 10.413
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees Celsius) since 1969.6 Earth stores 90% of the extra energy in the ocean.",
+      "text": "{ \"quote\": \"The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees Celsius) since 1969.\", \"reason\": \"This sentence directly supports the claim by indicating that the ocean has absorbed heat, which is consistent with the claim that global sea level rose by about 20 inches over the last century.\" ,\"relation\": \"supports\"}",
+      "tokens_in_cache_before_call": 381,
+      "raw": "supports",
+      "value_logprob": {
+        "supports": -2.803,
+        "contradicts": -18.175,
+        "context": -10.444,
+        "insufficient": -14.909,
+        "unrelated": -16.114
+      },
+      "best": "supports",
+      "gap_best_vs_runner_up": 7.641
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades.",
+      "text": "{ \"quote\": \"Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades.\", \"reason\": \"The passage does not provide any information related to the claim about global sea level rise.\" , \"relation\": \"unrelated\"}",
+      "tokens_in_cache_before_call": 351,
+      "raw": "unrelated",
+      "value_logprob": {
+        "supports": -12.269,
+        "contradicts": -11.945,
+        "context": -4.667,
+        "insufficient": -1.763,
+        "unrelated": -0.891
+      },
+      "best": "unrelated",
+      "gap_best_vs_runner_up": 0.872
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+      "text": "{ \"quote\": \"Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).\", \"reason\": \"The passage provides data on global warming rates over different time periods, which is not directly related to the claim about sea level rise. However, it does not support or contradict the claim about sea level rise. The passage is not sufficient to determine the truth of the claim about sea level rise. Therefore, the most relevant sentence is the one that provides the data on global warming rates.\" , \"relation\": \"context\"}",
+      "tokens_in_cache_before_call": 247,
+      "raw": "context",
+      "value_logprob": {
+        "supports": -10.481,
+        "contradicts": -11.443,
+        "context": -1.5,
+        "insufficient": -2.291,
+        "unrelated": -4.549
+      },
+      "best": "context",
+      "gap_best_vs_runner_up": 0.791
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in NOAA's record) might seem small, but it represents a significant increase in heat energy circulating through all parts of the Earth system, including the oceans, frozen landscapes, and the atmosphere.",
+      "text": "{ \"quote\": \"The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in NOAA's record) might seem small, but it represents a significant increase in heat energy circulating through all parts of the Earth system, including the oceans, frozen landscapes, and the atmosphere.\", \"reason\": \"The passage discusses the increase in global average surface temperature, which is related to the claim about sea level rise. The temperature increase is not directly related to the claim, but it provides context for understanding the magnitude of the temperature increase.\" , \"relation\": \"context\"}",
+      "tokens_in_cache_before_call": 347,
+      "raw": "context",
+      "value_logprob": {
+        "supports": -5.703,
+        "contradicts": -10.144,
+        "context": -0.677,
+        "insufficient": -5.249,
+        "unrelated": -8.152
+      },
+      "best": "context",
+      "gap_best_vs_runner_up": 4.572
+    },
+    {
+      "case": "C50",
+      "claim": "Global sea level rose by about 20 inches over the last century.",
+      "passage": "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount.",
+      "text": "{ \"quote\": \"Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount.\", \"reason\": \"This passage provides context about the heat capacity of oceans, which is not directly related to the claim about sea level rise but does not contradict or support the claim.\" , \"relation\": \"context\"}",
+      "tokens_in_cache_before_call": 391,
+      "raw": "context",
+      "value_logprob": {
+        "supports": -11.601,
+        "contradicts": -11.892,
+        "context": -0.408,
+        "insufficient": -4.671,
+        "unrelated": -6.679
+      },
+      "best": "context",
+      "gap_best_vs_runner_up": 4.263
+    }
+  ],
+  "results": [
+    {
+      "case": "C50",
+      "seconds": 101.5,
+      "items": [
+        [
+          15,
+          "supports",
+          "model"
+        ],
+        [
+          15,
+          "insufficient",
+          "model"
+        ],
+        [
+          15,
+          "insufficient",
+          "model"
+        ],
+        [
+          16,
+          "context",
+          "model"
+        ],
+        [
+          16,
+          "context",
+          "model"
+        ],
+        [
+          16,
+          "context",
+          "model"
+        ]
+      ]
+    }
+  ]
+}
