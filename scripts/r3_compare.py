@@ -33,7 +33,7 @@ def load(paths: list[str]) -> dict[str, dict]:
 
 
 def metrics(rows: dict[str, dict], labels: dict[str, dict]) -> dict:
-    ids = [i for i in labels if i in rows]
+    ids = [i for i in labels if i in rows and labels[i].get("expected")]  # unreviewed human entries have none
     cm = {e: {p: 0 for p in STATUSES} for e in STATUSES}
     for i in ids:
         cm[labels[i]["expected"]][rows[i]["predicted"]] += 1
@@ -115,7 +115,8 @@ def main() -> None:
     before, after = load(args.before), load(args.after)
     report = {"labels": Path(args.labels).name, "before": metrics(before, labels), "after": metrics(after, labels),
               "changed_cases": []}
-    changed = [i for i in labels if i in before and i in after and before[i]["predicted"] != after[i]["predicted"]]
+    changed = [i for i in labels if labels[i].get("expected") and i in before and i in after
+               and before[i]["predicted"] != after[i]["predicted"]]
     excl = excluded_quotes({i: before[i] for i in changed}, args.snapshot) if args.snapshot else None
     for i in changed:
         if excl is not None:

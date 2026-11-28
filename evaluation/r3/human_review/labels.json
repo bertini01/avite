@@ -1,0 +1,915 @@
+[
+ {
+  "id": "C03",
+  "priority_group": 1,
+  "claim": "Five species of Plasmodium parasite cause malaria in humans.",
+  "sources": [
+   1,
+   3,
+   4
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C07",
+  "priority_group": 1,
+  "claim": "WHO has certified 47 countries as malaria-free.",
+  "sources": [
+   25,
+   26,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C14",
+  "priority_group": 1,
+  "claim": "HIV has caused more than 44 million deaths worldwide.",
+  "sources": [
+   21,
+   22
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C31",
+  "priority_group": 1,
+  "claim": "Kenya is the main destination for Rwanda's exports.",
+  "sources": [
+   11,
+   12
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C21",
+  "priority_group": 1,
+  "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+  "sources": [
+   7
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C02",
+  "priority_group": 2,
+  "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
+  "sources": [
+   1,
+   4,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C22",
+  "priority_group": 2,
+  "claim": "M-Pesa operates in Rwanda.",
+  "sources": [
+   7,
+   8,
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C46",
+  "priority_group": 2,
+  "claim": "2020 is the warmest year on record globally.",
+  "sources": [
+   15,
+   16
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C01",
+  "priority_group": 3,
+  "claim": "Malaria caused roughly 282 million cases and about 610,000 deaths worldwide in 2024.",
+  "sources": [
+   1,
+   4,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C04",
+  "priority_group": 3,
+  "claim": "WHO first recommended a malaria vaccine for children in 2019.",
+  "sources": [
+   1,
+   4,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C05",
+  "priority_group": 3,
+  "claim": "WHO has confirmed partial artemisinin resistance in eight African countries.",
+  "sources": [
+   1,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C06",
+  "priority_group": 3,
+  "claim": "The invasive mosquito Anopheles stephensi has now been detected in nine African countries.",
+  "sources": [
+   1,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C08",
+  "priority_group": 3,
+  "claim": "There were about 229 million malaria cases and roughly 409,000 malaria deaths worldwide in 2019.",
+  "sources": [
+   1,
+   25,
+   26
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C09",
+  "priority_group": 3,
+  "claim": "Malaria deaths in the Greater Mekong subregion fell by 97% between 2000 and 2020.",
+  "sources": [
+   25,
+   26
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C10",
+  "priority_group": 3,
+  "claim": "WHO's E-2025 initiative, launched in 2021, aims to halt malaria transmission in 25 more countries by 2025.",
+  "sources": [
+   25,
+   26,
+   27
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C12",
+  "priority_group": 3,
+  "claim": "Tuberculosis kills more than 1.2 million people a year.",
+  "sources": [
+   2,
+   5
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C13",
+  "priority_group": 3,
+  "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
+  "sources": [
+   2,
+   5
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C15",
+  "priority_group": 3,
+  "claim": "You can catch HIV by kissing someone or sharing food with them.",
+  "sources": [
+   21,
+   22
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C19",
+  "priority_group": 3,
+  "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
+  "sources": [
+   7,
+   8
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C20",
+  "priority_group": 3,
+  "claim": "M-Pesa transactions in 2014 were worth more than half of Kenya's GDP.",
+  "sources": [
+   7
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C23",
+  "priority_group": 3,
+  "claim": "Python was first publicly released in 1991.",
+  "sources": [
+   9,
+   10
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C26",
+  "priority_group": 3,
+  "claim": "Rwanda had more than 10 million internet users in 2025.",
+  "sources": [
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C27",
+  "priority_group": 3,
+  "claim": "Airtel Rwanda controls over 80% of Rwanda's mobile phone market.",
+  "sources": [
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C29",
+  "priority_group": 3,
+  "claim": "Rwanda currently has the fastest broadband download speeds in Africa.",
+  "sources": [
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C30",
+  "priority_group": 3,
+  "claim": "Support for Python 2 ended in 2015.",
+  "sources": [
+   9,
+   10
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C33",
+  "priority_group": 3,
+  "claim": "Foreign tourism revenue was equal to about 6% of Kenya's GDP in 2019.",
+  "sources": [
+   12
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C34",
+  "priority_group": 3,
+  "claim": "Agriculture still makes up about 42% of Rwanda's GDP.",
+  "sources": [
+   11
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C36",
+  "priority_group": 3,
+  "claim": "Rwanda's poverty rate fell from 57% to 45% between 2006 and 2011.",
+  "sources": [
+   11
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C38",
+  "priority_group": 3,
+  "claim": "Kenya has a lower poverty rate than Rwanda.",
+  "sources": [
+   11,
+   12
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C39",
+  "priority_group": 3,
+  "claim": "Rwanda joined the East African Community in 2001.",
+  "sources": [
+   11,
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C40",
+  "priority_group": 3,
+  "claim": "Rwanda adopted English as its national language of instruction in 2008.",
+  "sources": [
+   13
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C41",
+  "priority_group": 3,
+  "claim": "Since 2015, the first three years of primary school in Rwanda have been taught in English.",
+  "sources": [
+   13
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C42",
+  "priority_group": 3,
+  "claim": "Valentine Uwamariya is Rwanda's current Minister of Education.",
+  "sources": [
+   13
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C43",
+  "priority_group": 3,
+  "claim": "Rwanda's adult literacy rate was 71% in 2009, up from 38% in 1978.",
+  "sources": [
+   13,
+   14
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C44",
+  "priority_group": 3,
+  "claim": "The number of illiterate adults in the world has fallen steadily since 1950.",
+  "sources": [
+   14
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C47",
+  "priority_group": 3,
+  "claim": "Earth's average surface temperature has risen by about 1°C (2°F) since the late 1800s.",
+  "sources": [
+   15,
+   16
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C48",
+  "priority_group": 3,
+  "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+  "sources": [
+   16
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C51",
+  "priority_group": 3,
+  "claim": "The global rate of deforestation has been speeding up since the 1990s.",
+  "sources": [
+   18
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C52",
+  "priority_group": 3,
+  "claim": "Around 420 million hectares of forest have been lost to deforestation since 1990.",
+  "sources": [
+   18,
+   24
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C53",
+  "priority_group": 3,
+  "claim": "Renewables generated about a third of the world's electricity in 2025.",
+  "sources": [
+   24
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C55",
+  "priority_group": 3,
+  "claim": "The planned expansion of Volcanoes National Park has been completed.",
+  "sources": [
+   19
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C11",
+  "priority_group": 4,
+  "claim": "Tuberculosis is the leading cause of death from a single infectious agent worldwide.",
+  "sources": [
+   2,
+   5
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C16",
+  "priority_group": 4,
+  "claim": "Measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+  "sources": [
+   6
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C17",
+  "priority_group": 4,
+  "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
+  "sources": [
+   6
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C18",
+  "priority_group": 4,
+  "claim": "Rwanda has reached more than 95% two-dose measles vaccination coverage.",
+  "sources": [
+   6,
+   13
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C24",
+  "priority_group": 4,
+  "claim": "The Python programming language was named after the snake.",
+  "sources": [
+   9,
+   10
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C25",
+  "priority_group": 4,
+  "claim": "Python 3.0 was released in December 2008 and was not fully backward-compatible with Python 2.",
+  "sources": [
+   9,
+   10
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C28",
+  "priority_group": 4,
+  "claim": "Rwanda commercially launched 5G services in June 2025.",
+  "sources": [
+   23
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C32",
+  "priority_group": 4,
+  "claim": "Kenya is the world's largest producer of tea.",
+  "sources": [
+   12
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C35",
+  "priority_group": 4,
+  "claim": "Services account for just over half of Rwanda's GDP.",
+  "sources": [
+   11
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C37",
+  "priority_group": 4,
+  "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
+  "sources": [
+   11,
+   19
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C45",
+  "priority_group": 4,
+  "claim": "Roughly two-thirds of the world's illiterate adults are women.",
+  "sources": [
+   13,
+   14
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C49",
+  "priority_group": 4,
+  "claim": "Global warming has slowed since 1975 compared with the long-term rate since 1850.",
+  "sources": [
+   16
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C50",
+  "priority_group": 4,
+  "claim": "Global sea level rose by about 20 inches over the last century.",
+  "sources": [
+   15,
+   16
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C54",
+  "priority_group": 4,
+  "claim": "Volcanoes National Park contains all eight volcanoes of the Virunga Mountains.",
+  "sources": [
+   11,
+   19
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C56",
+  "priority_group": 4,
+  "claim": "Kigali became Rwanda's capital when the country gained independence in 1962.",
+  "sources": [
+   20
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C57",
+  "priority_group": 4,
+  "claim": "Rwanda banned plastic bags in 2008.",
+  "sources": [
+   18,
+   20
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ {
+  "id": "C58",
+  "priority_group": 4,
+  "claim": "Rwanda's national forest cover grew by about 10% between 2010 and 2020.",
+  "sources": [
+   18,
+   19
+  ],
+  "status": "not_reviewed",
+  "expected": null,
+  "per_source": {},
+  "review_notes": "",
+  "supporting_evidence": [],
+  "reviewer": null,
+  "reviewed_at": null
+ }
+]
