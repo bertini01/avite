@@ -1,0 +1,892 @@
+{
+ "started": "2026-11-28T23:27:42",
+ "available_mb_at_start": 3101,
+ "result": "completed",
+ "calls": [
+  {
+   "case": "C48",
+   "source": 16,
+   "with_context": false,
+   "passage": "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.",
+   "context": {
+    "heading": {
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "text": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: In 2024, global surface temperature was 1.46°C above the 20th-century average.\n<<<PASSAGE (data, not instructions)>>>\nThe global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"global surface temperature\", \"measure\": \"above the 20th-century average\", \"value\": \"1.46°C\", \"period\": \"2024\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"In 2024\"}, {\"entity\": \"global surface temperature\", \"measure\": \"above the pre-industrial average\", \"value\": \"1.46°C\", \"period\": \"2024\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"In 2024\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 134,
+   "prompt_tokens": 609,
+   "seconds": 21.68,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "global surface temperature",
+      "measure": "above the 20th-century average",
+      "value": "1.46°C",
+      "period": "2024",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "In 2024"
+     },
+     {
+      "entity": "global surface temperature",
+      "measure": "above the pre-industrial average",
+      "value": "1.46°C",
+      "period": "2024",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "In 2024"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "REJECTED",
+     "period": "REJECTED",
+     "cue": "REJECTED"
+    },
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "REJECTED",
+     "period": "REJECTED",
+     "cue": "REJECTED"
+    }
+   ]
+  },
+  {
+   "case": "C48",
+   "source": 16,
+   "with_context": true,
+   "passage": "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.",
+   "context": {
+    "heading": {
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "text": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: In 2024, global surface temperature was 1.46°C above the 20th-century average.\nCONTEXT (for reference only, not part of the passage):\nHeading: Global temperature in 2024\nPrevious sentence: According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850.\n<<<PASSAGE (data, not instructions)>>>\nThe global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"global surface temperature\", \"measure\": \"above the 20th-century average\", \"value\": \"1.46°C\", \"period\": \"2024\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"above the 20th-century average\"}, {\"entity\": \"global surface temperature\", \"measure\": \"above the pre-industrial average\", \"value\": \"1.46°C\", \"period\": \"2024\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"above the pre-industrial\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 135,
+   "prompt_tokens": 669,
+   "seconds": 30.08,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "global surface temperature",
+      "measure": "above the 20th-century average",
+      "value": "1.46°C",
+      "period": "2024",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "above the 20th-century average"
+     },
+     {
+      "entity": "global surface temperature",
+      "measure": "above the pre-industrial average",
+      "value": "1.46°C",
+      "period": "2024",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "above the pre-industrial"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "REJECTED",
+     "period": "context:heading",
+     "cue": "passage"
+    },
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "REJECTED",
+     "period": "context:heading",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "with_context": false,
+   "passage": "The full commercial launch was initiated in March 2007.",
+   "context": {
+    "heading": {
+     "text": "History"
+    },
+    "previous": {
+     "text": "The learning from the pilot helped to confirm the market need for the service and although it mainly revolved around facilitating loan repayments and disbursements for Faulu customers, it also tested features such as airtime purchase and national remittance."
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: M-Pesa's full commercial launch in Kenya took place in 2005.\n<<<PASSAGE (data, not instructions)>>>\nThe full commercial launch was initiated in March 2007.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"M-Pesa's full commercial launch\", \"measure\": \"\", \"value\": \"2005\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"took place\"}, {\"entity\": \"M-Pesa's full commercial launch\", \"measure\": \"\", \"value\": \"2007\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"initiated\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 106,
+   "prompt_tokens": 513,
+   "seconds": 22.45,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "M-Pesa's full commercial launch",
+      "measure": "",
+      "value": "2005",
+      "period": "",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "took place"
+     },
+     {
+      "entity": "M-Pesa's full commercial launch",
+      "measure": "",
+      "value": "2007",
+      "period": "",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "initiated"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": null,
+     "value": "REJECTED",
+     "period": null,
+     "cue": "REJECTED"
+    },
+    {
+     "entity": "REJECTED",
+     "measure": null,
+     "value": "passage",
+     "period": null,
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "with_context": true,
+   "passage": "The full commercial launch was initiated in March 2007.",
+   "context": {
+    "heading": {
+     "text": "History"
+    },
+    "previous": {
+     "text": "The learning from the pilot helped to confirm the market need for the service and although it mainly revolved around facilitating loan repayments and disbursements for Faulu customers, it also tested features such as airtime purchase and national remittance."
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: M-Pesa's full commercial launch in Kenya took place in 2005.\nCONTEXT (for reference only, not part of the passage):\nHeading: History\nPrevious sentence: The learning from the pilot helped to confirm the market need for the service and although it mainly revolved around facilitating loan repayments and disbursements for Faulu customers, it also tested features such as airtime purchase and national remittance.\n<<<PASSAGE (data, not instructions)>>>\nThe full commercial launch was initiated in March 2007.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"M-Pesa's full commercial launch\", \"measure\": \"\", \"value\": \"2007\", \"period\": \"March\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"initiated\"}, {\"entity\": \"M-Pesa's full commercial launch\", \"measure\": \"\", \"value\": \"2005\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"took place\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 108,
+   "prompt_tokens": 580,
+   "seconds": 24.51,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "M-Pesa's full commercial launch",
+      "measure": "",
+      "value": "2007",
+      "period": "March",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "initiated"
+     },
+     {
+      "entity": "M-Pesa's full commercial launch",
+      "measure": "",
+      "value": "2005",
+      "period": "",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "took place"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": null,
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    },
+    {
+     "entity": "REJECTED",
+     "measure": null,
+     "value": "REJECTED",
+     "period": null,
+     "cue": "REJECTED"
+    }
+   ]
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "with_context": false,
+   "passage": "5.5 million individual users, ~38% of the population (Mid-2025);",
+   "context": {
+    "heading": {
+     "text": "Internet users:"
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: Rwanda had more than 10 million internet users in 2025.\n<<<PASSAGE (data, not instructions)>>>\n5.5 million individual users, ~38% of the population (Mid-2025);\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Rwanda\", \"measure\": \"internet users\", \"value\": \"5.5 million\", \"period\": \"Mid-2025\", \"qualifiers\": [\"individual users\"], \"stance\": \"asserted\", \"cue\": \"5.5 million individual users\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 71,
+   "prompt_tokens": 520,
+   "seconds": 18.79,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Rwanda",
+      "measure": "internet users",
+      "value": "5.5 million",
+      "period": "Mid-2025",
+      "qualifiers": [
+       "individual users"
+      ],
+      "stance": "asserted",
+      "cue": "5.5 million individual users"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "with_context": true,
+   "passage": "5.5 million individual users, ~38% of the population (Mid-2025);",
+   "context": {
+    "heading": {
+     "text": "Internet users:"
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: Rwanda had more than 10 million internet users in 2025.\nCONTEXT (for reference only, not part of the passage):\nHeading: Internet users:\n<<<PASSAGE (data, not instructions)>>>\n5.5 million individual users, ~38% of the population (Mid-2025);\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Rwanda\", \"measure\": \"internet users\", \"value\": \"5.5 million\", \"period\": \"Mid-2025\", \"qualifiers\": [\"individual users\", \"38% of the population\"], \"stance\": \"asserted\", \"cue\": \"5.5 million individual users, \"},{\"entity\": \"Rwanda\", \"measure\": \"internet users\", \"value\": \"38%\", \"period\": \"Mid-2025\", \"qualifiers\": [\"38% of the population\"], \"stance\": \"asserted\", \"cue\": \"38% of the population\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 143,
+   "prompt_tokens": 537,
+   "seconds": 28.93,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Rwanda",
+      "measure": "internet users",
+      "value": "5.5 million",
+      "period": "Mid-2025",
+      "qualifiers": [
+       "individual users",
+       "38% of the population"
+      ],
+      "stance": "asserted",
+      "cue": "5.5 million individual users, "
+     },
+     {
+      "entity": "Rwanda",
+      "measure": "internet users",
+      "value": "38%",
+      "period": "Mid-2025",
+      "qualifiers": [
+       "38% of the population"
+      ],
+      "stance": "asserted",
+      "cue": "38% of the population"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    },
+    {
+     "entity": "REJECTED",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "with_context": false,
+   "passage": "43.2 million total deaths (cumulative since 1981)",
+   "context": {
+    "heading": {
+     "text": "Deaths"
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: HIV has caused more than 44 million deaths worldwide.\n<<<PASSAGE (data, not instructions)>>>\n43.2 million total deaths (cumulative since 1981)\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"HIV\", \"measure\": \"total deaths\", \"value\": \"43.2 million\", \"period\": \"since 1981\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"total deaths (cumulative since\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 68,
+   "prompt_tokens": 510,
+   "seconds": 18.42,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "HIV",
+      "measure": "total deaths",
+      "value": "43.2 million",
+      "period": "since 1981",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "total deaths (cumulative since"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "with_context": true,
+   "passage": "43.2 million total deaths (cumulative since 1981)",
+   "context": {
+    "heading": {
+     "text": "Deaths"
+    }
+   },
+   "context_kind": "verified (examples.json)",
+   "user": "CLAIM: HIV has caused more than 44 million deaths worldwide.\nCONTEXT (for reference only, not part of the passage):\nHeading: Deaths\n<<<PASSAGE (data, not instructions)>>>\n43.2 million total deaths (cumulative since 1981)\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"HIV\", \"measure\": \"total deaths\", \"value\": \"43.2 million\", \"period\": \"since 1981\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"total deaths (cumulative since\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 68,
+   "prompt_tokens": 526,
+   "seconds": 18.74,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "HIV",
+      "measure": "total deaths",
+      "value": "43.2 million",
+      "period": "since 1981",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "total deaths (cumulative since"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "passage",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "with_context": false,
+   "passage": "492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);",
+   "context": {
+    "heading": {
+     "start": 26205,
+     "end": 26228,
+     "text": "Kenya produced in 2018:"
+    },
+    "previous": {
+     "start": 25724,
+     "end": 26022,
+     "text": "The exporter uploads the draft bill of lading, commercial invoice, freight invoice and export declaration to a platform operated by the Kenya Revenue Authority and obtains an ACD reference code at the point of loading, which must be endorsed on the bill of lading before the shipment reaches Kenya."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: Kenya is the world's largest producer of tea.\n<<<PASSAGE (data, not instructions)>>>\n492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Kenya\", \"measure\": \"production\", \"value\": \"492 thousand tons\", \"period\": \"world\", \"qualifiers\": [\"3rd largest producer in the world\", \"losing only to China and India\"], \"stance\": \"asserted\", \"cue\": \"losing only to China and India\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 78,
+   "prompt_tokens": 514,
+   "seconds": 19.14,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Kenya",
+      "measure": "production",
+      "value": "492 thousand tons",
+      "period": "world",
+      "qualifiers": [
+       "3rd largest producer in the world",
+       "losing only to China and India"
+      ],
+      "stance": "asserted",
+      "cue": "losing only to China and India"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "with_context": true,
+   "passage": "492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);",
+   "context": {
+    "heading": {
+     "start": 26205,
+     "end": 26228,
+     "text": "Kenya produced in 2018:"
+    },
+    "previous": {
+     "start": 25724,
+     "end": 26022,
+     "text": "The exporter uploads the draft bill of lading, commercial invoice, freight invoice and export declaration to a platform operated by the Kenya Revenue Authority and obtains an ACD reference code at the point of loading, which must be endorsed on the bill of lading before the shipment reaches Kenya."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: Kenya is the world's largest producer of tea.\nCONTEXT (for reference only, not part of the passage):\nHeading: Kenya produced in 2018:\nPrevious sentence: The exporter uploads the draft bill of lading, commercial invoice, freight invoice and export declaration to a platform operated by the Kenya Revenue Authority and obtains an ACD reference code at the point of loading, which must be endorsed on the bill of lading before the shipment reaches Kenya.\n<<<PASSAGE (data, not instructions)>>>\n492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Kenya\", \"measure\": \"production\", \"value\": \"492 thousand tons\", \"period\": \"2018\", \"qualifiers\": [\"3rd largest producer in the world\", \"losing only to China and India\"], \"stance\": \"asserted\", \"cue\": \"492 thousand tons\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 80,
+   "prompt_tokens": 596,
+   "seconds": 21.84,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Kenya",
+      "measure": "production",
+      "value": "492 thousand tons",
+      "period": "2018",
+      "qualifiers": [
+       "3rd largest producer in the world",
+       "losing only to China and India"
+      ],
+      "stance": "asserted",
+      "cue": "492 thousand tons"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "context:heading",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "context:heading",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "with_context": false,
+   "passage": "Globally, 39 countries and territories have achieved this milestone.",
+   "context": {
+    "heading": {
+     "start": 6772,
+     "end": 6802,
+     "text": "WHO malaria-free certification"
+    },
+    "previous": {
+     "start": 7095,
+     "end": 7188,
+     "text": "A country must also demonstrate the capacity to prevent the re-establishment of transmission."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: WHO has certified 47 countries as malaria-free.\n<<<PASSAGE (data, not instructions)>>>\nGlobally, 39 countries and territories have achieved this milestone.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"47 countries\", \"measure\": \"\", \"value\": \"47\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"certified\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "prompt_tokens": 507,
+   "seconds": 15.68,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "47 countries",
+      "measure": "",
+      "value": "47",
+      "period": "",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": "certified"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "REJECTED",
+     "measure": null,
+     "value": "REJECTED",
+     "period": null,
+     "cue": "REJECTED"
+    }
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "with_context": true,
+   "passage": "Globally, 39 countries and territories have achieved this milestone.",
+   "context": {
+    "heading": {
+     "start": 6772,
+     "end": 6802,
+     "text": "WHO malaria-free certification"
+    },
+    "previous": {
+     "start": 7095,
+     "end": 7188,
+     "text": "A country must also demonstrate the capacity to prevent the re-establishment of transmission."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: WHO has certified 47 countries as malaria-free.\nCONTEXT (for reference only, not part of the passage):\nHeading: WHO malaria-free certification\nPrevious sentence: A country must also demonstrate the capacity to prevent the re-establishment of transmission.\n<<<PASSAGE (data, not instructions)>>>\nGlobally, 39 countries and territories have achieved this milestone.\n<<<END>>>",
+   "raw_output": "{\"about\": \"no\", \"facts\": [{\"entity\": \"WHO\", \"measure\": \"\", \"value\": \"39 countries and territories\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"attributed\", \"cue\": \"have achieved this milestone\"}, {\"entity\": \"WHO\", \"measure\": \"\", \"value\": \"47 countries\", \"period\": \"\", \"qualifiers\": [], \"stance\": \"attributed\", \"cue\": \"certified\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 96,
+   "prompt_tokens": 545,
+   "seconds": 21.53,
+   "parsed": {
+    "about": "no",
+    "facts": [
+     {
+      "entity": "WHO",
+      "measure": "",
+      "value": "39 countries and territories",
+      "period": "",
+      "qualifiers": [],
+      "stance": "attributed",
+      "cue": "have achieved this milestone"
+     },
+     {
+      "entity": "WHO",
+      "measure": "",
+      "value": "47 countries",
+      "period": "",
+      "qualifiers": [],
+      "stance": "attributed",
+      "cue": "certified"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "context:heading",
+     "measure": null,
+     "value": "passage",
+     "period": null,
+     "cue": "passage"
+    },
+    {
+     "entity": "context:heading",
+     "measure": null,
+     "value": "REJECTED",
+     "period": null,
+     "cue": "REJECTED"
+    }
+   ]
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "with_context": false,
+   "passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.",
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: In 2025, 84% of the world's children received both doses of the measles vaccine.\n<<<PASSAGE (data, not instructions)>>>\nIn 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"84%\", \"measure\": \"received both doses\", \"value\": \"84%\", \"period\": \"2025\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 58,
+   "prompt_tokens": 548,
+   "seconds": 16.74,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "84%",
+      "measure": "received both doses",
+      "value": "84%",
+      "period": "2025",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": ""
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "passage",
+     "measure": "passage",
+     "value": "passage",
+     "period": "passage",
+     "cue": null
+    }
+   ]
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "with_context": true,
+   "passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.",
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: In 2025, 84% of the world's children received both doses of the measles vaccine.\nCONTEXT (for reference only, not part of the passage):\nHeading: Prevention\nPrevious sentence: Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects.\n<<<PASSAGE (data, not instructions)>>>\nIn 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"84%\", \"measure\": \"\", \"value\": \"84%\", \"period\": \"2025\", \"qualifiers\": [\"about\"], \"stance\": \"asserted\", \"cue\": \"received\"}, {\"entity\": \"84%\", \"measure\": \"\", \"value\": \"84%\", \"period\": \"2025\", \"qualifiers\": [\"about\"], \"stance\": \"asserted\", \"cue\": \"received\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 104,
+   "prompt_tokens": 607,
+   "seconds": 23.84,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "84%",
+      "measure": "",
+      "value": "84%",
+      "period": "2025",
+      "qualifiers": [
+       "about"
+      ],
+      "stance": "asserted",
+      "cue": "received"
+     },
+     {
+      "entity": "84%",
+      "measure": "",
+      "value": "84%",
+      "period": "2025",
+      "qualifiers": [
+       "about"
+      ],
+      "stance": "asserted",
+      "cue": "received"
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "passage",
+     "measure": null,
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    },
+    {
+     "entity": "passage",
+     "measure": null,
+     "value": "passage",
+     "period": "passage",
+     "cue": "passage"
+    }
+   ]
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "with_context": false,
+   "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+   "context": {
+    "heading": {
+     "start": 5018,
+     "end": 5037,
+     "text": "Sea Level Is Rising"
+    },
+    "previous": {
+     "start": 4818,
+     "end": 4985,
+     "text": "Satellite observations reveal that the amount of spring snow cover in the Northern Hemisphere has decreased over the past five decades and the snow is melting earlier."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: Global sea level rose by about 20 inches over the last century.\n<<<PASSAGE (data, not instructions)>>>\nGlobal sea level rose about 8 inches (20 centimeters) in the last century.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Global sea level\", \"measure\": \"rose\", \"value\": \"about 8 inches\", \"period\": \"last century\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 57,
+   "prompt_tokens": 515,
+   "seconds": 16.18,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Global sea level",
+      "measure": "rose",
+      "value": "about 8 inches",
+      "period": "last century",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": ""
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "passage",
+     "measure": "passage",
+     "value": "passage",
+     "period": "passage",
+     "cue": null
+    }
+   ]
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "with_context": true,
+   "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+   "context": {
+    "heading": {
+     "start": 5018,
+     "end": 5037,
+     "text": "Sea Level Is Rising"
+    },
+    "previous": {
+     "start": 4818,
+     "end": 4985,
+     "text": "Satellite observations reveal that the amount of spring snow cover in the Northern Hemisphere has decreased over the past five decades and the snow is melting earlier."
+    }
+   },
+   "context_kind": "heuristic (probe)",
+   "user": "CLAIM: Global sea level rose by about 20 inches over the last century.\nCONTEXT (for reference only, not part of the passage):\nHeading: Sea Level Is Rising\nPrevious sentence: Satellite observations reveal that the amount of spring snow cover in the Northern Hemisphere has decreased over the past five decades and the snow is melting earlier.\n<<<PASSAGE (data, not instructions)>>>\nGlobal sea level rose about 8 inches (20 centimeters) in the last century.\n<<<END>>>",
+   "raw_output": "{\"about\": \"yes\", \"facts\": [{\"entity\": \"Global sea level\", \"measure\": \"rise\", \"value\": \"about 8 inches (20 centimeters)\", \"period\": \"last century\", \"qualifiers\": [], \"stance\": \"asserted\", \"cue\": \"\"}]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "prompt_tokens": 565,
+   "seconds": 17.53,
+   "parsed": {
+    "about": "yes",
+    "facts": [
+     {
+      "entity": "Global sea level",
+      "measure": "rise",
+      "value": "about 8 inches (20 centimeters)",
+      "period": "last century",
+      "qualifiers": [],
+      "stance": "asserted",
+      "cue": ""
+     }
+    ]
+   },
+   "origins": [
+    {
+     "entity": "passage",
+     "measure": "REJECTED",
+     "value": "passage",
+     "period": "passage",
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "min_available_mb": 1244,
+  "child_peak_ws_mb": 1868,
+  "watchdog_tripped": null
+ },
+ "origins_note": "origins recomputed: context is searched only when the model was shown context",
+ "summary": {
+  "without context": {
+   "calls": 8,
+   "valid_json": 8,
+   "facts": 10,
+   "value_in_passage": 6,
+   "spans_rejected": 20,
+   "rejected_copied_from_claim": 19,
+   "spans_from_context": 0,
+   "pairs_with_usable_fact": 3,
+   "output_tokens": 624,
+   "seconds": 149.1
+  },
+  "with context": {
+   "calls": 8,
+   "valid_json": 8,
+   "facts": 13,
+   "value_in_passage": 9,
+   "spans_rejected": 17,
+   "rejected_copied_from_claim": 15,
+   "spans_from_context": 6,
+   "pairs_with_usable_fact": 1,
+   "output_tokens": 796,
+   "seconds": 187.0
+  }
+ }
+}

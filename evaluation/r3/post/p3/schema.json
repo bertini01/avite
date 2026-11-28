@@ -1,6 +1,7 @@
 {
- "note": "P3 extraction schemas (design only). Property ORDER is part of the design: the grammar must emit properties in the order listed. The current backend builds grammars from json.dumps(schema, sort_keys=True), which would emit them alphabetically, so an implementation must build this grammar order-preserving. There is deliberately NO free-text reason or verdict field: the C50 experiment showed a verdict following the model's own free text.",
- "fact_extraction": {
+ "version": 2,
+ "note": "P3 schemas, revised after the PO decisions of 2026-11-28 (design only). Property ORDER is part of the design: the grammar must emit properties in the order listed. The current backend builds grammars from json.dumps(schema, sort_keys=True), which would emit them alphabetically, so an implementation must build this grammar order-preserving. The model output contains NO free-text reason, NO verdict and NO provenance claims: Python decides where every span came from by locating it.",
+ "fact_extraction_model_output": {
   "type": "object",
   "properties": {
    "about": {"enum": ["yes", "no"]},
@@ -10,13 +11,13 @@
     "items": {
      "type": "object",
      "properties": {
-      "entity":     {"type": "string", "maxLength": 80},
-      "measure":    {"type": "string", "maxLength": 100},
-      "value":      {"type": "string", "maxLength": 60},
-      "period":     {"type": "string", "maxLength": 50},
-      "qualifiers": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 60}},
+      "entity":     {"type": "string", "maxLength": 60},
+      "measure":    {"type": "string", "maxLength": 80},
+      "value":      {"type": "string", "maxLength": 50},
+      "period":     {"type": "string", "maxLength": 30},
+      "qualifiers": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
       "stance":     {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
-      "cue":        {"type": "string", "maxLength": 40}
+      "cue":        {"type": "string", "maxLength": 30}
      },
      "required": ["entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
      "additionalProperties": false
@@ -24,32 +25,43 @@
    }
   },
   "required": ["about", "facts"],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "worst_case_output": "1,500 characters = 383-462 tokens (measured with the model's tokenizer on prose and infobox text); max_tokens 512"
  },
- "claim_record": {
+ "claim_record_model_output": {
   "type": "object",
   "properties": {
    "kind":         {"enum": ["quantity", "date", "rank", "trend", "comparison", "stance", "other"]},
-   "entity":       {"type": "string", "maxLength": 80},
-   "other_entity": {"type": "string", "maxLength": 80},
-   "measure":      {"type": "string", "maxLength": 100},
-   "value":        {"type": "string", "maxLength": 60},
-   "period":       {"type": "string", "maxLength": 50},
-   "qualifiers":   {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 60}},
+   "entity":       {"type": "string", "maxLength": 60},
+   "other_entity": {"type": "string", "maxLength": 60},
+   "measure":      {"type": "string", "maxLength": 80},
+   "value":        {"type": "string", "maxLength": 50},
+   "period":       {"type": "string", "maxLength": 30},
+   "qualifiers":   {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
    "stance":       {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
-   "cue":          {"type": "string", "maxLength": 40}
+   "cue":          {"type": "string", "maxLength": 30}
   },
   "required": ["kind", "entity", "other_entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
   "additionalProperties": false
  },
+ "verified_span (Python, for every text field)": {
+  "text": "the span exactly as found",
+  "origin": "passage | context:heading | context:previous | metadata:title | claim",
+  "start": "document offset (null for metadata:title)",
+  "end": "document offset (null for metadata:title)",
+  "rule": "Located in the passage first, then in the heading, then in the previous sentence (the claim record: in the claim). Not found -> the field is emptied. 'value' and 'cue' must have origin 'passage' (the fact belongs to the passage), otherwise the fact is dropped. An empty entity may be filled from the page title only under the single-subject rule (origin metadata:title, title text recorded). Span binding: the passage spans of one fact must lie in one clause, and conflict-table words in the value's clause are added to the qualifiers (qualifier sweep); otherwise the fact is dropped. The extraction prompt is claim-blind: it shows the claim's subject and measure, never its value or year."
+ },
  "python_parsed_fields": {
-  "note": "Never produced by the model. Computed by Python from the verbatim spans above.",
-  "number": "float, from value (digits, '579 000', '1.13', word numbers one..twenty, ordinals '3rd')",
+  "note": "Never produced by the model. Computed by Python from the verified spans.",
+  "number": "decimal, from value (digits, '579 000', '1.13', word numbers one..twenty, ordinals '3rd')",
   "scale": "1 | 1e3 | 1e6 | 1e9, from thousand/million/billion",
   "unit": "% | percentage points | in | cm | m | km | ft | °C | °F | ha | km2 | sq mi | t | kg | count | year | rank | cardinality | currency:<code>",
-  "secondary": "a parenthetical conversion bound to its own unit, e.g. '8 inches (20 centimeters)' -> [8 in, 20 cm]",
-  "comparator": "exact | about | more_than | less_than | at_least | at_most | almost | range | rank | only",
-  "period_parsed": "year | year range | month-year | as_of(date) | generic_rate | relative phrase | none",
-  "precision": "decimal places of the stated number (used by tolerance policy T2)"
+  "secondary": "a parenthetical conversion bound to its own unit, e.g. '8 inches (20 centimeters)' -> [8 in, 20 cm]; must agree with the primary within both intervals, otherwise abstain",
+  "precision_step": "place value of the last significant digit written ('10.6 million' -> 0.1 million; '77%' -> 1; '579 000' -> 1,000: trailing zeros of an integer are treated as rounding)",
+  "approximation": "true when the value span or the words before it contain about | approximately | around | roughly | nearly | almost | circa | ~ | some | close to ('estimated' is recorded as a qualifier, not an approximation)",
+  "interval": "exact reading: [v - step/2, v + step/2]; approximate: [v - step, v + step]; explicit range 'A to B' / 'A-B': [A - stepA/2, B + stepB/2]; counts of discrete things written as integers without approximation: [v, v]",
+  "claim_interval": "as above, plus comparators: more than / over X -> (X, inf); at least X -> [X, inf); less than / under X -> (-inf, X); at most X -> (-inf, X]; almost / nearly X -> [X - step, X); thresholds are taken exactly as stated",
+  "period_parsed": "year | year range | month-year | as_of(date) | generic_rate | named relative phrase | none",
+  "stance_flags": "source_marks_belief_false: true when an 'attributed' fact's cue contains wrongly | falsely | mistakenly | misconception | myth (shown as context, never a verdict; see decision 3)"
  }
 }

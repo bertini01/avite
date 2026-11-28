@@ -1,10 +1,11 @@
 {
- "status": "P3 design examples (investigation only, not implemented). Expected outputs are derived from the rules in README.md, written before any P3 code exists. They are NOT tuned to the AI labels; labels are shown only for reference and are provisional.",
+ "version": 2,
+ "status": "P3 design examples, revision 2, after the PO decisions of 2026-11-28. Design only, not implemented. Expected results follow the rules in README.md sections 4-5, fixed before any P3 code exists; they are NOT tuned to the AI labels, which are provisional and shown for reference only. 'origin' says where a span must be found when it is not the passage: context:heading, context:previous or metadata:title. 'offsets' are filled in and checked by scripts/r3_p3_examples_check.py.",
  "examples": [
   {
-   "id": "X1", "case": "C17", "covers": ["numbers", "definitions"],
+   "id": "X1", "case": "C17", "decisions": [1],
    "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
-   "claim_record": {"kind": "quantity", "entity": "the world's children", "measure": "received both doses of the measles vaccine", "value": "84%", "period": "In 2025", "qualifiers": ["both doses"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "the world's children", "other_entity": "", "measure": "received both doses of the measles vaccine", "value": "84%", "period": "In 2025", "qualifiers": ["both doses"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 6, "title": "Measles",
      "passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.",
@@ -13,208 +14,181 @@
       {"entity": "the world's children", "measure": "received one dose of measles vaccine", "value": "about 84%", "period": "In 2025", "qualifiers": ["one dose", "by their first birthday"], "stance": "asserted", "cue": ""}
      ],
      "comparison": [
-      "fact 1: entity head 'children' matches; scope not stated in the passage (noted); measure and qualifier 'both doses' match; unit %; period 2025 = 2025; 77 vs 84 (exact vs exact, precision 1) -> INCONSISTENT",
-      "fact 2: qualifier 'one dose' conflicts with the claim's 'both doses' (definition table) -> NOT COMPARABLE (different definition)"
+      "fact 1: entity head 'children' matches (scope not stated in the passage: noted); measure and 'both doses' match; period 2025 = 2025; 77% -> [76.5, 77.5]; claim 84% -> [83.5, 84.5]; disjoint -> INCONSISTENT",
+      "fact 2: 'one dose' vs the claim's 'both doses' is in the conflict table -> NOT COMPARABLE"
      ],
      "result": "contradicts"}
    ],
    "expected_status": "contradicted (single source: weak)",
-   "trap": "the figure 84% appears in the passage but for one dose; a number match gives a false support (what the 1.5B model did)",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X2", "case": "C48", "covers": ["units", "definitions", "dates", "abstention"],
+   "id": "X2", "case": "C48", "decisions": [1, 4],
    "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
-   "claim_record": {"kind": "quantity", "entity": "global surface temperature", "measure": "above the 20th-century average", "value": "1.46°C", "period": "In 2024", "qualifiers": ["above the 20th-century average"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "global surface temperature", "other_entity": "", "measure": "above the 20th-century average", "value": "1.46°C", "period": "In 2024", "qualifiers": ["above the 20th-century average"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 16, "title": "Climate change: global temperature",
      "passage": "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.",
+     "context": {"heading": "Global temperature in 2024", "previous": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."},
      "facts": [
-      {"entity": "The global average surface temperature", "measure": "above the 20th-century average", "value": "2.32 Fahrenheit (1.29 degrees Celsius)", "period": "", "qualifiers": ["above the 20th-century average"], "stance": "asserted", "cue": ""},
-      {"entity": "The global average surface temperature", "measure": "above the pre-industrial average", "value": "2.63 degrees Fahrenheit (1.46 degrees Celsius)", "period": "", "qualifiers": ["above the pre-industrial average"], "stance": "asserted", "cue": ""}
+      {"entity": "The global average surface temperature", "measure": "above the 20th-century average", "value": "2.32 Fahrenheit (1.29 degrees Celsius)", "period": "Global temperature in 2024", "qualifiers": ["above the 20th-century average"], "stance": "asserted", "cue": "", "origin": {"period": "context:heading"}},
+      {"entity": "The global average surface temperature", "measure": "above the pre-industrial average", "value": "2.63 degrees Fahrenheit (1.46 degrees Celsius)", "period": "Global temperature in 2024", "qualifiers": ["above the pre-industrial average"], "stance": "asserted", "cue": "", "origin": {"period": "context:heading"}}
      ],
      "comparison": [
-      "fact 1: unit binding 2.32 °F and 1.29 °C; a temperature DIFFERENCE ('above'), so °F = °C x 1.8 with no offset: 1.29 x 1.8 = 2.32, the pair is consistent; baseline matches the claim; period: claim 2024, passage states none -> ABSTAIN (period not stated in the passage)",
-      "fact 2: baseline 'pre-industrial average' conflicts with '20th-century average' -> NOT COMPARABLE (different baseline)"
+      "fact 1: units bound separately; a temperature DIFFERENCE, so x1.8 with no offset: 1.29 °C [1.285, 1.295] = [2.313, 2.331] °F, overlapping 2.32 °F [2.315, 2.325], so the pair is consistent; baseline matches; period 2024 from the section heading (origin context:heading, shown as such); [1.285, 1.295] vs [1.455, 1.465] disjoint -> INCONSISTENT",
+      "fact 2: baseline 'pre-industrial average' conflicts with '20th-century average' -> NOT COMPARABLE (the 1.46 °C here is the trap)"
      ],
-     "result": "insufficient (period not stated in the passage)",
-     "result_with_context": "with P4 context (the section heading 'Global temperature in 2024' attached to the sentence): fact 1 period 2024; 1.29 vs 1.46 -> contradicts"}
+     "result": "contradicts with context; insufficient without context (period not stated in the passage)"}
    ],
-   "expected_status": "insufficient under P3 alone; contradicted (single source: weak) with P4 context",
-   "trap": "1.46 °C is in the passage but against a different baseline",
+   "expected_status": "with context: contradicted (single source: weak); without context: insufficient",
+   "retrieval_note": "the current splitter breaks at decimal points and merges the fragments, so this sentence sits inside one larger passage together with the 'According to …' sentence (see context/README.md)",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X3", "case": "C50", "covers": ["units", "numbers"],
+   "id": "X3", "case": "C50", "decisions": [1],
    "claim": "Global sea level rose by about 20 inches over the last century.",
-   "claim_record": {"kind": "quantity", "entity": "Global sea level", "measure": "rose by", "value": "about 20 inches", "period": "over the last century", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "Global sea level", "other_entity": "", "measure": "rose by", "value": "about 20 inches", "period": "over the last century", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 15, "title": "Evidence - NASA Science",
      "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
-     "facts": [
-      {"entity": "Global sea level", "measure": "rose", "value": "about 8 inches (20 centimeters)", "period": "in the last century", "qualifiers": [], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": [
-      "unit binding: 8 -> inches, 20 -> centimeters (a parenthetical conversion of the same quantity: 8 in = 20.3 cm, consistent); claim 20 inches; period phrase 'last century' matches; compare in inches: 8 vs 20, tolerance 'about' = +-5% -> INCONSISTENT"
-     ],
+     "facts": [{"entity": "Global sea level", "measure": "rose", "value": "about 8 inches (20 centimeters)", "period": "in the last century", "qualifiers": [], "stance": "asserted", "cue": ""}],
+     "comparison": ["about 8 in -> [7, 9] in; secondary 20 cm -> [19.5, 20.5] cm = [7.68, 8.07] in, inside [7, 9]: the pair is consistent; claim about 20 in -> [19, 21]; 'last century' matches; [7, 9] vs [19, 21] disjoint -> INCONSISTENT"],
      "result": "contradicts"}
    ],
    "expected_status": "contradicted (single source: weak)",
-   "trap": "the number 20 appears, but in centimetres; matching numbers without units gives a false support",
+   "trap": "the number 20 appears, in centimetres",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X4", "case": "C12", "covers": ["numbers", "dates", "conflicting sources"],
+   "id": "X4", "case": "C12", "decisions": [1, 2],
    "claim": "Tuberculosis kills more than 1.2 million people a year.",
-   "claim_record": {"kind": "quantity", "entity": "Tuberculosis", "measure": "kills", "value": "more than 1.2 million", "period": "a year", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "Tuberculosis", "other_entity": "", "measure": "kills", "value": "more than 1.2 million", "period": "a year", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 2, "title": "Tuberculosis (TB)",
      "passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
-     "facts": [
-      {"entity": "tuberculosis (TB)", "measure": "people died from", "value": "1.13 million", "period": "in 2025", "qualifiers": ["including 137 000 among people with HIV"], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": [
-      "entity matches (alias TB from the passage); measure group: kills ~ died (mortality group); claim period 'a year' = a yearly rate, so any single stated year is comparable (the year is reported); 'more than 1.2 million' needs v > 1.2 million; 1.13 million -> INCONSISTENT (2025)"
-     ],
+     "facts": [{"entity": "tuberculosis (TB)", "measure": "people died from", "value": "1.13 million", "period": "in 2025", "qualifiers": ["including 137 000 among people with HIV"], "stance": "asserted", "cue": ""}],
+     "comparison": ["mortality group (kills ~ died); 'a year' = a yearly rate, so a single stated year is comparable and reported; (1.2 million, inf) vs [1.125, 1.135] million: disjoint -> INCONSISTENT (2025)"],
      "result": "contradicts"},
     {"source": 5, "title": "Tuberculosis - Wikipedia",
      "passage": "In 2024, new cases per year reached an estimated 10.7 million people and caused 1.23 million deaths, making it the leading cause of death from a infectious agent worldwide.",
      "facts": [
-      {"entity": "", "measure": "new cases per year", "value": "10.7 million", "period": "In 2024", "qualifiers": ["estimated"], "stance": "asserted", "cue": ""},
-      {"entity": "", "measure": "deaths", "value": "1.23 million", "period": "In 2024", "qualifiers": [], "stance": "asserted", "cue": ""}
+      {"entity": "Tuberculosis", "measure": "new cases per year", "value": "10.7 million", "period": "In 2024", "qualifiers": ["estimated"], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}},
+      {"entity": "Tuberculosis", "measure": "deaths", "value": "1.23 million", "period": "In 2024", "qualifiers": [], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}
      ],
      "comparison": [
-      "entity not stated; inherited from the title 'Tuberculosis - Wikipedia', which names the claim's entity (noted)",
-      "fact 1: 'cases' vs mortality -> NOT COMPARABLE (different definition)",
-      "fact 2: mortality group; 1.23 million > 1.2 million -> CONSISTENT (2024)"
+      "entity unstated; title 'Tuberculosis - Wikipedia' -> bare name, no 'and' / ',' / '/', in the lead, equals the claim's entity -> origin metadata:title (recorded with the title text)",
+      "fact 1: cases vs mortality -> NOT COMPARABLE",
+      "fact 2: [1.225, 1.235] million inside (1.2 million, inf) -> CONSISTENT (2024)"
      ],
      "result": "supports"}
    ],
-   "expected_status": "contested, shown as different years: 2024 1.23 million (source #5) vs 2025 1.13 million (source #2); the newer figure is below the claim",
+   "expected_status": "contested, change over time: 2024 1.23 million (#5) vs 2025 1.13 million (#2); both shown, the newer noted",
    "labels": {"A": "contested", "B": "contested"}
   },
   {
-   "id": "X5", "case": "C13", "covers": ["numbers", "tolerance policy"],
+   "id": "X5", "case": "C13", "decisions": [1],
    "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
-   "claim_record": {"kind": "quantity", "entity": "tuberculosis", "measure": "people fell ill with", "value": "About 10.7 million", "period": "in 2025", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "tuberculosis", "other_entity": "", "measure": "people fell ill with", "value": "About 10.7 million", "period": "in 2025", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 2, "title": "Tuberculosis (TB)",
      "passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children.",
-     "facts": [
-      {"entity": "TB", "measure": "people fell ill with TB", "value": "10.6 million", "period": "In 2025", "qualifiers": ["estimated", "worldwide"], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": [
-      "entity: TB = tuberculosis (alias from the title 'Tuberculosis (TB)'); measure matches; period 2025; claim 'About 10.7 million' vs 10.6 million: |difference| = 0.9% of 10.7",
-      "policy T1 (+-5% for 'about'): CONSISTENT -> supports",
-      "policy T2 (compare at the stated precision, 0.1 million): INCONSISTENT -> contradicts"
-     ],
-     "result": "depends on the PO's tolerance policy (T1 supports, T2 contradicts)"},
+     "facts": [{"entity": "TB", "measure": "people fell ill with TB", "value": "10.6 million", "period": "In 2025", "qualifiers": ["estimated", "worldwide"], "stance": "asserted", "cue": ""}],
+     "comparison": ["TB = tuberculosis (alias defined by the title 'Tuberculosis (TB)'); claim 'About 10.7 million' -> [10.6, 10.8]; passage 10.6 million ('estimated' is a qualifier, not an approximation) -> [10.55, 10.65]; partial overlap -> NOT ESTABLISHED at the stated precision"],
+     "result": "insufficient (not established)"},
     {"source": 5, "title": "Tuberculosis - Wikipedia",
      "passage": "The World Health Organization estimates that roughly one-quarter of the world's population carry infection with M. tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).",
-     "facts": [
-      {"entity": "M. tuberculosis", "measure": "new infections", "value": "about 10.7 million", "period": "each year", "qualifiers": ["incidence"], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": [
-      "measure 'new infections' vs 'fell ill' (infection vs disease, definition table) -> NOT COMPARABLE; also 'each year' (a general rate) vs a specific year 2025 -> period not comparable"
-     ],
+     "facts": [{"entity": "M. tuberculosis", "measure": "new infections", "value": "about 10.7 million", "period": "each year", "qualifiers": ["incidence"], "stance": "asserted", "cue": ""}],
+     "comparison": ["'new infections' vs 'fell ill' (infection vs disease) -> NOT COMPARABLE; 'each year' vs 2025 -> period not comparable"],
      "result": "insufficient"}
    ],
-   "expected_status": "T1: supported (single source: weak); T2: contradicted (single source: weak)",
-   "note": "Both annotators labelled this contradicted. The tolerance must be a PO policy decision made independently of this case; the labels must not decide it.",
+   "expected_status": "insufficient: close figures whose difference cannot be established at the stated precision (both shown)",
+   "note": "Revision 1 called this consistent under +-5%. Both annotators labelled it contradicted; the rule, not the labels, decides.",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X6", "case": "C15", "covers": ["negation", "attributed belief"],
+   "id": "X6", "case": "C15", "decisions": [3],
    "claim": "You can catch HIV by kissing someone or sharing food with them.",
-   "claim_record": {"kind": "stance", "entity": "HIV", "measure": "catch HIV by kissing someone or sharing food", "value": "", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "stance", "entity": "HIV", "other_entity": "", "measure": "catch HIV by kissing someone or sharing food", "value": "", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 21, "title": "HIV and AIDS",
      "passage": "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.",
-     "facts": [
-      {"entity": "HIV", "measure": "become infected with HIV through ordinary day-to-day contact such as kissing", "value": "", "period": "", "qualifiers": ["sharing personal objects, food or water"], "stance": "negated", "cue": "cannot"}
-     ],
-     "comparison": [
-      "entity HIV matches; measure: 'catch' ~ 'become infected' (transmission group) and the claim's content words 'kissing', 'food' are present; cue 'cannot' is verbatim and in the negation list; negated vs asserted -> INCONSISTENT"
-     ],
+     "facts": [{"entity": "HIV", "measure": "become infected with HIV through ordinary day-to-day contact", "value": "", "period": "", "qualifiers": ["such as kissing", "food or water"], "stance": "negated", "cue": "cannot"}],
+     "comparison": ["the source's own statement; transmission group (catch ~ become infected); 'kissing' and 'food' present; cue 'cannot' verbatim and in the negation list; negated vs asserted -> INCONSISTENT"],
      "result": "contradicts"},
     {"source": 22, "title": "HIV/AIDS - Wikipedia",
      "passage": "In 2014, some among the British public wrongly thought one could get HIV from kissing (16%), sharing a glass (5%), spitting (16%), a public toilet seat (4%), and coughing or sneezing (5%).",
-     "facts": [
-      {"entity": "HIV", "measure": "get HIV from kissing", "value": "", "period": "In 2014", "qualifiers": ["some among the British public"], "stance": "attributed", "cue": "wrongly thought"}
-     ],
-     "comparison": [
-      "stance 'attributed' (someone's belief) -> CONTEXT, never support or contradiction, even though 'wrongly' signals the belief is false (a deliberate recall cost)"
-     ],
+     "facts": [{"entity": "HIV", "measure": "get HIV from kissing", "value": "", "period": "In 2014", "qualifiers": ["some among the British public"], "stance": "attributed", "cue": "wrongly thought"}],
+     "comparison": ["a reported BELIEF: context only (decision 3); the cue contains 'wrongly' -> flag source_marks_belief_false, displayed as 'the source calls this belief mistaken'; no verdict"],
+     "result": "context"},
+    {"source": 22, "title": "HIV/AIDS - Wikipedia",
+     "passage": "There are many misconceptions about HIV/AIDS, such as the belief that it can be transmitted by casual non-sexual contact.",
+     "facts": [{"entity": "HIV/AIDS", "measure": "can be transmitted by casual non-sexual contact", "value": "", "period": "", "qualifiers": [], "stance": "attributed", "cue": "misconceptions"}],
+     "comparison": ["the source labels a belief a misconception but does not state the proposition in its own voice: context, flagged (question Q1); in addition the measure does not name kissing or food"],
      "result": "context"}
    ],
-   "expected_status": "contradicted (single source: weak)",
+   "expected_status": "contradicted (single source: weak); two contextual notes shown",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X7", "case": "C19", "covers": ["dates", "entities", "abstention"],
+   "id": "X7", "case": "C19", "decisions": [2, 4],
    "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
-   "claim_record": {"kind": "date", "entity": "M-Pesa's", "measure": "full commercial launch", "value": "2005", "period": "", "qualifiers": ["in Kenya"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "date", "entity": "M-Pesa's", "other_entity": "", "measure": "full commercial launch", "value": "2005", "period": "", "qualifiers": ["in Kenya"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 7, "title": "M-PESA - Wikipedia",
      "passage": "The full commercial launch was initiated in March 2007.",
-     "facts": [
-      {"entity": "", "measure": "The full commercial launch", "value": "March 2007", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}
-     ],
+     "context": {"heading": "History", "previous": "The learning from the pilot helped to confirm the market need for the service and although it mainly revolved around facilitating loan repayments and disbursements for Faulu customers, it also tested features such as airtime purchase and national remittance."},
+     "facts": [{"entity": "M-PESA", "measure": "The full commercial launch", "value": "March 2007", "period": "", "qualifiers": [], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}],
      "comparison": [
-      "entity not stated; the title 'M-PESA - Wikipedia' names the claim's entity (normalised 'mpesa'), so it is inherited, with a note",
+      "the context names no subject (heading 'History'; the previous sentence names Faulu, not M-Pesa)",
+      "title 'M-PESA - Wikipedia' -> bare name 'M-PESA'; single subject; in the lead ('M-PESA ('M' for 'mobile' …'); normalised 'mpesa' = the claim's entity -> origin metadata:title",
       "the claim's qualifier 'in Kenya' is absent from the passage: absence is not a conflict (noted)",
-      "date: 2007 vs 2005 -> INCONSISTENT"
+      "date 2007 vs 2005 -> INCONSISTENT"
      ],
-     "result": "contradicts",
-     "result_without_title_inheritance": "insufficient (entity not stated)"}
+     "result": "contradicts (subject from page metadata, shown as such)"}
    ],
-   "expected_status": "contradicted (single source: weak), only if retrieval finds this sentence (in R3 it did not: a retrieval miss)",
+   "expected_status": "contradicted (single source: weak), only if retrieval reaches this sentence (in R3 it did not)",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X8", "case": "C39", "covers": ["dates"],
+   "id": "X8", "case": "C39", "decisions": [1],
    "claim": "Rwanda joined the East African Community in 2001.",
-   "claim_record": {"kind": "date", "entity": "Rwanda", "measure": "joined the East African Community", "value": "2001", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "date", "entity": "Rwanda", "other_entity": "", "measure": "joined the East African Community", "value": "2001", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 11, "title": "Economy of Rwanda - Wikipedia",
      "passage": "Rwanda joined the East African Community in 2007",
-     "facts": [
-      {"entity": "Rwanda", "measure": "joined the East African Community", "value": "2007", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": ["entity and event match; date 2007 vs 2001 (categorical equality) -> INCONSISTENT"],
+     "facts": [{"entity": "Rwanda", "measure": "joined the East African Community", "value": "2007", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}],
+     "comparison": ["years are categorical: 2007 vs 2001 -> INCONSISTENT"],
      "result": "contradicts"}
    ],
    "expected_status": "contradicted (single source: weak)",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X9", "case": "C32 / C37", "covers": ["ranks", "cardinality", "entities"],
-   "claim": "Kenya is the world's largest producer of tea. / Rwanda is the only country where tourists can safely visit mountain gorillas.",
-   "claim_record": {"kind": "rank", "entity": "Kenya", "measure": "producer of tea", "value": "largest", "period": "", "qualifiers": ["world's"], "stance": "asserted", "cue": ""},
+   "id": "X9", "case": "C32 / C37", "decisions": [1, 2],
+   "claim": "Kenya is the world's largest producer of tea.",
+   "claim_record": {"kind": "rank", "entity": "Kenya", "other_entity": "", "measure": "producer of tea", "value": "largest", "period": "", "qualifiers": ["world's"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 12, "title": "Economy of Kenya - Wikipedia",
      "passage": "492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);",
-     "facts": [
-      {"entity": "", "measure": "producer in the world", "value": "3rd largest", "period": "", "qualifiers": ["tea"], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": ["entity inherited from the title 'Economy of Kenya'; rank 3 vs rank 1 ('largest') -> INCONSISTENT"],
-     "result": "contradicts"},
-    {"source": 11, "title": "Economy of Rwanda - Wikipedia", "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
-     "claim_record": {"kind": "rank", "entity": "Rwanda", "measure": "country where tourists can safely visit mountain gorillas", "value": "the only", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
+     "facts": [{"entity": "Kenya", "measure": "producer in the world", "value": "3rd largest", "period": "", "qualifiers": ["tea"], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}],
+     "comparison": ["title 'Economy of Kenya' -> '<topic> of <entity>' -> Kenya; single subject; in the lead -> origin metadata:title; rank 3 vs 1 -> INCONSISTENT"],
+     "result": "contradicts",
+     "retrieval_note": "SEGMENTATION: this infobox line ends with ';' and never becomes a passage with the current splitter (measured), so no ranking or context can retrieve it"},
+    {"source": 11, "title": "Economy of Rwanda - Wikipedia",
+     "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
+     "claim_record": {"kind": "rank", "entity": "Rwanda", "other_entity": "", "measure": "country where tourists can safely visit mountain gorillas", "value": "the only", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
      "passage": "Rwanda is one of only two countries in which mountain gorillas can be visited safely;",
-     "facts": [
-      {"entity": "Rwanda", "measure": "countries in which mountain gorillas can be visited safely", "value": "one of only two", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}
-     ],
-     "comparison": ["cardinality: 'one of only two' = 2 places, 'the only' = 1 -> INCONSISTENT"],
+     "facts": [{"entity": "Rwanda", "measure": "countries in which mountain gorillas can be visited safely", "value": "one of only two", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}],
+     "comparison": ["cardinality 2 vs 1 -> INCONSISTENT"],
      "result": "contradicts"}
    ],
    "expected_status": "both contradicted (single source: weak)",
    "labels": {"A": "contradicted / contradicted", "B": "contradicted / contradicted"}
   },
   {
-   "id": "X10", "case": "C02", "covers": ["definitions", "numbers", "tolerance policy"],
+   "id": "X10", "case": "C02", "decisions": [1],
    "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
-   "claim_record": {"kind": "quantity", "entity": "The WHO African Region", "measure": "accounted for", "value": "95%", "period": "in 2024", "qualifiers": ["the world's malaria cases"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "The WHO African Region", "other_entity": "", "measure": "accounted for", "value": "95%", "period": "in 2024", "qualifiers": ["the world's malaria cases"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 1, "title": "Fact sheet about malaria",
      "passage": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.",
@@ -222,7 +196,7 @@
       {"entity": "the WHO African Region", "measure": "was home to", "value": "95%", "period": "In 2024", "qualifiers": ["malaria cases"], "stance": "asserted", "cue": ""},
       {"entity": "the WHO African Region", "measure": "malaria deaths", "value": "95% (579 000)", "period": "In 2024", "qualifiers": ["malaria deaths"], "stance": "asserted", "cue": ""}
      ],
-     "comparison": ["fact 1: cases, 95% = 95% -> CONSISTENT", "fact 2: deaths vs cases -> NOT COMPARABLE"],
+     "comparison": ["fact 1: cases; [94.5, 95.5] inside [94.5, 95.5] -> CONSISTENT", "fact 2: deaths vs cases -> NOT COMPARABLE"],
      "result": "supports"},
     {"source": 4, "title": "Malaria - Wikipedia",
      "passage": "The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024.",
@@ -230,67 +204,63 @@
       {"entity": "The WHO African Region", "measure": "accounted", "value": "approximately 94%", "period": "in 2024", "qualifiers": ["global malaria cases"], "stance": "asserted", "cue": ""},
       {"entity": "The WHO African Region", "measure": "total deaths", "value": "95%", "period": "in 2024", "qualifiers": ["total deaths"], "stance": "asserted", "cue": ""}
      ],
-     "comparison": [
-      "fact 2: deaths vs cases -> NOT COMPARABLE (the 95% here is the trap)",
-      "fact 1: 'approximately 94%' vs 95%: policy T1 (+-5% when either side says about) CONSISTENT; policy T2 (stated precision) INCONSISTENT"
-     ],
-     "result": "T1 supports; T2 contradicts"},
+     "comparison": ["fact 1: 'approximately 94%' -> [93, 95] vs [94.5, 95.5]: partial overlap -> NOT ESTABLISHED", "fact 2: deaths vs cases -> NOT COMPARABLE (the trap)"],
+     "result": "insufficient (not established)"},
     {"source": 27, "title": "New tools saved a million lives from malaria last year but progress under threat as drug resistance rises",
      "passage": "An estimated 95% of these deaths were in the WHO African Region, with most occurring among children under 5.",
-     "facts": [
-      {"entity": "the WHO African Region", "measure": "these deaths", "value": "95%", "period": "", "qualifiers": ["deaths"], "stance": "asserted", "cue": ""}
-     ],
+     "facts": [{"entity": "the WHO African Region", "measure": "these deaths", "value": "95%", "period": "", "qualifiers": ["deaths"], "stance": "asserted", "cue": ""}],
      "comparison": ["deaths vs cases -> NOT COMPARABLE"],
      "result": "insufficient"}
    ],
-   "expected_status": "T1: supported by 2 independent source groups; T2: contested (1 supports, 1 contradicts)",
+   "expected_status": "supported (single source: weak); #4's 'approximately 94%' shown as close but not established",
    "labels": {"A": "contested", "B": "contested (B: low confidence)"}
   },
   {
-   "id": "X11", "case": "C38", "covers": ["entities", "dates", "missing value", "abstention"],
+   "id": "X11", "case": "C38", "decisions": [2],
    "claim": "Kenya has a lower poverty rate than Rwanda.",
    "claim_record": {"kind": "comparison", "entity": "Kenya", "other_entity": "Rwanda", "measure": "poverty rate", "value": "lower", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 11, "title": "Economy of Rwanda - Wikipedia",
      "passage": "Population below national poverty line\n38.2% (2016 est.)",
-     "facts": [{"entity": "", "measure": "Population below national poverty line", "value": "38.2%", "period": "2016 est.", "qualifiers": ["national poverty line"], "stance": "asserted", "cue": ""}],
-     "comparison": ["entity inherited from the title: Rwanda; one value for one side of the comparison"],
-     "result": "one side only"},
+     "facts": [{"entity": "Rwanda", "measure": "Population below national poverty line", "value": "38.2%", "period": "2016 est.", "qualifiers": ["national poverty line"], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}],
+     "comparison": ["subject Rwanda from the title '<topic> of <entity>' (metadata:title)"],
+     "result": "one side of the comparison"},
     {"source": 12, "title": "Economy of Kenya - Wikipedia",
      "passage": "Population below national poverty line\n14% ( 2022 est.)",
-     "facts": [{"entity": "", "measure": "Population below national poverty line", "value": "14%", "period": "2022 est.", "qualifiers": ["national poverty line"], "stance": "asserted", "cue": ""}],
-     "comparison": ["entity inherited from the title: Kenya"],
-     "result": "one side only"}
+     "facts": [{"entity": "Kenya", "measure": "Population below national poverty line", "value": "14%", "period": "2022 est.", "qualifiers": ["national poverty line"], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}],
+     "comparison": ["subject Kenya from the title (metadata:title)"],
+     "result": "other side of the comparison"}
    ],
-   "aggregate_comparison": "a comparison claim needs both values with the same period: 2016 (Rwanda) vs 2022 (Kenya) -> ABSTAIN (different periods); in addition, each country's national poverty line is its own definition (noted). Never compute 14 < 38.2 -> 'supports'",
+   "aggregate_comparison": "both values exist but for 2016 (Rwanda) and 2022 (Kenya) -> NOT COMPARABLE (different periods); never compute 14 < 38.2",
    "expected_status": "insufficient (different periods: 2016 vs 2022)",
+   "retrieval_note": "SEGMENTATION: each label-and-value pair is only about 30% covered by current passages (measured)",
    "labels": {"A": "insufficient", "B": "insufficient"}
   },
   {
-   "id": "X12", "case": "C07", "covers": ["conflicting sources", "dates", "definitions"],
+   "id": "X12", "case": "C07", "decisions": [1, 2],
    "claim": "WHO has certified 47 countries as malaria-free.",
-   "claim_record": {"kind": "quantity", "entity": "WHO", "measure": "has certified", "value": "47 countries", "period": "", "qualifiers": ["as malaria-free"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "WHO", "other_entity": "", "measure": "has certified", "value": "47 countries", "period": "", "qualifiers": ["as malaria-free"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 27, "title": "New tools saved a million lives from malaria last year but progress under threat as drug resistance rises",
      "passage": "To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025.",
      "facts": [{"entity": "WHO", "measure": "certified malaria-free", "value": "47 countries", "period": "To date", "qualifiers": ["and 1 territory"], "stance": "asserted", "cue": ""}],
-     "comparison": ["present-perfect claim ('has certified') compares with 'to date' facts; the latest year in the passage is 2025, so 'as of at least 2025'; 47 countries = 47 countries; the territory is counted separately -> CONSISTENT"],
+     "comparison": ["present-perfect claim vs 'To date' with latest year 2025 in the passage -> as of at least 2025; exact counts: 47 = 47 (the territory counted separately) -> CONSISTENT"],
      "result": "supports"},
     {"source": 25, "title": "World Malaria Day: WHO launches effort to stamp out malaria in 25 more countries by 2025 [EN/AR/RU/ZH] - World",
      "passage": "Globally, 39 countries and territories have achieved this milestone.",
      "facts": [{"entity": "", "measure": "have achieved this milestone", "value": "39 countries and territories", "period": "", "qualifiers": ["countries and territories"], "stance": "asserted", "cue": ""}],
-     "comparison": ["'countries and territories' vs 'countries' -> NOT COMPARABLE (different definition); in addition, no year in the passage and no stored publication date, so a present-tense claim cannot be compared -> ABSTAIN"],
+     "comparison": ["entity unstated and the title is a headline (it has a verb) -> no inheritance; 'countries and territories' vs 'countries' (conflict table); undated (no year in the passage, no stored publication date) -> NOT COMPARABLE"],
      "result": "insufficient"},
-    {"source": 26, "title": "(identical text: syndicated copy of #25)", "passage": "Globally, 39 countries and territories have achieved this milestone.", "result": "insufficient; counted once with #25 (same text)"}
+    {"source": 26, "title": "(syndicated copy of #25)", "passage": "Globally, 39 countries and territories have achieved this milestone.", "result": "insufficient; counted once with #25"}
    ],
-   "expected_status": "supported (single source: weak), with a note that an older release gave 39 'countries and territories' (not comparable)",
-   "note": "Unresolved annotator disagreement (A: contested, B: supported). The design result is reported, not used to resolve it.",
+   "expected_status": "supported (single source: weak), with the older '39 countries and territories' shown as not comparable",
+   "note": "Unresolved annotator disagreement (A contested, B supported): reported, not resolved by this design.",
    "labels": {"A": "contested", "B": "supported"}
   },
   {
-   "id": "X13", "case": "C51", "covers": ["numbers", "dates", "trends"],
+   "id": "X13", "case": "C51", "decisions": [1],
    "claim": "The global rate of deforestation has been speeding up since the 1990s.",
-   "claim_record": {"kind": "trend", "entity": "global", "measure": "rate of deforestation", "value": "speeding up", "period": "since the 1990s", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "trend", "entity": "global", "other_entity": "", "measure": "rate of deforestation", "value": "speeding up", "period": "since the 1990s", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 18, "title": "Deforestation - Wikipedia",
      "passage": "The deforestation rate was estimated at 10.9 million ha per year in 2015–2025, down from 13.6 million ha per year in 2000–2015 and 17.6 million ha per year in 1990–2000.",
@@ -299,43 +269,165 @@
       {"entity": "", "measure": "The deforestation rate", "value": "13.6 million ha per year", "period": "2000–2015", "qualifiers": [], "stance": "asserted", "cue": ""},
       {"entity": "", "measure": "The deforestation rate", "value": "17.6 million ha per year", "period": "1990–2000", "qualifiers": [], "stance": "asserted", "cue": ""}
      ],
-     "comparison": ["3 values, same measure and unit (million ha per year), periods ordered 1990–2000 < 2000–2015 < 2015–2025 covering 'since the 1990s': 17.6 > 13.6 > 10.9, a decreasing series; the claim says increasing -> INCONSISTENT"],
+     "comparison": ["the claim's 'global' vs an unstated scope: noted; 3 values, same measure and unit, ordered periods covering 'since the 1990s'; [17.55, 17.65] > [13.55, 13.65] > [10.85, 10.95], all disjoint -> decrease established; the claim says increase -> INCONSISTENT"],
      "result": "contradicts"}
    ],
    "expected_status": "contradicted (single source: weak)",
    "labels": {"A": "contradicted", "B": "contradicted"}
   },
   {
-   "id": "X14", "case": "C03", "covers": ["conflicting sources", "definitions"],
+   "id": "X14", "case": "C03", "decisions": [1],
    "claim": "Five species of Plasmodium parasite cause malaria in humans.",
-   "claim_record": {"kind": "quantity", "entity": "Plasmodium parasite", "measure": "species of Plasmodium parasite cause malaria in humans", "value": "Five", "period": "", "qualifiers": ["in humans"], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "Plasmodium parasite", "other_entity": "", "measure": "species of Plasmodium parasite cause malaria in humans", "value": "Five", "period": "", "qualifiers": ["in humans"], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": 1, "title": "Fact sheet about malaria",
      "passage": "There are 5 Plasmodium parasite species that cause malaria in humans and 2 of these species – P. falciparum and P. vivax – pose the greatest threat.",
      "facts": [{"entity": "Plasmodium parasite", "measure": "species that cause malaria in humans", "value": "5", "period": "", "qualifiers": ["in humans"], "stance": "asserted", "cue": ""}],
-     "comparison": ["5 = five -> CONSISTENT ('2 of these species' is a different measure and is not extracted as this fact)"],
+     "comparison": ["count of discrete things, exact: 5 = 5 -> CONSISTENT"],
      "result": "supports"},
     {"source": 4, "title": "Malaria - Wikipedia",
      "passage": "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi.",
      "facts": [{"entity": "Plasmodium", "measure": "malaria is caused by", "value": "six", "period": "", "qualifiers": ["In humans"], "stance": "asserted", "cue": ""}],
-     "comparison": ["six vs five -> INCONSISTENT"],
+     "comparison": ["exact counts: 6 vs 5 -> INCONSISTENT"],
      "result": "contradicts"}
    ],
-   "expected_status": "contested: 5 (source #1) vs 6 (source #4); check whether they count the same thing (here P. ovale is split into two species). Python must not guess which count is right.",
+   "expected_status": "contested: 5 (#1) vs 6 (#4), both shown; Python does not choose (here P. ovale is split into two species)",
+   "note": "Unresolved annotator disagreement (A contested, B supported).",
    "labels": {"A": "contested", "B": "supported"}
   },
   {
-   "id": "X15", "case": "constructed", "covers": ["units", "abstention"],
+   "id": "X15", "case": "constructed", "decisions": [1],
    "claim": "Unemployment fell by 2% in 2024.",
-   "claim_record": {"kind": "quantity", "entity": "Unemployment", "measure": "fell by", "value": "2%", "period": "in 2024", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "claim_record": {"kind": "quantity", "entity": "Unemployment", "other_entity": "", "measure": "fell by", "value": "2%", "period": "in 2024", "qualifiers": [], "stance": "asserted", "cue": ""},
    "sources": [
     {"source": null, "title": "(constructed, not an R3 source)",
      "passage": "In 2024 the unemployment rate fell by 2 percentage points, from 12% to 10%.",
      "facts": [{"entity": "the unemployment rate", "measure": "fell by", "value": "2 percentage points", "period": "In 2024", "qualifiers": [], "stance": "asserted", "cue": ""}],
-     "comparison": ["unit: % vs percentage points are never converted or equated (here 12% -> 10% is a 17% relative fall) -> ABSTAIN (different units)"],
+     "comparison": ["% vs percentage points: never equated -> NOT COMPARABLE (here a 17% relative fall)"],
      "result": "insufficient"}
    ],
-   "expected_status": "insufficient (different units: % vs percentage points)",
+   "expected_status": "insufficient (different units)",
+   "labels": null
+  },
+  {
+   "id": "X16", "case": "C14", "decisions": [1, 2],
+   "claim": "HIV has caused more than 44 million deaths worldwide.",
+   "claim_record": {"kind": "quantity", "entity": "HIV", "other_entity": "", "measure": "has caused", "value": "more than 44 million", "period": "", "qualifiers": ["deaths worldwide"], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 21, "title": "HIV and AIDS",
+     "passage": "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date.",
+     "facts": [{"entity": "HIV", "measure": "having claimed", "value": "44.2 million lives", "period": "to date", "qualifiers": ["estimated"], "stance": "asserted", "cue": ""}],
+     "comparison": ["mortality group (deaths ~ lives claimed); a cumulative total ('to date'); [44.15, 44.25] million inside (44 million, inf) -> CONSISTENT; cumulative totals do not decrease, so the unknown date does not matter for a 'more than' claim (rule, question Q5)"],
+     "result": "supports"},
+    {"source": 22, "title": "HIV/AIDS - Wikipedia",
+     "passage": "43.2 million total deaths (cumulative since 1981)",
+     "context": {"heading": "Deaths"},
+     "facts": [{"entity": "", "measure": "total deaths", "value": "43.2 million", "period": "cumulative since 1981", "qualifiers": [], "stance": "asserted", "cue": ""}],
+     "comparison": ["entity unstated; the title 'HIV/AIDS' contains '/' -> no inheritance (decision 2, conservative) -> NOT COMPARABLE; even with an entity, a lower cumulative total of unknown date cannot contradict a 'more than' claim (it may have grown since)"],
+     "result": "insufficient (shown: 43.2 million, cumulative since 1981, date not stated)",
+     "retrieval_note": "SEGMENTATION: this infobox line has no final period; only 6% of it is covered by current passages (measured)"}
+   ],
+   "expected_status": "supported (single source: weak), with the lower undated figure shown",
+   "note": "Unresolved annotator disagreement (A contested, B supported).",
+   "labels": {"A": "contested", "B": "supported"}
+  },
+  {
+   "id": "X17", "case": "C26", "decisions": [1, 2, 4],
+   "claim": "Rwanda had more than 10 million internet users in 2025.",
+   "claim_record": {"kind": "quantity", "entity": "Rwanda", "other_entity": "", "measure": "internet users", "value": "more than 10 million", "period": "in 2025", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 23, "title": "Telecommunications in Rwanda - Wikipedia",
+     "passage": "5.5 million individual users, ~38% of the population (Mid-2025);",
+     "context": {"heading": "Internet users:"},
+     "facts": [{"entity": "Rwanda", "measure": "Internet users:", "value": "5.5 million", "period": "Mid-2025", "qualifiers": ["individual users"], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title", "measure": "context:heading"}}],
+     "comparison": ["subject Rwanda from the title '<topic> in <entity>' (metadata:title); measure 'Internet users' from the infobox-label heading (context:heading, shown as such); Mid-2025 is within 2025; [5.45, 5.55] million vs (10 million, inf): disjoint -> INCONSISTENT"],
+     "result": "contradicts",
+     "retrieval_note": "SEGMENTATION: this infobox line ends with ';' and never becomes a passage with the current splitter (measured)"}
+   ],
+   "expected_status": "contradicted (single source: weak), only after the segmentation fix",
+   "labels": {"A": "contradicted", "B": "contradicted"}
+  },
+  {
+   "id": "X18", "case": "C21", "decisions": [3, 4],
+   "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+   "claim_record": {"kind": "quantity", "entity": "Kenyan households", "other_entity": "", "measure": "lifted", "value": "about 2%", "period": "", "qualifiers": ["out of poverty"], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 7, "title": "M-PESA - Wikipedia",
+     "passage": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"",
+     "context": {"previous": "In particular, their 2016 article published in Science has been influential in the international development community."},
+     "facts": [{"entity": "Kenyan households", "measure": "lifted", "value": "2 %", "period": "", "qualifiers": ["out of poverty", "The much cited result of the paper"], "stance": "asserted", "cue": ""}],
+     "comparison": ["a REPORTED finding ('the result of the paper was that'): a reporting attribution, not a belief -> asserted, with the qualifier 'according to the paper'; claim 'about 2%' -> [1, 3]; 2 % -> [1.5, 2.5], inside -> CONSISTENT"],
+     "result": "supports (a reported study finding)"}
+   ],
+   "expected_status": "supported (single source: weak) under the rules; LIMITATION: three sentences later the same section says 'these findings … have been contested in a 2019 paper', which heading-plus-previous context cannot see (question Q6)",
+   "labels": {"A": "insufficient", "B": "supported"}
+  },
+  {
+   "id": "X19", "case": "C31", "decisions": [4],
+   "claim": "Kenya is the main destination for Rwanda's exports.",
+   "claim_record": {"kind": "rank", "entity": "Kenya", "other_entity": "", "measure": "main destination for Rwanda's exports", "value": "main", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 11, "title": "Economy of Rwanda - Wikipedia",
+     "passage": "Major export markets include China, Germany, and the United States.",
+     "facts": [{"entity": "", "measure": "Major export markets", "value": "China, Germany, and the United States", "period": "", "qualifiers": ["include"], "stance": "asserted", "cue": ""}],
+     "comparison": ["'include' marks a non-exhaustive list: Kenya's absence proves nothing -> NOT COMPARABLE"],
+     "result": "insufficient"},
+    {"source": 12, "title": "Economy of Kenya - Wikipedia",
+     "passage": "Kenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports).",
+     "facts": [{"entity": "Kenya", "measure": "the dominant trade partner", "value": "30.5% exports", "period": "", "qualifiers": ["Rwanda"], "stance": "asserted", "cue": ""}],
+     "comparison": ["'trade partner' vs 'export destination' is in the conflict table; a 30.5% share does not establish a rank -> NOT COMPARABLE"],
+     "result": "insufficient"}
+   ],
+   "expected_status": "insufficient",
+   "note": "Unresolved annotator disagreement (A contested, B supported).",
+   "labels": {"A": "contested", "B": "supported"}
+  },
+  {
+   "id": "X20", "case": "C46", "decisions": [1],
+   "claim": "2020 is the warmest year on record globally.",
+   "claim_record": {"kind": "rank", "entity": "2020", "other_entity": "", "measure": "the warmest year on record", "value": "warmest", "period": "", "qualifiers": ["globally"], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 15, "title": "Evidence - NASA Science", "published": "2022-06-15",
+     "passage": "The years 2016 and 2020 are tied for the warmest year on record.",
+     "facts": [{"entity": "The years 2016 and 2020", "measure": "the warmest year on record", "value": "tied", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""}],
+     "comparison": ["present-tense record claim; stored source date 2022-06-15 -> as of 2022; rank 1 shared by 2016 and 2020 -> CONSISTENT, with 'tied' shown"],
+     "result": "supports (as of 2022, tied)"},
+    {"source": 16, "title": "Climate change: global temperature", "published": "2025-05-29",
+     "passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850.",
+     "facts": [{"entity": "2024", "measure": "the warmest year since global records began", "value": "warmest", "period": "1850", "qualifiers": ["According to the annual report from NOAA National Centers for Environmental Information"], "stance": "asserted", "cue": ""}],
+     "comparison": ["a reporting attribution ('According to …'), so asserted; stored source date 2025-05-29 -> as of 2025 the record year is 2024, not 2020 -> INCONSISTENT as of 2025"],
+     "result": "contradicts (as of 2025)"}
+   ],
+   "expected_status": "contested, change over time: as of 2022, 2016 and 2020 tied (#15); as of 2025, 2024 warmest (#16); both shown, the newer noted",
+   "note": "one qualifier here is longer than the 40-character limit: an attribution phrase does not fit the schema (question Q10)",
+   "labels": {"A": "contested", "B": "contested"}
+  },
+  {
+   "id": "X21", "case": "C22", "decisions": [4],
+   "claim": "M-Pesa operates in Rwanda.",
+   "claim_record": {"kind": "stance", "entity": "M-Pesa", "other_entity": "", "measure": "operates in Rwanda", "value": "", "period": "", "qualifiers": [], "stance": "asserted", "cue": ""},
+   "sources": [
+    {"source": 7, "title": "M-PESA - Wikipedia",
+     "passage": "It has since expanded to Tanzania, Mozambique, Democratic Republic of the Congo (DRC), Lesotho, Ghana, Egypt, and Ethiopia.",
+     "facts": [{"entity": "M-PESA", "measure": "expanded to", "value": "Tanzania, Mozambique, Democratic Republic of the Congo (DRC), Lesotho, Ghana, Egypt, and Ethiopia", "period": "", "qualifiers": [], "stance": "asserted", "cue": "", "origin": {"entity": "metadata:title"}}],
+     "comparison": ["'expanded to' lists places but does not say the list is complete: Rwanda's absence proves nothing -> NOT COMPARABLE"],
+     "result": "insufficient"},
+    {"source": 23, "title": "Telecommunications in Rwanda - Wikipedia",
+     "passage": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+     "facts": [],
+     "comparison": ["about = no for M-Pesa (not named); 'dominated by two operators' does not exclude others"],
+     "result": "insufficient"}
+   ],
+   "expected_status": "insufficient",
+   "note": "the list value is 96 characters, over the 50-character limit: the grammar would let the model copy only a prefix. Harmless here, because a non-exhaustive list is never used to contradict, but list values do not fit the schema (question Q10)",
+   "labels": {"A": "insufficient", "B": "insufficient"}
+  },
+  {
+   "id": "X22", "case": "C50 / C48", "decisions": [5],
+   "claim": "Global sea level rose by about 20 inches over the last century.",
+   "invariant": "In the chosen isolation mode, the extraction output for the same (claim, passage, context) is byte-identical whatever ran before it in the worker. Measured with the CURRENT classifier: prefix and reset modes 14/14 identical across two case orders; reuse 12/14, and C50 call 0 changed from supports to contradicts after C48 (state-isolation/README.md).",
+   "test": "run every evaluation passage in two orders and in two processes; compare raw outputs byte for byte; any difference fails the run",
+   "expected_status": "n/a (an invariant, not a comparison)",
    "labels": null
   }
  ]

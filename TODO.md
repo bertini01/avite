@@ -73,8 +73,10 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] PO (2026-11-28): R3 is an evidence finder, not a fact checker; automatic verdicts are shown as unverified
 - [x] C50 order experiment: verdicts depend on the worker's previous calls (evaluation/r3/post/c50-order/); no production change
 - [x] P3 investigation (evaluation/r3/post/p3/): schema, 15 examples, abstention rules, cost estimate, test strategy
-- [ ] PO: P3 policy questions (tolerance T1/T2, entity from page title, attributed beliefs, P4 context) and the
-      extraction-only spike; P1 and P4 not applied (P1 must not ship alone)
+- [x] PO decisions on P3 (2026-11-28) applied to the design: evaluation/r3/post/p3/README.md (revision 2)
+- [ ] PO: review human labels in evaluation/r3/human_review/ (group 1: C03, C07, C14, C31, C21)
+- [ ] PO: P3 revision 2 open questions (Q1-Q11), including segmentation (T13) and the extraction spike;
+      P3 not authorised for implementation; P1 not applied (must not ship alone)
 - [ ] PO: whether to evaluate every classifier call from an identical state (order independence; ~+20% per call
       with llm.reset(), estimate)
 - [ ] R3 weakness: false support 12/33 and contradicted recall 1/25 on real sources after P2 (qwen2.5-1.5b

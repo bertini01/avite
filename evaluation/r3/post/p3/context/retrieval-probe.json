@@ -1,0 +1,6492 @@
+{
+ "summary": {
+  "proposed": {
+   "pairs": 87,
+   "found_none": 67,
+   "found_heading": 66,
+   "found_previous": 67,
+   "found_both": 65,
+   "gained_heading": [
+    "C07#25",
+    "C15#22",
+    "C22#7"
+   ],
+   "gained_previous": [
+    "C02#27",
+    "C15#22",
+    "C21#7",
+    "C22#7",
+    "C35#11",
+    "C37#19"
+   ],
+   "gained_both": [
+    "C02#27",
+    "C15#22",
+    "C22#7",
+    "C35#11"
+   ],
+   "lost_heading": [
+    "C04#4",
+    "C12#5",
+    "C30#10",
+    "C30#9"
+   ],
+   "lost_previous": [
+    "C03#4",
+    "C08#1",
+    "C08#26",
+    "C12#5",
+    "C51#18",
+    "C53#24"
+   ],
+   "lost_both": [
+    "C03#3",
+    "C03#4",
+    "C08#1",
+    "C30#9",
+    "C51#18",
+    "C53#24"
+   ]
+  },
+  "blind_labels": {
+   "pairs": 91,
+   "found_none": 70,
+   "found_heading": 67,
+   "found_previous": 69,
+   "found_both": 68,
+   "gained_heading": [
+    "C04#4",
+    "C07#25",
+    "C15#22"
+   ],
+   "gained_previous": [
+    "C02#27",
+    "C15#22",
+    "C25#9",
+    "C34#11"
+   ],
+   "gained_both": [
+    "C02#27",
+    "C04#4",
+    "C15#22",
+    "C34#11"
+   ],
+   "lost_heading": [
+    "C12#5",
+    "C13#5",
+    "C30#10",
+    "C30#9",
+    "C37#19",
+    "C51#18"
+   ],
+   "lost_previous": [
+    "C08#26",
+    "C12#5",
+    "C24#9",
+    "C52#18",
+    "C53#24"
+   ],
+   "lost_both": [
+    "C03#3",
+    "C24#9",
+    "C30#9",
+    "C37#19",
+    "C52#18",
+    "C53#24"
+   ]
+  },
+  "classifier_calls_all_58_cases": {
+   "none": 360,
+   "heading": 369,
+   "previous": 375,
+   "both": 378
+  }
+ },
+ "rows": [
+  {
+   "case": "C01",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C01",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C01",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 908,
+     "end": 925,
+     "text": "610,000 (2024)[4]"
+    },
+    "previous": {
+     "start": 3649,
+     "end": 3722,
+     "text": "[16][1] This includes much of sub-Saharan Africa, Asia and Latin America."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C01",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 908,
+     "end": 925,
+     "text": "610,000 (2024)[4]"
+    },
+    "previous": {
+     "start": 3649,
+     "end": 3722,
+     "text": "[16][1] This includes much of sub-Saharan Africa, Asia and Latin America."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C01",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 645,
+     "end": 905,
+     "text": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C01",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 645,
+     "end": 905,
+     "text": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 122,
+     "end": 214,
+     "text": "The WHO African Region carries a disproportionately high share of the global malaria burden."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 122,
+     "end": 214,
+     "text": "The WHO African Region carries a disproportionately high share of the global malaria burden."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 908,
+     "end": 925,
+     "text": "610,000 (2024)[4]"
+    },
+    "previous": {
+     "start": 3722,
+     "end": 3854,
+     "text": "[3] In 2024, some 282 million cases of malaria worldwide resulted in an estimated 610,000 deaths, up from 273 million cases in 2023."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 908,
+     "end": 925,
+     "text": "610,000 (2024)[4]"
+    },
+    "previous": {
+     "start": 3722,
+     "end": 3854,
+     "text": "[3] In 2024, some 282 million cases of malaria worldwide resulted in an estimated 610,000 deaths, up from 273 million cases in 2023."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 906,
+     "end": 1072,
+     "text": "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous year."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2024"
+   ],
+   "of_those_in_context": [
+    "2024"
+   ],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C02",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 906,
+     "end": 1072,
+     "text": "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous year."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2024"
+   ],
+   "of_those_in_context": [
+    "2024"
+   ],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 409,
+     "end": 417,
+     "text": "Overview"
+    },
+    "previous": {
+     "start": 1378,
+     "end": 1454,
+     "text": "falciparum malaria can progress to severe illness and death within 24 hours."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Five"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 409,
+     "end": 417,
+     "text": "Overview"
+    },
+    "previous": {
+     "start": 1378,
+     "end": 1454,
+     "text": "falciparum malaria can progress to severe illness and death within 24 hours."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Five"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 3,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 1245,
+     "end": 1260,
+     "text": "Causes and Risk"
+    },
+    "previous": {
+     "start": 1114,
+     "end": 1170,
+     "text": "If not treated quickly, the infection can become severe."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Five",
+    "Plasmodium"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 3,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 1245,
+     "end": 1260,
+     "text": "Causes and Risk"
+    },
+    "previous": {
+     "start": 1114,
+     "end": 1170,
+     "text": "If not treated quickly, the infection can become severe."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Five",
+    "Plasmodium"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 10787,
+     "end": 10805,
+     "text": "Plasmodium species"
+    },
+    "previous": {
+     "start": 10690,
+     "end": 10782,
+     "text": "[40] Malaria parasites can also be transmitted by blood transfusions, although this is rare."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Five"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C03",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 908,
+     "end": 925,
+     "text": "610,000 (2024)[4]"
+    },
+    "previous": {
+     "start": 1704,
+     "end": 1791,
+     "text": "[3] The parasites initially reproduce and mature in the liver without causing symptoms."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C04",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 6646,
+     "end": 6653,
+     "text": "Vaccine"
+    },
+    "previous": {
+     "start": 6406,
+     "end": 6645,
+     "text": "These safe and cost-effective strategies are intended to complement ongoing malaria control activities, including vector control measures, prompt diagnosis of suspected malaria, and treatment of confirmed cases with antimalarial medicines."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C04",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 6646,
+     "end": 6653,
+     "text": "Vaccine"
+    },
+    "previous": {
+     "start": 6406,
+     "end": 6645,
+     "text": "These safe and cost-effective strategies are intended to complement ongoing malaria control activities, including vector control measures, prompt diagnosis of suspected malaria, and treatment of confirmed cases with antimalarial medicines."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C04",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 22742,
+     "end": 22771,
+     "text": "Main article: Malaria vaccine"
+    },
+    "previous": {
+     "start": 24170,
+     "end": 24310,
+     "text": "The first approved vaccine targeting P. falciparum is RTS,S, known by the brand name Mosquirix,[80] which completed clinical trials in 2014."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C04",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": false,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 22742,
+     "end": 22771,
+     "text": "Main article: Malaria vaccine"
+    },
+    "previous": {
+     "start": 24552,
+     "end": 24653,
+     "text": "These programs targeted children under 5, who are particularly at risk of severe infection and death."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C04",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 227,
+     "end": 311,
+     "text": "WHO-recommended tools are increasingly being integrated into broader health systems."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C04",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 227,
+     "end": 311,
+     "text": "WHO-recommended tools are increasingly being integrated into broader health systems."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C05",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 8607,
+     "end": 8635,
+     "text": "Antimalarial drug resistance"
+    },
+    "previous": {
+     "start": 8485,
+     "end": 8606,
+     "text": "Most medicines used are in pill form. Some people may need to go to a health centre or hospital for injectable medicines."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "African"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C05",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 8607,
+     "end": 8635,
+     "text": "Antimalarial drug resistance"
+    },
+    "previous": {
+     "start": 8485,
+     "end": 8606,
+     "text": "Most medicines used are in pill form. Some people may need to go to a health centre or hospital for injectable medicines."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "African"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C05",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 1836,
+     "end": 2039,
+     "text": "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of chloroquine and sulfadoxine-pyrimethamine."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "African",
+    "WHO"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C05",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 1836,
+     "end": 2039,
+     "text": "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of chloroquine and sulfadoxine-pyrimethamine."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "African",
+    "WHO"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C06",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 4123,
+     "end": 4137,
+     "text": "Vector control"
+    },
+    "previous": {
+     "start": 4727,
+     "end": 4805,
+     "text": "Anopheles stephensi presents an added challenge for malaria control in Africa."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Anopheles"
+   ],
+   "of_those_in_context_or_title": [
+    "Anopheles"
+   ]
+  },
+  {
+   "case": "C06",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 4123,
+     "end": 4137,
+     "text": "Vector control"
+    },
+    "previous": {
+     "start": 4727,
+     "end": 4805,
+     "text": "Anopheles stephensi presents an added challenge for malaria control in Africa."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Anopheles"
+   ],
+   "of_those_in_context_or_title": [
+    "Anopheles"
+   ]
+  },
+  {
+   "case": "C06",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2539,
+     "end": 2569,
+     "text": "Complex challenges to progress"
+    },
+    "previous": {
+     "start": 2716,
+     "end": 2946,
+     "text": "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 48 countries is reducing the effectiveness of insecticide-treated nets."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C06",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2539,
+     "end": 2569,
+     "text": "Complex challenges to progress"
+    },
+    "previous": {
+     "start": 2716,
+     "end": 2946,
+     "text": "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 48 countries is reducing the effectiveness of insecticide-treated nets."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 6772,
+     "end": 6802,
+     "text": "WHO malaria-free certification"
+    },
+    "previous": {
+     "start": 7095,
+     "end": 7188,
+     "text": "A country must also demonstrate the capacity to prevent the re-establishment of transmission."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 6772,
+     "end": 6802,
+     "text": "WHO malaria-free certification"
+    },
+    "previous": {
+     "start": 7095,
+     "end": 7188,
+     "text": "A country must also demonstrate the capacity to prevent the re-establishment of transmission."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 6910,
+     "end": 6988,
+     "text": "consecutive years. A country must also demonstrate the capacity to prevent the"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 6910,
+     "end": 6988,
+     "text": "consecutive years. A country must also demonstrate the capacity to prevent the"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C07",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 461,
+     "end": 644,
+     "text": "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from about 0.2 million in 2012."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C07",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 461,
+     "end": 644,
+     "text": "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from about 0.2 million in 2012."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 2869,
+     "end": 2883,
+     "text": "Disease burden"
+    },
+    "previous": {
+     "start": 2755,
+     "end": 2868,
+     "text": "Malaria infection during pregnancy can also cause premature delivery or delivery of a baby with low birth weight."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5479,
+     "end": 5525,
+     "text": "Malaria by numbers: global and regional burden"
+    },
+    "previous": {
+     "start": 5205,
+     "end": 5459,
+     "text": "WHO is calling on all people living in malaria affected countries to “beat the fear”: people with a fever should go to the nearest health facility to be tested for malaria and receive the care they need, within the context of national COVID-19 protocols."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5479,
+     "end": 5525,
+     "text": "Malaria by numbers: global and regional burden"
+    },
+    "previous": {
+     "start": 5205,
+     "end": 5459,
+     "text": "WHO is calling on all people living in malaria affected countries to “beat the fear”: people with a fever should go to the nearest health facility to be tested for malaria and receive the care they need, within the context of national COVID-19 protocols."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5369,
+     "end": 5433,
+     "text": "there were an estimated 229 million cases of malaria and 409 000"
+    },
+    "previous": {
+     "start": 5039,
+     "end": 5293,
+     "text": "WHO is calling on all people living in malaria affected countries to “beat the fear”: people with a fever should go to the nearest health facility to be tested for malaria and receive the care they need, within the context of national COVID-19 protocols."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C08",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5369,
+     "end": 5433,
+     "text": "there were an estimated 229 million cases of malaria and 409 000"
+    },
+    "previous": {
+     "start": 5039,
+     "end": 5293,
+     "text": "WHO is calling on all people living in malaria affected countries to “beat the fear”: people with a fever should go to the nearest health facility to be tested for malaria and receive the care they need, within the context of national COVID-19 protocols."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2019"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C09",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3192,
+     "end": 3233,
+     "text": "Malaria elimination in the Greater Mekong"
+    },
+    "previous": {
+     "start": 3422,
+     "end": 3633,
+     "text": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2000",
+    "2020"
+   ],
+   "of_those_in_context": [
+    "2000",
+    "2020"
+   ],
+   "claim_names_missing_from_passage": [
+    "Greater",
+    "Mekong"
+   ],
+   "of_those_in_context_or_title": [
+    "Greater",
+    "Mekong"
+   ]
+  },
+  {
+   "case": "C09",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3192,
+     "end": 3233,
+     "text": "Malaria elimination in the Greater Mekong"
+    },
+    "previous": {
+     "start": 3234,
+     "end": 3421,
+     "text": "In the face of the ongoing threat of antimalarial drug resistance, countries of the Greater Mekong subregion have also made major strides towards their shared goal of elimination by 2030."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Greater",
+    "Mekong"
+   ],
+   "of_those_in_context_or_title": [
+    "Greater",
+    "Mekong"
+   ]
+  },
+  {
+   "case": "C09",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3026,
+     "end": 3067,
+     "text": "Malaria elimination in the Greater Mekong"
+    },
+    "previous": {
+     "start": 3256,
+     "end": 3467,
+     "text": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2000",
+    "2020"
+   ],
+   "of_those_in_context": [
+    "2000",
+    "2020"
+   ],
+   "claim_names_missing_from_passage": [
+    "Greater",
+    "Mekong"
+   ],
+   "of_those_in_context_or_title": [
+    "Greater",
+    "Mekong"
+   ]
+  },
+  {
+   "case": "C09",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3026,
+     "end": 3067,
+     "text": "Malaria elimination in the Greater Mekong"
+    },
+    "previous": {
+     "start": 3068,
+     "end": 3255,
+     "text": "In the face of the ongoing threat of antimalarial drug resistance, countries of the Greater Mekong subregion have also made major strides towards their shared goal of elimination by 2030."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Greater",
+    "Mekong"
+   ],
+   "of_those_in_context_or_title": [
+    "Greater",
+    "Mekong"
+   ]
+  },
+  {
+   "case": "C10",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 131,
+     "end": 165,
+     "text": "(PDF | 362.4 KB | Chinese version)"
+    },
+    "previous": {
+     "start": 166,
+     "end": 332,
+     "text": "Ahead of World Malaria Day, marked annually on 25 April, WHO congratulates the growing number of countries that are approaching, and achieving, zero cases of malaria."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2021"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C10",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 131,
+     "end": 165,
+     "text": "(PDF | 362.4 KB | Chinese version)"
+    },
+    "previous": {
+     "start": 166,
+     "end": 332,
+     "text": "Ahead of World Malaria Day, marked annually on 25 April, WHO congratulates the growing number of countries that are approaching, and achieving, zero cases of malaria."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2021"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C10",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 0,
+     "end": 166,
+     "text": "Ahead of World Malaria Day, marked annually on 25 April, WHO congratulates the growing number of countries that are approaching, and achieving, zero cases of malaria."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2021"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C10",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": null,
+    "previous": {
+     "start": 0,
+     "end": 166,
+     "text": "Ahead of World Malaria Day, marked annually on 25 April, WHO congratulates the growing number of countries that are approaching, and achieving, zero cases of malaria."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2021"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "WHO"
+   ],
+   "of_those_in_context_or_title": [
+    "WHO"
+   ]
+  },
+  {
+   "case": "C11",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 10,
+     "end": 119,
+     "text": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C11",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 10,
+     "end": 119,
+     "text": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C11",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1006,
+     "end": 1030,
+     "text": "1.23 million per year[1]"
+    },
+    "previous": {
+     "start": 2384,
+     "end": 2466,
+     "text": "[9] Treatment requires the use of multiple antibiotics over a long period of time."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C11",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1006,
+     "end": 1030,
+     "text": "1.23 million per year[1]"
+    },
+    "previous": {
+     "start": 2470,
+     "end": 2660,
+     "text": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.7 million people and caused 1."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C12",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C12",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C12",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": false,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1006,
+     "end": 1030,
+     "text": "1.23 million per year[1]"
+    },
+    "previous": {
+     "start": 2384,
+     "end": 2466,
+     "text": "[9] Treatment requires the use of multiple antibiotics over a long period of time."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C12",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": false,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1006,
+     "end": 1030,
+     "text": "1.23 million per year[1]"
+    },
+    "previous": {
+     "start": 2384,
+     "end": 2466,
+     "text": "[9] Treatment requires the use of multiple antibiotics over a long period of time."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Tuberculosis"
+   ],
+   "of_those_in_context_or_title": [
+    "Tuberculosis"
+   ]
+  },
+  {
+   "case": "C13",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 244,
+     "end": 371,
+     "text": "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C13",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 244,
+     "end": 371,
+     "text": "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C13",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 34714,
+     "end": 34726,
+     "text": "Epidemiology"
+    },
+    "previous": {
+     "start": 35212,
+     "end": 35417,
+     "text": "Phylogenetic analysis of DNA lineages indicates that the ancestors of the tuberculosis bacterium adapted to human hosts in Africa around 70,000 years ago, and spread across the globe with migrating humans."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2025"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C13",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1006,
+     "end": 1030,
+     "text": "1.23 million per year[1]"
+    },
+    "previous": {
+     "start": 2384,
+     "end": 2466,
+     "text": "[9] Treatment requires the use of multiple antibiotics over a long period of time."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2025"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C14",
+   "source": 21,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C14",
+   "source": 21,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1669,
+     "end": 1675,
+     "text": "Deaths"
+    },
+    "previous": {
+     "start": 1630,
+     "end": 1633,
+     "text": "40."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "HIV"
+   ],
+   "of_those_in_context_or_title": [
+    "HIV"
+   ]
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1729,
+     "end": 1746,
+     "text": "570,000 (2025)[8]"
+    },
+    "previous": {
+     "start": 5385,
+     "end": 5517,
+     "text": "Centers for Disease Control and Prevention (CDC) in 1981 and its cause—HIV infection—was identified in the early part of the decade."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "HIV"
+   ],
+   "of_those_in_context_or_title": [
+    "HIV"
+   ]
+  },
+  {
+   "case": "C15",
+   "source": 21,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 2860,
+     "end": 2872,
+     "text": "Transmission"
+    },
+    "previous": {
+     "start": 3018,
+     "end": 3087,
+     "text": "HIV can also be transmitted to a child during pregnancy and delivery."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C15",
+   "source": 21,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1069,
+     "end": 1077,
+     "text": "Overview"
+    },
+    "previous": {
+     "start": 1324,
+     "end": 1418,
+     "text": "This makes it easier to get sick with diseases like tuberculosis, infections and some cancers."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "HIV"
+   ],
+   "of_those_in_context_or_title": [
+    "HIV"
+   ]
+  },
+  {
+   "case": "C15",
+   "source": 22,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 68788,
+     "end": 68802,
+     "text": "Misconceptions"
+    },
+    "previous": {
+     "start": 68890,
+     "end": 69131,
+     "text": "There are many misconceptions about HIV and AIDS. Three misconceptions are that AIDS can spread through casual contact, that sexual intercourse with a virgin will cure AIDS,[305][306][307] and that HIV can infect only gay men and drug users."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C15",
+   "source": 22,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 68788,
+     "end": 68802,
+     "text": "Misconceptions"
+    },
+    "previous": {
+     "start": 68890,
+     "end": 69131,
+     "text": "There are many misconceptions about HIV and AIDS. Three misconceptions are that AIDS can spread through casual contact, that sexual intercourse with a virgin will cure AIDS,[305][306][307] and that HIV can infect only gay men and drug users."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C16",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 10,
+     "end": 133,
+     "text": "Measles is a highly contagious, serious airborne disease caused by a virus that can lead to severe complications and death."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C16",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 0,
+     "end": 9,
+     "text": "Key facts"
+    },
+    "previous": {
+     "start": 10,
+     "end": 133,
+     "text": "Measles is a highly contagious, serious airborne disease caused by a virus that can lead to severe complications and death."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C18",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C18",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5707,
+     "end": 5717,
+     "text": "Prevention"
+    },
+    "previous": {
+     "start": 6959,
+     "end": 7191,
+     "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 2133,
+     "end": 2140,
+     "text": "History"
+    },
+    "previous": {
+     "start": 3231,
+     "end": 3357,
+     "text": "The successful operation of the pilot was a key component in Vodafone and Safaricom's decision to take the product full scale."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2005"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "M-Pesa"
+   ],
+   "of_those_in_context_or_title": [
+    "M-Pesa"
+   ]
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 2133,
+     "end": 2140,
+     "text": "History"
+    },
+    "previous": {
+     "start": 3231,
+     "end": 3357,
+     "text": "The successful operation of the pilot was a key component in Vodafone and Safaricom's decision to take the product full scale."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2005"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "M-Pesa"
+   ],
+   "of_those_in_context_or_title": [
+    "M-Pesa"
+   ]
+  },
+  {
+   "case": "C20",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 11088,
+     "end": 11138,
+     "text": "An M-PESA payment register at a Kenyan coffee shop"
+    },
+    "previous": {
+     "start": 11750,
+     "end": 11904,
+     "text": "[30] At this time the Banking Act did not provide a basis to regulate products offered by non-banks, of which M-PESA was one such very successful product."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C20",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 11088,
+     "end": 11138,
+     "text": "An M-PESA payment register at a Kenyan coffee shop"
+    },
+    "previous": {
+     "start": 11750,
+     "end": 11904,
+     "text": "[30] At this time the Banking Act did not provide a basis to regulate products offered by non-banks, of which M-PESA was one such very successful product."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C21",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 9314,
+     "end": 9340,
+     "text": "Effect on poverty in Kenya"
+    },
+    "previous": {
+     "start": 10452,
+     "end": 10565,
+     "text": "In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\""
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Access",
+    "Kenyan"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C21",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 9314,
+     "end": 9340,
+     "text": "Effect on poverty in Kenya"
+    },
+    "previous": {
+     "start": 9613,
+     "end": 9732,
+     "text": "In particular, their 2016 article published in Science has been influential in the international development community."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C22",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 249,
+     "end": 266,
+     "text": "www.m-pesa.africa"
+    },
+    "previous": {
+     "start": 267,
+     "end": 497,
+     "text": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "M-Pesa",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "M-Pesa"
+   ]
+  },
+  {
+   "case": "C22",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 112,
+     "end": 126,
+     "text": "Operating area"
+    },
+    "previous": null
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "M-Pesa",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "M-Pesa"
+   ]
+  },
+  {
+   "case": "C22",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1230,
+     "end": 1299,
+     "text": "Following liberalization, the market structure changed significantly:"
+    },
+    "previous": {
+     "start": 1300,
+     "end": 1509,
+     "text": "The insolvent former operator Rwandatel went into liquidation, and its assets, including copper and fibre network infrastructure, were acquired by Liquid Intelligent Technologies (then Liquid Telecom) in 2013."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "M-Pesa"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C22",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1230,
+     "end": 1299,
+     "text": "Following liberalization, the market structure changed significantly:"
+    },
+    "previous": {
+     "start": 1300,
+     "end": 1509,
+     "text": "The insolvent former operator Rwandatel went into liquidation, and its assets, including copper and fibre network infrastructure, were acquired by Liquid Intelligent Technologies (then Liquid Telecom) in 2013."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "M-Pesa"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C23",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 4081,
+     "end": 4158,
+     "text": "In February 1991, after just over a year of development, I decided to post to"
+    },
+    "previous": {
+     "start": 4067,
+     "end": 4080,
+     "text": "improvements."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Python"
+   ],
+   "of_those_in_context_or_title": [
+    "Python"
+   ]
+  },
+  {
+   "case": "C23",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 4081,
+     "end": 4158,
+     "text": "In February 1991, after just over a year of development, I decided to post to"
+    },
+    "previous": {
+     "start": 4067,
+     "end": 4080,
+     "text": "improvements."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Python"
+   ],
+   "of_those_in_context_or_title": [
+    "Python"
+   ]
+  },
+  {
+   "case": "C23",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 2627,
+     "end": 2749,
+     "text": "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C23",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 2627,
+     "end": 2749,
+     "text": "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C24",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 10454,
+     "end": 10526,
+     "text": "When he began implementing Python, Guido van Rossum was also reading the"
+    },
+    "previous": {
+     "start": 10428,
+     "end": 10452,
+     "text": "Why is it called Python?"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C24",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 10454,
+     "end": 10526,
+     "text": "When he began implementing Python, Guido van Rossum was also reading the"
+    },
+    "previous": {
+     "start": 10428,
+     "end": 10452,
+     "text": "Why is it called Python?"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C24",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 3386,
+     "end": 3500,
+     "text": "[45][c] In January 2019, active Python core developers elected a five-member Steering Council to lead the project."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C24",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 3386,
+     "end": 3500,
+     "text": "[45][c] In January 2019, active Python core developers elected a five-member Steering Council to lead the project."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C25",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 11388,
+     "end": 11465,
+     "text": "guaranteed that interfaces will remain the same throughout a series of bugfix"
+    },
+    "previous": {
+     "start": 11476,
+     "end": 11551,
+     "text": "The latest stable releases can always be found on the Python download page."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2008"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "December"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C25",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 4221,
+     "end": 4297,
+     "text": "12), with the plus signifying (at least some) \"backported security updates\"."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C25",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 4221,
+     "end": 4297,
+     "text": "12), with the plus signifying (at least some) \"backported security updates\"."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5498,
+     "end": 5566,
+     "text": "5.5 million individual users, ~38% of the population (Mid-2025);[26]"
+    },
+    "previous": {
+     "start": 5460,
+     "end": 5479,
+     "text": "Top-level domain: ."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5498,
+     "end": 5566,
+     "text": "5.5 million individual users, ~38% of the population (Mid-2025);[26]"
+    },
+    "previous": {
+     "start": 5460,
+     "end": 5479,
+     "text": "Top-level domain: ."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C27",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 3896,
+     "end": 3951,
+     "text": "13.4 million active subscriptions (September 2024).[19]"
+    },
+    "previous": {
+     "start": 3952,
+     "end": 4030,
+     "text": "Mobile penetration is approximately 97.8 active SIM cards per 100 inhabitants."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C27",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 5,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 3896,
+     "end": 3951,
+     "text": "13.4 million active subscriptions (September 2024).[19]"
+    },
+    "previous": {
+     "start": 3952,
+     "end": 4030,
+     "text": "Mobile penetration is approximately 97.8 active SIM cards per 100 inhabitants."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C28",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 4156,
+     "end": 4173,
+     "text": "Telephone system:"
+    },
+    "previous": {
+     "start": 4174,
+     "end": 4287,
+     "text": "A rapidly modernizing system anchored by a national fiber-optic backbone (over 3,000 km) and 4G LTE connectivity."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C28",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 4156,
+     "end": 4173,
+     "text": "Telephone system:"
+    },
+    "previous": {
+     "start": 4174,
+     "end": 4287,
+     "text": "A rapidly modernizing system anchored by a national fiber-optic backbone (over 3,000 km) and 4G LTE connectivity."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C29",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5977,
+     "end": 6054,
+     "text": "IPv4: 314,880 addresses allocated; 22.8 addresses per 1000 people (2025).[28]"
+    },
+    "previous": {
+     "start": 6055,
+     "end": 6275,
+     "text": "Internet service providers: 2 telecommunication operators (MNOs), 4 Internet service providers (ISPs), 1 wholesaler network service provider, 2 network facility providers, and 23 retail Internet service providers (2025)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C29",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5977,
+     "end": 6054,
+     "text": "IPv4: 314,880 addresses allocated; 22.8 addresses per 1000 people (2025).[28]"
+    },
+    "previous": {
+     "start": 6055,
+     "end": 6275,
+     "text": "Internet service providers: 2 telecommunication operators (MNOs), 4 Internet service providers (ISPs), 1 wholesaler network service provider, 2 network facility providers, and 23 retail Internet service providers (2025)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C30",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 11388,
+     "end": 11465,
+     "text": "guaranteed that interfaces will remain the same throughout a series of bugfix"
+    },
+    "previous": {
+     "start": 11552,
+     "end": 11634,
+     "text": "Python 3.x is the recommended version and supported by most widely used libraries."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2015"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C30",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 11388,
+     "end": 11465,
+     "text": "guaranteed that interfaces will remain the same throughout a series of bugfix"
+    },
+    "previous": {
+     "start": 11552,
+     "end": 11634,
+     "text": "Python 3.x is the recommended version and supported by most widely used libraries."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2015"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C30",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 3509,
+     "end": 3613,
+     "text": "The name Python derives from the British comedy series Monty Python's Flying Circus.[48] (See § Naming.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C30",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 2568,
+     "end": 2626,
+     "text": "The designer of Python, Guido van Rossum, at PyCon US 2024"
+    },
+    "previous": {
+     "start": 3509,
+     "end": 3613,
+     "text": "The name Python derives from the British comedy series Monty Python's Flying Circus.[48] (See § Naming.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C31",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 12694,
+     "end": 12724,
+     "text": "5.4 thousand tonnes of tobacco"
+    },
+    "previous": {
+     "start": 13012,
+     "end": 13139,
+     "text": "[37] The economy has since strengthened, with per-capita GDP (PPP) estimated at $2,225 in 2018,[38] compared with $416 in 1994."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C31",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 12694,
+     "end": 12724,
+     "text": "5.4 thousand tonnes of tobacco"
+    },
+    "previous": {
+     "start": 13012,
+     "end": 13139,
+     "text": "[37] The economy has since strengthened, with per-capita GDP (PPP) estimated at $2,225 in 2018,[38] compared with $416 in 1994."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C31",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 22926,
+     "end": 22933,
+     "text": "Weapons"
+    },
+    "previous": {
+     "start": 23885,
+     "end": 24101,
+     "text": "Many of Kenya's problems relating to the export of goods are believed by economists to be caused by the fact that Kenya's exports are inexpensive items that do not bring substantial amounts of money into the country."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C31",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 22926,
+     "end": 22933,
+     "text": "Weapons"
+    },
+    "previous": {
+     "start": 23885,
+     "end": 24101,
+     "text": "Many of Kenya's problems relating to the export of goods are believed by economists to be caused by the fact that Kenya's exports are inexpensive items that do not bring substantial amounts of money into the country."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 26205,
+     "end": 26228,
+     "text": "Kenya produced in 2018:"
+    },
+    "previous": {
+     "start": 25724,
+     "end": 26022,
+     "text": "The exporter uploads the draft bill of lading, commercial invoice, freight invoice and export declaration to a platform operated by the Kenya Revenue Authority and obtains an ACD reference code at the point of loading, which must be endorsed on the bill of lading before the shipment reaches Kenya."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 26205,
+     "end": 26228,
+     "text": "Kenya produced in 2018:"
+    },
+    "previous": {
+     "start": 25724,
+     "end": 26022,
+     "text": "The exporter uploads the draft bill of lading, commercial invoice, freight invoice and export declaration to a platform operated by the Kenya Revenue Authority and obtains an ACD reference code at the point of loading, which must be endorsed on the bill of lading before the shipment reaches Kenya."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C33",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 33704,
+     "end": 33734,
+     "text": "Main article: Tourism in Kenya"
+    },
+    "previous": {
+     "start": 33788,
+     "end": 33853,
+     "text": "Kenya's dependence on tourism has greatly reduced over the years."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C33",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 33704,
+     "end": 33734,
+     "text": "Main article: Tourism in Kenya"
+    },
+    "previous": {
+     "start": 33788,
+     "end": 33853,
+     "text": "Kenya's dependence on tourism has greatly reduced over the years."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C34",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 11407,
+     "end": 11461,
+     "text": "See also: Ministry of Agriculture and Animal Resources"
+    },
+    "previous": {
+     "start": 11884,
+     "end": 11967,
+     "text": "Reliance on agricultural exports makes Rwanda vulnerable to shifts in their prices."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C34",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 1744,
+     "end": 1761,
+     "text": "Outlook: Negative"
+    },
+    "previous": {
+     "start": 2052,
+     "end": 2172,
+     "text": "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C35",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1744,
+     "end": 1761,
+     "text": "Outlook: Negative"
+    },
+    "previous": {
+     "start": 2052,
+     "end": 2172,
+     "text": "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C35",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 4,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 17843,
+     "end": 17887,
+     "text": "Mountain gorillas in Volcanoes National Park"
+    },
+    "previous": {
+     "start": 17888,
+     "end": 18031,
+     "text": "Rwanda's service sector suffered during the late 2000s recession as banks reduced lending and foreign aid projects and investment were reduced."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C36",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 8789,
+     "end": 8801,
+     "text": "2006–present"
+    },
+    "previous": {
+     "start": 8809,
+     "end": 9030,
+     "text": "The country entered a high period of economic growth in 2006, and the following year managed to register 8% economic growth, a record it has sustained since, turning it into one of the fastest-growing economies in Africa."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C36",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 8789,
+     "end": 8801,
+     "text": "2006–present"
+    },
+    "previous": {
+     "start": 8809,
+     "end": 9030,
+     "text": "The country entered a high period of economic growth in 2006, and the following year managed to register 8% economic growth, a record it has sustained since, turning it into one of the fastest-growing economies in Africa."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C37",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 17843,
+     "end": 17887,
+     "text": "Mountain gorillas in Volcanoes National Park"
+    },
+    "previous": {
+     "start": 18872,
+     "end": 19032,
+     "text": "[61] Revenue from tourism was US$115,600,000 between January and June 2011; holidaymakers contributed 43% of this revenue, despite being only 9% of the numbers."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C37",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 17843,
+     "end": 17887,
+     "text": "Mountain gorillas in Volcanoes National Park"
+    },
+    "previous": {
+     "start": 18872,
+     "end": 19032,
+     "text": "[61] Revenue from tourism was US$115,600,000 between January and June 2011; holidaymakers contributed 43% of this revenue, despite being only 9% of the numbers."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C37",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 539,
+     "end": 557,
+     "text": "160 km2 (62 sq mi)"
+    },
+    "previous": {
+     "start": 796,
+     "end": 914,
+     "text": "It borders Virunga National Park in the Democratic Republic of the Congo and Mgahinga Gorilla National Park in Uganda."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C37",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 539,
+     "end": 557,
+     "text": "160 km2 (62 sq mi)"
+    },
+    "previous": {
+     "start": 625,
+     "end": 795,
+     "text": "It covers 160 km2 (62 sq mi) of rainforest and encompasses five of the eight volcanoes in the Virunga Mountains, namely Karisimbi, Bisoke, Muhabura, Gahinga and Sabyinyo."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C38",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1242,
+     "end": 1280,
+     "text": "Population below national poverty line"
+    },
+    "previous": {
+     "start": 1224,
+     "end": 1238,
+     "text": "3% (2025 est.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C38",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1242,
+     "end": 1280,
+     "text": "Population below national poverty line"
+    },
+    "previous": {
+     "start": 1224,
+     "end": 1238,
+     "text": "3% (2025 est.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C38",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 749,
+     "end": 787,
+     "text": "Population below national poverty line"
+    },
+    "previous": {
+     "start": 709,
+     "end": 745,
+     "text": "3% (2026est.) (29 January 2026 est.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C38",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 749,
+     "end": 787,
+     "text": "Population below national poverty line"
+    },
+    "previous": {
+     "start": 709,
+     "end": 745,
+     "text": "3% (2026est.) (29 January 2026 est.)"
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Kenya",
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Kenya"
+   ]
+  },
+  {
+   "case": "C39",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 12694,
+     "end": 12724,
+     "text": "5.4 thousand tonnes of tobacco"
+    },
+    "previous": {
+     "start": 13211,
+     "end": 13392,
+     "text": "[37] The economy is managed by the central National Bank of Rwanda and the currency is the Rwandan franc; in June 2010, the exchange rate was 588 francs to the United States dollar."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2001"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C39",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 12694,
+     "end": 12724,
+     "text": "5.4 thousand tonnes of tobacco"
+    },
+    "previous": {
+     "start": 13211,
+     "end": 13392,
+     "text": "[37] The economy is managed by the central National Bank of Rwanda and the currency is the Rwandan franc; in June 2010, the exchange rate was 588 francs to the United States dollar."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2001"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C40",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 4034,
+     "end": 4046,
+     "text": "1994 to 2012"
+    },
+    "previous": {
+     "start": 4561,
+     "end": 4644,
+     "text": "While enrolment rates have gone up, school related costs remain a barrier for many."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C40",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 4034,
+     "end": 4046,
+     "text": "1994 to 2012"
+    },
+    "previous": {
+     "start": 4561,
+     "end": 4644,
+     "text": "While enrolment rates have gone up, school related costs remain a barrier for many."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C41",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5314,
+     "end": 5326,
+     "text": "2012 to 2016"
+    },
+    "previous": {
+     "start": 5334,
+     "end": 5698,
+     "text": "Since 2012, under the new Education Sector Strategic Plan (ESSP 2013–2015), focus has shifted from increasing 9YBE access and enrollment to improving quality and relevance of schooling as well as increasing access to secondary level schooling with the introduction of the 12 Year Basic Education[14] (12YBE) policy, making schooling fee-free up to upper secondary."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Since"
+   ],
+   "of_those_in_context_or_title": [
+    "Since"
+   ]
+  },
+  {
+   "case": "C41",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5314,
+     "end": 5326,
+     "text": "2012 to 2016"
+    },
+    "previous": {
+     "start": 5334,
+     "end": 5698,
+     "text": "Since 2012, under the new Education Sector Strategic Plan (ESSP 2013–2015), focus has shifted from increasing 9YBE access and enrollment to improving quality and relevance of schooling as well as increasing access to secondary level schooling with the introduction of the 12 Year Basic Education[14] (12YBE) policy, making schooling fee-free up to upper secondary."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "English",
+    "Since"
+   ],
+   "of_those_in_context_or_title": [
+    "Since"
+   ]
+  },
+  {
+   "case": "C42",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 6968,
+     "end": 7008,
+     "text": "See also: Ministry of Education (Rwanda)"
+    },
+    "previous": {
+     "start": 6749,
+     "end": 6934,
+     "text": "The national curriculum, developed by the Rwanda Basic Education Board (REB), mandates standard British spelling and grammar (e.g., colour rather than color, centre rather than center)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C42",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 6968,
+     "end": 7008,
+     "text": "See also: Ministry of Education (Rwanda)"
+    },
+    "previous": {
+     "start": 6749,
+     "end": 6934,
+     "text": "The national curriculum, developed by the Rwanda Basic Education Board (REB), mandates standard British spelling and grammar (e.g., colour rather than color, centre rather than center)."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C43",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 11620,
+     "end": 11633,
+     "text": "Literacy Rate"
+    },
+    "previous": {
+     "start": 11521,
+     "end": 11611,
+     "text": "Another small-scale EdQual project study has compared NEPAD e-Schools in Rwanda and Kenya."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C43",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 4,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 11620,
+     "end": 11633,
+     "text": "Literacy Rate"
+    },
+    "previous": {
+     "start": 11521,
+     "end": 11611,
+     "text": "Another small-scale EdQual project study has compared NEPAD e-Schools in Rwanda and Kenya."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": [
+    "Rwanda"
+   ]
+  },
+  {
+   "case": "C44",
+   "source": 14,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 29402,
+     "end": 29439,
+     "text": "Modern proliferation (1950 – present)"
+    },
+    "previous": {
+     "start": 29514,
+     "end": 29702,
+     "text": "Data published by UNESCO shows that the worldwide literacy rate among adults has increased, on average, by 5 percentage points every decade since 1950, from 55.7% in 1950 to 86.2% in 2015."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C44",
+   "source": 14,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 29402,
+     "end": 29439,
+     "text": "Modern proliferation (1950 – present)"
+    },
+    "previous": {
+     "start": 29514,
+     "end": 29702,
+     "text": "Data published by UNESCO shows that the worldwide literacy rate among adults has increased, on average, by 5 percentage points every decade since 1950, from 55.7% in 1950 to 86.2% in 2015."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C45",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 2,
+    "heading": 2,
+    "previous": 2,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 851,
+     "end": 857,
+     "text": "77%[7]"
+    },
+    "previous": {
+     "start": 38,
+     "end": 196,
+     "text": "This article needs more citations. Please help improve this article by adding citations to reliable sources. Unsourced material may be challenged and removed."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Roughly"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C45",
+   "source": 14,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 34164,
+     "end": 34206,
+     "text": "Adult literacy rate, female (%), 2015[120]"
+    },
+    "previous": {
+     "start": 34275,
+     "end": 34337,
+     "text": "Progress towards gender parity in literacy started after 1990."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Roughly"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C45",
+   "source": 14,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 34164,
+     "end": 34206,
+     "text": "Adult literacy rate, female (%), 2015[120]"
+    },
+    "previous": {
+     "start": 34275,
+     "end": 34337,
+     "text": "Progress towards gender parity in literacy started after 1990."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Roughly"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C46",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3430,
+     "end": 3458,
+     "text": "Global Temperature Is Rising"
+    },
+    "previous": {
+     "start": 3695,
+     "end": 3799,
+     "text": "4 Most of the warming occurred in the past 40 years, with the seven most recent years being the warmest."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C46",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3430,
+     "end": 3458,
+     "text": "Global Temperature Is Rising"
+    },
+    "previous": {
+     "start": 3695,
+     "end": 3799,
+     "text": "4 Most of the warming occurred in the past 40 years, with the seven most recent years being the warmest."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C46",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 274,
+     "end": 300,
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "start": 192,
+     "end": 273,
+     "text": "gov graph, based on data from the National Centers for Environmental Information."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2020"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C46",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 274,
+     "end": 300,
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "start": 192,
+     "end": 273,
+     "text": "gov graph, based on data from the National Centers for Environmental Information."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2020"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C47",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3430,
+     "end": 3458,
+     "text": "Global Temperature Is Rising"
+    },
+    "previous": {
+     "start": 3245,
+     "end": 3375,
+     "text": "Carbon dioxide from human activities is increasing about 250 times faster than it did from natural sources after the last Ice Age."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Earth"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C47",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 3430,
+     "end": 3458,
+     "text": "Global Temperature Is Rising"
+    },
+    "previous": {
+     "start": 3245,
+     "end": 3375,
+     "text": "Carbon dioxide from human activities is increasing about 250 times faster than it did from natural sources after the last Ice Age."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Earth"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C47",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1937,
+     "end": 1975,
+     "text": "Why global surface temperature matters"
+    },
+    "previous": {
+     "start": 2448,
+     "end": 2626,
+     "text": "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C47",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 1937,
+     "end": 1975,
+     "text": "Why global surface temperature matters"
+    },
+    "previous": {
+     "start": 2448,
+     "end": 2626,
+     "text": "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Earth"
+   ],
+   "of_those_in_context_or_title": [
+    "Earth"
+   ]
+  },
+  {
+   "case": "C48",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 274,
+     "end": 300,
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "start": 192,
+     "end": 273,
+     "text": "gov graph, based on data from the National Centers for Environmental Information."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2024"
+   ],
+   "of_those_in_context": [
+    "2024"
+   ],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C48",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 274,
+     "end": 300,
+     "text": "Global temperature in 2024"
+    },
+    "previous": {
+     "start": 192,
+     "end": 273,
+     "text": "gov graph, based on data from the National Centers for Environmental Information."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2024"
+   ],
+   "of_those_in_context": [
+    "2024"
+   ],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C49",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5127,
+     "end": 5171,
+     "text": "Past and future change in global temperature"
+    },
+    "previous": {
+     "start": 5172,
+     "end": 5330,
+     "text": "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Global"
+   ],
+   "of_those_in_context_or_title": [
+    "Global"
+   ]
+  },
+  {
+   "case": "C49",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 5127,
+     "end": 5171,
+     "text": "Past and future change in global temperature"
+    },
+    "previous": {
+     "start": 5172,
+     "end": 5330,
+     "text": "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Global"
+   ],
+   "of_those_in_context_or_title": [
+    "Global"
+   ]
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5018,
+     "end": 5037,
+     "text": "Sea Level Is Rising"
+    },
+    "previous": {
+     "start": 4818,
+     "end": 4985,
+     "text": "Satellite observations reveal that the amount of spring snow cover in the Northern Hemisphere has decreased over the past five decades and the snow is melting earlier."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 5018,
+     "end": 5037,
+     "text": "Sea Level Is Rising"
+    },
+    "previous": {
+     "start": 4818,
+     "end": 4985,
+     "text": "Satellite observations reveal that the amount of spring snow cover in the Northern Hemisphere has decreased over the past five decades and the snow is melting earlier."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C51",
+   "source": 18,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5521,
+     "end": 5526,
+     "text": "144.8"
+    },
+    "previous": {
+     "start": 6532,
+     "end": 6682,
+     "text": "Forest area has declined substantially in Africa and South America since 1990, although the rate of loss slowed in both regions in the decade to 2025."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C51",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": false,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 385,
+     "end": 405,
+     "text": "Annual deforestation"
+    },
+    "previous": {
+     "start": 2631,
+     "end": 2831,
+     "text": "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation has decreased over the past three decades."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C52",
+   "source": 18,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 385,
+     "end": 405,
+     "text": "Annual deforestation"
+    },
+    "previous": {
+     "start": 2502,
+     "end": 2626,
+     "text": "[13] The reason for this linkage is that the effects of climate change on agriculture pose new risks to global food systems."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Around"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C52",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 11312,
+     "end": 11327,
+     "text": "Rates of change"
+    },
+    "previous": {
+     "start": 12619,
+     "end": 12790,
+     "text": "Per capita forest area decline was also greatest in the tropics and subtropics but is occurring in every climatic domain (except in the temperate) as populations increase."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Around"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C53",
+   "source": 24,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 388,
+     "end": 429,
+     "text": "Energy collected from renewable resources"
+    },
+    "previous": {
+     "start": 2230,
+     "end": 2374,
+     "text": "Power from the sun and wind accounted for most of this increase, growing from a combined 2% to 10%. Use of fossil energy shrank from 67% to 62%."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C53",
+   "source": 24,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 388,
+     "end": 429,
+     "text": "Energy collected from renewable resources"
+    },
+    "previous": {
+     "start": 2230,
+     "end": 2374,
+     "text": "Power from the sun and wind accounted for most of this increase, growing from a combined 2% to 10%. Use of fossil energy shrank from 67% to 62%."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C54",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 2,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 17843,
+     "end": 17887,
+     "text": "Mountain gorillas in Volcanoes National Park"
+    },
+    "previous": {
+     "start": 19260,
+     "end": 19457,
+     "text": "[62] Other attractions include: Nyungwe Forest, home to chimpanzees, Ruwenzori colobus and other primates, the resorts of Lake Kivu, and Akagera, a small savanna reserve in the east of the country."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Mountains",
+    "Virunga"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C54",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 2,
+    "heading": 5,
+    "previous": 4,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 17843,
+     "end": 17887,
+     "text": "Mountain gorillas in Volcanoes National Park"
+    },
+    "previous": {
+     "start": 19260,
+     "end": 19457,
+     "text": "[62] Other attractions include: Nyungwe Forest, home to chimpanzees, Ruwenzori colobus and other primates, the resorts of Lake Kivu, and Akagera, a small savanna reserve in the east of the country."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Mountains",
+    "Virunga"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C54",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 539,
+     "end": 557,
+     "text": "160 km2 (62 sq mi)"
+    },
+    "previous": {
+     "start": 558,
+     "end": 624,
+     "text": "Volcanoes National Park is a national park in northwestern Rwanda."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "National",
+    "Park"
+   ],
+   "of_those_in_context_or_title": [
+    "National",
+    "Park"
+   ]
+  },
+  {
+   "case": "C54",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 539,
+     "end": 557,
+     "text": "160 km2 (62 sq mi)"
+    },
+    "previous": {
+     "start": 558,
+     "end": 624,
+     "text": "Volcanoes National Park is a national park in northwestern Rwanda."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "National",
+    "Park"
+   ],
+   "of_those_in_context_or_title": [
+    "National",
+    "Park"
+   ]
+  },
+  {
+   "case": "C55",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5151,
+     "end": 5160,
+     "text": "Expansion"
+    },
+    "previous": {
+     "start": 5752,
+     "end": 5848,
+     "text": "Work was expected to start in 2022 and last five years, working with a budget of US$255 million."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "National",
+    "Park",
+    "Volcanoes"
+   ],
+   "of_those_in_context_or_title": [
+    "National",
+    "Park",
+    "Volcanoes"
+   ]
+  },
+  {
+   "case": "C55",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5151,
+     "end": 5160,
+     "text": "Expansion"
+    },
+    "previous": {
+     "start": 5661,
+     "end": 5751,
+     "text": "It is expected that this arrangement will reduce \"human-wildlife conflicts by 80 percent\"."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "National",
+    "Park",
+    "Volcanoes"
+   ],
+   "of_those_in_context_or_title": [
+    "National",
+    "Park",
+    "Volcanoes"
+   ]
+  },
+  {
+   "case": "C56",
+   "source": 20,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 11133,
+     "end": 11154,
+     "text": "Post-independence era"
+    },
+    "previous": {
+     "start": 10943,
+     "end": 11128,
+     "text": "Usumbura's population exceeded 50,000 during the 1950s and was the mandate's only European-style city,[53] while Kigali's population remained at around 6,000 until independence in 1962."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C56",
+   "source": 20,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "none": true,
+    "heading": true,
+    "previous": true,
+    "both": true
+   },
+   "ranked_count": {
+    "none": 4,
+    "heading": 4,
+    "previous": 3,
+    "both": 3
+   },
+   "context": {
+    "heading": {
+     "start": 11133,
+     "end": 11154,
+     "text": "Post-independence era"
+    },
+    "previous": {
+     "start": 10943,
+     "end": 11128,
+     "text": "Usumbura's population exceeded 50,000 during the 1950s and was the mandate's only European-style city,[53] while Kigali's population remained at around 6,000 until independence in 1962."
+    }
+   },
+   "claim_years_missing_from_passage": [],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C57",
+   "source": 20,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 3,
+    "heading": 3,
+    "previous": 4,
+    "both": 4
+   },
+   "context": {
+    "heading": {
+     "start": 19371,
+     "end": 19402,
+     "text": "Kigali Golf Club in Nyarutarama"
+    },
+    "previous": {
+     "start": 20704,
+     "end": 20802,
+     "text": "2 mi) from the CBD on the eastern edge of the city, where Kigali International Airport is located."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2008"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  },
+  {
+   "case": "C58",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "none": false,
+    "heading": false,
+    "previous": false,
+    "both": false
+   },
+   "ranked_count": {
+    "none": 5,
+    "heading": 5,
+    "previous": 5,
+    "both": 5
+   },
+   "context": {
+    "heading": {
+     "start": 5521,
+     "end": 5526,
+     "text": "144.8"
+    },
+    "previous": {
+     "start": 6418,
+     "end": 6531,
+     "text": "Forest area also increased over the 35-year period in Europe and to a lesser extent in North and Central America."
+    }
+   },
+   "claim_years_missing_from_passage": [
+    "2010",
+    "2020"
+   ],
+   "of_those_in_context": [],
+   "claim_names_missing_from_passage": [
+    "Rwanda"
+   ],
+   "of_those_in_context_or_title": []
+  }
+ ]
+}

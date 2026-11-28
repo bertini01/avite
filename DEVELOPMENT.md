@@ -111,6 +111,21 @@ Post-validation investigation (`evaluation/r3/post/README.md`):
   - `reset` evaluates every prompt in full.
   - `--margin` re-scores each relation value afterwards, with a second instance that has
     logits_all, a small context and one model at a time.
+  - Note: the in-process copy used 2.5 GB and was stopped for low memory. Prefer the scripts
+    below, which hold the model through the production backend in one child process.
+- `py scripts\r3_c50_order.py passages|replay …` fixes each case's exact classifier calls (MiniLM
+  only), then replays them through the production worker, with one Qwen worker and a memory
+  watchdog.
+- `py scripts\r3_state_isolation.py --calls calls.json --order C49,C48,C50 --mode reuse|reset|prefix`
+  compares the isolation modes. The `restore` mode (`save_state`) is unsafe on 8 GB; do not use it.
+- `py scripts\r3_context_probe.py --out x.json` (MiniLM only; about 50 minutes): retrieval with and
+  without heading or previous-sentence context, and what the context contains.
+- `py scripts\r3_extraction_probe.py --probe x.json --out y.json`: draft P3 extraction on 8
+  passages, with and without context. A probe, not an accuracy measurement.
+- `py scripts\r3_p3_examples_check.py` checks `evaluation\r3\post\p3\examples.json` against the
+  stored sources: passages, context, titles and spans.
+- Run model experiments one at a time. Each one starts only with at least 2,200 MB available and
+  stops below 600 MB.
 
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 

@@ -254,6 +254,14 @@ statuses +2 −1; supported recall 7 → 6. If C50 is held at its before value, 
   - C07, C14 and C31 are among the unresolved disagreements.
   - The other script, `r3_validation.py`'s diagnosis, puts C48 #16 under model interpretation,
     because a neighbouring sentence containing part of the labelled passage was judged.
+  - **Correction (found later, during the P3 context investigation):** 3 of these 10 are not
+    ranking misses but **segmentation** failures. The labelled text of C26 #23 and C32 #12 is in no
+    passage at all, and only 6% of C14 #22 is covered.
+    - `passages()` never matches a line without a final `.`, `!` or `?`, and it splits at decimal
+      points.
+    - 9.0% of the non-space text in the 25 sources is in no passage.
+    - Details are in `p3/context/README.md` and conflict T13 of `p3/README.md`. The numbers above
+      are left as measured.
 - **What each contradiction turns on** (numbers, dates, definitions, negation, a different entity):
   the hand tags in `../contradiction_misses.json` still apply. P2 did not change any of these pairs.
 

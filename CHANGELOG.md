@@ -1,5 +1,38 @@
 # Changelog
 
+## P3 design revision 2 after the PO decisions (2026-11-28, design only)
+
+- `evaluation/r3/post/p3/`, design revision 2:
+  - **values as precision-based intervals:** no universal tolerance; abstain when the difference is
+    not established;
+  - **page-title subject** only for single-subject titles, with the origin recorded;
+  - **reported beliefs** are context; explicit corrections are separate facts;
+  - **passage context** stored apart, with its own offsets;
+  - **claim-blind extraction and span binding**, added after the probe.
+  - 22 examples, verified against the sources by `scripts/r3_p3_examples_check.py`, with 0
+    mismatches.
+- **Measured, state isolation** (`scripts/r3_state_isolation.py`):
+  - `prefix` and `reset` are order-independent (14/14); `reuse` is not (12/14).
+  - `save_state` is unsafe on 8 GB: 2.2 GB peak, 145 MB available, stopped by the watchdog.
+  - The invalid C48 output comes from an unbounded `reason`: it completes at 225 tokens with the
+    same verdict.
+- **Measured, passage context** (`scripts/r3_context_probe.py`, `scripts/r3_extraction_probe.py`):
+  - no net retrieval gain (67/87 → 65–67);
+  - context supplies missing periods for extraction;
+  - the 1.5B model copied claim text in 34 of 37 rejected spans, and one cross-clause misbinding
+    occurred.
+- **Measured, segmentation:**
+  - 9.0% of the source text is in no passage; 6 of 178 labelled passages are invisible;
+  - 3 of the 10 earlier "retrieval misses" are segmentation failures.
+- No product code changed.
+
+## Human-reviewed label set (2026-11-28)
+
+- `evaluation/r3/human_review/`: a separate, empty human label set in the PO's review order
+  (C03, C07, C14, C31, C21; then C02, C22, C46; then the other 33 queued cases).
+- The AI annotators' labels are unchanged. `scripts/r3_compare.py` ignores entries that have not
+  been reviewed.
+
 ## P3 investigation: structured evidence extraction (2026-11-28, design only)
 
 - `evaluation/r3/post/p3/`:

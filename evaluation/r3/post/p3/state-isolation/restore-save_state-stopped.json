@@ -1,0 +1,61 @@
+{
+ "started": "2026-11-28T22:22:01",
+ "mode": "restore",
+ "order": "C50",
+ "max_tokens_override": null,
+ "available_mb_at_start": 2249,
+ "result": "stopped: available 145 MB < 600 MB at 22:22:05",
+ "memory": {
+  "min_available_mb": 145,
+  "child_peak_ws_mb": 2204,
+  "child_max_private_mb": 1800,
+  "watchdog_tripped": "available 145 MB < 600 MB at 22:22:05"
+ },
+ "memory_samples": [
+  {
+   "t": "22:22:01",
+   "available_mb": 2248,
+   "child": {
+    "ws_mb": 2,
+    "peak_ws_mb": 2,
+    "private_mb": 0
+   }
+  },
+  {
+   "t": "22:22:02",
+   "available_mb": 1885,
+   "child": {
+    "ws_mb": 380,
+    "peak_ws_mb": 380,
+    "private_mb": 916
+   }
+  },
+  {
+   "t": "22:22:03",
+   "available_mb": 814,
+   "child": {
+    "ws_mb": 1453,
+    "peak_ws_mb": 1453,
+    "private_mb": 1713
+   }
+  },
+  {
+   "t": "22:22:04",
+   "available_mb": 714,
+   "child": {
+    "ws_mb": 1541,
+    "peak_ws_mb": 1541,
+    "private_mb": 1713
+   }
+  },
+  {
+   "t": "22:22:05",
+   "available_mb": 145,
+   "child": {
+    "ws_mb": 2151,
+    "peak_ws_mb": 2204,
+    "private_mb": 1800
+   }
+  }
+ ]
+}
