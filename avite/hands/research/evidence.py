@@ -80,6 +80,69 @@ def passages(document: str, max_chars: int = MAX_PASSAGE) -> list[Passage]:
     return out
 
 
+# A bibliography entry describes another document (its authors, title, publication and retrieval dates),
+# not the world. Its dates are publication or access dates, so year and scope checks cannot judge it,
+# and the 1.5B model read such lines as support (R3 validation, 2026-11-28: C55, C57). The cited work
+# can be added as its own source. Structural signals only; no claim-specific wording.
+_REFERENCE_HEADINGS = frozenset({
+    "references", "citations", "notes and references", "references and notes", "bibliography", "works cited",
+    "general and cited references", "cited references", "further reading", "external links", "literature cited",
+    "footnotes and references", "sources",
+})
+_CITATION_META = re.compile(r"\bRetrieved (?:\d|[A-Z][a-z]+ \d)|\bArchived from the original\b|\bISBN\b|\bdoi(?::|\.org/)"
+                            r"|\bPMID\b|https?://\S+\s*$", re.I)
+_ENTRY_START = re.compile(r"^(?:↑|\^|[-*•●]|\d{1,3}[.)]?\s|(?:\d{1,3} )+)")
+
+
+def reference_spans(document: str) -> list[tuple[int, int]]:
+    """Character ranges that are reference lists or single citation entries.
+
+    A) A section whose heading is a reference heading. Wikipedia headings are followed by an
+       "[edit]" line, which also marks where the next section starts. A heading recognised only by
+       its title (other sites) ends at the first long prose line that neither starts like a list
+       entry nor carries citation metadata.
+    B) Outside such sections, a line starting with the backlink arrow "↑" that carries citation
+       metadata (Retrieved ..., Archived from the original, ISBN, doi, PMID). Arrow lines without
+       metadata (explanatory notes) are kept.
+    """
+    lines = document.split("\n")
+    offsets, pos = [], 0
+    for line in lines:
+        offsets.append(pos)
+        pos += len(line) + 1
+    spans: list[tuple[int, int]] = []
+    region: int | None = None  # start offset of an open reference region
+    title_only = False
+    for i, line in enumerate(lines):
+        text = line.strip()
+        following = next((x.strip() for x in lines[i + 1:i + 3] if x.strip()), "")
+        edit_heading = following == "[edit]" and 0 < len(text) <= 60 and text != "[edit]"
+        named = text.lower() in _REFERENCE_HEADINGS
+        if edit_heading or named:
+            if region is not None and (edit_heading or not named):
+                spans.append((region, offsets[i]))
+                region = None
+            if named and region is None:
+                region, title_only = offsets[i], not edit_heading
+            continue
+        if region is not None:
+            if title_only and len(text) >= 200 and not _CITATION_META.search(text) and not _ENTRY_START.match(text):
+                spans.append((region, offsets[i]))  # prose again: the reference list has ended
+                region = None
+            continue
+        if text.startswith("↑") and _CITATION_META.search(text):
+            spans.append((offsets[i], offsets[i] + len(line)))
+    if region is not None:
+        spans.append((region, len(document)))
+    return spans
+
+
+def evidence_passages(document: str) -> list[Passage]:
+    """Passages that may serve as evidence: all passages except reference lists and citation entries."""
+    spans = reference_spans(document)
+    return [p for p in passages(document) if not any(s <= p.start and p.end <= e for s, e in spans)]
+
+
 def verify_quote(document: str, quote: str, start: int, end: int) -> bool:
     return 0 <= start < end <= len(document) and document[start:end] == quote
 
@@ -421,7 +484,7 @@ class EvidenceExtractor:
                 continue
             report.sources_examined += 1
             found = 0
-            for passage, score in rank_passages(claim.text, passages(doc.text), self.embedder):
+            for passage, score in rank_passages(claim.text, evidence_passages(doc.text), self.embedder):
                 start, end = passage.start, passage.end
                 relation, by, method, reason = "context", "rule", self._method(), "relevant passage; relation not judged"
                 numeric = rule_relation(claim.text, passage.text)

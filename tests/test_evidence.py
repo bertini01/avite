@@ -528,3 +528,97 @@ def test_trend_claims_rank_passages_that_state_a_change_first():
                     WHO_TREND])
     ranked = rank_passages("Malaria deaths fell globally in 2024", passages(doc))
     assert ranked[0][0].text == WHO_TREND
+
+
+# -- P2: reference lists and citation entries are not evidence (R3 validation 2026-11-28: C55, C57) ------
+from avite.hands.research.evidence import evidence_passages, reference_spans  # noqa: E402
+
+WIKI = (
+    "Kigali is the capital of Rwanda.\n"
+    "History\n[edit]\n"
+    "Kigali became the capital at independence in 1962.\n"
+    "Explanatory notes\n[edit]\n"
+    "↑ The 1962 date refers to independence, not to the founding of the city.\n"
+    "References\n[edit]\n"
+    "↑ \"Institute of National Museums of Rwanda\". Archived from the original on 9 December 2008. Retrieved 21 May 2020.\n"
+    "1 2 Smith, J. (2010). \"Kigali in 2008\". The New Times. Retrieved 3 May 2011.\n"
+    "Economy\n[edit]\n"
+    "Kigali produces 36 thousand tonnes of goods.\n"
+)
+
+
+def _kept(doc):
+    return [p.text for p in evidence_passages(doc)]
+
+
+def test_reference_section_is_excluded_and_ends_at_next_heading():
+    kept = _kept(WIKI)
+    assert not any("Retrieved" in t or "Institute of National Museums" in t for t in kept)
+    assert "Kigali produces 36 thousand tonnes of goods." in kept  # a section after References is evidence again
+    assert "Kigali became the capital at independence in 1962." in kept
+
+
+def test_explanatory_note_without_citation_metadata_is_kept():
+    assert any("refers to independence" in t for t in _kept(WIKI))
+
+
+def test_single_citation_entry_outside_reference_section():
+    doc = ("Rwanda banned plastic bags in 2008.\n"
+           "↑ Doe, A. (2009). \"Rwanda bag ban\". Daily News. Retrieved 2 June 2010.\n"
+           "↑ Doe 2009, p. 4.\n")  # short-form citation without metadata: kept (cannot be told apart from a note)
+    kept = _kept(doc)
+    assert "Rwanda banned plastic bags in 2008." in kept
+    assert not any("Retrieved" in t for t in kept)
+
+
+def test_numeric_infobox_lines_are_not_mistaken_for_backlinks():
+    doc = "Production\n282 million (2024)\n36 thousand tonnes of pineapple\n160 km2 (62 sq mi)\n"
+    assert len(_kept(doc)) == len(passages(doc))
+    assert reference_spans(doc) == []
+
+
+def test_title_only_reference_heading_ends_at_prose():
+    """Pages without '[edit]' markers (e.g. NASA): prose after the list is evidence again."""
+    prose = ("In the 1860s, physicist John Tyndall recognized Earth's natural greenhouse effect and suggested that slight "
+             "changes in the atmospheric composition could bring about climatic variations over long periods of time.")
+    doc = ("Temperatures rose.\nReferences\n"
+           "1. IPCC Sixth Assessment Report, WGI, Technical Summary.\n"
+           "B.D. Santer et al., \"A search for human influences.\" Nature 382 (1996): 39-46. https://doi.org/10.1038/382039a0\n"
+           + prose + "\n")
+    kept = _kept(doc)
+    assert "Temperatures rose." in kept and any("John Tyndall" in t for t in kept)
+    assert not any("IPCC Sixth" in t or "Santer" in t for t in kept)
+
+
+def test_citation_with_a_long_quotation_does_not_end_the_list():
+    quote = "↑ van Rossum, Guido (1993). " + "x " * 120 + "inspired by constructs from APL, Haskell, and SML."
+    doc = "Python is a language.\nReferences\n↑ \"FAQ\". python.org. Retrieved 5 May 2020.\n" + quote + "\n↑ Later entry.\n"
+    kept = _kept(doc)
+    assert kept == ["Python is a language."]
+
+
+def test_offsets_of_kept_passages_are_unchanged():
+    assert all(WIKI[p.start:p.end] == p.text for p in evidence_passages(WIKI))
+    assert {(p.start, p.end) for p in evidence_passages(WIKI)} <= {(p.start, p.end) for p in passages(WIKI)}
+
+
+def test_extractor_never_judges_a_citation_line(lib):
+    """Live failure C57: a bibliography line with 'Rwanda' and '2008' was judged as support."""
+    db, repo, library = lib
+    store_source(repo, "https://kigali.example/", WIKI)
+    store = EvidenceStore(db)
+    claim = store.add_claim("Rwanda banned plastic bags in 2008")
+    seen = []
+
+    class Recorder(StubClassifier):
+        def judge(self, claim_text, passage):
+            seen.append(passage)
+            return Judgement("supports", None, "always yes")
+
+    # Without P2 the citation line ranks as relevant (it shares "Rwanda" and "2008" with the claim) ...
+    unfiltered = [p.text for p, _ in rank_passages(claim.text, passages(WIKI))]
+    assert any("Institute of National Museums" in t for t in unfiltered)
+    # ... with P2 it never reaches the model, and nothing is stored as evidence.
+    EvidenceExtractor(store, library, classifier=Recorder([])).extract(claim.id)
+    assert not any("Retrieved" in p or "Archived" in p for p in seen)
+    assert store.for_claim(claim.id) == []

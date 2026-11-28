@@ -462,7 +462,7 @@ definitions, a wrong date, negation and irrelevant text):
 
 | Mode | Agreement | Overclaims | supports P / R | contradicts P / R |
 |---|---|---|---|---|
-| Rules only (no model) | 8/16 | 0 | n/a (never claims) | n/a |
+| Rules only (no model) | 9/16 | 0 | n/a (never claims) | n/a |
 | MiniLM + Qwen, unchecked (first run) | 11/16 | 2 | 0.44 / 1.00 | 1.00 / 0.40 |
 | MiniLM + Qwen + deterministic checks | 13/16 | 0 | 1.00 / 1.00 | 1.00 / 0.40 |
 
@@ -488,8 +488,21 @@ That set confirms the warning above:
   contradicts in the 32 re-run cases.
 - The checks turn many of those judgements into "insufficient", but they do not detect
   contradictions.
-- Proposed corrections (P1–P4) are in `evaluation/r3/README.md`. None has been applied; they await a
-  PO decision.
+- Proposed corrections (P1–P4) are in `evaluation/r3/README.md`.
+
+**Reference lists are not evidence (P2, applied after the validation).**
+- `evidence_passages()` drops passages inside a page's reference section (References, Notes,
+  Bibliography, External links, …) and single "↑" citation entries that carry citation metadata
+  (Retrieved, Archived, ISBN, doi, PMID).
+- A bibliography entry describes another document, and its dates are publication or access dates.
+  Before P2, such lines passed ranking and the scope and year checks, and the model called them
+  "supports".
+- Offsets and quote verification are unchanged.
+- Measured in `evaluation/r3/post/`:
+  - model-mode false support 14/33 → 12/33 on the same engine runs;
+  - 0 of 178 labelled passages excluded;
+  - one labelled regression (C28), whose only support had been a cited headline.
+- P1, P3 and P4 are not applied.
 
 ### ChatGPT handoff (optional, never a dependency)
 

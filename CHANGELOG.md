@@ -1,5 +1,15 @@
 # Changelog
 
+## R3 fix P2: reference lists are not evidence (2026-11-28)
+
+- `evidence_passages()` / `reference_spans()` in `avite/hands/research/evidence.py`. The extractor
+  no longer ranks or judges passages inside a reference section, or single "↑" citation entries that
+  carry citation metadata. Offsets and quote verification are unchanged.
+- Why: a bibliography entry describes another document, and its dates are publication or access
+  dates. These lines passed ranking and the scope and year checks, and were judged "supports"
+  (C55, C57).
+- 8 tests. Measured effect and audit: `evaluation/r3/post/README.md`.
+
 ## R3 validation on real sources (2026-11-28)
 
 - `evaluation/r3/`: 58 claims over 26 real pages (added with R1), labelled by two independent AI
