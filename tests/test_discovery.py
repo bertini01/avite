@@ -546,7 +546,7 @@ def test_v4_database_upgrades_to_v5(tmp_path):
     conn.commit()
     conn.close()
     db = Database(path)
-    assert db.schema_version == SCHEMA_VERSION == 5
+    assert db.schema_version == SCHEMA_VERSION and SCHEMA_VERSION >= 5
     assert db.execute("SELECT url FROM research_sources").fetchone()[0] == "https://x.org/"
     with pytest.raises(sqlite3.IntegrityError):
         db.execute("INSERT INTO research_discovery (source_id, provider, title, query, discovered_at)"

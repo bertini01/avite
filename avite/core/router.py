@@ -23,6 +23,7 @@ EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
 _NATURAL_REMEMBER = re.compile(
     r"^(?:please\s+)?(?:keep\s+in\s+mind|note(?:\s+down)?|make\s+a\s+note|save\s+this|please\s+remember)"
     r"(?:\s*:\s*|\s+that\s+|\s+)(?P<content>.+)$", re.IGNORECASE | re.DOTALL)
+_EVIDENCE_CLASSES = {"supports", "contradicts", "context", "insufficient", "unrelated"}
 RESEARCH_USAGE = ("Usage: research plan <question> | research run | research results | research select <n,...> | "
                   "research add <url> | research paste | research sources | research show|refresh|forget <id>")
 CONTACT_USAGE = ("Usage: contact add <name> | relationship: partner | tone: warm, short | language: English"
@@ -173,6 +174,33 @@ class Router:
             if numbers:
                 return Command(Intent.RESEARCH_SELECT, raw, {"numbers": numbers})
             return _invalid(raw, "Usage: research select 1,3,5  or  research select 2-4")
+        if sub == "claim":
+            if len(arg) >= 3:
+                return Command(Intent.RESEARCH_CLAIM, raw, {"text": arg})
+            return _invalid(raw, "Usage: research claim <a statement to check against your sources>")
+        if sub == "claims" and not arg:
+            return Command(Intent.RESEARCH_CLAIMS, raw)
+        if sub in {"extract", "evidence"}:
+            pieces = arg.split(None, 1)
+            if pieces and _ID.match(pieces[0]):
+                claim_id = int(_ID.match(pieces[0]).group(1))
+                if sub == "evidence" and len(pieces) == 1:
+                    return Command(Intent.RESEARCH_EVIDENCE, raw, {"claim_id": claim_id})
+                if sub == "extract":
+                    ids = _parse_numbers(pieces[1]) if len(pieces) > 1 else []
+                    if ids is not None:
+                        return Command(Intent.RESEARCH_EXTRACT, raw, {"claim_id": claim_id, "source_ids": ids})
+            return _invalid(raw, "Usage: research extract <claim id> [source ids]  |  research evidence <claim id>")
+        if sub == "mark":
+            pieces = arg.split()
+            if len(pieces) == 2 and _ID.match(pieces[0]) and pieces[1].lower() in _EVIDENCE_CLASSES:
+                return Command(Intent.RESEARCH_MARK, raw, {"id": int(_ID.match(pieces[0]).group(1)),
+                                                           "classification": pieces[1].lower()})
+            return _invalid(raw, "Usage: research mark <evidence id> supports|contradicts|context|insufficient|unrelated")
+        if sub == "reject":
+            if _ID.match(arg):
+                return Command(Intent.RESEARCH_REJECT, raw, {"id": int(_ID.match(arg).group(1))})
+            return _invalid(raw, "Usage: research reject <evidence id>")
         if sub in {"show", "refresh", "forget"} and _ID.match(arg):
             intent = {"show": Intent.RESEARCH_SHOW, "refresh": Intent.RESEARCH_REFRESH,
                       "forget": Intent.RESEARCH_FORGET}[sub]

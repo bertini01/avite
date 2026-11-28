@@ -23,6 +23,8 @@ from avite.hands.communications.message_drafts import MessageDraftService
 from avite.hands.research.fetch import Fetcher
 from avite.hands.research.discovery import DiscoveryService, Planner
 from avite.hands.research.sources import ResearchLibrary, SourceRepository
+from avite.hands.research.evidence import EvidenceExtractor, EvidenceStore
+from avite.hands.research.usage import UsageLedger
 from avite.hands.desktop.clipboard import Clipboard
 from avite.memory.contacts import ContactBook
 from avite.memory.repositories import ApprovalRepository, ContactRepository, DraftRepository, MemoryRepository
@@ -112,8 +114,12 @@ def build_app(
         message_assistant = MessageAssistant(model_manager, memory)
     research_fetcher = fetcher if fetcher is not None else Fetcher(contact=settings.research_contact)  # R1 + R2
     research_library = ResearchLibrary(SourceRepository(db), research_fetcher)
-    research_model = None
+    research_model = evidence_classifier = None
+    evidence_store = EvidenceStore(db)
     if model_manager is not None:
+        from avite.intelligence.evidence_classifier import LLMEvidenceClassifier
+
+        evidence_classifier = LLMEvidenceClassifier(model_manager)
         from avite.intelligence.research_planner import LLMResearchPlanner
 
         research_model = LLMResearchPlanner(model_manager)
@@ -136,7 +142,9 @@ def build_app(
         message_assistant=message_assistant,
         clipboard=clipboard if clipboard is not None else Clipboard(),
         research=research_library,
-        discovery=(Planner(model=research_model), DiscoveryService(research_fetcher)),
+        discovery=(Planner(model=research_model), DiscoveryService(research_fetcher, usage=UsageLedger(db))),
+        evidence=(evidence_store, EvidenceExtractor(evidence_store, research_library, embedder=embedding_manager,
+                                                    classifier=evidence_classifier)),
     )
     interpreter = composer = None
     if model_manager is not None:

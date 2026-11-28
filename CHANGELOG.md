@@ -1,5 +1,19 @@
 # Changelog
 
+## Research R3 (2026-11-28): evidence extraction and comparison
+
+- `research claim|claims|extract|evidence|mark|reject`. Works on stored sources only; user-only.
+- Quotations are stored only as original text at verified offsets and re-verified on display (STALE
+  if the source changed). A model quote that is not in the text is rejected.
+- Model judgements are provisional and can only be downgraded by deterministic checks (scope, year,
+  majority, negation, trend). Explicit figure comparisons are decided by code.
+- Comparison counts independent source groups (syndicated or identical text once), flags differing
+  figures with dates, different years and competing definitions. No numeric confidence. Source facts
+  are kept separate.
+- OpenAlex: verified that keyless use cannot be charged; persistent daily ledger (schema v6).
+- Measured: 13/16 agreement, 0 overclaims on a varied set; a live WHO check moved from wrongly
+  "supported" to correctly "contradicted".
+
 ## Research R2 (2026-11-27): intelligent source discovery
 
 - `research plan|run|results|select|query|drop|providers|cancel`. The plan shows the exact

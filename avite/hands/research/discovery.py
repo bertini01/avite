@@ -22,6 +22,7 @@ from avite.errors import AviteError, ValidationError
 from avite.hands.research.fetch import Fetcher, FetchOutcome
 from avite.hands.research.providers import API_HOSTS, PROVIDERS, Candidate, se_backoff
 from avite.hands.research.sources import canonical_url
+from avite.hands.research.usage import openalex_allowance_left
 
 MAX_QUESTION = 500
 MAX_QUERY_WORDS = 8
@@ -295,8 +296,9 @@ def term_overlap(question: str, c: Candidate) -> tuple[int, int]:
 
 
 class DiscoveryService:
-    def __init__(self, fetcher: Fetcher, *, clock: Callable[[], float] = time.monotonic) -> None:
+    def __init__(self, fetcher: Fetcher, *, clock: Callable[[], float] = time.monotonic, usage=None) -> None:
         self.fetcher = fetcher
+        self.usage = usage  # UsageLedger: persistent daily caps (OpenAlex, Stack Exchange)
         self._clock = clock
         self._running = threading.Lock()
         self._backoff_until: dict[str, float] = {}
@@ -326,17 +328,27 @@ class DiscoveryService:
         cap = SESSION_CAPS.get(provider.key)
         if cap is not None and self._used.get(provider.key, 0) >= cap:
             return RequestReport(provider.key, pq.query, "skipped", detail="session quota reached; try again later")
+        if self.usage is not None:
+            reason = self.usage.blocked(provider.key)
+            if reason:
+                return RequestReport(provider.key, pq.query, "skipped", detail=reason)
         result = None
         for attempt in range(2):
             self._used[provider.key] = self._used.get(provider.key, 0) + 1
             result = self.fetcher.fetch_api(pq.url, allowed_hosts=API_HOSTS, min_interval=provider.min_interval)
+            if self.usage is not None:
+                self.usage.record(provider.key)  # every request made counts, whatever its outcome
             transient = result.outcome in (FetchOutcome.TIMEOUT, FetchOutcome.UNREACHABLE) or (
                 result.outcome is FetchOutcome.HTTP_ERROR and (result.http_status or 0) >= 500)
             if not transient or attempt:
                 break
         if result.outcome is FetchOutcome.RATE_LIMITED:
             self._backoff_until[provider.key] = self._clock() + (result.retry_after or DEFAULT_BACKOFF)
+            if provider.key == "openalex" and self.usage is not None:
+                self.usage.mark_exhausted(provider.key)  # 429 = allowance used: stop until midnight UTC
             return RequestReport(provider.key, pq.query, "rate_limited", detail=result.detail)
+        if provider.key == "openalex" and self.usage is not None and not openalex_allowance_left(result.rate_headers):
+            self.usage.mark_exhausted(provider.key)  # the provider says another search would not fit today
         if not result.ok:
             return RequestReport(provider.key, pq.query, str(result.outcome), detail=result.detail)
         if provider.key == "stackexchange":

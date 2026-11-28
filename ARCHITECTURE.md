@@ -408,6 +408,72 @@ Sources:
 - api.stackexchange.com/docs/throttle
 - docs.github.com: REST rate limits and search
 
+### OpenAlex: keyless use cannot create charges (verified 2026-11-27)
+
+The official documentation says: "OpenAlex data is free, and so is casual use of the API —
+you can make basic queries with no key at all", and exceeding the daily allowance returns
+"429 errors instead of useful data". Paid usage only spends prepaid credit on an account, and
+a keyless request has no account (live headers: `X-RateLimit-Limit-USD: 0.1`,
+`X-RateLimit-Prepaid-Remaining-USD: 0`).
+
+Avite also:
+- keeps a **persistent daily ledger** (`research_api_usage`, UTC days), capping itself at 40
+  OpenAlex and 100 Stack Exchange requests per day;
+- **stops for the day** on 429, or when `X-RateLimit-Remaining` shows less than one search
+  (10 credits) left;
+- never requests a key and never asks for payment details.
+
+Wikipedia contact info stays off by default.
+
+### R3 as implemented (2026-11-28): evidence extraction and comparison (local only, no network)
+
+```text
+research claim <statement>  ->  research extract <claim id> [source ids]
+  for each stored source: sentence passages with exact offsets
+  -> ranking: keyword pre-filter; MiniLM semantic top-k PLUS keyword top-2 (hybrid);
+     for "fell/rose" claims, passages that state a change rank first
+  -> numeric rule: "X in 2024 compared to Y in 2023" / "from X in Y1 to Y2 in Y2" -> direction
+     computed by code -> supports/contradicts (classified_by=rule; overrides the model)
+  -> otherwise Qwen judges the relation (provisional); deterministic checks may only DOWNGRADE it:
+     scope (named entity missing), year mismatch, "most" vs a percentage under 50, negation,
+     trend claim vs a level or the opposite movement
+  -> quotation stored only as the original characters at verified offsets (a model quote is used
+     only if it can be located in the passage; otherwise rejected)
+research evidence <claim id>  ->  ledger: re-verifies every quote against the stored text (STALE if
+     the source changed); comparison (independent source groups; syndicated or identical text counted
+     once; differing figures with dates; different years; competing definitions); status in words
+     only (supported / contradicted / contested / insufficient; "single source: weak"); separate
+     source facts (type, date and its kind, authors, retrieval date), with no scores
+research mark <E id> <class> | research reject <E id>   (user only; confirms or removes)
+```
+
+Schema v6 adds:
+- `research_claims`;
+- `research_evidence` (quote, offsets, quote and document SHA-256, classification,
+  classified_by, status, method, rationale; UNIQUE per claim/source/offsets; cascade with the
+  source);
+- `research_api_usage`.
+
+Nothing is audited except ids and counts. Nothing becomes a personal memory.
+
+**Measured quality** (`scripts/evidence_eval.py`, 16 deliberately varied claim/document pairs
+written for this evaluation: conflicting statistics, a scope difference, a syndicated copy,
+definitions, a wrong date, negation and irrelevant text):
+
+| Mode | Agreement | Overclaims | supports P / R | contradicts P / R |
+|---|---|---|---|---|
+| Rules only (no model) | 8/16 | 0 | n/a (never claims) | n/a |
+| MiniLM + Qwen, unchecked (first run) | 11/16 | 2 | 0.44 / 1.00 | 1.00 / 0.40 |
+| MiniLM + Qwen + deterministic checks | 13/16 | 0 | 1.00 / 1.00 | 1.00 / 0.40 |
+
+The checks were written after seeing these failures. On new data, expect lower numbers. The three
+remaining misses are real contradictions downgraded to "insufficient" with a "possible
+contradiction" note, which is the safe direction.
+
+Live run on the real WHO fact sheet: before the trend fixes, "malaria deaths fell globally in
+2024" was wrongly reported as **supported**. After them, it is reported as **contradicted (single
+source: weak)**, quoting "610 000 in 2024 compared to 598 000 in 2023".
+
 ### ChatGPT handoff (optional, never a dependency)
 
 `research handoff` builds a prompt from the collected findings and copies it to the clipboard.
@@ -444,7 +510,7 @@ API, no session access, no credentials and no automation of ChatGPT's interface.
 |---|---|---|
 | **R1: source ingestion (done 2026-11-27)** | `research add <url>` (and URLs from the clipboard on request); fetch module (stdlib) with robots check, limits and per-host rate limit; Trafilatura extraction with stdlib fallback; migration v4 (sources); narrowed network test | Offline tests against a local `http.server` with recorded pages: robots disallow honoured, size and time caps, redirects re-checked, non-HTML refused, extraction quality on 10 saved pages. Trafilatura RAM and time measured before it is kept. Manual run on 5 real pages. |
 | **R2: discovery (done 2026-11-27)** | Provider adapters (Wikipedia, arXiv, OpenAlex, Crossref, HN, Stack Exchange, GitHub; no DuckDuckGo); manual browser fallback; plan-approval prompt; provider health and backoff; per-provider on/off settings | Unit tests on recorded responses only (no live network in tests). A provider failure degrades to the others. Nothing is sent before plan approval. Rate limits are enforced in code. |
-| **R3: evidence** | Passage ranking (MiniLM); claim extraction with exact-quote verification; labels; numeric and date conflict detection | Fabricated quotes and URLs are rejected 100% in tests; conflicting figures are detected on fixtures. Real-model run on 3 topics reviewed by the PO. |
+| **R3: evidence (done 2026-11-28)** | Passage ranking (MiniLM); claim extraction with exact-quote verification; labels; numeric and date conflict detection | Fabricated quotes and URLs are rejected 100% in tests; conflicting figures are detected on fixtures. Real-model run on 3 topics reviewed by the PO. |
 | **R4: report and task** | Planner, background task with progress and cancel, report with citation enforcement and "incomplete research" section, history, ChatGPT handoff | No report sentence without a claim id or an `inference` label, in tests. Cancelling stops network and model work. End-to-end run on the PO's example topics, with timings. |
 | **R5 (optional)** | Playwright for JavaScript-only pages, opt-in, LLM unloaded first | Measured RAM and CPU on this machine before adoption. |
 

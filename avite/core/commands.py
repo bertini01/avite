@@ -51,6 +51,12 @@ class Intent(StrEnum):
     RESEARCH_CANCEL = "research_cancel"
     RESEARCH_RESULTS = "research_results"
     RESEARCH_SELECT = "research_select"
+    RESEARCH_CLAIM = "research_claim"
+    RESEARCH_CLAIMS = "research_claims"
+    RESEARCH_EXTRACT = "research_extract"
+    RESEARCH_EVIDENCE = "research_evidence"
+    RESEARCH_MARK = "research_mark"
+    RESEARCH_REJECT = "research_reject"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 

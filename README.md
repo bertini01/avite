@@ -47,6 +47,9 @@ Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), u
 | `research plan <question>` | Plan a search: chosen sources (with reasons), sub-questions and the exact queries. Nothing is sent |
 | `research run` | Approve the plan (type `yes`) and search Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Overflow or GitHub |
 | `research results`, `research select 1,3` | Review candidates (authors, dates, DOI or arXiv ID, relevance); fetch the chosen ones (asks first) |
+| `research claim <statement>`, `research extract 1` | Check a claim against your stored sources (offline): exact, verified quotations |
+| `research evidence 1` | Evidence ledger: supports / contradicts / context / insufficient, conflicts, source facts |
+| `research mark 3 supports`, `research reject 3` | Confirm, correct or discard an evidence item (model labels are provisional) |
 | `research query 2 <words>`, `research drop 2`, `research providers a,b`, `research cancel` | Revise or cancel a plan before it runs |
 | `use 1` / `copy 1` | Queue suggestion 1 as a WhatsApp draft for approval / copy it to paste yourself |
 | `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |

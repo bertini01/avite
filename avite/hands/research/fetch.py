@@ -88,6 +88,7 @@ class FetchResult:
     detail: str = ""
     redirects: list[str] = field(default_factory=list)
     retry_after: float | None = None  # seconds, when a provider asked us to slow down
+    rate_headers: dict = field(default_factory=dict)  # fetch_api only: lower-cased x-ratelimit-* headers
 
     @property
     def ok(self) -> bool:
@@ -274,6 +275,7 @@ class Fetcher:
                 raise _Stop(FetchOutcome.HTTP_ERROR, "discovery API answered with a redirect; not followed", status)
             if (headers.get("Content-Encoding") or "").strip().lower() == "gzip":  # Stack Exchange always compresses
                 body = _gunzip(body, max_bytes * 4, status)
+            result.rate_headers = {k.lower(): v for k, v in headers.items() if k.lower().startswith("x-ratelimit")}
             content_type, _, params = (headers.get("Content-Type") or "").partition(";")
             match = re.search(r"charset\s*=\s*\"?([^\s;\"]+)", params, re.I)
             result.text, result.charset = _decode(body, match.group(1) if match else "utf-8")

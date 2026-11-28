@@ -234,6 +234,50 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         );
         """,
     ),
+    (
+        6,
+        # Research R3 + PO policy: a persistent daily usage ledger for metered discovery
+        # providers, research claims, and the evidence ledger (exact, offset-verified quotes).
+        """
+        CREATE TABLE research_api_usage (
+            provider   TEXT NOT NULL,
+            day        TEXT NOT NULL,                 -- UTC date (providers reset at midnight UTC)
+            requests   INTEGER NOT NULL DEFAULT 0 CHECK (requests >= 0),
+            exhausted  INTEGER NOT NULL DEFAULT 0 CHECK (exhausted IN (0, 1)),
+            PRIMARY KEY (provider, day)
+        );
+
+        CREATE TABLE research_claims (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            text       TEXT NOT NULL CHECK (length(text) BETWEEN 3 AND 500),
+            origin     TEXT NOT NULL CHECK (origin IN ('user', 'model')),
+            created_at TEXT NOT NULL
+        );
+
+        CREATE TABLE research_evidence (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            claim_id       INTEGER NOT NULL REFERENCES research_claims (id) ON DELETE CASCADE,
+            source_id      INTEGER NOT NULL REFERENCES research_sources (id) ON DELETE CASCADE,
+            quote          TEXT NOT NULL CHECK (length(quote) BETWEEN 1 AND 2000),
+            start_offset   INTEGER NOT NULL CHECK (start_offset >= 0),
+            end_offset     INTEGER NOT NULL,
+            quote_sha256   TEXT NOT NULL CHECK (length(quote_sha256) = 64),
+            doc_sha256     TEXT NOT NULL CHECK (length(doc_sha256) = 64),  -- document the offsets refer to
+            classification TEXT NOT NULL CHECK (classification IN
+                             ('supports', 'contradicts', 'context', 'insufficient', 'unrelated')),
+            classified_by  TEXT NOT NULL CHECK (classified_by IN ('model', 'user', 'rule')),
+            status         TEXT NOT NULL CHECK (status IN ('provisional', 'confirmed', 'rejected')),
+            method         TEXT NOT NULL,
+            rationale      TEXT,
+            relevance      REAL,
+            created_at     TEXT NOT NULL,
+            updated_at     TEXT NOT NULL,
+            CHECK (end_offset > start_offset),
+            UNIQUE (claim_id, source_id, start_offset, end_offset)
+        );
+        CREATE INDEX idx_research_evidence_claim ON research_evidence (claim_id);
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

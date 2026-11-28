@@ -63,8 +63,10 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] R2 discovery (2026-11-27): rule-based source selection, plans with exact queries and privacy
       screening, approval before any request, 7 keyless providers within verified limits, dedup,
       select -> R1 fetch with discovery metadata (schema v5)
-- [ ] PO: Wikipedia contact info (AVITE_RESEARCH_CONTACT) and OpenAlex's metered keyless budget
-- [ ] R3 evidence: MiniLM passage ranking, exact-quote claims, labels, conflict detection
+- [x] PO: Wikipedia contact stays off; OpenAlex kept (verified no charges) with a persistent daily cap
+- [x] R3 evidence (2026-11-28): verified quotations, ledger, deterministic checks and numeric rule, comparison,
+      source facts; OpenAlex persistent daily ledger
+- [ ] R3 follow-up: a larger evaluation set from real sources, reviewed by the PO; contradiction recall is 0.40
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
 - [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first
 

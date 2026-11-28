@@ -71,6 +71,14 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.RESEARCH_CANCEL: _USER,
     Intent.RESEARCH_RESULTS: _USER,
     Intent.RESEARCH_SELECT: _USER,
+    # R3 evidence: local only (no network). The model suggests classifications inside
+    # 'research extract' (stored as provisional) but can never confirm, mark or reject them.
+    Intent.RESEARCH_CLAIM: _USER,
+    Intent.RESEARCH_CLAIMS: _USER,
+    Intent.RESEARCH_EXTRACT: _USER,
+    Intent.RESEARCH_EVIDENCE: _USER,
+    Intent.RESEARCH_MARK: _USER,
+    Intent.RESEARCH_REJECT: _USER,
 }
 
 # Extra per-argument conditions for specific (intent, origin) pairs.

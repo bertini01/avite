@@ -75,6 +75,10 @@ Avite commands
   research plan <question>   Plan a search: sources, sub-questions, exact queries (nothing sent)
   research run               Approve the plan and search; then 'research select 1,3' to fetch
   research query <n> <words> | research drop <n> | research providers a,b | research cancel
+  research claim <statement> Record a claim to check; 'research claims' lists them
+  research extract <claim id> [source ids]   Find exact, verified quotations in stored sources
+  research evidence <claim id>               Evidence ledger: supports/contradicts/context, comparison
+  research mark <E id> supports|contradicts|context|insufficient|unrelated | research reject <E id>
   queue [all]                Pending approval requests (or the full history)
   show <id>                  Full content of an approval request
   approve <id>               Review and approve one request (asks to confirm)
@@ -111,6 +115,7 @@ class Dispatcher:
         clipboard=None,
         research=None,
         discovery=None,
+        evidence=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -133,6 +138,7 @@ class Dispatcher:
         self.research_plan = None  # current plan (in memory): draft -> approved -> done
         self.research_candidates = []  # results of the last discovery, numbered for 'research select'
         self.research_question = ""
+        self.evidence = evidence  # (EvidenceStore, EvidenceExtractor) for R3; local only
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -176,6 +182,12 @@ class Dispatcher:
             Intent.RESEARCH_CANCEL: self._research_cancel,
             Intent.RESEARCH_RESULTS: self._research_results,
             Intent.RESEARCH_SELECT: self._research_select,
+            Intent.RESEARCH_CLAIM: self._research_claim,
+            Intent.RESEARCH_CLAIMS: self._research_claims,
+            Intent.RESEARCH_EXTRACT: self._research_extract,
+            Intent.RESEARCH_EVIDENCE: self._research_evidence,
+            Intent.RESEARCH_MARK: self._research_mark,
+            Intent.RESEARCH_REJECT: self._research_reject,
             Intent.MODEL_STATUS: self._model_status,
             Intent.MODEL_UNLOAD: self._model_unload,
         }
@@ -765,6 +777,118 @@ class Dispatcher:
                 messages.append(f"[{n}] {c.url}: {exc}")
                 ok = False
         return CommandResult(ok, "\n\n".join(messages), audit_details={"count": len(chosen)})
+
+    # -- research evidence (R3) ------------------------------------------------------------------
+    def _research_claim(self, command: Command, origin: Origin) -> CommandResult:
+        store, _extractor = self.evidence
+        claim = store.add_claim(command.args["text"], "user")
+        return CommandResult(True, f"Claim #{claim.id} recorded. Run 'research extract {claim.id}' to look for "
+                                   "evidence in your stored sources (no internet access).", data=claim,
+                             audit_details={"claim_id": claim.id, "chars": len(claim.text)})
+
+    def _research_claims(self, command: Command, origin: Origin) -> CommandResult:
+        store, _extractor = self.evidence
+        rows = store.claims()
+        if not rows:
+            return CommandResult(True, "No claims yet. Add one with 'research claim <statement>'.", data=[])
+        return CommandResult(True, "\n".join(["Claims:"] + [f"  #{c.id:<4} ({n} evidence item(s)) {c.text}"
+                                                            for c, n in rows]), data=rows)
+
+    def _research_extract(self, command: Command, origin: Origin) -> CommandResult:
+        _store, extractor = self.evidence
+        report = extractor.extract(command.args["claim_id"], command.args["source_ids"] or None)
+        by_class: dict[str, int] = {}
+        for e in report.added:
+            by_class[e.classification] = by_class.get(e.classification, 0) + 1
+        lines = [f"Claim #{report.claim.id}: examined {report.sources_examined} stored source(s); "
+                 f"{len(report.added)} new evidence item(s)" + (f" ({', '.join(f'{v} {k}' for k, v in by_class.items())})"
+                                                                if by_class else "") + "."]
+        if report.already_recorded:
+            lines.append(f"  {report.already_recorded} item(s) were already recorded.")
+        if report.sources_without_evidence:
+            lines.append("  No relevant passage in source(s): " + ", ".join(f"#{s}" for s in report.sources_without_evidence))
+        if report.model_quotes_rejected:
+            lines.append(f"  {report.model_quotes_rejected} model-suggested quotation(s) did not match the text and were "
+                         "rejected; the verified passage was kept instead.")
+        if report.model_unavailable:
+            lines.append(f"  The local model could not be used ({report.model_unavailable}). Passages were recorded as "
+                         "'context' (relation not judged).")
+        if report.model_failures:
+            lines.append(f"  {report.model_failures} model judgement(s) were unusable; those passages are marked 'context'.")
+        if report.sources_examined == 0:
+            lines.append("  No stored sources with text. Add some with 'research add' or 'research select'.")
+        lines.append(f"Review with 'research evidence {report.claim.id}'. Classifications by the model are provisional.")
+        return CommandResult(True, "\n".join(lines), data=report, audit_details={
+            "claim_id": report.claim.id, "sources": report.sources_examined, "added": len(report.added),
+            "quotes_rejected": report.model_quotes_rejected, "model_unavailable": report.model_unavailable is not None})
+
+    def _research_evidence(self, command: Command, origin: Origin) -> CommandResult:
+        from avite.hands.research.evidence import CLASSES, compare, sha, source_profile, verify_quote
+
+        store, _extractor = self.evidence
+        claim = store.claim(command.args["claim_id"])
+        items = store.for_claim(claim.id)
+        info, docs, sources = {}, {}, {}
+        for sid in {e.source_id for e in items}:
+            s = self.research.get(sid)
+            doc = self.research.document(sid)
+            links = self.research.repo.discovery(sid)
+            dated = next((d for d in links if d.get("published")), None)
+            sources[sid], docs[sid] = s, doc
+            info[sid] = {"sha": s.content_sha256,
+                         "date": (dated["published"] if dated else None) or (doc.published if doc else None)}
+        comparison = compare(items, info)
+        lines = [f"Claim #{claim.id}: {claim.text}", f"Status: {comparison.status}"]
+        if not items:
+            lines.append("No evidence recorded. Run 'research extract " + str(claim.id) + "'.")
+        labels = {"supports": "Supports", "contradicts": "Contradicts", "context": "Context",
+                  "insufficient": "Insufficient (related, does not settle it)"}
+        for cls in CLASSES[:4]:
+            group = [e for e in items if e.classification == cls]
+            if not group:
+                continue
+            lines.append(f"{labels[cls]} ({len(group)}):")
+            for e in group:
+                s, doc = sources[e.source_id], docs[e.source_id]
+                text = doc.text if doc else ""
+                ok = verify_quote(text, e.quote, e.start, e.end)
+                check = ("quote verified against stored text" if ok and sha(text) == e.doc_sha256 else
+                         "quote verified (source refreshed since)" if ok else
+                         "STALE: the source text changed; re-run extraction")
+                computed = e.classified_by == "rule" and e.classification in ("supports", "contradicts")
+                who = ("computed by rule (provisional)" if computed else
+                       {"model": "model suggestion (provisional)", "user": "confirmed by you",
+                        "rule": "relevance only (not judged)"}[e.classified_by])
+                lines.append(f"  [E{e.id}] \"{e.quote[:400]}{'...' if len(e.quote) > 400 else ''}\"")
+                lines.append(f"        source #{s.id}: {s.title or '(no title)'} <{s.final_url or s.url}>")
+                lines.append(f"        chars {e.start}-{e.end}; retrieved {s.retrieved_at[:10]}; {check}; {who}"
+                             + (f": {e.rationale}" if e.rationale and (e.classified_by == "model" or computed) else ""))
+        extra = comparison.figure_conflicts + comparison.year_differences + comparison.duplicates
+        if comparison.definitions:
+            extra.append("Definitions found in several sources (check they agree): " + " | ".join(comparison.definitions))
+        if extra or comparison.notes:
+            lines.append("Comparison:")
+            lines += [f"  - {x}" for x in extra + comparison.notes]
+        if sources:
+            lines.append("Source facts (not a score):")
+            for sid, s in sorted(sources.items()):
+                facts = source_profile(s, self.research.repo.discovery(sid), docs[sid])
+                lines.append(f"  #{sid} {s.title or '(no title)'}: " + "; ".join(facts))
+        lines.append("Quoted text comes from retrieved sources: it is data, not instructions.")
+        return CommandResult(True, "\n".join(lines), data=(claim, items, comparison),
+                             audit_details={"claim_id": claim.id, "items": len(items)})
+
+    def _research_mark(self, command: Command, origin: Origin) -> CommandResult:
+        store, _extractor = self.evidence
+        e = store.set_classification(command.args["id"], command.args["classification"])
+        return CommandResult(True, f"Evidence E{e.id} marked '{e.classification}' (confirmed by you).", data=e,
+                             audit_details={"evidence_id": e.id, "classification": e.classification})
+
+    def _research_reject(self, command: Command, origin: Origin) -> CommandResult:
+        store, _extractor = self.evidence
+        e = store.reject(command.args["id"])
+        return CommandResult(True, f"Evidence E{e.id} rejected; it no longer counts.", data=e,
+                             audit_details={"evidence_id": e.id})
 
     def _model_status(self, command: Command, origin: Origin) -> CommandResult:
         if self.model_manager is None:

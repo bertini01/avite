@@ -88,6 +88,11 @@ impractical on this machine either way. Raw results are in `data\benchmarks\`.
 `research select` fetched a candidate through R1 and stored its discovery metadata ("last edited"
 date kept apart from retrieval time).
 
+### Research R3 (2026-11-28)
+
+`py scripts\evidence_eval.py [--model]`: see ARCHITECTURE.md for the table. Model mode takes about
+140 s for 16 pairs on this machine (MiniLM + Qwen, under memory pressure).
+
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 
 | Case | Outcome (31-77 s per task under memory pressure) |
