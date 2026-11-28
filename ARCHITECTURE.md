@@ -474,6 +474,23 @@ Live run on the real WHO fact sheet: before the trend fixes, "malaria deaths fel
 2024" was wrongly reported as **supported**. After them, it is reported as **contradicted (single
 source: weak)**, quoting "610 000 in 2024 compared to 598 000 in 2023".
 
+**Real-source validation (2026-11-28, `evaluation/r3/`).** The validation used 58 claims over 26 real
+pages, labelled independently by two AI annotators (kappa 0.87). The labels are pending PO review.
+That set confirms the warning above:
+
+| Mode | Accuracy | False support | Contradicted recall | Quotes verified |
+|---|---|---|---|---|
+| Rules only | 9/58 | 0/33 | 1/25 | 236/236 |
+| MiniLM + Qwen + checks | 11/58 | **15/33** | **1/25** | 347/347 |
+
+- Quotations and provenance were exact throughout.
+- The 1.5B model judges almost every relevant passage "supports": 109 supports against 12
+  contradicts in the 32 re-run cases.
+- The checks turn many of those judgements into "insufficient", but they do not detect
+  contradictions.
+- Proposed corrections (P1–P4) are in `evaluation/r3/README.md`. None has been applied; they await a
+  PO decision.
+
 ### ChatGPT handoff (optional, never a dependency)
 
 `research handoff` builds a prompt from the collected findings and copies it to the clipboard.

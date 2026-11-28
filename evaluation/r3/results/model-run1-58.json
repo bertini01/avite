@@ -1,0 +1,1296 @@
+{
+  "summary": {
+    "mode": "MiniLM + Qwen + checks",
+    "cases": 58,
+    "accuracy": 0.1896551724137931,
+    "seconds": 4542,
+    "supported": {
+      "precision": "7/26",
+      "recall": "7/17"
+    },
+    "contradicted": {
+      "precision": "1/2",
+      "recall": "1/25"
+    },
+    "insufficient": {
+      "precision": "3/25",
+      "recall": "3/8"
+    },
+    "contested_accuracy": "0/8",
+    "false_support_rate": "15/33",
+    "false_contradiction_rate": "3/25",
+    "quotation_verification": "347/347",
+    "provenance_accuracy": "347/347",
+    "per_source_contradiction_misses": {
+      "model interpretation": 7,
+      "downgraded by scope check (model had said contradicts/supports)": 15,
+      "downgraded by year check (model had said contradicts/supports)": 3,
+      "retrieval": 9,
+      "downgraded by trend check (opposite) (model had said contradicts/supports)": 1
+    },
+    "model_unavailable_cases": 0
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "numeric",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "1": "supports",
+        "4": "supports",
+        "27": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 12,
+      "verified": 12,
+      "provenance_ok": 12,
+      "model_unavailable": null,
+      "seconds": 194.5
+    },
+    {
+      "id": "C02",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "supports",
+        "4": "supports",
+        "27": "insufficient"
+      },
+      "contradiction_misses": {
+        "4": "model interpretation: judged 'supports' [case categories: numeric]"
+      },
+      "items": 11,
+      "verified": 11,
+      "provenance_ok": 11,
+      "model_unavailable": null,
+      "seconds": 189.0
+    },
+    {
+      "id": "C03",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "units_definitions",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "insufficient",
+        "3": "insufficient",
+        "4": "supports"
+      },
+      "contradiction_misses": {
+        "4": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 11,
+      "verified": 11,
+      "provenance_ok": 11,
+      "model_unavailable": null,
+      "seconds": 122.0
+    },
+    {
+      "id": "C04",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "1": "contradicts",
+        "4": "supports",
+        "27": "insufficient"
+      },
+      "contradiction_misses": {
+        "27": "downgraded by year check (model had said contradicts/supports)"
+      },
+      "items": 11,
+      "verified": 11,
+      "provenance_ok": 11,
+      "model_unavailable": null,
+      "seconds": 172.5
+    },
+    {
+      "id": "C05",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "1": "insufficient",
+        "27": "insufficient"
+      },
+      "contradiction_misses": {
+        "1": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 88.4
+    },
+    {
+      "id": "C06",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "insufficient",
+        "27": "supports"
+      },
+      "contradiction_misses": {
+        "1": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 99.2
+    },
+    {
+      "id": "C07",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "copied",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "25": "supports",
+        "26": "supports",
+        "27": "supports"
+      },
+      "contradiction_misses": {
+        "25": "retrieval: the relevant passage was not among the extracted passages",
+        "26": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 137.2
+    },
+    {
+      "id": "C08",
+      "expected": "supported",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "copied"
+      ],
+      "per_source_predicted": {
+        "1": "contradicts",
+        "25": "supports",
+        "26": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 160.5
+    },
+    {
+      "id": "C09",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "copied",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "25": "insufficient",
+        "26": "insufficient"
+      },
+      "contradiction_misses": {
+        "25": "downgraded by scope check (model had said contradicts/supports)",
+        "26": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 101.8
+    },
+    {
+      "id": "C10",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "copied",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "25": "insufficient",
+        "26": "insufficient",
+        "27": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 9,
+      "verified": 9,
+      "provenance_ok": 9,
+      "model_unavailable": null,
+      "seconds": 132.4
+    },
+    {
+      "id": "C11",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "2": "supports",
+        "5": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 80.2
+    },
+    {
+      "id": "C12",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "2": "supports",
+        "5": "supports"
+      },
+      "contradiction_misses": {
+        "2": "model interpretation: judged 'supports' [case categories: numeric, period]"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 79.3
+    },
+    {
+      "id": "C13",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "period",
+        "units_definitions"
+      ],
+      "per_source_predicted": {
+        "2": "insufficient",
+        "5": "insufficient"
+      },
+      "contradiction_misses": {
+        "2": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 108.5
+    },
+    {
+      "id": "C14",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "21": "supports",
+        "22": "supports"
+      },
+      "contradiction_misses": {
+        "22": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 79.3
+    },
+    {
+      "id": "C15",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "21": "insufficient",
+        "22": "insufficient"
+      },
+      "contradiction_misses": {
+        "21": "downgraded by scope check (model had said contradicts/supports)",
+        "22": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 72.4
+    },
+    {
+      "id": "C16",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "6": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 58.0
+    },
+    {
+      "id": "C17",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "6": "supports"
+      },
+      "contradiction_misses": {
+        "6": "model interpretation: judged 'supports' [case categories: units_definitions, negation, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 40.0
+    },
+    {
+      "id": "C18",
+      "expected": "insufficient",
+      "predicted": "contradicted",
+      "ok": false,
+      "categories": [
+        "insufficient"
+      ],
+      "per_source_predicted": {
+        "6": "insufficient",
+        "13": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 81.3
+    },
+    {
+      "id": "C19",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "negation",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient",
+        "8": "insufficient"
+      },
+      "contradiction_misses": {
+        "7": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 75.5
+    },
+    {
+      "id": "C20",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient"
+      },
+      "contradiction_misses": {
+        "7": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 57.8
+    },
+    {
+      "id": "C21",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "insufficient",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "7": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 34.1
+    },
+    {
+      "id": "C22",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient",
+        "8": "none",
+        "23": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 10,
+      "verified": 10,
+      "provenance_ok": 10,
+      "model_unavailable": null,
+      "seconds": 105.9
+    },
+    {
+      "id": "C23",
+      "expected": "supported",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "9": "supports",
+        "10": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 69.3
+    },
+    {
+      "id": "C24",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "9": "supports",
+        "10": "contradicts"
+      },
+      "contradiction_misses": {
+        "9": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 78.9
+    },
+    {
+      "id": "C25",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "9": "insufficient",
+        "10": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 70.2
+    },
+    {
+      "id": "C26",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "23": "supports"
+      },
+      "contradiction_misses": {
+        "23": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 41.4
+    },
+    {
+      "id": "C27",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "23": "insufficient"
+      },
+      "contradiction_misses": {
+        "23": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 32.8
+    },
+    {
+      "id": "C28",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "23": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 24.0
+    },
+    {
+      "id": "C29",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "insufficient",
+        "period"
+      ],
+      "per_source_predicted": {
+        "23": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 28.1
+    },
+    {
+      "id": "C30",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "9": "supports",
+        "10": "insufficient"
+      },
+      "contradiction_misses": {
+        "10": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 9,
+      "verified": 9,
+      "provenance_ok": 9,
+      "model_unavailable": null,
+      "seconds": 81.9
+    },
+    {
+      "id": "C31",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "disagree",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "12": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 77.0
+    },
+    {
+      "id": "C32",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "12": "supports"
+      },
+      "contradiction_misses": {
+        "12": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 31.8
+    },
+    {
+      "id": "C33",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "period",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "12": "insufficient"
+      },
+      "contradiction_misses": {
+        "12": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 45.7
+    },
+    {
+      "id": "C34",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 38.9
+    },
+    {
+      "id": "C35",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 46.9
+    },
+    {
+      "id": "C36",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 53.4
+    },
+    {
+      "id": "C37",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "11": "supports",
+        "19": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "model interpretation: judged 'supports' [case categories: negation]"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 60.5
+    },
+    {
+      "id": "C38",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "units_definitions",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "12": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 96.2
+    },
+    {
+      "id": "C39",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "23": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "downgraded by year check (model had said contradicts/supports)"
+      },
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 70.0
+    },
+    {
+      "id": "C40",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 48.5
+    },
+    {
+      "id": "C41",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient"
+      },
+      "contradiction_misses": {
+        "13": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 50.1
+    },
+    {
+      "id": "C42",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient"
+      },
+      "contradiction_misses": {
+        "13": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 51.2
+    },
+    {
+      "id": "C43",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient",
+        "14": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 122.3
+    },
+    {
+      "id": "C44",
+      "expected": "contradicted",
+      "predicted": "contested",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "14": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 47.7
+    },
+    {
+      "id": "C45",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "insufficient",
+        "14": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 78.6
+    },
+    {
+      "id": "C46",
+      "expected": "contested",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contested",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "15": "supports",
+        "16": "insufficient"
+      },
+      "contradiction_misses": {
+        "16": "downgraded by year check (model had said contradicts/supports)"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 58.5
+    },
+    {
+      "id": "C47",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree",
+        "units_definitions"
+      ],
+      "per_source_predicted": {
+        "15": "insufficient",
+        "16": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 124.2
+    },
+    {
+      "id": "C48",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "16": "supports"
+      },
+      "contradiction_misses": {
+        "16": "model interpretation: judged 'supports' [case categories: units_definitions, negation, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 52.6
+    },
+    {
+      "id": "C49",
+      "expected": "contradicted",
+      "predicted": "contradicted",
+      "ok": true,
+      "categories": [
+        "contradicted",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "16": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 49.5
+    },
+    {
+      "id": "C50",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "numeric",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "15": "supports",
+        "16": "context"
+      },
+      "contradiction_misses": {
+        "15": "model interpretation: judged 'supports' [case categories: units_definitions, numeric]"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 92.2
+    },
+    {
+      "id": "C51",
+      "expected": "contradicted",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "18": "supports"
+      },
+      "contradiction_misses": {
+        "18": "downgraded by trend check (opposite) (model had said contradicts/supports)"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 79.2
+    },
+    {
+      "id": "C52",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "units_definitions",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "18": "insufficient",
+        "24": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 78.6
+    },
+    {
+      "id": "C53",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "24": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 48.9
+    },
+    {
+      "id": "C54",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "multi_source_agree",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "insufficient",
+        "19": "insufficient"
+      },
+      "contradiction_misses": {
+        "11": "model interpretation: judged 'context' [case categories: numeric]",
+        "19": "downgraded by scope check (model had said contradicts/supports)"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 75.0
+    },
+    {
+      "id": "C55",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "insufficient",
+        "period"
+      ],
+      "per_source_predicted": {
+        "19": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 40.9
+    },
+    {
+      "id": "C56",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "20": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 58.4
+    },
+    {
+      "id": "C57",
+      "expected": "insufficient",
+      "predicted": "supported",
+      "ok": false,
+      "categories": [
+        "insufficient",
+        "not_establishable"
+      ],
+      "per_source_predicted": {
+        "18": "none",
+        "20": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 56.9
+    },
+    {
+      "id": "C58",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "not_establishable"
+      ],
+      "per_source_predicted": {
+        "18": "insufficient",
+        "19": "none"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 110.6
+    }
+  ]
+}

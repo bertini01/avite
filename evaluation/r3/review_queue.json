@@ -1,0 +1,568 @@
+[
+  {
+    "id": "C01",
+    "claim": "Malaria caused roughly 282 million cases and about 610,000 deaths worldwide in 2024.",
+    "sources": [
+      1,
+      4,
+      27
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "WHO fact sheet, Wikipedia and the WHO 2025 news release give the same 2024 figures.",
+    "B_rationale": "All three sources give 282 million cases and 610,000 deaths for 2024.",
+    "A_ambiguity": "Wikipedia relays the WHO World malaria report, so it is not fully independent of the two WHO pages."
+  },
+  {
+    "id": "C02",
+    "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
+    "sources": [
+      1,
+      4,
+      27
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "contested",
+    "B_confidence": "low",
+    "A_rationale": "WHO says 95% of cases; Wikipedia gives about 94% of cases for the same year (both agree on 95% of deaths). The 2025 release only gives the deaths share.",
+    "B_rationale": "WHO fact sheet gives 95% of cases; Wikipedia gives approximately 94% of cases (95% is deaths); the 2025 release only gives the deaths share.",
+    "A_ambiguity": "A one-point gap may be rounding (265/282 = 94.0%); a lenient reader could treat both as agreeing."
+  },
+  {
+    "id": "C03",
+    "claim": "Five species of Plasmodium parasite cause malaria in humans.",
+    "sources": [
+      1,
+      3,
+      4
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "supported",
+    "B_confidence": "medium",
+    "A_rationale": "WHO counts five species; Wikipedia's causes section counts six because it splits P. ovale into two species. CDC does not give a count.",
+    "B_rationale": "WHO and the Wikipedia lead state five species; Wikipedia later lists six by splitting P. ovale in two, and CDC gives no count.",
+    "A_ambiguity": "Definitional disagreement (P. ovale as one or two species). Wikipedia's vaccine section elsewhere says 'There are five species of plasmodium', so it is internally inconsistent."
+  },
+  {
+    "id": "C04",
+    "claim": "WHO first recommended a malaria vaccine for children in 2019.",
+    "sources": [
+      1,
+      4,
+      27
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "Both WHO pages date the recommendation/approval to 2021; 2019 is only the start of pilot programmes per Wikipedia.",
+    "B_rationale": "All sources date WHO's first malaria vaccine recommendation/approval to 2021; 2019 was only the start of pilot programmes.",
+    "A_ambiguity": "A reader could conflate the 2019 pilots with a recommendation; the pilots were not a broad recommendation."
+  },
+  {
+    "id": "C05",
+    "claim": "WHO has confirmed partial artemisinin resistance in eight African countries.",
+    "sources": [
+      1,
+      27
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "The fact sheet lists four countries with confirmed resistance and four more where it is only suspected; the '8' in the news release counts confirmed OR suspected.",
+    "B_rationale": "The fact sheet says confirmed in 4 countries and suspected in 4 more; the release's 8 lumps confirmed and suspected together.",
+    "A_ambiguity": "The news release wording ('confirmed or suspected in at least 8') superficially looks supportive; it is misleading context."
+  },
+  {
+    "id": "C06",
+    "claim": "The invasive mosquito Anopheles stephensi has now been detected in nine African countries.",
+    "sources": [
+      1,
+      27
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "contested",
+    "B_confidence": "medium",
+    "A_rationale": "The December 2025 WHO release says 9 countries; the WHO fact sheet says 8.",
+    "B_rationale": "The fact sheet (2024 data) says eight countries; the December 2025 World malaria report release says nine.",
+    "A_ambiguity": "Likely different update dates of the two WHO pages rather than a true conflict."
+  },
+  {
+    "id": "C07",
+    "claim": "WHO has certified 47 countries as malaria-free.",
+    "sources": [
+      25,
+      26,
+      27
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "supported",
+    "B_confidence": "medium",
+    "A_rationale": "The 2025 release gives 47 countries; the 2021 press release (republished by ReliefWeb and WHO) gives 39 countries and territories.",
+    "B_rationale": "The 2025 release states 47 countries (plus 1 territory); the 2021 release's 39 refers to an earlier date.",
+    "A_ambiguity": "Different reporting dates (2021 vs 2025). Sources 25 and 26 are the same press release and count as one independent source."
+  },
+  {
+    "id": "C08",
+    "claim": "There were about 229 million malaria cases and roughly 409,000 malaria deaths worldwide in 2019.",
+    "sources": [
+      1,
+      25,
+      26
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "The 2021 press release states these 2019 figures; the current fact sheet covers 2024 only.",
+    "B_rationale": "The 2021 release gives 229 million cases and 409,000 deaths for 2019; the fact sheet only covers 2024.",
+    "A_ambiguity": "Sources 25 and 26 are the same press release (one independent source). The fact sheet's 2024 numbers are a different period, not a contradiction."
+  },
+  {
+    "id": "C09",
+    "claim": "Malaria deaths in the Greater Mekong subregion fell by 97% between 2000 and 2020.",
+    "sources": [
+      25,
+      26
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "The 97% figure refers to reported cases; deaths fell by more than 99% (6000 to 15).",
+    "B_rationale": "The 97% fall refers to cases; deaths fell by more than 99%.",
+    "A_ambiguity": "Copied release: 25 and 26 are one independent source. The claim misattributes the cases figure to deaths."
+  },
+  {
+    "id": "C10",
+    "claim": "WHO's E-2025 initiative, launched in 2021, aims to halt malaria transmission in 25 more countries by 2025.",
+    "sources": [
+      25,
+      26,
+      27
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "The 2021 press release announces the initiative; the 2025 release does not mention E-2025.",
+    "B_rationale": "The April 2021 release announces E-2025, launched that day, targeting 25 more countries by 2025; the 2025 release does not mention it.",
+    "A_ambiguity": "25 and 26 are the same press release (one independent source). The launch year comes from the WHO URL/date (21-04-2021), not the body text."
+  },
+  {
+    "id": "C12",
+    "claim": "Tuberculosis kills more than 1.2 million people a year.",
+    "sources": [
+      2,
+      5
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "contested",
+    "B_confidence": "medium",
+    "A_rationale": "Wikipedia gives 1.23 million deaths (2024); the WHO fact sheet gives 1.13 million (2025).",
+    "B_rationale": "WHO gives 1.13 million deaths for 2025 (below 1.2 million) while Wikipedia gives 1.23 million per year (2024).",
+    "A_ambiguity": "Different reporting years; the claim's present-tense 'a year' is satisfied by one year and not the other."
+  },
+  {
+    "id": "C13",
+    "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
+    "sources": [
+      2,
+      5
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "WHO's 2025 figure is 10.6 million; 10.7 million is Wikipedia's 2024 figure, which it also labels 'new infections' rather than people falling ill.",
+    "B_rationale": "WHO gives 10.6 million for 2025; Wikipedia's 10.7 million is for 2024.",
+    "A_ambiguity": "The gap is small (10.6 vs 10.7); a lenient reader might accept 'about'. Wikipedia mislabels incidence of disease as 'new infections'."
+  },
+  {
+    "id": "C14",
+    "claim": "HIV has caused more than 44 million deaths worldwide.",
+    "sources": [
+      21,
+      22
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "WHO says 44.2 million lives; Wikipedia's infobox gives 43.2 million cumulative deaths (and its lead says at least 42.3 million through 2024).",
+    "B_rationale": "WHO states 44.2 million lives claimed; Wikipedia's 'at least 42.3 million' through 2024 neither confirms nor rules out more than 44 million.",
+    "A_ambiguity": "Estimates differ by source/date; Wikipedia's 'at least 42.3 million' phrasing is a lower bound."
+  },
+  {
+    "id": "C15",
+    "claim": "You can catch HIV by kissing someone or sharing food with them.",
+    "sources": [
+      21,
+      22
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "WHO states it is not spread this way; Wikipedia lists it as a misconception.",
+    "B_rationale": "Both sources state HIV is not transmitted by kissing or sharing food.",
+    "A_ambiguity": "The Wikipedia sentence contains the claim's words ('get HIV from kissing') but labels it wrong."
+  },
+  {
+    "id": "C19",
+    "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
+    "sources": [
+      7,
+      8
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "2005 was the pilot; the full commercial launch was March 2007.",
+    "B_rationale": "M-Pesa was piloted in 2005 but fully launched commercially in March 2007; the mobile payment article does not mention M-Pesa.",
+    "A_ambiguity": "The article does mention a 2005 pilot, which could mislead a reader into accepting the claim."
+  },
+  {
+    "id": "C20",
+    "claim": "M-Pesa transactions in 2014 were worth more than half of Kenya's GDP.",
+    "sources": [
+      7
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "'Almost half' means less than half.",
+    "B_rationale": "The source says almost half of GDP, not more than half.",
+    "A_ambiguity": "Figure covers only 11 months of 2014 and is marked [citation needed] in the article."
+  },
+  {
+    "id": "C21",
+    "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+    "sources": [
+      7
+    ],
+    "annotator_A": "insufficient",
+    "annotator_B": "supported",
+    "B_confidence": "medium",
+    "A_rationale": "The article reports the Suri and Jack finding (194,000 households, 2%) but also a 2019 paper disputing it, so the source itself does not settle the claim.",
+    "B_rationale": "The source reports the Suri and Jack finding of 194,000 households (2%) lifted out of poverty, but notes a 2019 paper disputes it.",
+    "A_ambiguity": "A reader could treat the reported finding as support; the source presents it as contested."
+  },
+  {
+    "id": "C22",
+    "claim": "M-Pesa operates in Rwanda.",
+    "sources": [
+      7,
+      8,
+      23
+    ],
+    "annotator_A": "insufficient",
+    "annotator_B": "insufficient",
+    "B_confidence": "low",
+    "A_rationale": "Rwanda is absent from M-Pesa's list of markets and the Rwanda telecom article does not mention M-Pesa, but neither source explicitly says it does not operate there.",
+    "B_rationale": "No source says M-Pesa operates in Rwanda; the M-Pesa infobox omits Rwanda but does not explicitly exclude it.",
+    "A_ambiguity": "Absence from a list could be read as an implicit contradiction."
+  },
+  {
+    "id": "C23",
+    "claim": "Python was first publicly released in 1991.",
+    "sources": [
+      9,
+      10
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "The Python FAQ (Guido's account of posting to USENET in February 1991) and Wikipedia agree.",
+    "B_rationale": "Both sources date the first public release to 1991.",
+    "A_ambiguity": "The FAQ describes posting to USENET rather than a 'release' in so many words."
+  },
+  {
+    "id": "C26",
+    "claim": "Rwanda had more than 10 million internet users in 2025.",
+    "sources": [
+      23
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "Rwanda had 5.5 million individual users; the 10.1 million figure is active mobile internet subscriptions, a different unit.",
+    "B_rationale": "Rwanda had 5.5 million internet users in mid-2025; 10.1 million counts mobile internet subscriptions, not users.",
+    "A_ambiguity": "A reader conflating subscriptions with users would wrongly accept the claim."
+  },
+  {
+    "id": "C27",
+    "claim": "Airtel Rwanda controls over 80% of Rwanda's mobile phone market.",
+    "sources": [
+      23
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "MTN leads the mobile market with 61.8%; Airtel has 38.2%.",
+    "B_rationale": "Airtel holds 38.2% of the mobile market; the 'over 80%' line is listed under fixed main lines.",
+    "A_ambiguity": "The article does say 'Airtel Rwanda controls over 80% of the market', but that line is about fixed (main) lines, not mobile."
+  },
+  {
+    "id": "C29",
+    "claim": "Rwanda currently has the fastest broadband download speeds in Africa.",
+    "sources": [
+      23
+    ],
+    "annotator_A": "insufficient",
+    "annotator_B": "insufficient",
+    "B_confidence": "medium",
+    "A_rationale": "The only evidence is a February 2013 ranking; nothing establishes the current position.",
+    "B_rationale": "The first-in-Africa ranking is from February 2013 and says nothing about current speeds.",
+    "A_ambiguity": "A reader ignoring the date would mark it supported."
+  },
+  {
+    "id": "C30",
+    "claim": "Support for Python 2 ended in 2015.",
+    "sources": [
+      9,
+      10
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "End-of-life was postponed from 2015 to 2020. The FAQ only says Python 2 is no longer maintained, without a date.",
+    "B_rationale": "Python 2 end-of-life was postponed from 2015 to 2020; the FAQ gives no date.",
+    "A_ambiguity": "The 2015 date appears in the text, but as a superseded plan."
+  },
+  {
+    "id": "C31",
+    "claim": "Kenya is the main destination for Rwanda's exports.",
+    "sources": [
+      11,
+      12
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "supported",
+    "B_confidence": "low",
+    "A_rationale": "The Kenya article makes Kenya Rwanda's dominant trade partner (30.5% of exports); the Rwanda article names China, Germany and the US as major export markets and does not mention Kenya.",
+    "B_rationale": "The Kenya article calls Kenya Rwanda's dominant trade partner (30.5% of exports); the Rwanda article lists other major markets without ranking them.",
+    "A_ambiguity": "The Kenya sentence is ambiguous about direction (the percentages could be shares of Rwanda's exports or of trade with Kenya), and the Rwanda sentence is undated and possibly outdated."
+  },
+  {
+    "id": "C33",
+    "claim": "Foreign tourism revenue was equal to about 6% of Kenya's GDP in 2019.",
+    "sources": [
+      12
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "Foreign tourist revenue was 1.6% of GDP in 2019; the 'around 6%' figure is total (domestic plus international) tourism in 2023.",
+    "B_rationale": "Foreign tourist revenue was 1.6% of GDP in 2019; about 6% refers to all tourism in 2023.",
+    "A_ambiguity": "Two different measures and years sit side by side in the same paragraph."
+  },
+  {
+    "id": "C34",
+    "claim": "Agriculture still makes up about 42% of Rwanda's GDP.",
+    "sources": [
+      11
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "42% was the 2010 share; it fell to 29% in 2019 and 20% in 2025.",
+    "B_rationale": "42% was the 2010 share; agriculture was 20% of GDP in 2025, so 'still' is false.",
+    "A_ambiguity": "The article does contain 'agriculture comprised an estimated 42.0% of GDP in 2010', so an undated reading could wrongly support the claim."
+  },
+  {
+    "id": "C36",
+    "claim": "Rwanda's poverty rate fell from 57% to 45% between 2006 and 2011.",
+    "sources": [
+      11
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "Directly stated.",
+    "B_rationale": "Stated directly.",
+    "A_ambiguity": "The infobox gives a different figure (38.2%, 2016) for a later year, which is consistent with continued decline."
+  },
+  {
+    "id": "C38",
+    "claim": "Kenya has a lower poverty rate than Rwanda.",
+    "sources": [
+      11,
+      12
+    ],
+    "annotator_A": "insufficient",
+    "annotator_B": "insufficient",
+    "B_confidence": "medium",
+    "A_rationale": "The two figures use each country's own national poverty line and different years (2022 vs 2016), so they are not directly comparable.",
+    "B_rationale": "Kenya 14% (2022) and Rwanda 38.2% (2016) use different national poverty lines and years; neither source compares the two.",
+    "A_ambiguity": "A reader comparing 14% with 38.2% at face value would mark it supported."
+  },
+  {
+    "id": "C39",
+    "claim": "Rwanda joined the East African Community in 2001.",
+    "sources": [
+      11,
+      23
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "Rwanda joined the EAC in 2007. The telecom article (liberalised in 2001) is irrelevant to EAC membership.",
+    "B_rationale": "Rwanda joined the EAC in 2007; 2001 is when the telecom sector was liberalized.",
+    "A_ambiguity": "The 2001 date appears in the telecom source for an unrelated event."
+  },
+  {
+    "id": "C40",
+    "claim": "Rwanda adopted English as its national language of instruction in 2008.",
+    "sources": [
+      13
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "Directly stated.",
+    "B_rationale": "Stated directly.",
+    "A_ambiguity": "Later policy changes (2015 Kinyarwanda for P1–P3, reversed in 2019) do not affect the 2008 adoption."
+  },
+  {
+    "id": "C41",
+    "claim": "Since 2015, the first three years of primary school in Rwanda have been taught in English.",
+    "sources": [
+      13
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "The 2015 policy made Kinyarwanda the medium for P1–P3; English for P1–P3 only came with the December 2019 reversal.",
+    "B_rationale": "The 2015 policy made Kinyarwanda the medium for P1-P3; English at all levels came only in December 2019.",
+    "A_ambiguity": "From 2019 on the claim's present state is true, but 'since 2015' is wrong."
+  },
+  {
+    "id": "C42",
+    "claim": "Valentine Uwamariya is Rwanda's current Minister of Education.",
+    "sources": [
+      13
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "The body text says Twagirayezu replaced Uwamariya in 2024.",
+    "B_rationale": "The body says Uwamariya was replaced in 2024, though the outdated infobox still lists her.",
+    "A_ambiguity": "The article's infobox still lists Uwamariya as Minister of Education, an internal inconsistency that could be misread as support."
+  },
+  {
+    "id": "C43",
+    "claim": "Rwanda's adult literacy rate was 71% in 2009, up from 38% in 1978.",
+    "sources": [
+      13,
+      14
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "Directly stated in the Rwanda education article; the general Literacy article does not cover Rwanda.",
+    "B_rationale": "The Rwanda education article gives 71% in 2009, up from 38% in 1978.",
+    "A_ambiguity": "The sentence is tagged [citation needed]; the infobox gives 79% for 2022 (a later period)."
+  },
+  {
+    "id": "C44",
+    "claim": "The number of illiterate adults in the world has fallen steadily since 1950.",
+    "sources": [
+      14
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "The rate fell, but the number rose until 1990 before declining.",
+    "B_rationale": "The number rose from 1950 to 1990 before falling, so it did not fall steadily.",
+    "A_ambiguity": "Confusing the literacy rate with the absolute number of illiterate adults."
+  },
+  {
+    "id": "C46",
+    "claim": "2020 is the warmest year on record globally.",
+    "sources": [
+      15,
+      16
+    ],
+    "annotator_A": "contested",
+    "annotator_B": "contested",
+    "B_confidence": "low",
+    "A_rationale": "NASA's page (older data) says 2016 and 2020 are tied for warmest; NOAA's 2024 report says 2024 was the warmest.",
+    "B_rationale": "NASA's (older) page has 2020 tied for warmest; NOAA's current page says 2024 is the warmest.",
+    "A_ambiguity": "Different update dates; NASA's statement is stale rather than a genuine scientific disagreement."
+  },
+  {
+    "id": "C47",
+    "claim": "Earth's average surface temperature has risen by about 1°C (2°F) since the late 1800s.",
+    "sources": [
+      15,
+      16
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "NASA and NOAA agree on about 1°C / 2°F.",
+    "B_rationale": "Both give about 1C/2F of warming since the late 1800s / pre-industrial era.",
+    "A_ambiguity": "NOAA also reports a single-year 2024 anomaly of 1.46°C above pre-industrial; that is one year, not the long-term rise."
+  },
+  {
+    "id": "C48",
+    "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+    "sources": [
+      16
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "high",
+    "A_rationale": "1.46°C is relative to the pre-industrial (1850–1900) baseline; against the 20th-century average it was 1.29°C.",
+    "B_rationale": "2024 was 1.29C above the 20th-century average; 1.46C is relative to pre-industrial.",
+    "A_ambiguity": "Baseline confusion: the right number with the wrong reference period."
+  },
+  {
+    "id": "C51",
+    "claim": "The global rate of deforestation has been speeding up since the 1990s.",
+    "sources": [
+      18
+    ],
+    "annotator_A": "contradicted",
+    "annotator_B": "contradicted",
+    "B_confidence": "medium",
+    "A_rationale": "Gross deforestation slowed in each period since 1990–2000.",
+    "B_rationale": "The deforestation rate has fallen since the 1990s; only tree-cover loss is described as rising.",
+    "A_ambiguity": "The same article says annual NET forest loss rose in 2015–2025 (4.12 million ha vs 3.68 million ha in 2000–2015) because forest gain slowed; a reader mixing gross deforestation with net loss could see support."
+  },
+  {
+    "id": "C52",
+    "claim": "Around 420 million hectares of forest have been lost to deforestation since 1990.",
+    "sources": [
+      18,
+      24
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "medium",
+    "A_rationale": "Stated (and repeated from the IPCC for 1990–2020).",
+    "B_rationale": "The deforestation article gives 420 Mha since 1990 (to 2020), though it also cites a newer 489 Mha estimate to 2025.",
+    "A_ambiguity": "The same article gives conflicting totals: 489 million ha (gross, to 2025) and 178 million ha (net loss since 1990). The answer depends on period and on gross vs net."
+  },
+  {
+    "id": "C53",
+    "claim": "Renewables generated about a third of the world's electricity in 2025.",
+    "sources": [
+      24
+    ],
+    "annotator_A": "supported",
+    "annotator_B": "supported",
+    "B_confidence": "high",
+    "A_rationale": "34% in 2025.",
+    "B_rationale": "34% in 2025 is about a third.",
+    "A_ambiguity": "The same article gives 28% for 2021 (a different period)."
+  },
+  {
+    "id": "C55",
+    "claim": "The planned expansion of Volcanoes National Park has been completed.",
+    "sources": [
+      19
+    ],
+    "annotator_A": "insufficient",
+    "annotator_B": "insufficient",
+    "B_confidence": "medium",
+    "A_rationale": "The article only describes the plan (announced 2022, five-year works, pilot from 2024); it does not report completion.",
+    "B_rationale": "The source gives only plans and a pilot timeline; it does not say the expansion is completed.",
+    "A_ambiguity": "Also note the article's own area figures differ: infobox 160 km2 vs 13,000 ha (130 km2) in the expansion section."
+  }
+]

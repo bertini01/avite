@@ -66,7 +66,10 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] PO: Wikipedia contact stays off; OpenAlex kept (verified no charges) with a persistent daily cap
 - [x] R3 evidence (2026-11-28): verified quotations, ledger, deterministic checks and numeric rule, comparison,
       source facts; OpenAlex persistent daily ledger
-- [ ] R3 follow-up: a larger evaluation set from real sources, reviewed by the PO; contradiction recall is 0.40
+- [x] R3 validation on real sources (2026-11-28): 58 claims, 26 pages, two AI annotators (evaluation/r3/)
+- [ ] PO: review the 41 queued cases (evaluation/r3/review_queue.json), starting with the 5 disagreements
+- [ ] PO decision on proposed corrections P1-P4 (evaluation/r3/README.md); none applied. P1 must not ship alone
+- [ ] R3 weakness: false support 15/33 and contradicted recall 1/25 on real sources (qwen2.5-1.5b "supports" bias)
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)
 - [ ] R5 (optional) Playwright for JavaScript-only pages, opt-in, measured first
 

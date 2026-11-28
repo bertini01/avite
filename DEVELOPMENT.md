@@ -93,6 +93,13 @@ date kept apart from retrieval time).
 `py scripts\evidence_eval.py [--model]`: see ARCHITECTURE.md for the table. Model mode takes about
 140 s for 16 pairs on this machine (MiniLM + Qwen, under memory pressure).
 
+Real-source validation: `py scripts\r3_validation.py --cases evaluation\r3\cases_proposed.json
+[--model --no-memory-check] [--only C01,C02]`. See `evaluation/r3/README.md`.
+- Model mode averages about 75 s per case, so all 58 cases take about 76 min.
+- Results are appended per case to `<out>.partial.jsonl`, so a run stopped for low memory keeps its
+  work.
+- Close other applications first: one run was stopped by the OS for low memory.
+
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 
 | Case | Outcome (31-77 s per task under memory pressure) |

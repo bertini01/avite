@@ -1,0 +1,243 @@
+{
+  "note": "Evaluator tagging (AI), not reviewed by the PO. 'stage' = where the pipeline lost the contradiction; 'hinges_on' = what the contradiction turns on. Run 1 for cases not re-run; targeted re-run otherwise. Every labelled passage was found in its stored source (source coverage: 0).",
+  "misses": [
+    {
+      "id": "C02",
+      "source": 4,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: supports | The passage states that the WHO African Region accounted for 95% of the world's malaria cases in 2024, which directly supports the claim."
+    },
+    {
+      "id": "C03",
+      "source": 4,
+      "stage": "model interpretation",
+      "hinges_on": "definitions",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention five (scope may differ)] The passage explicitly states that five species of Plasmodium cause malaria in humans, which directly supports the claim."
+    },
+    {
+      "id": "C04",
+      "source": 27,
+      "stage": "model interpretation",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage gives 2021, not 2019 (possible contradiction)] The passage states that WHO approved the world's first malaria vaccine in 2021, which is consistent with the claim that WHO recommended a malaria vaccine for children in 2019."
+    },
+    {
+      "id": "C05",
+      "source": 1,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention african (scope may differ)] This sentence directly states that WHO has confirmed partial artemisinin resistance in eight African countries, which is the claim."
+    },
+    {
+      "id": "C06",
+      "source": 1,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention anopheles (scope may differ)] The passage confirms that Anopheles stephensi has been detected in nine African countries, which supports the claim."
+    },
+    {
+      "id": "C07",
+      "source": 25,
+      "stage": "retrieval/ranking",
+      "hinges_on": "numbers",
+      "stored_rationale": "first run: labelled passage not among extracted passages"
+    },
+    {
+      "id": "C07",
+      "source": 26,
+      "stage": "retrieval/ranking",
+      "hinges_on": "numbers",
+      "stored_rationale": "first run: labelled passage not among extracted passages"
+    },
+    {
+      "id": "C09",
+      "source": 25,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention greater, mekong (scope may differ)] The passage states that malaria deaths fell by more than 99% in the same period, which directly supports the claim that malaria deaths fell by 97%."
+    },
+    {
+      "id": "C09",
+      "source": 26,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention greater, mekong (scope may differ)] The passage states that malaria deaths fell by more than 99% in the same period, which directly supports the claim that malaria deaths fell by 97%."
+    },
+    {
+      "id": "C12",
+      "source": 2,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: supports | The passage provides a specific number of deaths from tuberculosis, which directly supports the claim that tuberculosis kills more than 1.2 million people a year."
+    },
+    {
+      "id": "C13",
+      "source": 2,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention about (scope may differ)] The passage provides the exact number of people who fell ill with tuberculosis in 2025, which directly supports the claim."
+    },
+    {
+      "id": "C14",
+      "source": 22,
+      "stage": "retrieval/ranking",
+      "hinges_on": "numbers",
+      "stored_rationale": "first run: labelled passage not among extracted passages"
+    },
+    {
+      "id": "C15",
+      "source": 21,
+      "stage": "model interpretation",
+      "hinges_on": "negation",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention you (scope may differ)] The passage directly states that HIV cannot be caught through kissing or sharing food, which supports the claim."
+    },
+    {
+      "id": "C15",
+      "source": 22,
+      "stage": "retrieval/ranking",
+      "hinges_on": "negation",
+      "stored_rationale": "labelled passage not among the extracted passages"
+    },
+    {
+      "id": "C17",
+      "source": 6,
+      "stage": "model interpretation",
+      "hinges_on": "definitions",
+      "stored_rationale": "model: supports | The passage provides the relevant information that supports the claim by showing the percentage of children who received both doses of the measles vaccine in 2025."
+    },
+    {
+      "id": "C19",
+      "source": 7,
+      "stage": "retrieval/ranking",
+      "hinges_on": "dates",
+      "stored_rationale": "first run: labelled passage not among extracted passages"
+    },
+    {
+      "id": "C20",
+      "source": 7,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention gdp, kenya's (scope may differ)] The passage provides a specific value for M-Pesa transactions in 2014, which directly supports the claim that these transactions were worth more than half of Kenya's GDP."
+    },
+    {
+      "id": "C24",
+      "source": 9,
+      "stage": "retrieval/ranking",
+      "hinges_on": "entity substitution",
+      "stored_rationale": "labelled passage not among the extracted passages"
+    },
+    {
+      "id": "C26",
+      "source": 23,
+      "stage": "retrieval/ranking",
+      "hinges_on": "numbers",
+      "stored_rationale": "labelled passage not among the extracted passages"
+    },
+    {
+      "id": "C27",
+      "source": 23,
+      "stage": "check removed a model 'contradicts' (scope-check defect)",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from contradicts: the passage does not mention rwanda's (scope may differ)] The passage directly states that Airtel Rwanda holds 38.2% of the market, which is less than 80%, contradicting the claim."
+    },
+    {
+      "id": "C30",
+      "source": 10,
+      "stage": "model interpretation",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention support (scope may differ)] The passage states that Python 2 support ended in 2015, which directly supports the claim."
+    },
+    {
+      "id": "C31",
+      "source": 11,
+      "stage": "retrieval/ranking",
+      "hinges_on": "entity substitution",
+      "stored_rationale": "first run: labelled passage not among extracted passages"
+    },
+    {
+      "id": "C32",
+      "source": 12,
+      "stage": "retrieval/ranking",
+      "hinges_on": "numbers",
+      "stored_rationale": "labelled passage not among the extracted passages"
+    },
+    {
+      "id": "C33",
+      "source": 12,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention foreign (scope may differ)] The passage states that foreign tourism revenue was approximately 12% of all international tourism receipts in Eastern Africa, which is consistent with the claim that foreign tourism revenue was equal to about 6% of "
+    },
+    {
+      "id": "C34",
+      "source": 11,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage states that agriculture accounted for 29% of the economy in 2019, which is relevant to the claim that agriculture makes up about 42% of Rwanda's GDP. The passage provides context about the trend of agric"
+    },
+    {
+      "id": "C37",
+      "source": 11,
+      "stage": "model interpretation",
+      "hinges_on": "negation",
+      "stored_rationale": "model: supports | The passage states that Rwanda is the only country where tourists can safely visit mountain gorillas, which directly supports the claim."
+    },
+    {
+      "id": "C39",
+      "source": 11,
+      "stage": "model interpretation",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage gives 2007, 2015, 2020, not 2001 (possible contradiction)] The passage states that Rwanda joined the East African Community in 2007, which is consistent with the claim that it joined in 2001."
+    },
+    {
+      "id": "C41",
+      "source": 13,
+      "stage": "model interpretation",
+      "hinges_on": "entity substitution",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage does not mention since (scope may differ)] This sentence directly supports the claim by stating that the first three years of primary school in Rwanda have been taught in English."
+    },
+    {
+      "id": "C42",
+      "source": 13,
+      "stage": "check removed a model 'contradicts' (scope-check defect)",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from contradicts: the passage does not mention rwanda's (scope may differ)] The passage states that Hon. Gaspard Twagirayezu is the current Minister of Education, which contradicts the claim that Valentine Uwamariya is Rwanda's current Minister of Education."
+    },
+    {
+      "id": "C46",
+      "source": 16,
+      "stage": "model interpretation",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the passage gives 2024, not 2020 (possible contradiction)] This sentence directly supports the claim by stating that 2020 is the warmest year on record globally."
+    },
+    {
+      "id": "C48",
+      "source": 16,
+      "stage": "retrieval/ranking",
+      "hinges_on": "definitions",
+      "stored_rationale": "labelled passage not among the extracted passages"
+    },
+    {
+      "id": "C51",
+      "source": 18,
+      "stage": "model interpretation",
+      "hinges_on": "dates",
+      "stored_rationale": "model: insufficient | [downgraded from supports: the claim says it went up, the passage describes the opposite movement (possible contradiction)] This sentence directly states that the global rate of deforestation has been slowing down since the 1990s, which supports the claim."
+    },
+    {
+      "id": "C54",
+      "source": 11,
+      "stage": "model interpretation",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: context | The passage does not provide information about the Virunga Mountains or any other volcanoes, thus it does not support or contradict the claim about Volcanoes National Park containing all eight volcanoes of the Virunga Mountains."
+    },
+    {
+      "id": "C54",
+      "source": 19,
+      "stage": "check removed a model 'contradicts' (scope-check defect)",
+      "hinges_on": "numbers",
+      "stored_rationale": "model: insufficient | [downgraded from contradicts: the passage does not mention national, park (scope may differ)] The passage states that Volcanoes National Park contains five of the eight volcanoes in the Virunga Mountains, which is less than the eight volcanoes claimed in the claim."
+    }
+  ]
+}

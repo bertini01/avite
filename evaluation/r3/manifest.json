@@ -1,0 +1,236 @@
+[
+  {
+    "id": 1,
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "final_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "title": "Fact sheet about malaria",
+    "retrieved_at": "2026-11-28T13:15:10+00:00",
+    "content_sha256": "f77a8bbd896c66ab05a826bfec14e8454aec9f85aac38d79845eb7fc15e24335",
+    "chars": 12961
+  },
+  {
+    "id": 2,
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "final_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "title": "Tuberculosis (TB)",
+    "retrieved_at": "2026-11-28T13:15:13+00:00",
+    "content_sha256": "e54387a7e63eb884422ac2528e778373235c14309af01506f2c4a8abfa0ea234",
+    "chars": 10903
+  },
+  {
+    "id": 3,
+    "url": "https://www.cdc.gov/malaria/about/index.html",
+    "final_url": "https://www.cdc.gov/malaria/about/index.html",
+    "title": "About Malaria",
+    "retrieved_at": "2026-11-28T13:15:19+00:00",
+    "content_sha256": "1910ea5b5c862f3773578c37295437762558ed2cd2a384fee162c278d52f74cb",
+    "chars": 2968
+  },
+  {
+    "id": 4,
+    "url": "https://en.wikipedia.org/wiki/Malaria",
+    "final_url": "https://en.wikipedia.org/wiki/Malaria",
+    "title": "Malaria - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:25+00:00",
+    "content_sha256": "5d61fbcb6d0c739b0c77b191b83fa72316cc5122571def97aefc41c5ac738246",
+    "chars": 135712
+  },
+  {
+    "id": 5,
+    "url": "https://en.wikipedia.org/wiki/Tuberculosis",
+    "final_url": "https://en.wikipedia.org/wiki/Tuberculosis",
+    "title": "Tuberculosis - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:28+00:00",
+    "content_sha256": "992ec5bd5156183ee78d6f641df0f6dd1b8e06df57f80022dd8a5c8ecbf053e8",
+    "chars": 119024
+  },
+  {
+    "id": 6,
+    "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "final_url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "title": "Measles",
+    "retrieved_at": "2026-11-28T13:15:29+00:00",
+    "content_sha256": "a4ba053e0a496162b18c296f12bafc57e7e2dae69d8160a98449e6530b731210",
+    "chars": 9491
+  },
+  {
+    "id": 7,
+    "url": "https://en.wikipedia.org/wiki/M-Pesa",
+    "final_url": "https://en.wikipedia.org/wiki/M-Pesa",
+    "title": "M-PESA - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:31+00:00",
+    "content_sha256": "973ed7d883c84536fa820e14b9a10c416978498c7af80567aad5a625238fc254",
+    "chars": 34639
+  },
+  {
+    "id": 8,
+    "url": "https://en.wikipedia.org/wiki/Mobile_money",
+    "final_url": "https://en.wikipedia.org/wiki/Mobile_money",
+    "title": "Mobile payment - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:41+00:00",
+    "content_sha256": "357a80be5f9484a6a41b27dbac7521a6a12abd7d1f28db0bc2597cd7ad579e51",
+    "chars": 32052
+  },
+  {
+    "id": 9,
+    "url": "https://docs.python.org/3/faq/general.html",
+    "final_url": "https://docs.python.org/3/faq/general.html",
+    "title": "General Python FAQ",
+    "retrieved_at": "2026-11-28T13:15:45+00:00",
+    "content_sha256": "66a9ac027f8165493969442202039adb606dcd0755a68f915d08a19d9f2ca7fe",
+    "chars": 17388
+  },
+  {
+    "id": 10,
+    "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+    "final_url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+    "title": "Python (programming language) - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:47+00:00",
+    "content_sha256": "b00c6b8a206409810cf6cd00f4814668c27684609f98937439db99e8c934c1b9",
+    "chars": 78270
+  },
+  {
+    "id": 11,
+    "url": "https://en.wikipedia.org/wiki/Economy_of_Rwanda",
+    "final_url": "https://en.wikipedia.org/wiki/Economy_of_Rwanda",
+    "title": "Economy of Rwanda - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:50+00:00",
+    "content_sha256": "77b88711d4ed1eaa256fe3a6dee1674f5705665d83e8e50d0d52a605e6cf9049",
+    "chars": 34547
+  },
+  {
+    "id": 12,
+    "url": "https://en.wikipedia.org/wiki/Economy_of_Kenya",
+    "final_url": "https://en.wikipedia.org/wiki/Economy_of_Kenya",
+    "title": "Economy of Kenya - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:53+00:00",
+    "content_sha256": "e1c1ad7bb9d94fe779b0c12e29d7e41b2504ca7e62fbcb306292c8a1a9a65687",
+    "chars": 62085
+  },
+  {
+    "id": 13,
+    "url": "https://en.wikipedia.org/wiki/Education_in_Rwanda",
+    "final_url": "https://en.wikipedia.org/wiki/Education_in_Rwanda",
+    "title": "Education in Rwanda - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:56+00:00",
+    "content_sha256": "08c8d01c7614786a82a5ad96dac5aa361579dfa81c191289ea560eaca313a261",
+    "chars": 28863
+  },
+  {
+    "id": 14,
+    "url": "https://en.wikipedia.org/wiki/Literacy",
+    "final_url": "https://en.wikipedia.org/wiki/Literacy",
+    "title": "Literacy - Wikipedia",
+    "retrieved_at": "2026-11-28T13:15:59+00:00",
+    "content_sha256": "1d3face33992adc302b8f9da7bfa9a3070ab1e21f3dccef246b29834b22bc82a",
+    "chars": 149362
+  },
+  {
+    "id": 15,
+    "url": "https://science.nasa.gov/climate-change/evidence/",
+    "final_url": "https://science.nasa.gov/climate-change/evidence/",
+    "title": "Evidence - NASA Science",
+    "retrieved_at": "2026-11-28T13:16:04+00:00",
+    "content_sha256": "1539347fb45617bfb241c44f0e018c6b72f792f7a5dd5a0337904e0b30d1db2f",
+    "chars": 13256
+  },
+  {
+    "id": 16,
+    "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+    "final_url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+    "title": "Climate change: global temperature",
+    "retrieved_at": "2026-11-28T13:16:08+00:00",
+    "content_sha256": "a9d538a7340bd05dc5b2955aa873ef2cc32c4f7a4a12b60350d9e8c7533c5a13",
+    "chars": 10645
+  },
+  {
+    "id": 18,
+    "url": "https://en.wikipedia.org/wiki/Deforestation",
+    "final_url": "https://en.wikipedia.org/wiki/Deforestation",
+    "title": "Deforestation - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:13+00:00",
+    "content_sha256": "418a46b165769c9abd6bbf8e93584434fd2ab82074d24f7072ded17b0550eaf3",
+    "chars": 147552
+  },
+  {
+    "id": 19,
+    "url": "https://en.wikipedia.org/wiki/Volcanoes_National_Park",
+    "final_url": "https://en.wikipedia.org/wiki/Volcanoes_National_Park",
+    "title": "Volcanoes National Park - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:16+00:00",
+    "content_sha256": "83f58219a96c7e44bc51429a7f836098b8a9866580e3f4d097ee7bc57eb54255",
+    "chars": 8404
+  },
+  {
+    "id": 20,
+    "url": "https://en.wikipedia.org/wiki/Kigali",
+    "final_url": "https://en.wikipedia.org/wiki/Kigali",
+    "title": "Kigali - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:19+00:00",
+    "content_sha256": "713bc3f8ebe8e7670043788413d26b6a960c4c8adf6e033692005ae4a3b8c3c8",
+    "chars": 99130
+  },
+  {
+    "id": 21,
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+    "final_url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+    "title": "HIV and AIDS",
+    "retrieved_at": "2026-11-28T13:16:20+00:00",
+    "content_sha256": "7931da0da3bcd1d8ebe858d2fe1815b5e4d4bf0a94380a2c96f9a4a14ff2d193",
+    "chars": 9380
+  },
+  {
+    "id": 22,
+    "url": "https://en.wikipedia.org/wiki/HIV/AIDS",
+    "final_url": "https://en.wikipedia.org/wiki/HIV/AIDS",
+    "title": "HIV/AIDS - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:22+00:00",
+    "content_sha256": "e62adb5a1dbaeb1e167b726d80fb3a2edef2d6b5c8070220ddc9d3560240454d",
+    "chars": 144526
+  },
+  {
+    "id": 23,
+    "url": "https://en.wikipedia.org/wiki/Internet_in_Rwanda",
+    "final_url": "https://en.wikipedia.org/wiki/Internet_in_Rwanda",
+    "title": "Telecommunications in Rwanda - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:26+00:00",
+    "content_sha256": "b887901b4d7eed6b26c8db612452eac5f377f965ad16faa9bb26a03382e420a6",
+    "chars": 16631
+  },
+  {
+    "id": 24,
+    "url": "https://en.wikipedia.org/wiki/Renewable_energy",
+    "final_url": "https://en.wikipedia.org/wiki/Renewable_energy",
+    "title": "Renewable energy - Wikipedia",
+    "retrieved_at": "2026-11-28T13:16:28+00:00",
+    "content_sha256": "6e6285b97f05f14cd7181f9b3bbcebf870849639e522468dfefed47621a7d0f3",
+    "chars": 140577
+  },
+  {
+    "id": 25,
+    "url": "https://reliefweb.int/report/world/world-malaria-day-who-launches-effort-stamp-out-malaria-25-more-countries-2025-enarruzh",
+    "final_url": "https://reliefweb.int/report/world/world-malaria-day-who-launches-effort-stamp-out-malaria-25-more-countries-2025-enarruzh",
+    "title": "World Malaria Day: WHO launches effort to stamp out malaria in 25 more countries by 2025 [EN/AR/RU/ZH] - World",
+    "retrieved_at": "2026-11-28T13:17:03+00:00",
+    "content_sha256": "294d5b6779ef9c819cee6590b54fe4fc1ec24d17b421ef00f636af582916942c",
+    "chars": 7963
+  },
+  {
+    "id": 26,
+    "url": "https://www.who.int/news/item/21-04-2021-world-malaria-day-who-launches-effort-to-stamp-out-malaria-in-25-more-countries-by-2025",
+    "final_url": "https://www.who.int/news/item/21-04-2021-world-malaria-day-who-launches-effort-to-stamp-out-malaria-in-25-more-countries-by-2025",
+    "title": "World Malaria Day: WHO launches effort to stamp out malaria in 25 more countries by 2025",
+    "retrieved_at": "2026-11-28T13:17:07+00:00",
+    "content_sha256": "c964744239c140c65adc43e1102d47fbc34c98af231af16d2a9013b3de4cadb0",
+    "chars": 7737
+  },
+  {
+    "id": 27,
+    "url": "https://www.who.int/news/item/04-12-2025-new-tools-saved-a-million-lives-from-malaria-last-year-but-progress-under-threat-as-drug-resistance-rises",
+    "final_url": "https://www.who.int/news/item/04-12-2025-new-tools-saved-a-million-lives-from-malaria-last-year-but-progress-under-threat-as-drug-resistance-rises",
+    "title": "New tools saved a million lives from malaria last year but progress under threat as drug resistance rises",
+    "retrieved_at": "2026-11-28T13:17:10+00:00",
+    "content_sha256": "2d9577ad54c4f3cbe97dac26c3c08996c6fa106226be7604bc4910fbb5ab76a0",
+    "chars": 5213
+  }
+]

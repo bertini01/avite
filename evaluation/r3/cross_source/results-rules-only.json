@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "mode": "rules only",
+    "cases": 3,
+    "accuracy": 0.333,
+    "seconds": 0,
+    "supported": {
+      "precision": "0/0",
+      "recall": "0/1"
+    },
+    "contradicted": {
+      "precision": "0/0",
+      "recall": "0/1"
+    },
+    "insufficient": {
+      "precision": "1/3",
+      "recall": "1/1"
+    },
+    "contested_accuracy": "0/0",
+    "false_support_rate": "0/2",
+    "false_contradiction_rate": "0/2",
+    "quotation_verification": "11/11",
+    "provenance_accuracy": "11/11",
+    "per_source_contradiction_misses": {
+      "relevance only": 1
+    },
+    "errors_expected_to_predicted": {
+      "supported->insufficient": 1,
+      "contradicted->insufficient": 1
+    },
+    "model_unavailable_cases": 0
+  },
+  "rows": [
+    {
+      "id": "X1",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "period",
+        "multi_source_agree",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "2": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "X2",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "numeric",
+        "period",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "7": "none",
+        "8": "context"
+      },
+      "contradiction_misses": {},
+      "items": 1,
+      "verified": 1,
+      "provenance_ok": 1,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "X3",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "5": "context",
+        "6": "context"
+      },
+      "contradiction_misses": {
+        "5": "relevance only: no model judgement ('context') [case categories: period]"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 0.1
+    }
+  ]
+}

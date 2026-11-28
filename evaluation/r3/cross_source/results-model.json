@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "mode": "MiniLM + Qwen + checks",
+    "cases": 3,
+    "accuracy": 0.667,
+    "seconds": 249,
+    "supported": {
+      "precision": "1/1",
+      "recall": "1/1"
+    },
+    "contradicted": {
+      "precision": "0/0",
+      "recall": "0/1"
+    },
+    "insufficient": {
+      "precision": "1/2",
+      "recall": "1/1"
+    },
+    "contested_accuracy": "0/0",
+    "false_support_rate": "0/2",
+    "false_contradiction_rate": "0/2",
+    "quotation_verification": "17/17",
+    "provenance_accuracy": "17/17",
+    "per_source_contradiction_misses": {
+      "retrieval": 1
+    },
+    "errors_expected_to_predicted": {
+      "contradicted->insufficient": 1
+    },
+    "model_unavailable_cases": 0
+  },
+  "rows": [
+    {
+      "id": "X1",
+      "expected": "supported",
+      "predicted": "supported",
+      "ok": true,
+      "categories": [
+        "supported",
+        "period",
+        "multi_source_agree",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "1": "supports",
+        "2": "supports"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 87.4,
+      "evidence": [
+        {
+          "source": 1,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "This sentence directly states that Rwanda banned plastic bags in 2008, which supports the claim.",
+          "quote": "Rwanda's plastic bag ban went into effect in 2008."
+        },
+        {
+          "source": 1,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention rwanda (scope may differ)] The passage states that the government of Zanzibar banned plastic bags in 2005, which is different from the claim about Rwanda. Therefore, the passage contradicts the claim.",
+          "quote": "The Revolutionary Government of Zanzibar banned plastic bags in 2005."
+        },
+        {
+          "source": 2,
+          "classification": "supports",
+          "by": "model",
+          "rationale": "The passage directly states that Rwanda banned plastic bags in 2008, which supports the claim.",
+          "quote": "[115] Several African countries have banned plastic carrier bags; Rwanda banned them in 2008, and Kenya implemented a total ban on single-use plastic bags on 29 August 2017."
+        },
+        {
+          "source": 2,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about Rwanda's plastic bag ban in 2008.",
+          "quote": "Many countries and jurisdictions have initiatives to reduce waste altogether, for example by banning or charging for the use of single-use plastic bags or containers."
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "numeric",
+        "period",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "7": "insufficient",
+        "8": "insufficient"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 82.4,
+      "evidence": [
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage provides a specific growth rate for 2025, which directly supports the claim that Rwanda's national forest cover grew by about 10% between 2010 and 2020.",
+          "quote": "4% in 2025; as reported by the National Institute of Statistics of Rwanda.[188][189] Growth is projected to be 7."
+        },
+        {
+          "source": 7,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about Rwanda's national forest cover growth between 2010 and 2020.",
+          "quote": "5% in 2026, and the government is actively pursuing policies to encourage industrial growth, such as the \"Made In Rwanda\"."
+        },
+        {
+          "source": 8,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention rwanda's (scope may differ)] The passage states that the government of Rwanda aimed to increase the forest area cover by 10% to 20% by 2020, which directly supports the claim that Rwanda's national forest cover grew by about 10% between 2010 an",
+          "quote": "One of the efforts initiated by the government of Rwanda was to increase the number of protected areas and to proliferate tree plantations to increase the forest area cover of 10% to 20% by 2020."
+        },
+        {
+          "source": 8,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This passage provides historical forest cover data for Rwanda, which is relevant to the claim about the growth of national forest cover between 2010 and 2020.",
+          "quote": "The forest cover in Rwanda as of 2007 accounted for 240,746 ha comprising humid natural forests in 33.15% area, degraded natural forests covering 15.79%, bamboo forest of 1.82%, savannas accounting for 1.55%, large eucalyptus plantations to the extent of 26.4%, recent plantations of eucalyptus and coppices and 5.01 percent of Pinus plantations."
+        },
+        {
+          "source": 8,
+          "classification": "context",
+          "by": "model",
+          "rationale": "This sentence provides context about the forest cover in Rwanda, which is relevant to the claim about the growth of national forest cover between 2010 and 2020.",
+          "quote": "Chap VI. Forest and protected areas"
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "coverage_via_r2"
+      ],
+      "per_source_predicted": {
+        "5": "insufficient",
+        "6": "insufficient"
+      },
+      "contradiction_misses": {
+        "5": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 78.3,
+      "evidence": [
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa had been registered in Kenya by 2012, which is after the claimed full commercial launch in 2005.",
+          "quote": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya."
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide any information about the commercial launch of M-Pesa in Kenya.",
+          "quote": "allAfrica.com: Kenya: Could Someone Please Start M-Pesa in South Africa"
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention kenya, m-pesa's (scope may differ)] The passage states that M-Pesa was launched in South Africa, not Kenya, which contradicts the claim that it launched in 2005 in Kenya.",
+          "quote": "M-PESA launched in South Africa"
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa's full commercial launch in Kenya took place in 2005, which directly supports the claim.",
+          "quote": "Safaricom and Vodafone launched M-PESA, a mobile-based payment service targeting the un-banked, pre-pay mobile subscribers in Kenya on a pilot basis in October 2005."
+        },
+        {
+          "source": 5,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from contradicts: the passage does not mention m-pesa's (scope may differ)] The passage states that M-Pesa was launched in 2007, which contradicts the claim that it took place in 2005.",
+          "quote": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about the full commercial launch of M-Pesa in Kenya in 2005.",
+          "quote": "M-Pesa was launched in Tanzania by Vodacom in 2008 but its initial ability to attract customers fell short of expectations."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "[downgraded from supports: the passage does not mention m-pesa's (scope may differ)] The passage indicates that M-Pesa's full commercial launch in Kenya took place in 2005, which supports the claim.",
+          "quote": "Transitioned M-PESA from P2P transfers to a full merchant economy backbone in Kenya."
+        },
+        {
+          "source": 6,
+          "classification": "insufficient",
+          "by": "model",
+          "rationale": "The passage does not provide information about the full commercial launch of M-Pesa in Kenya in 2005.",
+          "quote": "The gap between expectations for M-Pesa's performance and its actual performance can be partly attributed to differences between the Kenyan and South African markets, including the banking regulations at the time of M-Pesa's launch in each country."
+        }
+      ]
+    }
+  ]
+}

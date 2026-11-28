@@ -1,0 +1,1297 @@
+{
+  "summary": {
+    "mode": "rules only",
+    "cases": 58,
+    "accuracy": 0.15517241379310345,
+    "seconds": 6,
+    "supported": {
+      "precision": "0/0",
+      "recall": "0/17"
+    },
+    "contradicted": {
+      "precision": "1/1",
+      "recall": "1/25"
+    },
+    "insufficient": {
+      "precision": "8/57",
+      "recall": "8/8"
+    },
+    "contested_accuracy": "0/8",
+    "false_support_rate": "0/33",
+    "false_contradiction_rate": "0/25",
+    "quotation_verification": "236/236",
+    "provenance_accuracy": "236/236",
+    "per_source_contradiction_misses": {
+      "relevance only": 26,
+      "retrieval": 12
+    },
+    "model_unavailable_cases": 0
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "4": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {},
+      "items": 9,
+      "verified": 9,
+      "provenance_ok": 9,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C02",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "4": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {
+        "4": "relevance only: no model judgement ('context') [case categories: numeric]"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C03",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "units_definitions",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "3": "none",
+        "4": "context"
+      },
+      "contradiction_misses": {
+        "4": "relevance only: no model judgement ('context') [case categories: units_definitions]"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C04",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "4": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {
+        "1": "relevance only: no model judgement ('context') [case categories: period]",
+        "27": "relevance only: no model judgement ('context') [case categories: period]"
+      },
+      "items": 8,
+      "verified": 8,
+      "provenance_ok": 8,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C05",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {
+        "1": "relevance only: no model judgement ('context') [case categories: negation, numeric]"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C06",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {
+        "1": "relevance only: no model judgement ('context') [case categories: numeric, period]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C07",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "copied",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "25": "context",
+        "26": "context",
+        "27": "context"
+      },
+      "contradiction_misses": {
+        "25": "retrieval: the relevant passage was not among the extracted passages",
+        "26": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 9,
+      "verified": 9,
+      "provenance_ok": 9,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C08",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "copied"
+      ],
+      "per_source_predicted": {
+        "1": "context",
+        "25": "context",
+        "26": "context"
+      },
+      "contradiction_misses": {},
+      "items": 7,
+      "verified": 7,
+      "provenance_ok": 7,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C09",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "copied",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "25": "context",
+        "26": "context"
+      },
+      "contradiction_misses": {
+        "25": "retrieval: the relevant passage was not among the extracted passages",
+        "26": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C10",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "copied",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "25": "context",
+        "26": "context",
+        "27": "none"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C11",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "2": "context",
+        "5": "context"
+      },
+      "contradiction_misses": {},
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C12",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "2": "context",
+        "5": "context"
+      },
+      "contradiction_misses": {
+        "2": "relevance only: no model judgement ('context') [case categories: numeric, period]"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C13",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "period",
+        "units_definitions"
+      ],
+      "per_source_predicted": {
+        "2": "context",
+        "5": "context"
+      },
+      "contradiction_misses": {
+        "2": "relevance only: no model judgement ('context') [case categories: numeric, period, units_definitions]"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C14",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "numeric",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "21": "context",
+        "22": "context"
+      },
+      "contradiction_misses": {
+        "22": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C15",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "21": "context",
+        "22": "none"
+      },
+      "contradiction_misses": {
+        "21": "relevance only: no model judgement ('context') [case categories: negation]",
+        "22": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C16",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "6": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C17",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "6": "context"
+      },
+      "contradiction_misses": {
+        "6": "relevance only: no model judgement ('context') [case categories: units_definitions, negation, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C18",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient"
+      ],
+      "per_source_predicted": {
+        "6": "context",
+        "13": "none"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C19",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "negation",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "context",
+        "8": "context"
+      },
+      "contradiction_misses": {
+        "7": "relevance only: no model judgement ('context') [case categories: period, negation]"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C20",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "7": "context"
+      },
+      "contradiction_misses": {
+        "7": "relevance only: no model judgement ('context') [case categories: negation, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C21",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "7": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C22",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "7": "context",
+        "8": "none",
+        "23": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C23",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "9": "context",
+        "10": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C24",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "multi_source_agree"
+      ],
+      "per_source_predicted": {
+        "9": "context",
+        "10": "context"
+      },
+      "contradiction_misses": {
+        "9": "retrieval: the relevant passage was not among the extracted passages",
+        "10": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C25",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "9": "context",
+        "10": "context"
+      },
+      "contradiction_misses": {},
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C26",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "23": "context"
+      },
+      "contradiction_misses": {
+        "23": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C27",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "23": "context"
+      },
+      "contradiction_misses": {
+        "23": "relevance only: no model judgement ('context') [case categories: negation, numeric]"
+      },
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C28",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported"
+      ],
+      "per_source_predicted": {
+        "23": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C29",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "period"
+      ],
+      "per_source_predicted": {
+        "23": "context"
+      },
+      "contradiction_misses": {},
+      "items": 1,
+      "verified": 1,
+      "provenance_ok": 1,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C30",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "9": "context",
+        "10": "context"
+      },
+      "contradiction_misses": {
+        "10": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 4,
+      "verified": 4,
+      "provenance_ok": 4,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C31",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "disagree",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "context",
+        "12": "context"
+      },
+      "contradiction_misses": {
+        "11": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C32",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "12": "context"
+      },
+      "contradiction_misses": {
+        "12": "retrieval: the relevant passage was not among the extracted passages"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C33",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "period",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "12": "context"
+      },
+      "contradiction_misses": {
+        "12": "relevance only: no model judgement ('context') [case categories: units_definitions, period, negation]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C34",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "context"
+      },
+      "contradiction_misses": {
+        "11": "relevance only: no model judgement ('context') [case categories: period, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C35",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C36",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C37",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "11": "context",
+        "19": "none"
+      },
+      "contradiction_misses": {
+        "11": "relevance only: no model judgement ('context') [case categories: negation]"
+      },
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C38",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "units_definitions",
+        "period"
+      ],
+      "per_source_predicted": {
+        "11": "context",
+        "12": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C39",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "11": "context",
+        "23": "context"
+      },
+      "contradiction_misses": {
+        "11": "relevance only: no model judgement ('context') [case categories: period]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C40",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C41",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "context"
+      },
+      "contradiction_misses": {
+        "13": "relevance only: no model judgement ('context') [case categories: period]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C42",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "negation",
+        "period"
+      ],
+      "per_source_predicted": {
+        "13": "context"
+      },
+      "contradiction_misses": {
+        "13": "relevance only: no model judgement ('context') [case categories: negation, period]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C43",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "context",
+        "14": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.3
+    },
+    {
+      "id": "C44",
+      "expected": "contradicted",
+      "predicted": "contradicted",
+      "ok": true,
+      "categories": [
+        "contradicted",
+        "numeric",
+        "negation"
+      ],
+      "per_source_predicted": {
+        "14": "contradicts"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C45",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "13": "none",
+        "14": "context"
+      },
+      "contradiction_misses": {},
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C46",
+      "expected": "contested",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contested",
+        "period",
+        "disagree"
+      ],
+      "per_source_predicted": {
+        "15": "context",
+        "16": "context"
+      },
+      "contradiction_misses": {
+        "16": "relevance only: no model judgement ('context') [case categories: period]"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C47",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "multi_source_agree",
+        "units_definitions"
+      ],
+      "per_source_predicted": {
+        "15": "context",
+        "16": "context"
+      },
+      "contradiction_misses": {},
+      "items": 6,
+      "verified": 6,
+      "provenance_ok": 6,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C48",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "negation",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "16": "context"
+      },
+      "contradiction_misses": {
+        "16": "relevance only: no model judgement ('context') [case categories: units_definitions, negation, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C49",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "16": "context"
+      },
+      "contradiction_misses": {
+        "16": "relevance only: no model judgement ('context') [case categories: numeric]"
+      },
+      "items": 1,
+      "verified": 1,
+      "provenance_ok": 1,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C50",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "numeric",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "15": "context",
+        "16": "none"
+      },
+      "contradiction_misses": {
+        "15": "relevance only: no model judgement ('context') [case categories: units_definitions, numeric]"
+      },
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C51",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "units_definitions",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "18": "context"
+      },
+      "contradiction_misses": {
+        "18": "relevance only: no model judgement ('context') [case categories: units_definitions, numeric]"
+      },
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C52",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "units_definitions",
+        "period",
+        "irrelevant"
+      ],
+      "per_source_predicted": {
+        "18": "context",
+        "24": "none"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C53",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "numeric",
+        "period"
+      ],
+      "per_source_predicted": {
+        "24": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C54",
+      "expected": "contradicted",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "contradicted",
+        "multi_source_agree",
+        "numeric"
+      ],
+      "per_source_predicted": {
+        "11": "context",
+        "19": "context"
+      },
+      "contradiction_misses": {
+        "11": "relevance only: no model judgement ('context') [case categories: numeric]",
+        "19": "relevance only: no model judgement ('context') [case categories: numeric]"
+      },
+      "items": 5,
+      "verified": 5,
+      "provenance_ok": 5,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C55",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "period"
+      ],
+      "per_source_predicted": {
+        "19": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.0
+    },
+    {
+      "id": "C56",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "ok": false,
+      "categories": [
+        "supported",
+        "period"
+      ],
+      "per_source_predicted": {
+        "20": "context"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.1
+    },
+    {
+      "id": "C57",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "not_establishable"
+      ],
+      "per_source_predicted": {
+        "18": "none",
+        "20": "context"
+      },
+      "contradiction_misses": {},
+      "items": 2,
+      "verified": 2,
+      "provenance_ok": 2,
+      "model_unavailable": null,
+      "seconds": 0.2
+    },
+    {
+      "id": "C58",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "ok": true,
+      "categories": [
+        "insufficient",
+        "not_establishable"
+      ],
+      "per_source_predicted": {
+        "18": "context",
+        "19": "none"
+      },
+      "contradiction_misses": {},
+      "items": 3,
+      "verified": 3,
+      "provenance_ok": 3,
+      "model_unavailable": null,
+      "seconds": 0.2
+    }
+  ]
+}

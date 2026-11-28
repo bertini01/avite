@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X1",
+    "subject": "environment",
+    "categories": [
+      "supported",
+      "period",
+      "multi_source_agree",
+      "coverage_via_r2"
+    ],
+    "claim": "Rwanda banned plastic bags in 2008.",
+    "sources": [
+      1,
+      2
+    ],
+    "per_source": {
+      "1": {
+        "relation": "supports",
+        "passage": "Rwanda's plastic bag ban went into effect in 2008."
+      },
+      "2": {
+        "relation": "supports",
+        "passage": "Rwanda banned them in 2008"
+      }
+    },
+    "expected": "supported",
+    "rationale": "Same claim as C57 (insufficient with the snapshot sources); R2 found two pages that state it."
+  },
+  {
+    "id": "X2",
+    "subject": "environment",
+    "categories": [
+      "insufficient",
+      "numeric",
+      "period",
+      "coverage_via_r2"
+    ],
+    "claim": "Rwanda's national forest cover grew by about 10% between 2010 and 2020.",
+    "sources": [
+      7,
+      8
+    ],
+    "per_source": {
+      "7": {
+        "relation": "insufficient",
+        "passage": ""
+      },
+      "8": {
+        "relation": "insufficient",
+        "passage": "The forest cover in Rwanda as of 2007 accounted for 240,746 ha"
+      }
+    },
+    "expected": "insufficient",
+    "rationale": "Same claim as C58; R2 pages give only a 2007 level, no 2010-2020 change."
+  },
+  {
+    "id": "X3",
+    "subject": "technology",
+    "categories": [
+      "contradicted",
+      "period",
+      "coverage_via_r2"
+    ],
+    "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
+    "sources": [
+      5,
+      6
+    ],
+    "per_source": {
+      "5": {
+        "relation": "contradicts",
+        "passage": "The full commercial launch was initiated in March 2007."
+      },
+      "6": {
+        "relation": "insufficient",
+        "passage": ""
+      }
+    },
+    "expected": "contradicted",
+    "rationale": "Same claim as C19; the M-PESA article gives a 2005 pilot and a March 2007 full launch."
+  }
+]

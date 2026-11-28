@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "url": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+    "final_url": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+    "title": "Plastic bag ban - Wikipedia",
+    "retrieved_at": "2026-11-28T13:40:35+00:00",
+    "content_sha256": "554c67f2b10eab8eed67d97210a537127c3db5da0f7c508f795524e5abf410d6",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  },
+  {
+    "id": 2,
+    "url": "https://en.wikipedia.org/wiki/Garbage",
+    "final_url": "https://en.wikipedia.org/wiki/Garbage",
+    "title": "Garbage - Wikipedia",
+    "retrieved_at": "2026-11-28T13:40:40+00:00",
+    "content_sha256": "edd317f95b006f6046ecb45e0a2ff73e81db5febe4799ba596113565a8648744",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  },
+  {
+    "id": 5,
+    "url": "https://en.wikipedia.org/wiki/M-PESA",
+    "final_url": "https://en.wikipedia.org/wiki/M-PESA",
+    "title": "M-PESA - Wikipedia",
+    "retrieved_at": "2026-11-28T13:41:19+00:00",
+    "content_sha256": "8e220b2e71badc772e965ecb0dcc2f38d090ca32a3e392081fb2deaaad72aca8",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  },
+  {
+    "id": 6,
+    "url": "https://en.wikipedia.org/wiki/Safaricom",
+    "final_url": "https://en.wikipedia.org/wiki/Safaricom",
+    "title": "Safaricom - Wikipedia",
+    "retrieved_at": "2026-11-28T13:41:25+00:00",
+    "content_sha256": "97e52c765cc5300eb5ca8fa0f4e559aa5c40409bccfd33a94f3428008ce59bbb",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  },
+  {
+    "id": 7,
+    "url": "https://en.wikipedia.org/wiki/Rwanda",
+    "final_url": "https://en.wikipedia.org/wiki/Rwanda",
+    "title": "Rwanda - Wikipedia",
+    "retrieved_at": "2026-11-28T13:42:44+00:00",
+    "content_sha256": "e1d4af56d72731682ba69e560e98965ca4866be4883fd6394e082ce413cb3509",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  },
+  {
+    "id": 8,
+    "url": "https://en.wikipedia.org/wiki/Wildlife_of_Rwanda",
+    "final_url": "https://en.wikipedia.org/wiki/Wildlife_of_Rwanda",
+    "title": "Wildlife of Rwanda - Wikipedia",
+    "retrieved_at": "2026-11-28T13:42:49+00:00",
+    "content_sha256": "be7e2f118668233cb28a6c03343aee064b69de0456e9c78fd8491a6d700d7916",
+    "obtained_via": "R2 discovery (Wikipedia provider), plan approved, selection approved"
+  }
+]

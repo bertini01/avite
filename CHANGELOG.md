@@ -1,5 +1,17 @@
 # Changelog
 
+## R3 validation on real sources (2026-11-28)
+
+- `evaluation/r3/`: 58 claims over 26 real pages (added with R1), labelled by two independent AI
+  annotators (agreement 53/58, kappa 0.87). Both annotators' labels kept; 41 cases queued for PO
+  review. Not human-validated.
+- `scripts/r3_validation.py` (runner, per-case saving, re-scoring), `scripts/r3_analysis.py`
+  (failure causes), `scripts/r3_counterfactual.py` (replays stored model judgements under variant
+  checks).
+- Measured, model mode: accuracy 11/58, false support 15/33, contradicted recall 1/25; quotations
+  and provenance 347/347. Cross-source through R2: 2/3.
+- No engine changes. Corrections P1-P4 proposed with measured or stated effects.
+
 ## Research R3 (2026-11-28): evidence extraction and comparison
 
 - `research claim|claims|extract|evidence|mark|reject`. Works on stored sources only; user-only.
