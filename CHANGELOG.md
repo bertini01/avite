@@ -1,5 +1,17 @@
 # Changelog
 
+## P3 investigation: structured evidence extraction (2026-11-28, design only)
+
+- `evaluation/r3/post/p3/`:
+  - concrete schemas: fact record, claim record, and the fields Python parses;
+  - 15 difficult examples (14 from R3 sources, verified verbatim; 1 constructed), each with its
+    expected extraction, comparison and result;
+  - 12 explicit abstention conditions;
+  - a CPU/RAM estimate from measured rates: about 0.7–1.1× today's model time per claim, the same
+    1.8 GB worker;
+  - a testing strategy that separates extraction accuracy from comparison accuracy.
+- Not implemented.
+
 ## Research output: automatic verdicts marked unverified (2026-11-28)
 
 - PO decision after the R3 post-validation: R3 is an evidence finder, not a fact checker.

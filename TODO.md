@@ -70,8 +70,13 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [ ] PO: review the 41 queued cases (evaluation/r3/review_queue.json), starting with the 5 disagreements
 - [x] R3 post-validation investigation (2026-11-28, evaluation/r3/post/): P2 applied (reference lists are not
       evidence), repeatability and memory measured, structured extraction designed (not built)
-- [ ] PO decision on P1, P3 (structured extraction, evaluation/r3/post/structured-extraction-proposal.md) and P4;
-      none applied. P1 must not ship alone
+- [x] PO (2026-11-28): R3 is an evidence finder, not a fact checker; automatic verdicts are shown as unverified
+- [x] C50 order experiment: verdicts depend on the worker's previous calls (evaluation/r3/post/c50-order/); no production change
+- [x] P3 investigation (evaluation/r3/post/p3/): schema, 15 examples, abstention rules, cost estimate, test strategy
+- [ ] PO: P3 policy questions (tolerance T1/T2, entity from page title, attributed beliefs, P4 context) and the
+      extraction-only spike; P1 and P4 not applied (P1 must not ship alone)
+- [ ] PO: whether to evaluate every classifier call from an identical state (order independence; ~+20% per call
+      with llm.reset(), estimate)
 - [ ] R3 weakness: false support 12/33 and contradicted recall 1/25 on real sources after P2 (qwen2.5-1.5b
       "supports" bias); verdicts not repeatable across call order (evaluation/r3/post/README.md section 4)
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)

@@ -380,6 +380,10 @@ The design is in `structured-extraction-proposal.md`:
 - Python gates comparability and compares the values;
 - anything not comparable is "insufficient" with a stated reason, never a manufactured contradiction.
 
+The follow-up investigation is in `p3/` (PO decision: investigate only). It contains the concrete
+schema, 15 examples verified against the sources, abstention conditions, a cost estimate from
+measured rates, and a testing strategy.
+
 It addresses the dominant measured failure above: 21 of 22 model-interpretation misses were
 "supports" on contradicting passages. It does not address the 10 retrieval misses. It is not
 implemented.

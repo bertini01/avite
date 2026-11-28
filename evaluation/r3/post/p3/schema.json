@@ -1,0 +1,55 @@
+{
+ "note": "P3 extraction schemas (design only). Property ORDER is part of the design: the grammar must emit properties in the order listed. The current backend builds grammars from json.dumps(schema, sort_keys=True), which would emit them alphabetically, so an implementation must build this grammar order-preserving. There is deliberately NO free-text reason or verdict field: the C50 experiment showed a verdict following the model's own free text.",
+ "fact_extraction": {
+  "type": "object",
+  "properties": {
+   "about": {"enum": ["yes", "no"]},
+   "facts": {
+    "type": "array",
+    "maxItems": 3,
+    "items": {
+     "type": "object",
+     "properties": {
+      "entity":     {"type": "string", "maxLength": 80},
+      "measure":    {"type": "string", "maxLength": 100},
+      "value":      {"type": "string", "maxLength": 60},
+      "period":     {"type": "string", "maxLength": 50},
+      "qualifiers": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 60}},
+      "stance":     {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
+      "cue":        {"type": "string", "maxLength": 40}
+     },
+     "required": ["entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": ["about", "facts"],
+  "additionalProperties": false
+ },
+ "claim_record": {
+  "type": "object",
+  "properties": {
+   "kind":         {"enum": ["quantity", "date", "rank", "trend", "comparison", "stance", "other"]},
+   "entity":       {"type": "string", "maxLength": 80},
+   "other_entity": {"type": "string", "maxLength": 80},
+   "measure":      {"type": "string", "maxLength": 100},
+   "value":        {"type": "string", "maxLength": 60},
+   "period":       {"type": "string", "maxLength": 50},
+   "qualifiers":   {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 60}},
+   "stance":       {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
+   "cue":          {"type": "string", "maxLength": 40}
+  },
+  "required": ["kind", "entity", "other_entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
+  "additionalProperties": false
+ },
+ "python_parsed_fields": {
+  "note": "Never produced by the model. Computed by Python from the verbatim spans above.",
+  "number": "float, from value (digits, '579 000', '1.13', word numbers one..twenty, ordinals '3rd')",
+  "scale": "1 | 1e3 | 1e6 | 1e9, from thousand/million/billion",
+  "unit": "% | percentage points | in | cm | m | km | ft | °C | °F | ha | km2 | sq mi | t | kg | count | year | rank | cardinality | currency:<code>",
+  "secondary": "a parenthetical conversion bound to its own unit, e.g. '8 inches (20 centimeters)' -> [8 in, 20 cm]",
+  "comparator": "exact | about | more_than | less_than | at_least | at_most | almost | range | rank | only",
+  "period_parsed": "year | year range | month-year | as_of(date) | generic_rate | relative phrase | none",
+  "precision": "decimal places of the stated number (used by tolerance policy T2)"
+ }
+}

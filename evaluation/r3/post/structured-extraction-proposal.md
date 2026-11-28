@@ -1,6 +1,10 @@
 # Proposal: structured evidence extraction with deterministic comparison
 
 Status: **design only, not implemented.** This is written for a PO decision after the R3 validation.
+
+> **Superseded in part by `p3/README.md` (P3 investigation, 2026-11-28).** That document gives the
+> concrete schema, 15 worked examples, abstention conditions and testing strategy. It also corrects
+> the cost estimate in section 10: about 0.7–1.1× today's model time per claim, not 1.5–2.5×.
 Statements marked *estimate* have not been measured.
 
 ## 1. Problem being solved
