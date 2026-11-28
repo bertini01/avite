@@ -1,5 +1,16 @@
 # Changelog
 
+## R3 C50 order experiment (2026-11-28)
+
+- `scripts/r3_c50_order.py`: exact classifier call lists (MiniLM only), then a replay through the
+  production worker path (one Qwen worker only, with a memory watchdog), recording prompts,
+  settings, raw outputs, execution order and memory.
+- Measured (`evaluation/r3/post/c50-order/`):
+  - with identical prompts, C50's verdict depends on the case processed before it in the same
+    worker: after C48, contradicts (reproduced twice); after C49 or in a fresh worker, supports;
+  - a fresh worker for every call removes the dependence;
+  - no production behaviour was changed.
+
 ## R3 post-validation investigation (2026-11-28)
 
 - `evaluation/r3/post/`: P2 before/after on the 58 real cases (3 label sets) and the 16 synthetic

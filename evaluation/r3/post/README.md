@@ -313,35 +313,27 @@ reason **before** the verdict, and the verdict follows the reason.
 | Model sampling | **Ruled out** | temperature 0.0 → llama-cpp-python 0.3.38 uses `add_greedy()`; the seed is unused (code read) |
 | Prompt construction | **Ruled out** | same claim, same passage text and order, same messages (stored evidence) |
 | Model file or parameters | **Ruled out** | the same registered file (Avite refuses a size or SHA-256 mismatch), n_ctx and thread count |
-| **Execution order** | **Consistent with all 4 observations; not yet confirmed by experiment** | predecessor C49 or none → supports; C48 → contradicts |
+| **Execution order (state carried in the worker)** | **Confirmed by the follow-up experiment, `c50-order/`** | identical prompts; after C48 → contradicts (reproduced twice); after C49, a fresh worker, or after C48 with a fresh worker per call → supports |
 
-**Proposed mechanism (hypothesis):**
-1. llama-cpp-python keeps the previous call's KV cache. It evaluates only the tokens after the
-   longest common prefix with the previous prompt, and that previous prompt is the last passage of
-   the case before.
-2. So the number and grouping of the tokens evaluated depends on what ran before.
-3. CPU matrix kernels accumulate in a different order for different batch shapes. That produces tiny
-   floating-point differences.
-4. A near-tie between two words early in the reason can then flip. Greedy decoding follows that word
-   for the rest of the output.
+**Follow-up experiment (PO-approved; full write-up in `c50-order/README.md`).**
+- **Set-up:** one production Qwen worker only, no MiniLM loaded, and a memory watchdog.
+- **Measured:**
+  - With identical prompts, C50's verdict depends on what the same worker processed before it.
+  - A fresh worker for every call removes the dependence.
+  - The same order reproduces exactly.
+  - It also changed the validity of another output: C48 call 1 ran past `max_tokens` in a fresh
+    worker.
+- **Still a hypothesis:** the numerical cause. The likely candidate is floating-point accumulation
+  order under the different batch shapes that KV-cache prefix reuse produces.
+- **The first attempt was stopped.** It used an in-process script (2.5 GB working set) and was
+  stopped for low memory, with no result. The follow-up used the production worker (1.8 GB).
 
-**The experiment that would confirm it was stopped.**
-- `r3_repeatability.py` runs C48→C50 and C49→C50, each with `reuse` (production) and with `reset`
-  (full evaluation every call).
-- If `reset` gives the same C50 output after both C48 and C49, while `reuse` gives different ones,
-  order is confirmed as the cause.
-- Claude Code stopped this run for critically low system memory, during the first sequence, before
-  any result. Free memory at the last sample was 982 MB.
-- The in-process script holds the model in the main process. At the last sample that process had a
-  2.5 GB working set; the production worker's peak is 1.8 GB.
-- It was not restarted without the PO's go-ahead.
-
-**Possible remedy (not implemented; cost not measured).**
-- `llm.reset()` before every classifier call would make each verdict independent of call order. It
-  would not make verdicts identical across machines or thread counts.
-- *Estimate:* each call would also re-evaluate the shared system prompt, a few hundred tokens.
-- This should be decided together with P3, which changes the output format anyway. Verdict before
-  reason, or no free-text reason, would also remove this path.
+**Possible remedy (not implemented; decision pending).**
+- A full evaluation for every call, with `llm.reset()`, would make each verdict independent of call
+  order on this machine.
+  - *Estimate* from the measured timings: about +2.6 s per call, roughly 20%.
+  - It would not make verdicts more accurate, or identical across machines or thread counts.
+- This should be decided together with P3, which changes the output format anyway.
 
 ## 5. Memory and runtime (measured on this machine: 8 GB RAM, CPU only)
 

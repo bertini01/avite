@@ -1,0 +1,2698 @@
+{
+ "C48": {
+  "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+  "sources": [
+   16
+  ],
+  "base": [
+   {
+    "source": 16,
+    "start": 301,
+    "end": 732,
+    "passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.",
+    "rank_score": 0.7993
+   },
+   {
+    "source": 16,
+    "start": 6780,
+    "end": 6943,
+    "passage": "The likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚F].",
+    "rank_score": 0.7403
+   },
+   {
+    "source": 16,
+    "start": 0,
+    "end": 91,
+    "passage": "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000).",
+    "rank_score": 0.7162
+   }
+  ],
+  "p2": [
+   {
+    "source": 16,
+    "start": 301,
+    "end": 732,
+    "passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.",
+    "rank_score": 0.7993
+   },
+   {
+    "source": 16,
+    "start": 6780,
+    "end": 6943,
+    "passage": "The likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚F].",
+    "rank_score": 0.7403
+   },
+   {
+    "source": 16,
+    "start": 0,
+    "end": 91,
+    "passage": "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000).",
+    "rank_score": 0.7162
+   }
+  ],
+  "variants_identical": true
+ },
+ "C49": {
+  "claim": "Global warming has slowed since 1975 compared with the long-term rate since 1850.",
+  "sources": [
+   16
+  ],
+  "base": [
+   {
+    "source": 16,
+    "start": 5630,
+    "end": 5744,
+    "passage": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+    "rank_score": 0.6518
+   },
+   {
+    "source": 16,
+    "start": 5172,
+    "end": 5330,
+    "passage": "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades.",
+    "rank_score": 0.6189
+   },
+   {
+    "source": 16,
+    "start": 6404,
+    "end": 6591,
+    "passage": "Human activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C above 1850-1900 in 2011-2020.",
+    "rank_score": 0.5942
+   },
+   {
+    "source": 16,
+    "start": 5478,
+    "end": 5629,
+    "passage": "06 degrees Celsius) per decade since 1850 and more than three times that rate (0.36 degrees Fahrenheit, or 0.20 degrees Celsius) per decade since 1975.",
+    "rank_score": 0.4
+   }
+  ],
+  "p2": [
+   {
+    "source": 16,
+    "start": 5630,
+    "end": 5744,
+    "passage": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+    "rank_score": 0.6518
+   },
+   {
+    "source": 16,
+    "start": 5172,
+    "end": 5330,
+    "passage": "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades.",
+    "rank_score": 0.6189
+   },
+   {
+    "source": 16,
+    "start": 6404,
+    "end": 6591,
+    "passage": "Human activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C above 1850-1900 in 2011-2020.",
+    "rank_score": 0.5942
+   },
+   {
+    "source": 16,
+    "start": 5478,
+    "end": 5629,
+    "passage": "06 degrees Celsius) per decade since 1850 and more than three times that rate (0.36 degrees Fahrenheit, or 0.20 degrees Celsius) per decade since 1975.",
+    "rank_score": 0.4
+   }
+  ],
+  "variants_identical": true
+ },
+ "C50": {
+  "claim": "Global sea level rose by about 20 inches over the last century.",
+  "sources": [
+   15,
+   16
+  ],
+  "base": [
+   {
+    "source": 15,
+    "start": 5038,
+    "end": 5112,
+    "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+    "rank_score": 0.9542
+   },
+   {
+    "source": 15,
+    "start": 11405,
+    "end": 11578,
+    "passage": "Mitchum, \"Climate-change–driven accelerated sea-level rise detected in the altimeter era.\" PNAS 15, no. 9 (12 Feb. 2018): 2022-2025. https://doi.org/10.1073/pnas.1717312115.",
+    "rank_score": 0.545
+   },
+   {
+    "source": 15,
+    "start": 3976,
+    "end": 4207,
+    "passage": "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees Celsius) since 1969.6 Earth stores 90% of the extra energy in the ocean.",
+    "rank_score": 0.4756
+   },
+   {
+    "source": 15,
+    "start": 5775,
+    "end": 5874,
+    "passage": "Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades.",
+    "rank_score": 0.4444
+   },
+   {
+    "source": 16,
+    "start": 5630,
+    "end": 5744,
+    "passage": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+    "rank_score": 0.4783
+   },
+   {
+    "source": 16,
+    "start": 2627,
+    "end": 2986,
+    "passage": "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in NOAA's record) might seem small, but it represents a significant increase in heat energy circulating through all parts of the Earth system, including the oceans, frozen landscapes, and the atmosphere.",
+    "rank_score": 0.4676
+   },
+   {
+    "source": 16,
+    "start": 2448,
+    "end": 2626,
+    "passage": "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount.",
+    "rank_score": 0.4644
+   }
+  ],
+  "p2": [
+   {
+    "source": 15,
+    "start": 5038,
+    "end": 5112,
+    "passage": "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+    "rank_score": 0.9542
+   },
+   {
+    "source": 15,
+    "start": 11405,
+    "end": 11578,
+    "passage": "Mitchum, \"Climate-change–driven accelerated sea-level rise detected in the altimeter era.\" PNAS 15, no. 9 (12 Feb. 2018): 2022-2025. https://doi.org/10.1073/pnas.1717312115.",
+    "rank_score": 0.545
+   },
+   {
+    "source": 15,
+    "start": 3976,
+    "end": 4207,
+    "passage": "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees Celsius) since 1969.6 Earth stores 90% of the extra energy in the ocean.",
+    "rank_score": 0.4756
+   },
+   {
+    "source": 15,
+    "start": 5775,
+    "end": 5874,
+    "passage": "Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades.",
+    "rank_score": 0.4444
+   },
+   {
+    "source": 16,
+    "start": 5630,
+    "end": 5744,
+    "passage": "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+    "rank_score": 0.4783
+   },
+   {
+    "source": 16,
+    "start": 2627,
+    "end": 2986,
+    "passage": "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in NOAA's record) might seem small, but it represents a significant increase in heat energy circulating through all parts of the Earth system, including the oceans, frozen landscapes, and the atmosphere.",
+    "rank_score": 0.4676
+   },
+   {
+    "source": 16,
+    "start": 2448,
+    "end": 2626,
+    "passage": "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature even a small amount.",
+    "rank_score": 0.4645
+   }
+  ],
+  "variants_identical": true
+ },
+ "C02": {
+  "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
+  "sources": [
+   1,
+   4,
+   27
+  ],
+  "base": [
+   {
+    "source": 1,
+    "start": 215,
+    "end": 330,
+    "passage": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.",
+    "rank_score": 0.9327
+   },
+   {
+    "source": 1,
+    "start": 3238,
+    "end": 3311,
+    "passage": "In 2024 the Region was home to about 95% of all malaria cases and deaths.",
+    "rank_score": 0.8674
+   },
+   {
+    "source": 1,
+    "start": 122,
+    "end": 214,
+    "passage": "The WHO African Region carries a disproportionately high share of the global malaria burden.",
+    "rank_score": 0.7911
+   },
+   {
+    "source": 1,
+    "start": 2884,
+    "end": 3040,
+    "passage": "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 4,
+    "start": 3854,
+    "end": 3974,
+    "passage": "[4] The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024.",
+    "rank_score": 0.9479
+   },
+   {
+    "source": 4,
+    "start": 42726,
+    "end": 42868,
+    "passage": "The African region continues to bear a disproportionate share of the global malaria burden, accounting for 95% of all cases and 95% of deaths.",
+    "rank_score": 0.8243
+   },
+   {
+    "source": 4,
+    "start": 60446,
+    "end": 60652,
+    "passage": "[231] From 2000 to 2015, global malaria cases declined from about 262 million to 214 million, a reduction of roughly 18 percent, with the WHO African Region accounting for nearly nine out of ten infections.",
+    "rank_score": 0.7898
+   },
+   {
+    "source": 27,
+    "start": 645,
+    "end": 905,
+    "passage": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025.",
+    "rank_score": 0.736
+   },
+   {
+    "source": 27,
+    "start": 906,
+    "end": 1072,
+    "passage": "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous year.",
+    "rank_score": 0.7151
+   },
+   {
+    "source": 27,
+    "start": 2435,
+    "end": 2538,
+    "passage": "8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+    "rank_score": 0.6899
+   },
+   {
+    "source": 27,
+    "start": 0,
+    "end": 226,
+    "passage": "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 million deaths in 2024, according to WHO's annual World malaria report.",
+    "rank_score": 0.5714
+   }
+  ],
+  "p2": [
+   {
+    "source": 1,
+    "start": 215,
+    "end": 330,
+    "passage": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.",
+    "rank_score": 0.9327
+   },
+   {
+    "source": 1,
+    "start": 3238,
+    "end": 3311,
+    "passage": "In 2024 the Region was home to about 95% of all malaria cases and deaths.",
+    "rank_score": 0.8674
+   },
+   {
+    "source": 1,
+    "start": 122,
+    "end": 214,
+    "passage": "The WHO African Region carries a disproportionately high share of the global malaria burden.",
+    "rank_score": 0.7911
+   },
+   {
+    "source": 1,
+    "start": 2884,
+    "end": 3040,
+    "passage": "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 4,
+    "start": 3854,
+    "end": 3974,
+    "passage": "[4] The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024.",
+    "rank_score": 0.9479
+   },
+   {
+    "source": 4,
+    "start": 42726,
+    "end": 42868,
+    "passage": "The African region continues to bear a disproportionate share of the global malaria burden, accounting for 95% of all cases and 95% of deaths.",
+    "rank_score": 0.8243
+   },
+   {
+    "source": 4,
+    "start": 60446,
+    "end": 60652,
+    "passage": "[231] From 2000 to 2015, global malaria cases declined from about 262 million to 214 million, a reduction of roughly 18 percent, with the WHO African Region accounting for nearly nine out of ten infections.",
+    "rank_score": 0.7898
+   },
+   {
+    "source": 27,
+    "start": 645,
+    "end": 905,
+    "passage": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025.",
+    "rank_score": 0.736
+   },
+   {
+    "source": 27,
+    "start": 906,
+    "end": 1072,
+    "passage": "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous year.",
+    "rank_score": 0.7151
+   },
+   {
+    "source": 27,
+    "start": 2435,
+    "end": 2538,
+    "passage": "8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+    "rank_score": 0.6899
+   },
+   {
+    "source": 27,
+    "start": 0,
+    "end": 226,
+    "passage": "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 million deaths in 2024, according to WHO's annual World malaria report.",
+    "rank_score": 0.5714
+   }
+  ],
+  "variants_identical": true
+ },
+ "C03": {
+  "claim": "Five species of Plasmodium parasite cause malaria in humans.",
+  "sources": [
+   1,
+   3,
+   4
+  ],
+  "base": [
+   {
+    "source": 1,
+    "start": 1455,
+    "end": 1603,
+    "passage": "There are 5 Plasmodium parasite species that cause malaria in humans and 2 of these species – P. falciparum and P. vivax – pose the greatest threat.",
+    "rank_score": 0.8701
+   },
+   {
+    "source": 1,
+    "start": 418,
+    "end": 574,
+    "passage": "Malaria is a life-threatening disease spread to humans by some types of mosquitoes. It is mostly found in tropical countries. It is preventable and curable.",
+    "rank_score": 0.7213
+   },
+   {
+    "source": 1,
+    "start": 1085,
+    "end": 1181,
+    "passage": "Malaria mostly spreads to people through the bites of some infected female Anopheles mosquitoes.",
+    "rank_score": 0.6876
+   },
+   {
+    "source": 1,
+    "start": 1704,
+    "end": 1884,
+    "passage": "vivax is the dominant malaria parasite in most countries outside of sub-Saharan Africa. The other malaria species which can infect humans are P. malariae, P. ovale and P. knowlesi.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 3,
+    "start": 1261,
+    "end": 1399,
+    "passage": "Malaria is a disease caused by a parasite. Anopheles mosquitoes are the type of mosquito that transmit malaria from one person to another.",
+    "rank_score": 0.7307
+   },
+   {
+    "source": 3,
+    "start": 39,
+    "end": 129,
+    "passage": "Malaria is a serious disease caused by a parasite that infects a certain type of mosquito.",
+    "rank_score": 0.7284
+   },
+   {
+    "source": 3,
+    "start": 194,
+    "end": 263,
+    "passage": "Malaria can be a deadly disease if not diagnosed and treated quickly.",
+    "rank_score": 0.6726
+   },
+   {
+    "source": 4,
+    "start": 10813,
+    "end": 10989,
+    "passage": "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi.[39] Among those infected, P.",
+    "rank_score": 0.8438
+   },
+   {
+    "source": 4,
+    "start": 7584,
+    "end": 7738,
+    "passage": "Malaria is caused by infection with parasites in the genus Plasmodium, which are transmitted between the human hosts by mosquitoes in the genus Anopheles.",
+    "rank_score": 0.8203
+   },
+   {
+    "source": 4,
+    "start": 1463,
+    "end": 1612,
+    "passage": "Malaria is caused by single-celled parasites of the genus Plasmodium,[3] generally spread through the bites of an infected female Anopheles mosquito.",
+    "rank_score": 0.7791
+   },
+   {
+    "source": 4,
+    "start": 1791,
+    "end": 1999,
+    "passage": "[10] After a few days the mature parasites spread into the bloodstream, where they infect and destroy red blood cells, causing the symptoms of infection.[11] Five species of Plasmodium commonly infect humans.",
+    "rank_score": 0.7143
+   }
+  ],
+  "p2": [
+   {
+    "source": 1,
+    "start": 1455,
+    "end": 1603,
+    "passage": "There are 5 Plasmodium parasite species that cause malaria in humans and 2 of these species – P. falciparum and P. vivax – pose the greatest threat.",
+    "rank_score": 0.8701
+   },
+   {
+    "source": 1,
+    "start": 418,
+    "end": 574,
+    "passage": "Malaria is a life-threatening disease spread to humans by some types of mosquitoes. It is mostly found in tropical countries. It is preventable and curable.",
+    "rank_score": 0.7213
+   },
+   {
+    "source": 1,
+    "start": 1085,
+    "end": 1181,
+    "passage": "Malaria mostly spreads to people through the bites of some infected female Anopheles mosquitoes.",
+    "rank_score": 0.6876
+   },
+   {
+    "source": 1,
+    "start": 1704,
+    "end": 1884,
+    "passage": "vivax is the dominant malaria parasite in most countries outside of sub-Saharan Africa. The other malaria species which can infect humans are P. malariae, P. ovale and P. knowlesi.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 3,
+    "start": 1261,
+    "end": 1399,
+    "passage": "Malaria is a disease caused by a parasite. Anopheles mosquitoes are the type of mosquito that transmit malaria from one person to another.",
+    "rank_score": 0.7307
+   },
+   {
+    "source": 3,
+    "start": 39,
+    "end": 129,
+    "passage": "Malaria is a serious disease caused by a parasite that infects a certain type of mosquito.",
+    "rank_score": 0.7284
+   },
+   {
+    "source": 3,
+    "start": 194,
+    "end": 263,
+    "passage": "Malaria can be a deadly disease if not diagnosed and treated quickly.",
+    "rank_score": 0.6726
+   },
+   {
+    "source": 4,
+    "start": 10813,
+    "end": 10989,
+    "passage": "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi.[39] Among those infected, P.",
+    "rank_score": 0.8438
+   },
+   {
+    "source": 4,
+    "start": 7584,
+    "end": 7738,
+    "passage": "Malaria is caused by infection with parasites in the genus Plasmodium, which are transmitted between the human hosts by mosquitoes in the genus Anopheles.",
+    "rank_score": 0.8203
+   },
+   {
+    "source": 4,
+    "start": 1463,
+    "end": 1612,
+    "passage": "Malaria is caused by single-celled parasites of the genus Plasmodium,[3] generally spread through the bites of an infected female Anopheles mosquito.",
+    "rank_score": 0.7791
+   },
+   {
+    "source": 4,
+    "start": 1791,
+    "end": 1999,
+    "passage": "[10] After a few days the mature parasites spread into the bloodstream, where they infect and destroy red blood cells, causing the symptoms of infection.[11] Five species of Plasmodium commonly infect humans.",
+    "rank_score": 0.7143
+   }
+  ],
+  "variants_identical": true
+ },
+ "C04": {
+  "claim": "WHO first recommended a malaria vaccine for children in 2019.",
+  "sources": [
+   1,
+   4,
+   27
+  ],
+  "base": [
+   {
+    "source": 1,
+    "start": 6829,
+    "end": 6937,
+    "passage": "The vaccine has been shown to significantly reduce malaria, and deadly severe malaria, among young children.",
+    "rank_score": 0.7935
+   },
+   {
+    "source": 1,
+    "start": 6938,
+    "end": 7029,
+    "passage": "In October 2023, WHO recommended a second safe and effective malaria vaccine, R21/Matrix-M.",
+    "rank_score": 0.751
+   },
+   {
+    "source": 1,
+    "start": 6654,
+    "end": 6828,
+    "passage": "Since October 2021, WHO has recommended broad use of the RTS,S/AS01 malaria vaccine among children living in regions with moderate to high P. falciparum malaria transmission.",
+    "rank_score": 0.733
+   },
+   {
+    "source": 4,
+    "start": 3008,
+    "end": 3097,
+    "passage": "[3] As of 2023, two malaria vaccines have been endorsed by the World Health Organization.",
+    "rank_score": 0.7592
+   },
+   {
+    "source": 4,
+    "start": 90566,
+    "end": 90790,
+    "passage": "↑ Vanderberg JP (January 2009). \"Reflections on early malaria vaccine studies, the first successful human malaria vaccination, and beyond\". Vaccine. 27 (1): 2–9. doi:10.1016/j.vaccine.2008.10.028. PMC 2637529. PMID 18973784.",
+    "rank_score": 0.752
+   },
+   {
+    "source": 4,
+    "start": 24719,
+    "end": 24913,
+    "passage": "[83] Up to 2023, three million children had received the vaccine,[84] showing a significantly reduced incidence of malaria as well as a reduction in childhood mortality (from all causes) of 13%.",
+    "rank_score": 0.7366
+   },
+   {
+    "source": 4,
+    "start": 23633,
+    "end": 23898,
+    "passage": "The first promising vaccine studies into a malaria vaccine were performed in 1967 by immunising mice with live, radiation-attenuated Plasmodium sporozoites, which provided significant protection to the mice upon subsequent injection with normal, viable sporozoites.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 4,
+    "start": 24311,
+    "end": 24551,
+    "passage": "The WHO adopted a cautious approach to awarding it prequalification and, as part of the Malaria Vaccine Implementation Programme (MVIP) approved pilot programs in three sub-Saharan African countries—Ghana, Kenya and Malawi—starting in 2019.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 27,
+    "start": 312,
+    "end": 460,
+    "passage": "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+    "rank_score": 0.7496
+   },
+   {
+    "source": 27,
+    "start": 0,
+    "end": 226,
+    "passage": "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 million deaths in 2024, according to WHO's annual World malaria report.",
+    "rank_score": 0.674
+   },
+   {
+    "source": 27,
+    "start": 461,
+    "end": 644,
+    "passage": "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from about 0.2 million in 2012.",
+    "rank_score": 0.6309
+   }
+  ],
+  "p2": [
+   {
+    "source": 1,
+    "start": 6829,
+    "end": 6937,
+    "passage": "The vaccine has been shown to significantly reduce malaria, and deadly severe malaria, among young children.",
+    "rank_score": 0.7935
+   },
+   {
+    "source": 1,
+    "start": 6938,
+    "end": 7029,
+    "passage": "In October 2023, WHO recommended a second safe and effective malaria vaccine, R21/Matrix-M.",
+    "rank_score": 0.751
+   },
+   {
+    "source": 1,
+    "start": 6654,
+    "end": 6828,
+    "passage": "Since October 2021, WHO has recommended broad use of the RTS,S/AS01 malaria vaccine among children living in regions with moderate to high P. falciparum malaria transmission.",
+    "rank_score": 0.733
+   },
+   {
+    "source": 4,
+    "start": 3008,
+    "end": 3097,
+    "passage": "[3] As of 2023, two malaria vaccines have been endorsed by the World Health Organization.",
+    "rank_score": 0.7592
+   },
+   {
+    "source": 4,
+    "start": 24719,
+    "end": 24913,
+    "passage": "[83] Up to 2023, three million children had received the vaccine,[84] showing a significantly reduced incidence of malaria as well as a reduction in childhood mortality (from all causes) of 13%.",
+    "rank_score": 0.7366
+   },
+   {
+    "source": 4,
+    "start": 33673,
+    "end": 33892,
+    "passage": "Children under 5-years old, pregnant women, and some experts recommend school age children, in malaria endemic areas are recommended to receive malaria preventative medications on a seasonal basis or intermittent basis.",
+    "rank_score": 0.7223
+   },
+   {
+    "source": 4,
+    "start": 23633,
+    "end": 23898,
+    "passage": "The first promising vaccine studies into a malaria vaccine were performed in 1967 by immunising mice with live, radiation-attenuated Plasmodium sporozoites, which provided significant protection to the mice upon subsequent injection with normal, viable sporozoites.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 4,
+    "start": 24311,
+    "end": 24551,
+    "passage": "The WHO adopted a cautious approach to awarding it prequalification and, as part of the Malaria Vaccine Implementation Programme (MVIP) approved pilot programs in three sub-Saharan African countries—Ghana, Kenya and Malawi—starting in 2019.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 27,
+    "start": 312,
+    "end": 460,
+    "passage": "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+    "rank_score": 0.7496
+   },
+   {
+    "source": 27,
+    "start": 0,
+    "end": 226,
+    "passage": "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 million deaths in 2024, according to WHO's annual World malaria report.",
+    "rank_score": 0.674
+   },
+   {
+    "source": 27,
+    "start": 461,
+    "end": 644,
+    "passage": "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from about 0.2 million in 2012.",
+    "rank_score": 0.6309
+   }
+  ],
+  "variants_identical": false
+ },
+ "C05": {
+  "claim": "WHO has confirmed partial artemisinin resistance in eight African countries.",
+  "sources": [
+   1,
+   27
+  ],
+  "base": [
+   {
+    "source": 1,
+    "start": 8636,
+    "end": 8863,
+    "passage": "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned about confirmed partial artemisinin resistance in Eritrea, Rwanda, Uganda and the United Republic of Tanzania.",
+    "rank_score": 0.8551
+   },
+   {
+    "source": 1,
+    "start": 8967,
+    "end": 9048,
+    "passage": "In 2022, WHO developed a strategy to curb antimalarial drug resistance in Africa.",
+    "rank_score": 0.6323
+   },
+   {
+    "source": 1,
+    "start": 8111,
+    "end": 8218,
+    "passage": "Artemisinin-based combination therapy medicines are the most effective treatment for P. falciparum malaria.",
+    "rank_score": 0.5863
+   },
+   {
+    "source": 1,
+    "start": 4806,
+    "end": 5019,
+    "passage": "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detections reported to date in eight African countries. An.",
+    "rank_score": 0.4286
+   },
+   {
+    "source": 27,
+    "start": 2040,
+    "end": 2240,
+    "passage": "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the drugs that are combined with artemisinin.",
+    "rank_score": 0.8525
+   },
+   {
+    "source": 27,
+    "start": 1836,
+    "end": 2039,
+    "passage": "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of chloroquine and sulfadoxine-pyrimethamine.",
+    "rank_score": 0.7316
+   },
+   {
+    "source": 27,
+    "start": 4231,
+    "end": 4296,
+    "passage": "“The World Malaria Report is clear: drug resistance is advancing.",
+    "rank_score": 0.6543
+   }
+  ],
+  "p2": [
+   {
+    "source": 1,
+    "start": 8636,
+    "end": 8863,
+    "passage": "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned about confirmed partial artemisinin resistance in Eritrea, Rwanda, Uganda and the United Republic of Tanzania.",
+    "rank_score": 0.8551
+   },
+   {
+    "source": 1,
+    "start": 8967,
+    "end": 9048,
+    "passage": "In 2022, WHO developed a strategy to curb antimalarial drug resistance in Africa.",
+    "rank_score": 0.6323
+   },
+   {
+    "source": 1,
+    "start": 8111,
+    "end": 8218,
+    "passage": "Artemisinin-based combination therapy medicines are the most effective treatment for P. falciparum malaria.",
+    "rank_score": 0.5863
+   },
+   {
+    "source": 1,
+    "start": 4806,
+    "end": 5019,
+    "passage": "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detections reported to date in eight African countries. An.",
+    "rank_score": 0.4286
+   },
+   {
+    "source": 27,
+    "start": 2040,
+    "end": 2240,
+    "passage": "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the drugs that are combined with artemisinin.",
+    "rank_score": 0.8525
+   },
+   {
+    "source": 27,
+    "start": 1836,
+    "end": 2039,
+    "passage": "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of chloroquine and sulfadoxine-pyrimethamine.",
+    "rank_score": 0.7316
+   },
+   {
+    "source": 27,
+    "start": 4231,
+    "end": 4296,
+    "passage": "“The World Malaria Report is clear: drug resistance is advancing.",
+    "rank_score": 0.6543
+   }
+  ],
+  "variants_identical": true
+ },
+ "C06": {
+  "claim": "The invasive mosquito Anopheles stephensi has now been detected in nine African countries.",
+  "sources": [
+   1,
+   27
+  ],
+  "base": [
+   {
+    "source": 1,
+    "start": 4727,
+    "end": 4805,
+    "passage": "Anopheles stephensi presents an added challenge for malaria control in Africa.",
+    "rank_score": 0.7871
+   },
+   {
+    "source": 1,
+    "start": 4806,
+    "end": 5019,
+    "passage": "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detections reported to date in eight African countries. An.",
+    "rank_score": 0.7491
+   },
+   {
+    "source": 1,
+    "start": 4402,
+    "end": 4517,
+    "passage": "Progress in global malaria control is threatened by emerging resistance to insecticides among Anopheles mosquitoes.",
+    "rank_score": 0.5978
+   },
+   {
+    "source": 27,
+    "start": 2947,
+    "end": 3143,
+    "passage": "At the same time, Anopheles stephensi mosquitoes – resistant to many commonly used insecticides – have now invaded 9 African countries, posing a serious challenge to urban malaria control efforts.",
+    "rank_score": 0.8115
+   },
+   {
+    "source": 27,
+    "start": 645,
+    "end": 905,
+    "passage": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025.",
+    "rank_score": 0.4855
+   },
+   {
+    "source": 27,
+    "start": 2716,
+    "end": 2946,
+    "passage": "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 48 countries is reducing the effectiveness of insecticide-treated nets.",
+    "rank_score": 0.4677
+   },
+   {
+    "source": 27,
+    "start": 2040,
+    "end": 2240,
+    "passage": "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the drugs that are combined with artemisinin.",
+    "rank_score": 0.4
+   }
+  ],
+  "p2": [
+   {
+    "source": 1,
+    "start": 4727,
+    "end": 4805,
+    "passage": "Anopheles stephensi presents an added challenge for malaria control in Africa.",
+    "rank_score": 0.7871
+   },
+   {
+    "source": 1,
+    "start": 4806,
+    "end": 5019,
+    "passage": "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detections reported to date in eight African countries. An.",
+    "rank_score": 0.7491
+   },
+   {
+    "source": 1,
+    "start": 4402,
+    "end": 4517,
+    "passage": "Progress in global malaria control is threatened by emerging resistance to insecticides among Anopheles mosquitoes.",
+    "rank_score": 0.5978
+   },
+   {
+    "source": 27,
+    "start": 2947,
+    "end": 3143,
+    "passage": "At the same time, Anopheles stephensi mosquitoes – resistant to many commonly used insecticides – have now invaded 9 African countries, posing a serious challenge to urban malaria control efforts.",
+    "rank_score": 0.8115
+   },
+   {
+    "source": 27,
+    "start": 645,
+    "end": 905,
+    "passage": "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Egypt were certified malaria-free in 2024, and Georgia, Suriname, and Timor-Leste joined them in 2025.",
+    "rank_score": 0.4855
+   },
+   {
+    "source": 27,
+    "start": 2716,
+    "end": 2946,
+    "passage": "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 48 countries is reducing the effectiveness of insecticide-treated nets.",
+    "rank_score": 0.4677
+   },
+   {
+    "source": 27,
+    "start": 2040,
+    "end": 2240,
+    "passage": "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the drugs that are combined with artemisinin.",
+    "rank_score": 0.4
+   }
+  ],
+  "variants_identical": true
+ },
+ "C09": {
+  "claim": "Malaria deaths in the Greater Mekong subregion fell by 97% between 2000 and 2020.",
+  "sources": [
+   25,
+   26
+  ],
+  "base": [
+   {
+    "source": 25,
+    "start": 3422,
+    "end": 3633,
+    "passage": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020.",
+    "rank_score": 0.8291
+   },
+   {
+    "source": 25,
+    "start": 3634,
+    "end": 3724,
+    "passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+    "rank_score": 0.7345
+   },
+   {
+    "source": 25,
+    "start": 5777,
+    "end": 5865,
+    "passage": "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019.",
+    "rank_score": 0.7013
+   },
+   {
+    "source": 25,
+    "start": 6360,
+    "end": 6458,
+    "passage": "Between 2000 and 2020, 24 countries reported zero indigenous cases of malaria for 3 or more years.",
+    "rank_score": 0.4444
+   },
+   {
+    "source": 26,
+    "start": 3256,
+    "end": 3467,
+    "passage": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020.",
+    "rank_score": 0.8291
+   },
+   {
+    "source": 26,
+    "start": 3468,
+    "end": 3558,
+    "passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+    "rank_score": 0.7345
+   },
+   {
+    "source": 26,
+    "start": 5590,
+    "end": 5610,
+    "passage": "deaths from malaria.",
+    "rank_score": 0.7078
+   }
+  ],
+  "p2": [
+   {
+    "source": 25,
+    "start": 3422,
+    "end": 3633,
+    "passage": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020.",
+    "rank_score": 0.8291
+   },
+   {
+    "source": 25,
+    "start": 3634,
+    "end": 3724,
+    "passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+    "rank_score": 0.7345
+   },
+   {
+    "source": 25,
+    "start": 5777,
+    "end": 5865,
+    "passage": "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019.",
+    "rank_score": 0.7013
+   },
+   {
+    "source": 25,
+    "start": 6360,
+    "end": 6458,
+    "passage": "Between 2000 and 2020, 24 countries reported zero indigenous cases of malaria for 3 or more years.",
+    "rank_score": 0.4444
+   },
+   {
+    "source": 26,
+    "start": 3256,
+    "end": 3467,
+    "passage": "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number of malaria cases fell by 97% between 2000 and 2020.",
+    "rank_score": 0.8291
+   },
+   {
+    "source": 26,
+    "start": 3468,
+    "end": 3558,
+    "passage": "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+    "rank_score": 0.7345
+   },
+   {
+    "source": 26,
+    "start": 5590,
+    "end": 5610,
+    "passage": "deaths from malaria.",
+    "rank_score": 0.7078
+   }
+  ],
+  "variants_identical": true
+ },
+ "C12": {
+  "claim": "Tuberculosis kills more than 1.2 million people a year.",
+  "sources": [
+   2,
+   5
+  ],
+  "base": [
+   {
+    "source": 2,
+    "start": 10,
+    "end": 119,
+    "passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+    "rank_score": 0.7986
+   },
+   {
+    "source": 2,
+    "start": 734,
+    "end": 823,
+    "passage": "Global efforts to combat TB have saved an estimated 86 million lives since the year 2000.",
+    "rank_score": 0.715
+   },
+   {
+    "source": 2,
+    "start": 372,
+    "end": 559,
+    "passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.",
+    "rank_score": 0.7038
+   },
+   {
+    "source": 5,
+    "start": 39387,
+    "end": 39513,
+    "passage": "TB is a major health challenge in Indonesia, with an estimated one million cases annually and around 134,000 deaths each year.",
+    "rank_score": 0.6878
+   },
+   {
+    "source": 5,
+    "start": 35538,
+    "end": 35673,
+    "passage": "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+    "rank_score": 0.6707
+   },
+   {
+    "source": 5,
+    "start": 93985,
+    "end": 94136,
+    "passage": "↑ \"Incidence of tuberculosis (per 100,000 people)\". World Bank Open Data. 2024. Archived from the original on 25 August 2025. Retrieved 24 August 2025.",
+    "rank_score": 0.6568
+   },
+   {
+    "source": 5,
+    "start": 2470,
+    "end": 2660,
+    "passage": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.7 million people and caused 1.",
+    "rank_score": 0.6
+   }
+  ],
+  "p2": [
+   {
+    "source": 2,
+    "start": 10,
+    "end": 119,
+    "passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+    "rank_score": 0.7986
+   },
+   {
+    "source": 2,
+    "start": 734,
+    "end": 823,
+    "passage": "Global efforts to combat TB have saved an estimated 86 million lives since the year 2000.",
+    "rank_score": 0.715
+   },
+   {
+    "source": 2,
+    "start": 372,
+    "end": 559,
+    "passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.",
+    "rank_score": 0.7038
+   },
+   {
+    "source": 5,
+    "start": 39387,
+    "end": 39513,
+    "passage": "TB is a major health challenge in Indonesia, with an estimated one million cases annually and around 134,000 deaths each year.",
+    "rank_score": 0.6878
+   },
+   {
+    "source": 5,
+    "start": 35538,
+    "end": 35673,
+    "passage": "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+    "rank_score": 0.6707
+   },
+   {
+    "source": 5,
+    "start": 17591,
+    "end": 17687,
+    "passage": "[82] People with this disseminated TB have a high fatality rate even with treatment (about 30%).",
+    "rank_score": 0.6657
+   },
+   {
+    "source": 5,
+    "start": 2470,
+    "end": 2660,
+    "passage": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.7 million people and caused 1.",
+    "rank_score": 0.6
+   }
+  ],
+  "variants_identical": false
+ },
+ "C13": {
+  "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
+  "sources": [
+   2,
+   5
+  ],
+  "base": [
+   {
+    "source": 2,
+    "start": 372,
+    "end": 559,
+    "passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.",
+    "rank_score": 0.8692
+   },
+   {
+    "source": 2,
+    "start": 10,
+    "end": 119,
+    "passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+    "rank_score": 0.8362
+   },
+   {
+    "source": 2,
+    "start": 7474,
+    "end": 7618,
+    "passage": "The percentage of people who fell ill with TB and had a documented HIV test result was 83% in 2025. This was a slight increase from 82% in 2024.",
+    "rank_score": 0.7191
+   },
+   {
+    "source": 5,
+    "start": 93985,
+    "end": 94136,
+    "passage": "↑ \"Incidence of tuberculosis (per 100,000 people)\". World Bank Open Data. 2024. Archived from the original on 25 August 2025. Retrieved 24 August 2025.",
+    "rank_score": 0.6932
+   },
+   {
+    "source": 5,
+    "start": 69714,
+    "end": 69898,
+    "passage": "1 2 3 4 5 6 7 8 \"Global Tuberculosis Report 2024: 1.1 TB incidence\". World Health Organization. 29 October 2024. Archived from the original on 9 October 2025. Retrieved 14 August 2025.",
+    "rank_score": 0.6483
+   },
+   {
+    "source": 5,
+    "start": 2470,
+    "end": 2660,
+    "passage": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.7 million people and caused 1.",
+    "rank_score": 0.6479
+   },
+   {
+    "source": 5,
+    "start": 35538,
+    "end": 35673,
+    "passage": "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 5,
+    "start": 88302,
+    "end": 88467,
+    "passage": "↑ \"Tuberculosis Diagnosis in People with HIV Increases Risk of Death Within 10 Years\". HIV.gov. Archived from the original on 12 August 2025. Retrieved 18 June 2025.",
+    "rank_score": 0.5714
+   }
+  ],
+  "p2": [
+   {
+    "source": 2,
+    "start": 372,
+    "end": 559,
+    "passage": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.",
+    "rank_score": 0.8692
+   },
+   {
+    "source": 2,
+    "start": 10,
+    "end": 119,
+    "passage": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+    "rank_score": 0.8362
+   },
+   {
+    "source": 2,
+    "start": 7474,
+    "end": 7618,
+    "passage": "The percentage of people who fell ill with TB and had a documented HIV test result was 83% in 2025. This was a slight increase from 82% in 2024.",
+    "rank_score": 0.7191
+   },
+   {
+    "source": 5,
+    "start": 2470,
+    "end": 2660,
+    "passage": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.7 million people and caused 1.",
+    "rank_score": 0.6479
+   },
+   {
+    "source": 5,
+    "start": 26950,
+    "end": 27033,
+    "passage": "3 million people began TB preventive treatment, far short of the 30 million target.",
+    "rank_score": 0.6263
+   },
+   {
+    "source": 5,
+    "start": 17591,
+    "end": 17687,
+    "passage": "[82] People with this disseminated TB have a high fatality rate even with treatment (about 30%).",
+    "rank_score": 0.6109
+   },
+   {
+    "source": 5,
+    "start": 35538,
+    "end": 35673,
+    "passage": "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+    "rank_score": 0.5714
+   },
+   {
+    "source": 5,
+    "start": 9514,
+    "end": 9676,
+    "passage": "Tuberculosis spreads through the air when people with active pulmonary TB cough, sneeze, speak, or sing, releasing tiny airborne droplets containing the bacteria.",
+    "rank_score": 0.4286
+   }
+  ],
+  "variants_identical": false
+ },
+ "C15": {
+  "claim": "You can catch HIV by kissing someone or sharing food with them.",
+  "sources": [
+   21,
+   22
+  ],
+  "base": [
+   {
+    "source": 21,
+    "start": 3088,
+    "end": 3247,
+    "passage": "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.",
+    "rank_score": 0.7659
+   },
+   {
+    "source": 21,
+    "start": 2873,
+    "end": 3017,
+    "passage": "HIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen, and vaginal secretions.",
+    "rank_score": 0.7261
+   },
+   {
+    "source": 21,
+    "start": 1419,
+    "end": 1628,
+    "passage": "HIV is spread from the body fluids of an infected person, including blood, breast milk, semen and vaginal fluids. It is not spread by kisses, hugs or sharing food. It can also spread from a mother to her baby.",
+    "rank_score": 0.7012
+   },
+   {
+    "source": 22,
+    "start": 12091,
+    "end": 12187,
+    "passage": "The most frequent mode of transmission of HIV is through sexual contact with an infected person.",
+    "rank_score": 0.6732
+   },
+   {
+    "source": 22,
+    "start": 3903,
+    "end": 4112,
+    "passage": "HIV is spread primarily by unprotected sex (including anal, oral, and vaginal sex), contaminated hypodermic needles or blood transfusions, and from mother to child during pregnancy, delivery, or breastfeeding.",
+    "rank_score": 0.6686
+   },
+   {
+    "source": 22,
+    "start": 4253,
+    "end": 4513,
+    "passage": "[21] Ways to avoid catching HIV and preventing the spread include safe sex, treatment to prevent infection (\"PrEP\"), treatment to stop infection in someone who has been recently exposed (\"PEP\"),[4] treating those who are infected, and needle exchange programs.",
+    "rank_score": 0.6451
+   }
+  ],
+  "p2": [
+   {
+    "source": 21,
+    "start": 3088,
+    "end": 3247,
+    "passage": "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.",
+    "rank_score": 0.7659
+   },
+   {
+    "source": 21,
+    "start": 2873,
+    "end": 3017,
+    "passage": "HIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen, and vaginal secretions.",
+    "rank_score": 0.7261
+   },
+   {
+    "source": 21,
+    "start": 1419,
+    "end": 1628,
+    "passage": "HIV is spread from the body fluids of an infected person, including blood, breast milk, semen and vaginal fluids. It is not spread by kisses, hugs or sharing food. It can also spread from a mother to her baby.",
+    "rank_score": 0.7012
+   },
+   {
+    "source": 22,
+    "start": 12091,
+    "end": 12187,
+    "passage": "The most frequent mode of transmission of HIV is through sexual contact with an infected person.",
+    "rank_score": 0.6732
+   },
+   {
+    "source": 22,
+    "start": 3903,
+    "end": 4112,
+    "passage": "HIV is spread primarily by unprotected sex (including anal, oral, and vaginal sex), contaminated hypodermic needles or blood transfusions, and from mother to child during pregnancy, delivery, or breastfeeding.",
+    "rank_score": 0.6685
+   },
+   {
+    "source": 22,
+    "start": 4253,
+    "end": 4513,
+    "passage": "[21] Ways to avoid catching HIV and preventing the spread include safe sex, treatment to prevent infection (\"PrEP\"), treatment to stop infection in someone who has been recently exposed (\"PEP\"),[4] treating those who are infected, and needle exchange programs.",
+    "rank_score": 0.6451
+   }
+  ],
+  "variants_identical": true
+ },
+ "C17": {
+  "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
+  "sources": [
+   6
+  ],
+  "base": [
+   {
+    "source": 6,
+    "start": 7192,
+    "end": 7360,
+    "passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.",
+    "rank_score": 0.9412
+   },
+   {
+    "source": 6,
+    "start": 419,
+    "end": 542,
+    "passage": "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+    "rank_score": 0.8906
+   },
+   {
+    "source": 6,
+    "start": 213,
+    "end": 418,
+    "passage": "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under vaccinated children under the age of 5 years.",
+    "rank_score": 0.7883
+   }
+  ],
+  "p2": [
+   {
+    "source": 6,
+    "start": 7192,
+    "end": 7360,
+    "passage": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday.",
+    "rank_score": 0.9412
+   },
+   {
+    "source": 6,
+    "start": 419,
+    "end": 542,
+    "passage": "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+    "rank_score": 0.8906
+   },
+   {
+    "source": 6,
+    "start": 213,
+    "end": 418,
+    "passage": "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under vaccinated children under the age of 5 years.",
+    "rank_score": 0.7883
+   }
+  ],
+  "variants_identical": true
+ },
+ "C20": {
+  "claim": "M-Pesa transactions in 2014 were worth more than half of Kenya's GDP.",
+  "sources": [
+   7
+  ],
+  "base": [
+   {
+    "source": 7,
+    "start": 1535,
+    "end": 1621,
+    "passage": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+    "rank_score": 0.7494
+   },
+   {
+    "source": 7,
+    "start": 11288,
+    "end": 11431,
+    "passage": "[15] M-PESA quickly captured a significant market share for cash transfers, and grew to 17 million subscribers by December 2011 in Kenya alone.",
+    "rank_score": 0.7105
+   },
+   {
+    "source": 7,
+    "start": 9733,
+    "end": 9911,
+    "passage": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"",
+    "rank_score": 0.6983
+   },
+   {
+    "source": 7,
+    "start": 8754,
+    "end": 9076,
+    "passage": "In an article published in 2015, Anja Bengelstorff cites the Central Bank of Kenya when she states that CHF 1 billion is moved in fiscal year 2014, with a profit of CHF 268 million, that is close to 27% of the moved money.[24] In 2016, M-PESA moved KSh15 billion (US$147776845.14) per day, with a revenue of KSh41 billion.",
+    "rank_score": 0.4286
+   },
+   {
+    "source": 7,
+    "start": 11905,
+    "end": 11992,
+    "passage": "As at November 2014, M-PESA transactions for the 11 months of 2014 were valued at KSh2.",
+    "rank_score": 0.4286
+   }
+  ],
+  "p2": [
+   {
+    "source": 7,
+    "start": 1535,
+    "end": 1621,
+    "passage": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+    "rank_score": 0.7494
+   },
+   {
+    "source": 7,
+    "start": 11288,
+    "end": 11431,
+    "passage": "[15] M-PESA quickly captured a significant market share for cash transfers, and grew to 17 million subscribers by December 2011 in Kenya alone.",
+    "rank_score": 0.7105
+   },
+   {
+    "source": 7,
+    "start": 9733,
+    "end": 9911,
+    "passage": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"",
+    "rank_score": 0.6983
+   },
+   {
+    "source": 7,
+    "start": 8754,
+    "end": 9076,
+    "passage": "In an article published in 2015, Anja Bengelstorff cites the Central Bank of Kenya when she states that CHF 1 billion is moved in fiscal year 2014, with a profit of CHF 268 million, that is close to 27% of the moved money.[24] In 2016, M-PESA moved KSh15 billion (US$147776845.14) per day, with a revenue of KSh41 billion.",
+    "rank_score": 0.4286
+   },
+   {
+    "source": 7,
+    "start": 11905,
+    "end": 11992,
+    "passage": "As at November 2014, M-PESA transactions for the 11 months of 2014 were valued at KSh2.",
+    "rank_score": 0.4286
+   }
+  ],
+  "variants_identical": true
+ },
+ "C21": {
+  "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+  "sources": [
+   7
+  ],
+  "base": [
+   {
+    "source": 7,
+    "start": 9733,
+    "end": 9911,
+    "passage": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"",
+    "rank_score": 0.8781
+   },
+   {
+    "source": 7,
+    "start": 10452,
+    "end": 10565,
+    "passage": "In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\"",
+    "rank_score": 0.6618
+   },
+   {
+    "source": 7,
+    "start": 1535,
+    "end": 1621,
+    "passage": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+    "rank_score": 0.6481
+   }
+  ],
+  "p2": [
+   {
+    "source": 7,
+    "start": 9733,
+    "end": 9911,
+    "passage": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"",
+    "rank_score": 0.8781
+   },
+   {
+    "source": 7,
+    "start": 10452,
+    "end": 10565,
+    "passage": "In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\"",
+    "rank_score": 0.6618
+   },
+   {
+    "source": 7,
+    "start": 1535,
+    "end": 1621,
+    "passage": "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+    "rank_score": 0.6481
+   }
+  ],
+  "variants_identical": true
+ },
+ "C24": {
+  "claim": "The Python programming language was named after the snake.",
+  "sources": [
+   9,
+   10
+  ],
+  "base": [
+   {
+    "source": 9,
+    "start": 10709,
+    "end": 10745,
+    "passage": "decided to call the language Python.",
+    "rank_score": 0.7506
+   },
+   {
+    "source": 9,
+    "start": 2127,
+    "end": 2169,
+    "passage": "Why was Python created in the first place?",
+    "rank_score": 0.7206
+   },
+   {
+    "source": 9,
+    "start": 41,
+    "end": 56,
+    "passage": "What is Python?",
+    "rank_score": 0.7024
+   },
+   {
+    "source": 9,
+    "start": 58,
+    "end": 134,
+    "passage": "Python is an interpreted, interactive, object-oriented programming language.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 9,
+    "start": 13830,
+    "end": 13882,
+    "passage": "Is Python a good language for beginning programmers?",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 40164,
+    "end": 40255,
+    "passage": "Cobra has an Acknowledgements document that lists Python first among influencing languages.",
+    "rank_score": 0.6894
+   },
+   {
+    "source": 10,
+    "start": 31005,
+    "end": 31099,
+    "passage": "The Snek[153][154][155] embedded computing language \"is Python-inspired, but it is not Python.",
+    "rank_score": 0.6795
+   },
+   {
+    "source": 10,
+    "start": 1670,
+    "end": 1786,
+    "passage": "Guido van Rossum began working on Python in the late 1980s as a successor to the ABC programming language. Python 3.",
+    "rank_score": 0.6781
+   },
+   {
+    "source": 10,
+    "start": 1301,
+    "end": 1550,
+    "passage": "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation,[38] an extensive (\"batteries-included\") standard library, and garbage collection.",
+    "rank_score": 0.5
+   }
+  ],
+  "p2": [
+   {
+    "source": 9,
+    "start": 10709,
+    "end": 10745,
+    "passage": "decided to call the language Python.",
+    "rank_score": 0.7506
+   },
+   {
+    "source": 9,
+    "start": 2127,
+    "end": 2169,
+    "passage": "Why was Python created in the first place?",
+    "rank_score": 0.7206
+   },
+   {
+    "source": 9,
+    "start": 41,
+    "end": 56,
+    "passage": "What is Python?",
+    "rank_score": 0.7024
+   },
+   {
+    "source": 9,
+    "start": 58,
+    "end": 134,
+    "passage": "Python is an interpreted, interactive, object-oriented programming language.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 9,
+    "start": 13830,
+    "end": 13882,
+    "passage": "Is Python a good language for beginning programmers?",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 2627,
+    "end": 2749,
+    "passage": "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+    "rank_score": 0.7167
+   },
+   {
+    "source": 10,
+    "start": 40164,
+    "end": 40255,
+    "passage": "Cobra has an Acknowledgements document that lists Python first among influencing languages.",
+    "rank_score": 0.6894
+   },
+   {
+    "source": 10,
+    "start": 31005,
+    "end": 31099,
+    "passage": "The Snek[153][154][155] embedded computing language \"is Python-inspired, but it is not Python.",
+    "rank_score": 0.6795
+   },
+   {
+    "source": 10,
+    "start": 1301,
+    "end": 1550,
+    "passage": "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation,[38] an extensive (\"batteries-included\") standard library, and garbage collection.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 1670,
+    "end": 1786,
+    "passage": "Guido van Rossum began working on Python in the late 1980s as a successor to the ABC programming language. Python 3.",
+    "rank_score": 0.5
+   }
+  ],
+  "variants_identical": false
+ },
+ "C26": {
+  "claim": "Rwanda had more than 10 million internet users in 2025.",
+  "sources": [
+   23
+  ],
+  "base": [
+   {
+    "source": 23,
+    "start": 14381,
+    "end": 14442,
+    "passage": "↑ \"Rwanda launches 5G internet\". The New Times. 10 June 2025.",
+    "rank_score": 0.7308
+   },
+   {
+    "source": 23,
+    "start": 15530,
+    "end": 15660,
+    "passage": "↑ \"Population size and Population characteristics\". National Institute of Statistics of Rwanda (NISR). Retrieved 23 December 2025.",
+    "rank_score": 0.6418
+   },
+   {
+    "source": 23,
+    "start": 6280,
+    "end": 6412,
+    "passage": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+    "rank_score": 0.6393
+   },
+   {
+    "source": 23,
+    "start": 14443,
+    "end": 14550,
+    "passage": "↑ \"Rwanda Launches Starlink Satellite Internet\". CNBC Africa. 22 February 2023. Retrieved 23 December 2025.",
+    "rank_score": 0.6
+   }
+  ],
+  "p2": [
+   {
+    "source": 23,
+    "start": 6280,
+    "end": 6412,
+    "passage": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+    "rank_score": 0.6393
+   },
+   {
+    "source": 23,
+    "start": 75,
+    "end": 176,
+    "passage": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+    "rank_score": 0.6222
+   },
+   {
+    "source": 23,
+    "start": 1513,
+    "end": 1622,
+    "passage": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+    "rank_score": 0.5497
+   }
+  ],
+  "variants_identical": false
+ },
+ "C27": {
+  "claim": "Airtel Rwanda controls over 80% of Rwanda's mobile phone market.",
+  "sources": [
+   23
+  ],
+  "base": [
+   {
+    "source": 23,
+    "start": 4035,
+    "end": 4151,
+    "passage": "The market is a duopoly: MTN Rwanda holds approximately 61.8% of the market, while Airtel Rwanda holds 38.2% (2024).",
+    "rank_score": 0.739
+   },
+   {
+    "source": 23,
+    "start": 1513,
+    "end": 1622,
+    "passage": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+    "rank_score": 0.7375
+   },
+   {
+    "source": 23,
+    "start": 75,
+    "end": 176,
+    "passage": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+    "rank_score": 0.63
+   }
+  ],
+  "p2": [
+   {
+    "source": 23,
+    "start": 4035,
+    "end": 4151,
+    "passage": "The market is a duopoly: MTN Rwanda holds approximately 61.8% of the market, while Airtel Rwanda holds 38.2% (2024).",
+    "rank_score": 0.739
+   },
+   {
+    "source": 23,
+    "start": 1513,
+    "end": 1622,
+    "passage": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+    "rank_score": 0.7375
+   },
+   {
+    "source": 23,
+    "start": 75,
+    "end": 176,
+    "passage": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+    "rank_score": 0.63
+   }
+  ],
+  "variants_identical": true
+ },
+ "C29": {
+  "claim": "Rwanda currently has the fastest broadband download speeds in Africa.",
+  "sources": [
+   23
+  ],
+  "base": [
+   {
+    "source": 23,
+    "start": 6280,
+    "end": 6412,
+    "passage": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+    "rank_score": 0.8812
+   },
+   {
+    "source": 23,
+    "start": 75,
+    "end": 176,
+    "passage": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+    "rank_score": 0.6242
+   },
+   {
+    "source": 23,
+    "start": 14381,
+    "end": 14442,
+    "passage": "↑ \"Rwanda launches 5G internet\". The New Times. 10 June 2025.",
+    "rank_score": 0.5883
+   }
+  ],
+  "p2": [
+   {
+    "source": 23,
+    "start": 6280,
+    "end": 6412,
+    "passage": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+    "rank_score": 0.8812
+   },
+   {
+    "source": 23,
+    "start": 75,
+    "end": 176,
+    "passage": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+    "rank_score": 0.6242
+   },
+   {
+    "source": 23,
+    "start": 1513,
+    "end": 1622,
+    "passage": "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+    "rank_score": 0.5457
+   }
+  ],
+  "variants_identical": false
+ },
+ "C30": {
+  "claim": "Support for Python 2 ended in 2015.",
+  "sources": [
+   9,
+   10
+  ],
+  "base": [
+   {
+    "source": 9,
+    "start": 11635,
+    "end": 11672,
+    "passage": "Python 2.x is not maintained anymore.",
+    "rank_score": 0.7993
+   },
+   {
+    "source": 9,
+    "start": 11017,
+    "end": 11082,
+    "passage": "Python will have a new feature release every 12 months (PEP 602).",
+    "rank_score": 0.6747
+   },
+   {
+    "source": 9,
+    "start": 9014,
+    "end": 9082,
+    "passage": "releases are announced on the comp.lang.python and comp.lang.python.",
+    "rank_score": 0.634
+   },
+   {
+    "source": 9,
+    "start": 11552,
+    "end": 11634,
+    "passage": "Python 3.x is the recommended version and supported by most widely used libraries.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 3614,
+    "end": 3805,
+    "passage": "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and Unicode support.[49] Python 2.",
+    "rank_score": 0.754
+   },
+   {
+    "source": 10,
+    "start": 4302,
+    "end": 4581,
+    "passage": "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and changed syntax. Python 2.7.18, released in 2020, was the last release of Python 2.[55] Several releases in the Python 3.",
+    "rank_score": 0.6948
+   },
+   {
+    "source": 10,
+    "start": 3805,
+    "end": 4056,
+    "passage": "7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-ported to Python 3.[50][51] It no longer receives security patches or updates.[52][53] While Python 2.",
+    "rank_score": 0.6884
+   },
+   {
+    "source": 10,
+    "start": 44382,
+    "end": 44595,
+    "passage": "↑ Holth, Daniel; Moore, Paul (30 March 2013). \"PEP 0441 – Improving Python ZIP Application Support\". Python Enhancement Proposals (PEPs). Archived from the original on 16 November 2015. Retrieved 12 November 2015.",
+    "rank_score": 0.75
+   },
+   {
+    "source": 10,
+    "start": 1551,
+    "end": 1669,
+    "passage": "Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing.",
+    "rank_score": 0.5
+   }
+  ],
+  "p2": [
+   {
+    "source": 9,
+    "start": 11635,
+    "end": 11672,
+    "passage": "Python 2.x is not maintained anymore.",
+    "rank_score": 0.7993
+   },
+   {
+    "source": 9,
+    "start": 11017,
+    "end": 11082,
+    "passage": "Python will have a new feature release every 12 months (PEP 602).",
+    "rank_score": 0.6747
+   },
+   {
+    "source": 9,
+    "start": 9014,
+    "end": 9082,
+    "passage": "releases are announced on the comp.lang.python and comp.lang.python.",
+    "rank_score": 0.634
+   },
+   {
+    "source": 9,
+    "start": 11552,
+    "end": 11634,
+    "passage": "Python 3.x is the recommended version and supported by most widely used libraries.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 3614,
+    "end": 3805,
+    "passage": "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and Unicode support.[49] Python 2.",
+    "rank_score": 0.754
+   },
+   {
+    "source": 10,
+    "start": 4302,
+    "end": 4581,
+    "passage": "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and changed syntax. Python 2.7.18, released in 2020, was the last release of Python 2.[55] Several releases in the Python 3.",
+    "rank_score": 0.6948
+   },
+   {
+    "source": 10,
+    "start": 3805,
+    "end": 4056,
+    "passage": "7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-ported to Python 3.[50][51] It no longer receives security patches or updates.[52][53] While Python 2.",
+    "rank_score": 0.6884
+   },
+   {
+    "source": 10,
+    "start": 1551,
+    "end": 1669,
+    "passage": "Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing.",
+    "rank_score": 0.5
+   },
+   {
+    "source": 10,
+    "start": 2018,
+    "end": 2133,
+    "passage": "[40] As of 2026[update], the Python Software Foundation supports Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.",
+    "rank_score": 0.5
+   }
+  ],
+  "variants_identical": false
+ },
+ "C32": {
+  "claim": "Kenya is the world's largest producer of tea.",
+  "sources": [
+   12
+  ],
+  "base": [
+   {
+    "source": 12,
+    "start": 22934,
+    "end": 23134,
+    "passage": "Kenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150 million, about 10 times the value of Kenya's third most valuable export, coffee.",
+    "rank_score": 0.6921
+   },
+   {
+    "source": 12,
+    "start": 23342,
+    "end": 23414,
+    "passage": "Africa is Kenya's largest export market, followed by the European Union.",
+    "rank_score": 0.681
+   },
+   {
+    "source": 12,
+    "start": 27652,
+    "end": 27742,
+    "passage": "The principal cash crops in Kenyan agriculture are tea, horticultural produce, and coffee.",
+    "rank_score": 0.63
+   },
+   {
+    "source": 12,
+    "start": 18323,
+    "end": 18454,
+    "passage": "Kenya's largest bilateral lender since 2011 has been China, and the largest multilateral lender since 1963 has been the World Bank.",
+    "rank_score": 0.6
+   }
+  ],
+  "p2": [
+   {
+    "source": 12,
+    "start": 22934,
+    "end": 23134,
+    "passage": "Kenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150 million, about 10 times the value of Kenya's third most valuable export, coffee.",
+    "rank_score": 0.6921
+   },
+   {
+    "source": 12,
+    "start": 23342,
+    "end": 23414,
+    "passage": "Africa is Kenya's largest export market, followed by the European Union.",
+    "rank_score": 0.681
+   },
+   {
+    "source": 12,
+    "start": 27652,
+    "end": 27742,
+    "passage": "The principal cash crops in Kenyan agriculture are tea, horticultural produce, and coffee.",
+    "rank_score": 0.63
+   },
+   {
+    "source": 12,
+    "start": 18323,
+    "end": 18454,
+    "passage": "Kenya's largest bilateral lender since 2011 has been China, and the largest multilateral lender since 1963 has been the World Bank.",
+    "rank_score": 0.6
+   }
+  ],
+  "variants_identical": true
+ },
+ "C33": {
+  "claim": "Foreign tourism revenue was equal to about 6% of Kenya's GDP in 2019.",
+  "sources": [
+   12
+  ],
+  "base": [
+   {
+    "source": 12,
+    "start": 33854,
+    "end": 34033,
+    "passage": "Tourism, both domestic and international, accounted for around 6% of Kenya’s economy in 2023.[104] In 2019, foreign tourist revenues stood at $1.76 billion, accounting for only 1.",
+    "rank_score": 0.885
+   },
+   {
+    "source": 12,
+    "start": 34033,
+    "end": 34129,
+    "passage": "6% of Kenya's GDP and approximately 12% of all international tourism receipts in Eastern Africa.",
+    "rank_score": 0.8295
+   },
+   {
+    "source": 12,
+    "start": 3757,
+    "end": 3914,
+    "passage": "[18] According to data by the Central Bank of Kenya,[19] remittances from Kenyans living abroad make up over 3.4 percent of the Gross Domestic Product (GDP).",
+    "rank_score": 0.6428
+   },
+   {
+    "source": 12,
+    "start": 12214,
+    "end": 12365,
+    "passage": "[55] Despite this robust growth, concerns remained about Kenya's debt sustainability, current account deficit, fiscal consolidation and revenue growth.",
+    "rank_score": 0.375
+   }
+  ],
+  "p2": [
+   {
+    "source": 12,
+    "start": 33854,
+    "end": 34033,
+    "passage": "Tourism, both domestic and international, accounted for around 6% of Kenya’s economy in 2023.[104] In 2019, foreign tourist revenues stood at $1.76 billion, accounting for only 1.",
+    "rank_score": 0.885
+   },
+   {
+    "source": 12,
+    "start": 34033,
+    "end": 34129,
+    "passage": "6% of Kenya's GDP and approximately 12% of all international tourism receipts in Eastern Africa.",
+    "rank_score": 0.8295
+   },
+   {
+    "source": 12,
+    "start": 3757,
+    "end": 3914,
+    "passage": "[18] According to data by the Central Bank of Kenya,[19] remittances from Kenyans living abroad make up over 3.4 percent of the Gross Domestic Product (GDP).",
+    "rank_score": 0.6428
+   },
+   {
+    "source": 12,
+    "start": 12214,
+    "end": 12365,
+    "passage": "[55] Despite this robust growth, concerns remained about Kenya's debt sustainability, current account deficit, fiscal consolidation and revenue growth.",
+    "rank_score": 0.375
+   }
+  ],
+  "variants_identical": true
+ },
+ "C34": {
+  "claim": "Agriculture still makes up about 42% of Rwanda's GDP.",
+  "sources": [
+   11
+  ],
+  "base": [
+   {
+    "source": 11,
+    "start": 11972,
+    "end": 12119,
+    "passage": "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.",
+    "rank_score": 0.8238
+   },
+   {
+    "source": 11,
+    "start": 13600,
+    "end": 13745,
+    "passage": "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.",
+    "rank_score": 0.7173
+   },
+   {
+    "source": 11,
+    "start": 5776,
+    "end": 6034,
+    "passage": "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to stop the drain on government resources, and continued improvement in export crop and food production.",
+    "rank_score": 0.6908
+   }
+  ],
+  "p2": [
+   {
+    "source": 11,
+    "start": 11972,
+    "end": 12119,
+    "passage": "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.",
+    "rank_score": 0.8238
+   },
+   {
+    "source": 11,
+    "start": 13600,
+    "end": 13745,
+    "passage": "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.",
+    "rank_score": 0.7173
+   },
+   {
+    "source": 11,
+    "start": 5776,
+    "end": 6034,
+    "passage": "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to stop the drain on government resources, and continued improvement in export crop and food production.",
+    "rank_score": 0.6908
+   }
+  ],
+  "variants_identical": true
+ },
+ "C37": {
+  "claim": "Rwanda is the only country where tourists can safely visit mountain gorillas.",
+  "sources": [
+   11,
+   19
+  ],
+  "base": [
+   {
+    "source": 11,
+    "start": 19037,
+    "end": 19260,
+    "passage": "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visitors per year, who are prepared to pay high prices for permits.",
+    "rank_score": 0.8343
+   },
+   {
+    "source": 11,
+    "start": 19462,
+    "end": 19637,
+    "passage": "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous by Dian Fossey.",
+    "rank_score": 0.6553
+   },
+   {
+    "source": 11,
+    "start": 31992,
+    "end": 32265,
+    "passage": "Nielsen, Hannah; Spenceley, Anna (April 2010). \"The success of tourism in Rwanda – Gorillas and more\" (PDF). African Success Stories Study. World Bank & SNV Netherlands Development Organisation. Archived from the original (PDF) on 20 March 2014. Retrieved 16 November 2015.",
+    "rank_score": 0.5222
+   },
+   {
+    "source": 19,
+    "start": 3130,
+    "end": 3383,
+    "passage": "There have been occasional infiltrations by Rwandan rebels from the Democratic Forces for the Liberation of Rwanda in subsequent years, but these are always stopped quickly by the Rwandan army and there is thought to be no threat to tourism in the park.",
+    "rank_score": 0.5981
+   },
+   {
+    "source": 19,
+    "start": 796,
+    "end": 914,
+    "passage": "It borders Virunga National Park in the Democratic Republic of the Congo and Mgahinga Gorilla National Park in Uganda.",
+    "rank_score": 0.5416
+   },
+   {
+    "source": 19,
+    "start": 2928,
+    "end": 3037,
+    "passage": "The research centre was abandoned, and all tourist activities (including visiting the gorillas) were stopped.",
+    "rank_score": 0.4967
+   }
+  ],
+  "p2": [
+   {
+    "source": 11,
+    "start": 19037,
+    "end": 19260,
+    "passage": "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visitors per year, who are prepared to pay high prices for permits.",
+    "rank_score": 0.8343
+   },
+   {
+    "source": 11,
+    "start": 19462,
+    "end": 19637,
+    "passage": "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous by Dian Fossey.",
+    "rank_score": 0.6553
+   },
+   {
+    "source": 11,
+    "start": 20048,
+    "end": 20156,
+    "passage": "Several memorial sites associated with the Rwandan genocide have begun to generate significant dark tourism.",
+    "rank_score": 0.44
+   },
+   {
+    "source": 19,
+    "start": 3130,
+    "end": 3383,
+    "passage": "There have been occasional infiltrations by Rwandan rebels from the Democratic Forces for the Liberation of Rwanda in subsequent years, but these are always stopped quickly by the Rwandan army and there is thought to be no threat to tourism in the park.",
+    "rank_score": 0.5981
+   },
+   {
+    "source": 19,
+    "start": 796,
+    "end": 914,
+    "passage": "It borders Virunga National Park in the Democratic Republic of the Congo and Mgahinga Gorilla National Park in Uganda.",
+    "rank_score": 0.5416
+   },
+   {
+    "source": 19,
+    "start": 2928,
+    "end": 3037,
+    "passage": "The research centre was abandoned, and all tourist activities (including visiting the gorillas) were stopped.",
+    "rank_score": 0.4967
+   }
+  ],
+  "variants_identical": false
+ },
+ "C39": {
+  "claim": "Rwanda joined the East African Community in 2001.",
+  "sources": [
+   11,
+   23
+  ],
+  "base": [
+   {
+    "source": 11,
+    "start": 13392,
+    "end": 13599,
+    "passage": "[39] Rwanda joined the East African Community in 2007 and there were plans for a common East African shilling, which it had been hoped would be in place by 2015,[40] but have not yet reached fruition (2020).",
+    "rank_score": 0.7159
+   },
+   {
+    "source": 11,
+    "start": 31808,
+    "end": 31991,
+    "passage": "Nantaba, Eriosi (18 October 2010). \"Rwanda services sector boosts GDP\". East African Business Week. Kampala. Archived from the original on 19 October 2012. Retrieved 16 November 2015.",
+    "rank_score": 0.5457
+   },
+   {
+    "source": 11,
+    "start": 2052,
+    "end": 2172,
+    "passage": "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans.",
+    "rank_score": 0.5449
+   },
+   {
+    "source": 23,
+    "start": 13231,
+    "end": 13369,
+    "passage": "1 2 \"Rwanda - The World Factbook\". Central Intelligence Agency. Archived from the original on 13 January 2026. Retrieved 23 December 2024.",
+    "rank_score": 0.5656
+   },
+   {
+    "source": 23,
+    "start": 12007,
+    "end": 12093,
+    "passage": "↑ \"Overview\". Rwanda Information Society Authority (RISA). Retrieved 23 December 2025.",
+    "rank_score": 0.5589
+   },
+   {
+    "source": 23,
+    "start": 13684,
+    "end": 13807,
+    "passage": "1 2 \"Communications: Rwanda\", World Factbook, U.S. Central Intelligence Agency, 28 January 2014. Retrieved 6 February 2014.",
+    "rank_score": 0.5583
+   },
+   {
+    "source": 23,
+    "start": 4628,
+    "end": 4904,
+    "passage": "Communications cables: landlocked; international connectivity provided via terrestrial fiber links to regional submarine cable landing points, including Eastern Africa Submarine Cable System (EASSy), The East African Marine System (TEAMS), and SEACOM (via Kenya and Tanzania).",
+    "rank_score": 0.5
+   }
+  ],
+  "p2": [
+   {
+    "source": 11,
+    "start": 13392,
+    "end": 13599,
+    "passage": "[39] Rwanda joined the East African Community in 2007 and there were plans for a common East African shilling, which it had been hoped would be in place by 2015,[40] but have not yet reached fruition (2020).",
+    "rank_score": 0.7159
+   },
+   {
+    "source": 11,
+    "start": 2052,
+    "end": 2172,
+    "passage": "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans.",
+    "rank_score": 0.5449
+   },
+   {
+    "source": 11,
+    "start": 10899,
+    "end": 11068,
+    "passage": "[31] From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contracted 2.5%.",
+    "rank_score": 0.5194
+   },
+   {
+    "source": 23,
+    "start": 6280,
+    "end": 6412,
+    "passage": "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+    "rank_score": 0.5007
+   },
+   {
+    "source": 23,
+    "start": 7492,
+    "end": 7630,
+    "passage": "[32] Rwanda remains predominantly rural; the 2022 Population and Housing Census reports that 72.1% of the population lives in rural areas.",
+    "rank_score": 0.4822
+   },
+   {
+    "source": 23,
+    "start": 7806,
+    "end": 7949,
+    "passage": "The 2021 UNDP report highlights Rwanda's advancements in incorporating technology in education, specifically aiding students with disabilities.",
+    "rank_score": 0.477
+   },
+   {
+    "source": 23,
+    "start": 4628,
+    "end": 4904,
+    "passage": "Communications cables: landlocked; international connectivity provided via terrestrial fiber links to regional submarine cable landing points, including Eastern Africa Submarine Cable System (EASSy), The East African Marine System (TEAMS), and SEACOM (via Kenya and Tanzania).",
+    "rank_score": 0.5
+   }
+  ],
+  "variants_identical": false
+ },
+ "C41": {
+  "claim": "Since 2015, the first three years of primary school in Rwanda have been taught in English.",
+  "sources": [
+   13
+  ],
+  "base": [
+   {
+    "source": 13,
+    "start": 6139,
+    "end": 6353,
+    "passage": "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all levels of education, including in lower primary (P1–P3).",
+    "rank_score": 0.8068
+   },
+   {
+    "source": 13,
+    "start": 23267,
+    "end": 23423,
+    "passage": "1 2 3 \"All schools levels to use English as medium of instruction\". Ministry of Education, Republic of Rwanda. December 2, 2019. Retrieved November 5, 2025.",
+    "rank_score": 0.7974
+   },
+   {
+    "source": 13,
+    "start": 5703,
+    "end": 5992,
+    "passage": "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three years of primary school (P1–P3), while English was to be used from Primary 4 onward and throughout secondary and tertiary education.",
+    "rank_score": 0.7768
+   },
+   {
+    "source": 13,
+    "start": 3879,
+    "end": 4033,
+    "passage": "From 1977 on, primary school was eight years of education in Kinyarwanda, while three years of post-primary and secondary education were taught in French.",
+    "rank_score": 0.4545
+   }
+  ],
+  "p2": [
+   {
+    "source": 13,
+    "start": 6139,
+    "end": 6353,
+    "passage": "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all levels of education, including in lower primary (P1–P3).",
+    "rank_score": 0.8068
+   },
+   {
+    "source": 13,
+    "start": 5703,
+    "end": 5992,
+    "passage": "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three years of primary school (P1–P3), while English was to be used from Primary 4 onward and throughout secondary and tertiary education.",
+    "rank_score": 0.7768
+   },
+   {
+    "source": 13,
+    "start": 4649,
+    "end": 4798,
+    "passage": "In 2008, in an effort to stimulate Rwanda's integration with the East African Community (EAC), English was adopted as the national teaching language.",
+    "rank_score": 0.6486
+   },
+   {
+    "source": 13,
+    "start": 3879,
+    "end": 4033,
+    "passage": "From 1977 on, primary school was eight years of education in Kinyarwanda, while three years of post-primary and secondary education were taught in French.",
+    "rank_score": 0.4545
+   }
+  ],
+  "variants_identical": false
+ },
+ "C42": {
+  "claim": "Valentine Uwamariya is Rwanda's current Minister of Education.",
+  "sources": [
+   13
+  ],
+  "base": [
+   {
+    "source": 13,
+    "start": 7009,
+    "end": 7127,
+    "passage": "As at 2024[update], Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024.",
+    "rank_score": 0.6885
+   },
+   {
+    "source": 13,
+    "start": 24188,
+    "end": 24275,
+    "passage": "↑ \"Education in Rwanda\". Visit Rwanda Guide. August 19, 2008. Retrieved April 30, 2019.",
+    "rank_score": 0.5555
+   },
+   {
+    "source": 13,
+    "start": 24992,
+    "end": 25108,
+    "passage": "↑ \"Education Sector Strategic Plan 2013-2018\". Rwandan Ministry of Education. MINEDUC. Retrieved September 28, 2016.",
+    "rank_score": 0.5464
+   },
+   {
+    "source": 13,
+    "start": 7257,
+    "end": 7580,
+    "passage": "The general mission of the Ministry of Education shall be to transform the Rwandan citizen into skilled human capital for socio-economic development of the country by ensuring equitable access to quality education focusing on combating illiteracy, promotion of science and technology, critical thinking and positive values.",
+    "rank_score": 0.5
+   }
+  ],
+  "p2": [
+   {
+    "source": 13,
+    "start": 7009,
+    "end": 7127,
+    "passage": "As at 2024[update], Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024.",
+    "rank_score": 0.6885
+   },
+   {
+    "source": 13,
+    "start": 11221,
+    "end": 11334,
+    "passage": "The EdQual initiative in Rwanda has been working with teachers in twelve primary and secondary schools in Rwanda.",
+    "rank_score": 0.557
+   },
+   {
+    "source": 13,
+    "start": 7257,
+    "end": 7580,
+    "passage": "The general mission of the Ministry of Education shall be to transform the Rwandan citizen into skilled human capital for socio-economic development of the country by ensuring equitable access to quality education focusing on combating illiteracy, promotion of science and technology, critical thinking and positive values.",
+    "rank_score": 0.5204
+   }
+  ],
+  "variants_identical": false
+ },
+ "C44": {
+  "claim": "The number of illiterate adults in the world has fallen steadily since 1950.",
+  "sources": [
+   14
+  ],
+  "base": [
+   {
+    "source": 14,
+    "start": 29703,
+    "end": 29958,
+    "passage": "Due to rapid population growth, while the percentage of adults who were illiterate decreased, the actual number of illiterate adults increased from 700 million in 1950 to 878 million in 1990, before starting to decrease and falling to 745 million by 2015.",
+    "rank_score": 0.8137
+   },
+   {
+    "source": 14,
+    "start": 29959,
+    "end": 30179,
+    "passage": "The number of illiterate adults remains higher than in 1950, \"despite decades of universal education policies, literacy interventions and the spread of print material and information and communications technology (ICT)\".",
+    "rank_score": 0.8009
+   },
+   {
+    "source": 14,
+    "start": 91519,
+    "end": 91585,
+    "passage": "In 20 years, illiterate population has been reduced significantly.",
+    "rank_score": 0.768
+   }
+  ],
+  "p2": [
+   {
+    "source": 14,
+    "start": 29703,
+    "end": 29958,
+    "passage": "Due to rapid population growth, while the percentage of adults who were illiterate decreased, the actual number of illiterate adults increased from 700 million in 1950 to 878 million in 1990, before starting to decrease and falling to 745 million by 2015.",
+    "rank_score": 0.8137
+   },
+   {
+    "source": 14,
+    "start": 29959,
+    "end": 30179,
+    "passage": "The number of illiterate adults remains higher than in 1950, \"despite decades of universal education policies, literacy interventions and the spread of print material and information and communications technology (ICT)\".",
+    "rank_score": 0.8009
+   },
+   {
+    "source": 14,
+    "start": 91519,
+    "end": 91585,
+    "passage": "In 20 years, illiterate population has been reduced significantly.",
+    "rank_score": 0.768
+   }
+  ],
+  "variants_identical": true
+ },
+ "C46": {
+  "claim": "2020 is the warmest year on record globally.",
+  "sources": [
+   15,
+   16
+  ],
+  "base": [
+   {
+    "source": 15,
+    "start": 3800,
+    "end": 3864,
+    "passage": "The years 2016 and 2020 are tied for the warmest year on record.",
+    "rank_score": 0.8389
+   },
+   {
+    "source": 15,
+    "start": 3695,
+    "end": 3799,
+    "passage": "4 Most of the warming occurred in the past 40 years, with the seven most recent years being the warmest.",
+    "rank_score": 0.6218
+   },
+   {
+    "source": 15,
+    "start": 7579,
+    "end": 7777,
+    "passage": "Westerhold et al., \"An astronomically dated record of Earth’s climate and its predictability over the last 66 million years.\" Science 369 (11 Sept. 2020): 1383-1387. https://doi.org/10.1126/science.",
+    "rank_score": 0.4925
+   },
+   {
+    "source": 16,
+    "start": 1311,
+    "end": 1409,
+    "passage": "The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024).",
+    "rank_score": 0.7442
+   },
+   {
+    "source": 16,
+    "start": 301,
+    "end": 732,
+    "passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.",
+    "rank_score": 0.7312
+   },
+   {
+    "source": 16,
+    "start": 1410,
+    "end": 1560,
+    "passage": "When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record.",
+    "rank_score": 0.6909
+   }
+  ],
+  "p2": [
+   {
+    "source": 15,
+    "start": 3800,
+    "end": 3864,
+    "passage": "The years 2016 and 2020 are tied for the warmest year on record.",
+    "rank_score": 0.8389
+   },
+   {
+    "source": 15,
+    "start": 3695,
+    "end": 3799,
+    "passage": "4 Most of the warming occurred in the past 40 years, with the seven most recent years being the warmest.",
+    "rank_score": 0.6218
+   },
+   {
+    "source": 15,
+    "start": 5967,
+    "end": 6143,
+    "passage": "The number of record high temperature events in the United States has been increasing, while the number of record low temperature events has been decreasing, since 1950. The U.",
+    "rank_score": 0.4694
+   },
+   {
+    "source": 16,
+    "start": 1311,
+    "end": 1409,
+    "passage": "The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024).",
+    "rank_score": 0.7442
+   },
+   {
+    "source": 16,
+    "start": 301,
+    "end": 732,
+    "passage": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.",
+    "rank_score": 0.7312
+   },
+   {
+    "source": 16,
+    "start": 1410,
+    "end": 1560,
+    "passage": "When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record.",
+    "rank_score": 0.6909
+   }
+  ],
+  "variants_identical": false
+ }
+}
