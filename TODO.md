@@ -94,7 +94,9 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] R1 desktop window (2026-11-29): `pythonw app.py --gui [--ai]` over the unchanged core (docs/r1-desktop-window.md)
 - [ ] R1 real-model validation PENDING: needs about 2.0 GB of free memory (guard 1,984 MiB); run
       `py scripts\gui_demo.py --demo-dir <folder> --ai` (not forced, nothing closed)
-- [ ] R2 setup and launch (awaiting acceptance of R1)
+- [x] R2 setup and launch (2026-11-29): setup.cmd, Start Menu shortcuts, consent-gated verified model download
+      (docs/r2-setup.md); PyInstaller/Inno Setup deferred
+- [ ] R3 reliability pass (awaiting review of R2)
 
 - [ ] Windows installer (PyInstaller + Inno Setup), Start Menu and optional desktop shortcut
 - [ ] Double-click start; no Python commands; first-run model download with checksums

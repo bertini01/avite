@@ -14,6 +14,26 @@ database.
 - Python 3.11 or newer (developed on 3.12.1)
 - No third-party runtime packages (standard library only)
 
+## Install on Windows (no administrator rights)
+
+1. Install **64-bit Python 3.12**, free, from [python.org](https://www.python.org/downloads/), or run
+   `winget install Python.Python.3.12`.
+2. Put the Avite folder where you want to keep it, then double-click **`setup.cmd`**. It:
+   - creates an isolated environment (`.venv`) with pinned packages;
+   - checks the model files (size and SHA-256);
+   - offers to download the missing ones (about 1.1 GB from Hugging Face) **only if you type `yes`**;
+   - adds Start Menu shortcuts.
+3. Start Avite from the **Start Menu: Avite > Avite**, which opens the desktop window without a
+   console. You can also double-click `start-avite.cmd`.
+
+**Running setup again** is always safe: it repairs the environment, re-checks the models and never
+changes your data. **If a step fails,** setup says what to do; the details are in `setup.log`.
+
+**To remove Avite:**
+- Delete the Start Menu folder `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Avite`.
+- Delete the Avite folder. Your data is in its `data` subfolder unless you set `AVITE_DATA_DIR`, so
+  keep a copy if you want it.
+
 ## Run
 
 ```powershell

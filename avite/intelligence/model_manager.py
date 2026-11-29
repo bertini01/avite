@@ -232,7 +232,8 @@ class ModelManager:
             self.unload("worker died")
         path = self.spec.path(self.models_dir)
         if not path.is_file():
-            raise ModelError(f"Model file not found: {path}. See DEVELOPMENT.md to download it.")
+            raise ModelError(f"Model file not found: {path}. Run setup.cmd in the Avite folder to check the model "
+                             "files and download them (it asks before downloading).")
         if self._verify_file and not self._verified:
             self._check_file(path)
         if self.memory_check:
@@ -296,13 +297,14 @@ class ModelManager:
         size = path.stat().st_size
         if size != self.spec.size_bytes:
             raise ModelError(f"{path.name} has the wrong size ({size} bytes, expected {self.spec.size_bytes}); "
-                             "it may be incomplete or corrupted.")
+                             "it may be incomplete or corrupted. Run setup.cmd to check and replace it.")
         digest = hashlib.sha256()
         with path.open("rb") as fh:
             for block in iter(lambda: fh.read(8 * 1024 * 1024), b""):
                 digest.update(block)
         if digest.hexdigest() != self.spec.sha256:
-            raise ModelError(f"{path.name} failed its SHA-256 check and will not be loaded.")
+            raise ModelError(f"{path.name} failed its SHA-256 check and will not be loaded. Run setup.cmd to check "
+                             "and replace it.")
         self._verified = True
 
     def _await_reply(self, timeout: float) -> tuple[str, Any]:

@@ -1,5 +1,20 @@
 # Changelog
 
+## R2: setup and launch (2026-11-29)
+
+- `setup.cmd` and `install/installer.py` (standard library only; outside the `avite` package, so the assistant runtime keeps its single network module):
+  - Python 3.12/3.13 check;
+  - `.venv` with `requirements.txt`, fully pinned and wheels only; llama-cpp-python by release URL
+    with SHA-256;
+  - model check (size and SHA-256) and download only after a typed `yes`, resumable, verified before
+    use; an invalid file is kept as a backup;
+  - Start Menu shortcuts with no administrator rights;
+  - smoke test and clear recovery messages (`setup.log`).
+- `start-avite.cmd` launches the window directly. Missing or invalid model messages now point to
+  `setup.cmd`.
+- 25 tests, plus a real clean-folder installation. Packaging with PyInstaller and Inno Setup is
+  deferred: `docs/r2-setup.md`.
+
 ## R1: desktop window (2026-11-29)
 
 - `pythonw app.py --gui [--ai]`: a Tkinter window (standard library; no new package) over the
