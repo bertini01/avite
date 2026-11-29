@@ -1,6 +1,6 @@
 {
- "version": 2,
- "note": "P3 schemas, revised after the PO decisions of 2026-11-28 (design only). Property ORDER is part of the design: the grammar must emit properties in the order listed. The current backend builds grammars from json.dumps(schema, sort_keys=True), which would emit them alphabetically, so an implementation must build this grammar order-preserving. The model output contains NO free-text reason, NO verdict and NO provenance claims: Python decides where every span came from by locating it.",
+ "version": 3,
+ "note": "P3 schemas, revision 3 (2026-11-29), after the PO's eleven decisions. DESIGN ONLY. Property ORDER is part of the design: the grammar must be built order-preserving (the current backend sorts keys). The model output has NO free-text reason, NO verdict and NO provenance claims: Python locates every span and decides its origin. Revision 2 is in git history (commit 13fc1e8).",
  "fact_extraction_model_output": {
   "type": "object",
   "properties": {
@@ -11,57 +11,70 @@
     "items": {
      "type": "object",
      "properties": {
-      "entity":     {"type": "string", "maxLength": 60},
-      "measure":    {"type": "string", "maxLength": 80},
-      "value":      {"type": "string", "maxLength": 50},
-      "period":     {"type": "string", "maxLength": 30},
-      "qualifiers": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
-      "stance":     {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
-      "cue":        {"type": "string", "maxLength": 30}
+      "entity":           {"type": "string", "maxLength": 60},
+      "measure":          {"type": "string", "maxLength": 80},
+      "value":            {"type": "string", "maxLength": 50},
+      "items":            {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 40}},
+      "list_cue":         {"type": "string", "maxLength": 20},
+      "period":           {"type": "string", "maxLength": 30},
+      "qualifiers":       {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
+      "statement_type":   {"enum": ["asserted", "negated", "attributed_statement", "reported_belief", "correction", "hypothetical"]},
+      "attribution":      {"type": "string", "maxLength": 60},
+      "characterization": {"type": "string", "maxLength": 30},
+      "negation_cue":     {"type": "string", "maxLength": 30},
+      "corrects":         {"type": "string", "maxLength": 60}
      },
-     "required": ["entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
+     "required": ["entity", "measure", "value", "items", "list_cue", "period", "qualifiers", "statement_type", "attribution", "characterization", "negation_cue", "corrects"],
      "additionalProperties": false
     }
    }
   },
   "required": ["about", "facts"],
-  "additionalProperties": false,
-  "worst_case_output": "1,500 characters = 383-462 tokens (measured with the model's tokenizer on prose and infobox text); max_tokens 512"
- },
- "claim_record_model_output": {
-  "type": "object",
-  "properties": {
-   "kind":         {"enum": ["quantity", "date", "rank", "trend", "comparison", "stance", "other"]},
-   "entity":       {"type": "string", "maxLength": 60},
-   "other_entity": {"type": "string", "maxLength": 60},
-   "measure":      {"type": "string", "maxLength": 80},
-   "value":        {"type": "string", "maxLength": 50},
-   "period":       {"type": "string", "maxLength": 30},
-   "qualifiers":   {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
-   "stance":       {"enum": ["asserted", "negated", "attributed", "hypothetical"]},
-   "cue":          {"type": "string", "maxLength": 30}
-  },
-  "required": ["kind", "entity", "other_entity", "measure", "value", "period", "qualifiers", "stance", "cue"],
   "additionalProperties": false
+ },
+ "field_meaning": {
+  "entity": "who or what the fact is about, copied verbatim; empty if not stated",
+  "measure": "the words naming what is counted, measured or done",
+  "value": "the number with its unit or scale words, a date, a rank or a count word; empty for a list or a non-numeric statement",
+  "items": "for a list: each item copied verbatim (decision 10)",
+  "list_cue": "the words that say whether a list is complete or not: 'include', 'such as', 'expanded to', 'only', 'all' (Python decides completeness from a fixed table)",
+  "period": "the time words",
+  "qualifiers": "short phrases that narrow the meaning ('both doses', 'above the pre-industrial average')",
+  "statement_type": "asserted / negated: the source's own voice; attributed_statement: the source reports what a named party states or reports ('according to NOAA', 'the result of the paper was'); reported_belief: the source reports that someone believed or thought something; correction: the source's own statement that a belief or claim is false, as its own clause; hypothetical",
+  "attribution": "verbatim span naming who states or believes it ('NOAA National Centers for Environmental Information', 'some among the British public')",
+  "characterization": "verbatim evaluative words the source attaches to a belief ('wrongly', 'misconceptions'); recorded and shown, never a correction by itself (decision 1)",
+  "negation_cue": "verbatim negation words ('cannot', 'not')",
+  "corrects": "for a correction: a verbatim span of the belief or claim it corrects, if the source states it"
  },
  "verified_span (Python, for every text field)": {
   "text": "the span exactly as found",
-  "origin": "passage | context:heading | context:previous | metadata:title | claim",
-  "start": "document offset (null for metadata:title)",
-  "end": "document offset (null for metadata:title)",
-  "rule": "Located in the passage first, then in the heading, then in the previous sentence (the claim record: in the claim). Not found -> the field is emptied. 'value' and 'cue' must have origin 'passage' (the fact belongs to the passage), otherwise the fact is dropped. An empty entity may be filled from the page title only under the single-subject rule (origin metadata:title, title text recorded). Span binding: the passage spans of one fact must lie in one clause, and conflict-table words in the value's clause are added to the qualifiers (qualifier sweep); otherwise the fact is dropped. The extraction prompt is claim-blind: it shows the claim's subject and measure, never its value or year."
+  "origin": "passage | context:heading | context:previous | context:section | metadata:title | metadata:alias | claim",
+  "start": "document offset (null for metadata)",
+  "end": "document offset (null for metadata)",
+  "rules": [
+   "located in the passage first, then the heading, then the previous segment, then the bounded section (decision 6); not found -> the field is emptied",
+   "value, items, negation_cue and characterization must come from the passage (the fact is the passage's)",
+   "span binding: all passage spans of one fact lie in one clause; conflict-table words in the value's clause are added to the qualifiers; otherwise the fact is dropped",
+   "an empty entity may come from the page title only under the single-subject rule, or from the maintained alias table (decision 4: e.g. 'HIV/AIDS' -> HIV/AIDS); origin and the title or alias entry are recorded",
+   "the extraction prompt is claim-blind: it shows the claim's subject and measure, never its value or year"
+  ]
  },
  "python_parsed_fields": {
-  "note": "Never produced by the model. Computed by Python from the verified spans.",
-  "number": "decimal, from value (digits, '579 000', '1.13', word numbers one..twenty, ordinals '3rd')",
-  "scale": "1 | 1e3 | 1e6 | 1e9, from thousand/million/billion",
-  "unit": "% | percentage points | in | cm | m | km | ft | °C | °F | ha | km2 | sq mi | t | kg | count | year | rank | cardinality | currency:<code>",
-  "secondary": "a parenthetical conversion bound to its own unit, e.g. '8 inches (20 centimeters)' -> [8 in, 20 cm]; must agree with the primary within both intervals, otherwise abstain",
-  "precision_step": "place value of the last significant digit written ('10.6 million' -> 0.1 million; '77%' -> 1; '579 000' -> 1,000: trailing zeros of an integer are treated as rounding)",
-  "approximation": "true when the value span or the words before it contain about | approximately | around | roughly | nearly | almost | circa | ~ | some | close to ('estimated' is recorded as a qualifier, not an approximation)",
-  "interval": "exact reading: [v - step/2, v + step/2]; approximate: [v - step, v + step]; explicit range 'A to B' / 'A-B': [A - stepA/2, B + stepB/2]; counts of discrete things written as integers without approximation: [v, v]",
-  "claim_interval": "as above, plus comparators: more than / over X -> (X, inf); at least X -> [X, inf); less than / under X -> (-inf, X); at most X -> (-inf, X]; almost / nearly X -> [X - step, X); thresholds are taken exactly as stated",
-  "period_parsed": "year | year range | month-year | as_of(date) | generic_rate | named relative phrase | none",
-  "stance_flags": "source_marks_belief_false: true when an 'attributed' fact's cue contains wrongly | falsely | mistakenly | misconception | myth (shown as context, never a verdict; see decision 3)"
+  "number": "decimal, from value",
+  "scale": "1 | 1e3 | 1e6 | 1e9",
+  "unit": "fixed unit table; % and percentage points never mixed; currencies never converted",
+  "precision": "known: decimals written ('1.13 million' -> 0.01 million; '77%' -> 1); UNKNOWN for integers ending in zeros ('579 000', '2,000') unless the source states the precision (decision 3)",
+  "approximation": "about | approximately | around | roughly | nearly | circa | ~ | some | close to",
+  "interval": "plain value with known precision: [v - step/2, v + step/2]; approximate: [v - step, v + step]; UNKNOWN precision: the value is compared only for exact equality or with a stated comparator; a difference smaller than one order of the last non-zero digit is 'not established'",
+  "claim_interval": "comparators taken as stated: more than X -> (X, inf); at least -> [X, inf); less than -> (-inf, X); at most -> (-inf, X]; almost X -> [X - step, X)",
+  "period_parsed": "year | year range | month-year | as_of(date) | cumulative(since, as_of) | generic_rate | relative phrase | none",
+  "list": "items + completeness from list_cue: 'only', 'all', 'exactly' -> complete; 'include', 'such as', 'expanded to', 'among' or none -> NOT complete (absence proves nothing)",
+  "reporting_date": "the source's stored publication date, or the latest year stated in the passage; always shown with the result (decision 5)"
+ },
+ "measured_output_size": {
+  "worst_case_tokens": {"1 fact": "280-332", "2 facts": "559-654", "3 facts": "846-986"},
+  "typical_one_fact_tokens": 95,
+  "method": "fields filled to their limits with real source text (prose: HIV/AIDS page; numbers: Kenya economy page), counted with the qwen2.5-1.5b tokenizer, 2026-11-29",
+  "consequence": "3 facts at the limits take about 2 minutes per call at the measured 7.7 tokens/s (estimate); see README Q-R3-1"
  }
 }

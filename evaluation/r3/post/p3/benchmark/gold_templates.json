@@ -1,0 +1,804 @@
+{
+ "status": "BLANK gold templates for human annotation (PO decision C). No gold answer has been filled in; no model output is used as gold. Passages are exactly as the current splitter produces them, with document offsets; check them with the stored sources before annotating.",
+ "fact_template": {
+  "entity": {
+   "text": "",
+   "origin": ""
+  },
+  "measure": {
+   "text": "",
+   "origin": ""
+  },
+  "value": {
+   "text": "",
+   "origin": "passage"
+  },
+  "items": [],
+  "list_cue": "",
+  "period": {
+   "text": "",
+   "origin": ""
+  },
+  "qualifiers": [],
+  "statement_type": "",
+  "attribution": "",
+  "characterization": "",
+  "negation_cue": "",
+  "corrects": "",
+  "notes": ""
+ },
+ "examples": [
+  {
+   "id": "G01",
+   "case": "C17",
+   "claim": "In 2025, 84% of the world's children received both doses of the measles vaccine.",
+   "tests": "numbers; definitions: one dose vs both doses in one sentence",
+   "passages": [
+    {
+     "source": 6,
+     "title": "Measles",
+     "passage": {
+      "start": 7192,
+      "end": 7360,
+      "text": "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday."
+     },
+     "context": {
+      "heading": {
+       "start": 5707,
+       "end": 5717,
+       "text": "Prevention"
+      },
+      "previous": {
+       "start": 6959,
+       "end": 7191,
+       "text": "Combining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects."
+      },
+      "section": {
+       "start": 5717,
+       "end": 7624,
+       "chars": 1907,
+       "text": "\nCommunity-wide vaccination is the most effective way to prevent measles. All children should be vaccinated against measles. The vaccine is safe, effective and inexpensive.\nChildren should receive two doses of the vaccine to ensure they are immune. The first dose should be given at 9 months of age in countries with ongoing measles transmission and a high risk of measles death among infants. In countries with low risk of transmission, the first dose can be given at 12 months of age. The second dose should be given in the second year of life, at 15–18 months of age, or at school entry in countries with very low transmission and high coverage. The minimum interval between doses is 4 weeks.\nThe measles vaccine is given alone or often combined with vaccines for mumps, rubella and/or varicella.\nRoutine measles vaccination, combined with mass immunization campaigns in countries with high case rates are crucial for reducing global measles deaths. The measles vaccine has been in use for about 60 years and costs less than US$ 1 per child. The measles vaccine is also used in emergencies to stop outbreaks from spreading. The risk of measles outbreaks is particularly high amongst refugees, who should be vaccinated as soon as possible.\nCombining vaccines slightly increases the cost but allows for shared delivery and administration costs and importantly, adds the benefit of protection against rubella, which is the leading cause of vaccine-preventable birth defects.\nIn 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first birthday. Two doses of the vaccine are recommended to ensure immunity and prevent outbreaks, as not all children develop immunity from the first dose.\nApproximately 29 million infants remained under-protected against measles in 2025, according to WHO and UNICEF estimates.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G02",
+   "case": "C13",
+   "claim": "About 10.7 million people fell ill with tuberculosis in 2025.",
+   "tests": "numbers and stated precision; 'estimated'",
+   "passages": [
+    {
+     "source": 2,
+     "title": "Tuberculosis (TB)",
+     "passage": {
+      "start": 372,
+      "end": 559,
+      "text": "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups."
+     },
+     "context": {
+      "heading": {
+       "start": 0,
+       "end": 9,
+       "text": "Key facts"
+      },
+      "previous": {
+       "start": 244,
+       "end": 371,
+       "text": "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance."
+      },
+      "section": {
+       "start": 9,
+       "end": 855,
+       "chars": 846,
+       "text": "\nA total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV). Globally, TB is the world’s leading cause of death from a single infectious agent and ranks 13th among all causes of death.\nTB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance.\nIn 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.\nMultidrug-resistant TB (MDR-TB) remains a public health crisis and a health security threat. Only about two in five people with drug-resistant TB accessed treatment in 2025.\nGlobal efforts to combat TB have saved an estimated 86 million lives since the year 2000.\nTB is preventable and curable.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G03",
+   "case": "C02",
+   "claim": "The WHO African Region accounted for 95% of the world's malaria cases in 2024.",
+   "tests": "round numbers (579 000); several facts in one sentence; cases vs deaths",
+   "passages": [
+    {
+     "source": 1,
+     "title": "Fact sheet about malaria",
+     "passage": {
+      "start": 215,
+      "end": 330,
+      "text": "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+     },
+     "context": {
+      "heading": {
+       "start": 0,
+       "end": 9,
+       "text": "Key facts"
+      },
+      "previous": {
+       "start": 122,
+       "end": 214,
+       "text": "The WHO African Region carries a disproportionately high share of the global malaria burden."
+      },
+      "section": {
+       "start": 9,
+       "end": 409,
+       "chars": 400,
+       "text": "\nGlobally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries.\nThe WHO African Region carries a disproportionately high share of the global malaria burden.\nIn 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.\nChildren under 5 accounted for about 75% of all malaria deaths in the Region.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G04",
+   "case": "C12",
+   "claim": "Tuberculosis kills more than 1.2 million people a year.",
+   "tests": "different measurement periods; conflicting sources; subject from the title",
+   "passages": [
+    {
+     "source": 2,
+     "title": "Tuberculosis (TB)",
+     "passage": {
+      "start": 10,
+      "end": 119,
+      "text": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV)."
+     },
+     "context": {
+      "heading": {
+       "start": 0,
+       "end": 9,
+       "text": "Key facts"
+      },
+      "previous": null,
+      "section": {
+       "start": 9,
+       "end": 855,
+       "chars": 846,
+       "text": "\nA total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV). Globally, TB is the world’s leading cause of death from a single infectious agent and ranks 13th among all causes of death.\nTB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance.\nIn 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in all countries and age groups.\nMultidrug-resistant TB (MDR-TB) remains a public health crisis and a health security threat. Only about two in five people with drug-resistant TB accessed treatment in 2025.\nGlobal efforts to combat TB have saved an estimated 86 million lives since the year 2000.\nTB is preventable and curable.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    },
+    {
+     "source": 5,
+     "title": "Tuberculosis - Wikipedia",
+     "passage": {
+      "start": 2578,
+      "end": 2753,
+      "text": "In 2024, new cases per year reached an estimated 10.7 million people and caused 1.23 million deaths, making it the leading cause of death from a infectious agent worldwide.[1]"
+     },
+     "context": {
+      "heading": {
+       "start": 100,
+       "end": 175,
+       "text": "Phthisis, phthisis pulmonalis, consumption, white death, great white plague"
+      },
+      "previous": {
+       "start": 2470,
+       "end": 2577,
+       "text": "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11]"
+      },
+      "section": {
+       "start": 175,
+       "end": 3319,
+       "chars": 3144
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G05",
+   "case": "C50",
+   "claim": "Global sea level rose by about 20 inches over the last century.",
+   "tests": "units: a value with a parenthetical conversion",
+   "passages": [
+    {
+     "source": 15,
+     "title": "Evidence - NASA Science",
+     "passage": {
+      "start": 5038,
+      "end": 5112,
+      "text": "Global sea level rose about 8 inches (20 centimeters) in the last century."
+     },
+     "context": {
+      "heading": {
+       "start": 3948,
+       "end": 3975,
+       "text": "The Ocean Is Getting Warmer"
+      },
+      "previous": {
+       "start": 5018,
+       "end": 5037,
+       "text": "Sea Level Is Rising"
+      },
+      "section": {
+       "start": 3975,
+       "end": 8845,
+       "chars": 4870
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G06",
+   "case": "C48",
+   "claim": "In 2024, global surface temperature was 1.46°C above the 20th-century average.",
+   "tests": "units (°F/°C) and definitions (two baselines); period available only from context",
+   "passages": [
+    {
+     "source": 16,
+     "title": "Climate change: global temperature",
+     "passage": {
+      "start": 452,
+      "end": 800,
+      "text": "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900."
+     },
+     "context": {
+      "heading": {
+       "start": 274,
+       "end": 300,
+       "text": "Global temperature in 2024"
+      },
+      "previous": {
+       "start": 301,
+       "end": 451,
+       "text": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."
+      },
+      "section": {
+       "start": 300,
+       "end": 1937,
+       "chars": 1637,
+       "text": "\nAccording to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.\nGlobal temperatures in 2024 were above the 1991-2020 average (red) across most of the planet. Yearly temperatures compared to the 20th-century average (bar chart) show that it has been 48 years since Earth had a cooler-than-average year. NOAA Climate.gov image, based on data from NOAA National Centers for Environmental Information.\nThe 2024 global temperature anomaly (anomaly means “difference from average”) is 0.18 degrees F (0.10 degrees C) warmer than the previous record, set the year before, in 2023. The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024). When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record.\nOther 2024 rankings included...\nwarmest year on record for both the Northern and Southern Hemispheres individually,\nwarmest year on record for land and ocean areas individually,\nupper ocean heat content was highest on record.\nFor more regional details and 2024 climate statistics, see the 2024 Global Climate Report from NOAA's National Centers for Environmental Information.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G07",
+   "case": "C15",
+   "claim": "You can catch HIV by kissing someone or sharing food with them.",
+   "tests": "negation in the source's own voice",
+   "passages": [
+    {
+     "source": 21,
+     "title": "HIV and AIDS",
+     "passage": {
+      "start": 3088,
+      "end": 3247,
+      "text": "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water."
+     },
+     "context": {
+      "heading": {
+       "start": 2860,
+       "end": 2872,
+       "text": "Transmission"
+      },
+      "previous": {
+       "start": 3018,
+       "end": 3087,
+       "text": "HIV can also be transmitted to a child during pregnancy and delivery."
+      },
+      "section": {
+       "start": 2872,
+       "end": 4205,
+       "chars": 1333,
+       "text": "\nHIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen, and vaginal secretions. HIV can also be transmitted to a child during pregnancy and delivery. People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.\nPeople living with HIV who are taking ART and have an undetectable viral load will not transmit HIV to their sexual partners. Early access to ART and support to remain on treatment is therefore critical not only to improve the health of people living with HIV but also to prevent HIV transmission.\nRisk factors\nBehaviours and conditions that put people at greater risk of contracting HIV include:\nhaving anal or vaginal sex without a condom;\nhaving another sexually transmitted infection (STI) such as syphilis, herpes, chlamydia, gonorrhoea and bacterial vaginosis;\nharmful use of alcohol or drugs in the context of sexual behaviour;\nsharing contaminated needles, syringes and other injecting equipment, or drug solutions when injecting drugs;\nreceiving unsafe injections, blood transfusions, or tissue transplantation; and\nmedical procedures that involve unsterile cutting or piercing; or accidental needle stick injuries, including among health workers.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G08",
+   "case": "C15",
+   "claim": "You can catch HIV by kissing someone or sharing food with them.",
+   "tests": "historical belief with a source characterization ('wrongly')",
+   "passages": [
+    {
+     "source": 22,
+     "title": "HIV/AIDS - Wikipedia",
+     "passage": {
+      "start": 69142,
+      "end": 69335,
+      "text": "In 2014, some among the British public wrongly thought one could get HIV from kissing (16%), sharing a glass (5%), spitting (16%), a public toilet seat (4%), and coughing or sneezing (5%).[310]"
+     },
+     "context": {
+      "heading": {
+       "start": 68180,
+       "end": 68222,
+       "text": "Main article: Criminal transmission of HIV"
+      },
+      "previous": {
+       "start": 68890,
+       "end": 69141,
+       "text": "There are many misconceptions about HIV and AIDS. Three misconceptions are that AIDS can spread through casual contact, that sexual intercourse with a virgin will cure AIDS,[305][306][307] and that HIV can infect only gay men and drug users.[308][309]"
+      },
+      "section": {
+       "start": 68222,
+       "end": 70549,
+       "chars": 2327,
+       "text": "\nCriminal transmission of HIV is the intentional or reckless infection of a person with HIV, and a specific type of crime in some jurisdictions.[301] Others may charge the accused under laws enacted before the HIV pandemic.\nIn 1996, Ugandan-born Canadian Johnson Aziga was diagnosed with HIV; he subsequently had unprotected sex with eleven women without disclosing his diagnosis. By 2003, seven had contracted HIV, including two who died from AIDS-related complications.[302][303] Aziga was convicted of first-degree murder and sentenced to life imprisonment.[304]\nMisconceptions\nMain articles: Misconceptions about HIV/AIDS and Discredited HIV/AIDS origins theories\nThere are many misconceptions about HIV and AIDS. Three misconceptions are that AIDS can spread through casual contact, that sexual intercourse with a virgin will cure AIDS,[305][306][307] and that HIV can infect only gay men and drug users.[308][309] In 2014, some among the British public wrongly thought one could get HIV from kissing (16%), sharing a glass (5%), spitting (16%), a public toilet seat (4%), and coughing or sneezing (5%).[310] Other misconceptions are that any act of anal intercourse between two uninfected gay men can lead to HIV infection, and that open discussion of HIV and homosexuality in schools will lead to increased rates of AIDS.[311]\nA small group of individuals continue to dispute the connection between HIV and AIDS,[312] the existence of HIV itself, or the validity of HIV testing and treatment methods.[313][314] These claims, known as AIDS denialism, have been examined and rejected by the scientific community.[315] However, they have had a significant political impact, particularly in South Africa, where the government's official embrace of AIDS denialism (1999–2005) was responsible for its ineffective response to that country's AIDS epidemic, and has been blamed for hundreds of thousands of avoidable deaths and HIV infections.[316][317][318]\nSeveral discredited conspiracy theories have held that HIV was created by scientists, either inadvertently or deliberately. Operation INFEKTION was a worldwide Soviet active measures operation to spread the claim that the United States had created HIV/AIDS. Surveys show that a significant number of people believed—and continue to believe—in such claims.[319]\nResearch\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G09",
+   "case": "C46",
+   "claim": "2020 is the warmest year on record globally.",
+   "tests": "attribution: 'according to NOAA'",
+   "passages": [
+    {
+     "source": 16,
+     "title": "Climate change: global temperature",
+     "passage": {
+      "start": 301,
+      "end": 451,
+      "text": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850."
+     },
+     "context": {
+      "heading": {
+       "start": 274,
+       "end": 300,
+       "text": "Global temperature in 2024"
+      },
+      "previous": {
+       "start": 179,
+       "end": 273,
+       "text": "NOAA Climate.gov graph, based on data from the National Centers for Environmental Information."
+      },
+      "section": {
+       "start": 300,
+       "end": 1937,
+       "chars": 1637,
+       "text": "\nAccording to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsius) and 2.63 degrees Fahrenheit (1.46 degrees Celsius) above the pre-industrial average (56.7 degrees Fahrenheit, or 13.7 degrees Celsius), which NOAA defines as the period from 1850-1900.\nGlobal temperatures in 2024 were above the 1991-2020 average (red) across most of the planet. Yearly temperatures compared to the 20th-century average (bar chart) show that it has been 48 years since Earth had a cooler-than-average year. NOAA Climate.gov image, based on data from NOAA National Centers for Environmental Information.\nThe 2024 global temperature anomaly (anomaly means “difference from average”) is 0.18 degrees F (0.10 degrees C) warmer than the previous record, set the year before, in 2023. The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024). When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record.\nOther 2024 rankings included...\nwarmest year on record for both the Northern and Southern Hemispheres individually,\nwarmest year on record for land and ocean areas individually,\nupper ocean heat content was highest on record.\nFor more regional details and 2024 climate statistics, see the 2024 Global Climate Report from NOAA's National Centers for Environmental Information.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G10",
+   "case": "C22",
+   "claim": "M-Pesa operates in Rwanda.",
+   "tests": "list of places; subject 'It' from context or title",
+   "passages": [
+    {
+     "source": 7,
+     "title": "M-PESA - Wikipedia",
+     "passage": {
+      "start": 501,
+      "end": 624,
+      "text": "It has since expanded to Tanzania, Mozambique, Democratic Republic of the Congo (DRC), Lesotho, Ghana, Egypt, and Ethiopia."
+     },
+     "context": {
+      "heading": {
+       "start": 112,
+       "end": 126,
+       "text": "Operating area"
+      },
+      "previous": {
+       "start": 267,
+       "end": 500,
+       "text": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya.[1]"
+      },
+      "section": {
+       "start": 126,
+       "end": 2133,
+       "chars": 2007,
+       "text": "\nKenya, Tanzania, Lesotho, DRC, Ghana, Mozambique, Egypt, Ethiopia.\nMembers\nSafaricom\nFounded\n2007\nOwner\nSafaricom\nWebsite\nwww.m-pesa.africa\nM-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya.[1] It has since expanded to Tanzania, Mozambique, Democratic Republic of the Congo (DRC), Lesotho, Ghana, Egypt, and Ethiopia. The rollouts in India, Romania, and Albania were terminated amid low market uptake. M-PESA allows users to deposit, withdraw, transfer money, pay for goods and services (Lipa na M-PESA, Swahili for \"Pay with M-PESA\"), access credit and savings, all with a mobile device.[2]\nThe service allows users to deposit money into an account stored on their cell phones, to send balances using PIN-secured SMS text messages to other users, including sellers of goods and services, and to redeem deposits for regular money. Users are charged a fee for sending and withdrawing money using the service.[3]\nM-PESA is a branchless banking service; M-PESA customers can deposit and withdraw money from a network of agents that includes airtime resellers and retail outlets acting as banking agents.\nM-PESA spread quickly, and by 2010 had become the most successful mobile-phone-based financial service in the developing world.[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya. By June 2016, a total of 7 million M-PESA accounts had been opened in Tanzania by Vodacom. The service has been lauded for giving millions of people access to the formal financial system and for reducing crime in otherwise largely cash-based societies.[5] However, the near-monopolistic providers of the M-PESA service are sometimes criticized for the high cost that the service imposes on its often poor users. For instance, M-PESA charges KES 29 to withdraw KES 300, translating to about 10% withdrawal fees.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G11",
+   "case": "C31",
+   "claim": "Kenya is the main destination for Rwanda's exports.",
+   "tests": "multiple entities with values in one sentence",
+   "passages": [
+    {
+     "source": 12,
+     "title": "Economy of Kenya - Wikipedia",
+     "passage": {
+      "start": 24106,
+      "end": 24234,
+      "text": "Kenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports).[93][94]"
+     },
+     "context": {
+      "heading": {
+       "start": 22926,
+       "end": 22933,
+       "text": "Weapons"
+      },
+      "previous": {
+       "start": 23885,
+       "end": 24105,
+       "text": "Many of Kenya's problems relating to the export of goods are believed by economists to be caused by the fact that Kenya's exports are inexpensive items that do not bring substantial amounts of money into the country.[71]"
+      },
+      "section": {
+       "start": 22933,
+       "end": 24235,
+       "chars": 1302,
+       "text": "\nKenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150 million, about 10 times the value of Kenya's third most valuable export, coffee. Kenya's other significant exports are petroleum products, fish, cement, pyrethrum, and sisal. The leading imports are crude petroleum, chemicals, manufactured goods, machinery, and transportation equipment. Africa is Kenya's largest export market, followed by the European Union.[71]\nThe major destinations for exports are Uganda, Tanzania, the United Kingdom, and the Netherlands. Major suppliers are China, India, the United Arab Emirates, Saudi Arabia, and South Africa. Kenya's main exports to the United States are garments traded under the terms of the African Growth and Opportunity Act. Notwithstanding this, Kenya's apparel industry is struggling to hold its ground against Asian competition and runs a trade deficit with the United States. Many of Kenya's problems relating to the export of goods are believed by economists to be caused by the fact that Kenya's exports are inexpensive items that do not bring substantial amounts of money into the country.[71]\nKenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports).[93][94]\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G12",
+   "case": "C19",
+   "claim": "M-Pesa's full commercial launch in Kenya took place in 2005.",
+   "tests": "subject available only from title/context",
+   "passages": [
+    {
+     "source": 7,
+     "title": "M-PESA - Wikipedia",
+     "passage": {
+      "start": 3358,
+      "end": 3672,
+      "text": "The learning from the pilot helped to confirm the market need for the service and although it mainly revolved around facilitating loan repayments and disbursements for Faulu customers, it also tested features such as airtime purchase and national remittance. The full commercial launch was initiated in March 2007."
+     },
+     "context": {
+      "heading": {
+       "start": 2133,
+       "end": 2140,
+       "text": "History"
+      },
+      "previous": {
+       "start": 3231,
+       "end": 3357,
+       "text": "The successful operation of the pilot was a key component in Vodafone and Safaricom's decision to take the product full scale."
+      },
+      "section": {
+       "start": 2140,
+       "end": 5709,
+       "chars": 3569
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G13",
+   "case": "C26",
+   "claim": "Rwanda had more than 10 million internet users in 2025.",
+   "tests": "infobox label + value (recovered by the splitter fix); subject from the title",
+   "passages": [
+    {
+     "source": 23,
+     "title": "Telecommunications in Rwanda - Wikipedia",
+     "passage": {
+      "start": 5482,
+      "end": 5566,
+      "text": "Internet users:\n5.5 million individual users, ~38% of the population (Mid-2025);[26]"
+     },
+     "context": {
+      "heading": {
+       "start": 5444,
+       "end": 5452,
+       "text": "Internet"
+      },
+      "previous": {
+       "start": 5460,
+       "end": 5481,
+       "text": "Top-level domain: .rw"
+      },
+      "section": {
+       "start": 5452,
+       "end": 7782,
+       "chars": 2330,
+       "text": "\n[edit]\nTop-level domain: .rw\nInternet users:\n5.5 million individual users, ~38% of the population (Mid-2025);[26]\n10.1 million active mobile internet subscriptions (2025);[7]\n2.65 million users, 21.7% of the population (2018);[16]\n450,000 users, 59th in the world (2009);\n25,000 users (2002).\nFixed broadband: 86,173 subscriptions, approx. 120th in the world; 0.6% of the population (2025).[7]\nWireless broadband: 10.1 million subscriptions, approx. 70% penetration rate (2025).[7]\nInternet hosts: 313,186 hosts (2025).[27]\nIPv4: 314,880 addresses allocated; 22.8 addresses per 1000 people (2025).[28]\nInternet service providers: 2 telecommunication operators (MNOs), 4 Internet service providers (ISPs), 1 wholesaler network service provider, 2 network facility providers, and 23 retail Internet service providers (2025).[29]\nRwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.[30]\nThe Internet has been available from mobile cellular phones since 2007, but the high cost of phones and limited bandwidth restrained its popularity for several years. With completion of the government-sponsored fiber-optic cable expansion project in 2011, telecommunication services throughout the country have improved and the amount of mobile cellular Internet access and use has increased.[30]\nIn 2009, RURA set up the Rwanda Internet Exchange (RINEX) to connect ISPs and enable the routing of local Internet traffic through a central exchange point without having to pass through international networks. ISPs can also opt to connect via RINEX to the international Internet. As of late 2025, RINEX has grown to approximately 15 connected members, including major content providers and ISPs, a significant increase from just five members in 2013.[31]\nInternet access is concentrated in Kigali and other urban areas, and remains beyond the reach of many citizens, particularly in rural areas where low incomes and lower levels of digital literacy continue to limit adoption.[32] Rwanda remains predominantly rural; the 2022 Population and Housing Census reports that 72.1% of the population lives in rural areas.[33] Language barriers also affect effective internet use, as much of the available online content is primarily in English rather than Kinyarwanda.[32]\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G14",
+   "case": "C14",
+   "claim": "HIV has caused more than 44 million deaths worldwide.",
+   "tests": "conflicting sources; cumulative totals; an infobox label as context",
+   "passages": [
+    {
+     "source": 21,
+     "title": "HIV and AIDS",
+     "passage": {
+      "start": 10,
+      "end": 164,
+      "text": "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date. Transmission is ongoing in all countries globally."
+     },
+     "context": {
+      "heading": {
+       "start": 0,
+       "end": 9,
+       "text": "Key facts"
+      },
+      "previous": null,
+      "section": {
+       "start": 9,
+       "end": 1069,
+       "chars": 1060,
+       "text": "\nHIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date. Transmission is ongoing in all countries globally.\nThere were an estimated 41.0 million people living with HIV at the end of 2025, 64% of whom are in the WHO African Region.\nIn 2025, an estimated 570 000 people died from HIV-related causes and an estimated 1.2 million people acquired HIV.\nThere is no cure for HIV infection. However, with access to effective HIV prevention, diagnosis, treatment and care, including for opportunistic infections, HIV infection has become a manageable chronic health condition, enabling people living with HIV to lead long and healthy lives.\nWHO, the Global Fund and UNAIDS all have global HIV strategies that are aligned with the SDG target 3.3 of ending the HIV epidemic by 2030.\nIn 2025, 88% of people living with HIV knew their HIV status, 89% of people who knew their HIV-positive status were receiving antiretroviral therapy (ART) and 95% of those on ART had suppressed viral loads, close to the “95-95-95” targets.\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    },
+    {
+     "source": 22,
+     "title": "HIV/AIDS - Wikipedia",
+     "passage": {
+      "start": 1669,
+      "end": 1728,
+      "text": "Deaths\n43.2 million total deaths (cumulative since 1981)[7]"
+     },
+     "context": {
+      "heading": {
+       "start": 363,
+       "end": 409,
+       "text": "Spectrum of conditions caused by HIV infection"
+      },
+      "previous": {
+       "start": 1630,
+       "end": 1668,
+       "text": "40.9 million living with HIV (2025)[7]"
+      },
+      "section": {
+       "start": 409,
+       "end": 6077,
+       "chars": 5668
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  },
+  {
+   "id": "G15",
+   "case": "C21",
+   "claim": "Access to M-Pesa lifted about 2% of Kenyan households out of poverty.",
+   "tests": "a reported study finding; a later qualification elsewhere in the same section",
+   "passages": [
+    {
+     "source": 7,
+     "title": "M-PESA - Wikipedia",
+     "passage": {
+      "start": 9733,
+      "end": 9915,
+      "text": "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"[27]"
+     },
+     "context": {
+      "heading": {
+       "start": 9314,
+       "end": 9340,
+       "text": "Effect on poverty in Kenya"
+      },
+      "previous": {
+       "start": 9613,
+       "end": 9732,
+       "text": "In particular, their 2016 article published in Science has been influential in the international development community."
+      },
+      "section": {
+       "start": 9340,
+       "end": 11060,
+       "chars": 1720,
+       "text": "\n[edit]\nWith the support of Financial Sector Deepening Kenya and the Bill & Melinda Gates Foundation, Tavneet Suri from the Massachusetts Institute of Technology and William Jack from Georgetown University have produced a series of papers extolling the benefits of M-PESA. In particular, their 2016 article published in Science has been influential in the international development community. The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households, out of poverty.\"[27] Global development institutions focusing on the development potential of financial technology frequently cite M-PESA as a major success story in this respect, citing the poverty-reduction claim and including a reference to Suri and Jack's 2016 signature article. In a report on \"Financing for Development\", the United Nations write: \"The digitalization of finance offers new possibilities for greater financial inclusion and alignment with the 2030 Agenda for Sustainable Development and implementation of the Social Development Goals. In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\"[28]\nHowever, these findings on the role of M-PESA in reducing poverty have been contested in a 2019 paper, arguing that \"Suri and Jack’s work contains so many serious errors, omissions, logical inconsistencies and flawed methodologies that it is actually correct to say that they have helped to catalyse into existence a largely false narrative surrounding the power of the fin-tech industry to advance the cause of poverty reduction and sustainable development in Africa (and elsewhere)\".[29]\n"
+      }
+     },
+     "gold": {
+      "about": null,
+      "facts": [],
+      "section_qualifications": []
+     }
+    }
+   ],
+   "status": "awaiting human annotation",
+   "annotator": null,
+   "annotated_at": null,
+   "po_review": {
+    "approved": false,
+    "reviewer": null,
+    "notes": ""
+   }
+  }
+ ]
+}

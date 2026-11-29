@@ -1,11 +1,33 @@
-# P3: structured evidence extraction, design revision 2 (2026-11-28)
+# P3: structured evidence extraction, design revision 3 (2026-11-29)
 
-**Design only. Nothing in the product is implemented or changed.** This revision applies the PO's six
-decisions of 2026-11-28. It replaces revision 1, which remains in git history at commit `0809ed2`.
+**Design only. P3 is not authorised for implementation.**
+- **Revision 3** applies the PO's eleven decisions of 2026-11-29 (section 0), the splitter findings
+  and the human gold-benchmark method.
+- **Revision 2** applied the six decisions of 2026-11-28 (commit `13fc1e8`); revision 1 is commit
+  `0809ed2`.
+- **The only product change** in this round is the passage-splitter fix, authorised separately and
+  reported in `../splitter/README.md`.
+
+## 0. Revision 3: the PO's eleven decisions
+
+| # | PO decision (2026-11-29) | Design change | Where |
+|---|---|---|---|
+| 1 | "Wrongly thought" and similar are source **characterizations**, not corrections | `characterization` is its own field. The fact stays a `reported_belief` (context). Only a separate clause in the source's voice is a `correction`. | §4.3, schema v3 |
+| 2 | Context for **extraction only**, not ranking | Ranking stays on the passage text alone. | §4.4 |
+| 3 | Round numbers have **unknown precision** unless the source says so | No rounding is inferred from trailing zeros. Unknown precision allows only exact equality or a stated comparator; otherwise the result is "not established". | §4.1 |
+| 4 | **Maintained aliases** for single-topic titles (HIV/AIDS); no generic "/" or "and" | An explicit alias table (`benchmark/aliases.json`, proposed, needs PO approval), with origin `metadata:alias`. | §4.2 |
+| 5 | Later cumulative totals support thresholds **only when metric, definition, scope and cumulative nature are compatible and revisions do not invalidate the inference; reporting dates kept** | The cumulative rule now has explicit compatibility conditions, plus a revision guard. The reporting date is always shown. | §4.5 |
+| 6 | Search the **whole relevant section** for later disputes or qualifications; bounded; exact offsets | A section scan, bounded by the surrounding headings and a character cap. Matches become `context:section` notes with offsets. | §4.4 |
+| 7 | **Cut-back isolation**, pinned library, startup self-check, full-reset fallback; never silently reuse an unverified state | Selected: the `prefix` mode. The self-check failure path is defined. | §6 |
+| 8 | Hard **300-token** ceiling for the current classifier; over the limit = invalid/unverified, never a truncated accepted verdict | Recorded here. **Not applied in this round** (only the splitter was authorised); see §10 T16 for today's behaviour. | §10 |
+| 9 | **Human-authored gold**, PO-approved; model output never its own gold | `benchmark/`: 15 blank templates, a validator, and no filled answers. | §8, `benchmark/` |
+| 10 | Structured **list-item** and **attribution** fields; reported beliefs vs attributed statements vs corrections | Schema v3: `items`, `list_cue`, `attribution`, `statement_type` (6 values), `corrects`. | §3, schema v3 |
+| 11 | **Fix the splitter first** | Done, measured, and committed separately. | `../splitter/README.md`, §10 T13 |
 
 | File | Contents |
 |---|---|
-| `schema.json` | the model output schemas, the provenance record and the fields Python parses (version 2) |
+| `benchmark/` | decision 9: blank gold-extraction templates (15 examples, 17 passages), a passage view, the proposed alias table |
+| `schema.json` | the model output schemas, the provenance record and the fields Python parses (version 3) |
 | `examples.json` | 22 worked examples: their expected extraction, provenance, comparison steps and result |
 | `prompt-draft.txt` | the draft prompt used for token counts and the extraction probe. It still shows the full claim; the design now requires claim-blind prompts (§2) |
 | `state-isolation/README.md` | decision 5: measurements of the isolation options, and the invalid C48 output |
@@ -34,8 +56,8 @@ decisions of 2026-11-28. It replaces revision 1, which remains in git history at
 ```text
 claim ─► (A) claim record: model copies spans from the claim; Python verifies them, parses them and
              shows the user "I read your claim as …"
-source ─► passages (P2: reference lists excluded) ─► ranking (MiniLM + keywords; context-aware
-             scoring if adopted, §4.4)
+source ─► segments (fixed splitter: every character classified) ─► passages (P2: reference lists
+             excluded) ─► ranking (MiniLM + keywords, on passage text only; decision 2)
 ranked passage + context {heading, previous sentence}, each with its own document offsets
         ─► (B) fact extraction: one call per passage, each from the SAME clean model state (§5);
              grammar-bounded JSON, no free text, no verdict. CLAIM-BLIND: the prompt shows the claim's
@@ -65,13 +87,26 @@ per source: supports / contradicts / insufficient (reasons) / context (beliefs)
 
 ## 3. Schema (summary; full schema in `schema.json`)
 
-**Model output per passage:**
+**Model output per passage (schema v3):**
 - `about` (yes/no);
-- up to 3 facts, each with: `entity`, `measure`, `value`, `period`, `qualifiers` (up to 3),
-  `stance` (asserted, negated, attributed or hypothetical) and `cue`.
-- **Length limits:** fields are capped at 30–80 characters, enforced by the grammar. The worst case
-  is 1,500 characters, which is **383–462 tokens (measured** with the tokenizer). `max_tokens` is
-  512.
+- up to 3 facts, each with:
+  - `entity`, `measure`, `value`, `period`, `qualifiers` (up to 3);
+  - `items` (up to 8 list items) and `list_cue`;
+  - `statement_type`: asserted, negated, attributed_statement, reported_belief, correction or
+    hypothetical;
+  - `attribution`, `characterization`, `negation_cue` and `corrects`.
+- **Length limits:** enforced by the grammar.
+
+**Output size (measured** with the tokenizer, fields filled to their limits with real source text):
+
+| Facts | Worst case | Typical |
+|---|---|---|
+| 1 | 280–332 tokens | 95 tokens (empty fields still cost tokens) |
+| 2 | 559–654 tokens | |
+| 3 | 846–986 tokens | |
+
+Revision 2's smaller schema had a worst case of 462 tokens. The `max_tokens` setting is question
+Q-R3-1.
 
 **Provenance record (Python), for every field:** `{text, origin, start, end}`.
 - `origin` is `passage`, `context:heading`, `context:previous`, `metadata:title` or `claim`.
@@ -88,10 +123,13 @@ properties alphabetically; see technical conflict T1.
 
 ### 4.1 Values as intervals (decision 1)
 
-**Precision step:** the place value of the last significant digit written.
+**Precision step:** the place value of the last digit written, when it is known.
 - "77%" → 1; "10.6 million" → 0.1 million; "1.13 million" → 0.01 million.
-- **Integers ending in zeros** count as rounded at the last non-zero digit: "579 000" → 1,000.
-  *Rule; see question Q3.*
+- **Integers ending in zeros have UNKNOWN precision** ("579 000", "2,000"), unless the source states
+  it. *PO decision 3, revision 3.*
+  - Such a value matches only by exact equality, or against a stated comparator. For example,
+    "more than 500 000" is established by 579 000, whatever its rounding.
+  - Any other comparison is **not established**.
 
 **Interval of a stated value:**
 
@@ -153,19 +191,25 @@ stays empty, and the entity gate abstains with the reason "subject not stated".
 
 **Recorded:** `origin: metadata:title`, with the title string. The display says so.
 
-*Recall cost:* "HIV and AIDS" and "HIV/AIDS" are single topics but fail rule 2. This is conservative
-on purpose; see Q4.
+**Maintained aliases (PO decision 4, revision 3):**
+- A title that fails rule 2 may still supply a subject through an **explicit entry** in the alias
+  table: `benchmark/aliases.json`, **proposed**; each entry needs PO approval.
+- The entries so far: "HIV/AIDS - Wikipedia" → HIV/AIDS, HIV or AIDS; "HIV and AIDS" → HIV or AIDS.
+- The origin is `metadata:alias`, with the entry recorded.
+- There is no generic permission for "/" or "and". Rules 3–5 still apply.
 
 ### 4.3 Beliefs, reports and corrections (decision 3)
 
-| Form in the source | Stance | Used for |
+Revision 3 (decisions 1 and 10) uses schema v3 `statement_type`:
+
+| Form in the source | `statement_type` and fields | Used for |
 |---|---|---|
-| The source's own statement, "People cannot become infected … kissing" | asserted / **negated** (needs a verbatim cue: cannot, not, never, no …) | comparison |
-| A reporting attribution, "According to NOAA …", "WHO estimates …" | asserted, with qualifier "according to X" | comparison |
-| A belief or opinion: "some … thought", "believed", "claimed", "argued", "is said to" | **attributed** | **context only** |
-| A belief the source labels as mistaken: "wrongly thought", "misconceptions …, such as the belief that …" | attributed, flag `source_marks_belief_false` | **context only**, displayed as "the source calls this belief mistaken" |
-| An explicit correction, a separate clause in the source's voice stating the proposition's truth ("HIV is not transmitted by kissing") | asserted / negated, its **own fact** | comparison |
-| A finding attributed to a study that the same section says is disputed | attributed | context, with the dispute shown |
+| The source's own statement, "People cannot become infected … kissing" | `asserted` / `negated` (needs a verbatim `negation_cue`: cannot, not, never, no …) | comparison |
+| A named party's statement or report: "According to NOAA …", "WHO estimates …", "the result of the paper was that …" | `attributed_statement`, with `attribution` = the verbatim name | comparison, with the attribution shown; subject to section qualifications (§4.4) |
+| A belief or opinion: "some … thought", "believed", "is said to" | `reported_belief`, `attribution` = who | **context only** |
+| A belief the source characterizes: "**wrongly** thought", "**misconceptions** …, such as the belief that …" | `reported_belief`, with `characterization` = "wrongly" / "misconceptions" | **context only.** Displayed as "the source calls this belief mistaken". **Never a correction by itself** (decision 1). |
+| An explicit correction: a separate clause in the source's voice stating the proposition is false or true ("HIV is not transmitted by kissing") | `correction` (or asserted/negated), with `corrects` = the verbatim belief, if stated | comparison, as **its own fact** |
+| Hypothetical, conditional or projected | `hypothetical` | context |
 
 ### 4.4 Passage context (decision 4)
 
@@ -184,7 +228,24 @@ the cue**; the fact must be in the passage.
 
 **What it is never:** shown as a quotation, or counted as a separate piece of evidence.
 
-**Measured effect:** see `context/README.md` and §6.
+**Use (decision 2, revision 3): extraction only.** Ranking uses the passage text alone, because
+context-aware ranking gave no net gain (§6).
+
+**Section scan (decision 6, revision 3):**
+- **The section:** the text between the nearest heading above the passage and the next heading
+  below it, as classified by the fixed splitter. It is capped at 6,000 characters on each side of
+  the passage; a larger section is scanned only within that window, and the cap is reported.
+- **Python searches it for qualification markers** from a fixed list: contested, disputed,
+  criticised/criticized, challenged, retracted, corrected, revised, refuted, flawed, "however …
+  (finding|result|study|estimate)", "has been questioned".
+- **A match** is attached to every fact from that section as a `context:section` note, with exact
+  offsets. Example: C21 "However, these findings … have been contested in a 2019 paper".
+- **Effect:** a qualified `attributed_statement` or finding **cannot support or contradict on its
+  own**. The result is "supported/contradicted by a finding that the same section reports as
+  disputed", and it is shown as **contested within source**.
+- **The model is not involved;** the scan is deterministic.
+- *Recall risk:* the marker list may miss disputes worded differently. Measured in the spike,
+  against human gold `section_qualifications`.
 
 ### 4.5 Other gates
 
@@ -193,8 +254,8 @@ the cue**; the fact must be in the passage.
 | Measure / definition | Content-word overlap of at least 0.5 after the fixed synonym groups, and no pair from the fixed conflict table: one / both doses; cases / deaths; infection / disease; users / subscriptions; 20th-century / pre-industrial baseline; countries / countries and territories; trade partner / export destination. |
 | Unit | Same unit or a fixed-table conversion. Never % against percentage points, never currencies. |
 | Period | **Specific claim year:** needs the same year or an overlapping range. **Generic rate claim ("a year"):** any stated single year is comparable and reported; different years across sources = change over time. **Present-tense claim:** needs "to date", "as of" or "currently" plus a known date (the source date or the latest year in the passage). |
-| Cumulative totals | A total "to date" or "since 1981" never decreases. A value above a "more than" threshold supports it, whatever its date. A lower value with an unknown date cannot contradict it, and is shown as "may have grown since". *Rule; see Q5.* |
-| Lists | A non-exhaustive list ("include", "such as", "expanded to") never contradicts by leaving something out. An infobox list counts as non-exhaustive. |
+| Cumulative totals (decision 5, revision 3) | A later cumulative total may support a threshold claim ("more than X deaths") only when **all** of these hold: the same metric and definition (deaths vs lives claimed via the synonym table; never deaths vs cases); the same scope (worldwide vs worldwide); both are explicitly cumulative ("to date", "cumulative since", "total … since", "in total"); and **no revision guard fires**, meaning no source in the evidence set gives a later-dated cumulative value **below** an earlier one for the same metric. If the guard fires, a revised series cannot be assumed monotonic, so the result is **contested** with all values and dates shown. The **reporting date** of each value (source date or latest year stated) is always shown. A lower value of unknown date never contradicts; it is shown as "reported earlier or undated; may have grown since". |
+| Lists (schema v3 `items`, `list_cue`) | Completeness comes from `list_cue` via a fixed table: "only", "all", "exactly" → complete; "include", "such as", "expanded to", "among", or no cue → not complete. Absence from an incomplete list never contradicts. Absence from a complete list contradicts only if the gates pass for the list as a whole. |
 | **Span binding** | The passage spans of one fact (value, measure, period, qualifiers) must lie in **one clause**. A clause is delimited by `;`, by a sentence end, or by `, and` / `, but` / `, while` followed by a new number. The measure occurrence nearest the value is used. **Qualifier sweep:** every conflict-table word in the value's clause is added to the qualifiers, whether or not the model copied it. A fact that fails is dropped. *Rule, added after the extraction probe: C17's "84%" (one dose) was paired with "received both doses" from the other clause, both verbatim.* |
 
 ### 4.6 Conflicting sources
@@ -233,7 +294,17 @@ the cue**; the fact must be in the passage.
 13. **Claim record** fails verification, or its kind is `other` (causal, naming, origin claims).
     The fallback is "possible support, unverified", and a model-only "supports" never makes a claim
     supported.
-14. **Isolation self-check failed** (§5): no verdicts are produced at all.
+14. **Isolation self-check failed**, or a full reset failed (§6): no verdicts are produced at all.
+15. **Unknown precision** (round integers, decision 3): no exact equality and no stated
+    comparator, so the result is "not established".
+16. **Section qualification** (decision 6): the bounded section disputes or qualifies the finding.
+    The result is contested within the source; it never supports or contradicts on its own.
+17. **Cumulative inference not allowed** (decision 5): the metric, definition, scope or cumulative
+    nature differ, or the revision guard fires.
+18. **Subject from a title that is neither single-subject nor in the approved alias table**
+    (decision 4).
+19. **Output over the token limit:** invalid, so unverified; never a truncated verdict
+    (decision 8, applied to P3 by design).
 
 ## 6. Measured inputs from this round
 
@@ -252,11 +323,23 @@ Production backend; 14 calls (C48, C49, C50) in 2 case orders:
 - **`prefix` and `reset` agree on only 5/14 outputs.** Both are order-independent, but they follow
   different numerical paths, so the chosen mode changes some verdicts. Every evaluation must use one
   fixed mode.
-- **Recommendation: `prefix`.** It is the fastest, adds no memory, and its state is identical by
-  construction.
-  - **Requirements:** a pinned llama-cpp-python version, and a determinism self-check at worker
-    start (abstention 14). It relies on library internals (T2).
-  - **Fallback:** `reset`, about 24% slower per call on today's prompt.
+- **Decided (PO decision 7, revision 3): `prefix` (cut-back) isolation.** It is the fastest, adds no
+  memory, and its state is identical by construction.
+  - **Pinned:** llama-cpp-python 0.3.38. The mode relies on the writable `n_tokens` and on prefix
+    matching followed by `kv_cache_seq_rm` (T2).
+  - **Startup self-check:**
+    - at worker start, after the clean prefix is evaluated, a fixed probe call runs twice from the
+      clean prefix;
+    - its outputs must be byte-identical to each other, and to the stored expected output for this
+      machine, model file and library version.
+  - **Fallback:** if the check fails, the worker switches to full `reset`, runs the same check
+    again, and reports the switch.
+  - **If `reset` also fails:** no verdicts at all (abstention 14).
+  - **Never silently reuse an unverified state:**
+    - before every call, the worker verifies `n_tokens` = the prefix length and that the cached
+      token prefix equals the stored prefix tokens;
+    - on any mismatch, it resets fully before the call and logs it;
+    - production `reuse` mode is not used by P3.
 
 **The invalid C48 output:**
 - **Cause:** the current schema leaves `reason` and `quote` unbounded. Under `reset`, the model wrote
@@ -338,15 +421,27 @@ not for ranking (Q2).
 
 **Each layer has its own data and metric. No layer is tuned on unreviewed labels.**
 
-**1. Retrieval** (already separable: `scripts/r3_context_probe.py`)
-- **Metric:** the labelled passage is among the passages sent to extraction, with and without
-  context. Reported per label set.
+**0. Segmentation** (pure Python; in the pytest suite since the splitter fix)
+- **Coverage invariant:** every non-whitespace character is classified as text, heading, markup or
+  reference.
+- **Offsets:** every passage's text equals the document at its offsets.
+- **Coverage:** these run on edge cases, on 300 generated documents, and on the 26-source snapshot
+  when it is present.
+
+**1. Retrieval** (separable: `scripts/r3_splitter_retrieval.py`, `scripts/r3_context_probe.py`)
+- **Metric:** the labelled passage is among the passages sent to extraction. Reported per label
+  set.
 - **Cost:** the number of classifier calls it causes.
 
 **2. Extraction** (model only; no comparison code)
-- **Gold records:**
-  - for the 178 labelled passages plus as many ranked distractors;
-  - written by a human, not the comparison-rule author, and reviewed by the PO on a sample.
+- **Gold records (PO decision 9, revision 3):**
+  - **Human-authored, and approved by the PO record by record.** Claude- or model-generated output
+    never serves as gold.
+  - **First set:** the 15 examples (17 passages) in `benchmark/`, which are blank templates with
+    passages and context at exact offsets.
+  - **Validation:** `scripts/r3_gold_check.py` validates form and provenance only.
+  - **Later:** the 178 labelled passages plus ranked distractors, with the same tooling, once the
+    method is approved.
 - **Metrics per field:** span exact match; origin correct (passage / context / title); parsed
   number, unit, interval and period correct; stance; `about`; verbatim-rejection rate;
   invalid-output rate.
@@ -408,10 +503,10 @@ not for ranking (Q2).
 | Expected outputs | 62 (one fact), 131 (two), 183 (three) |
 | Worst case | 462 |
 
-**Estimates.** These assume 6 calls per claim (measured mean 5.8): 2 "not about", 3 with one fact
-and 1 with two facts.
+**Estimates, revision 2 schema** (kept for comparison). These assume 6 calls per claim (measured
+mean 5.8): 2 "not about", 3 with one fact and 1 with two facts.
 
-| | `prefix` mode (recommended) | `reset` mode | Today (measured median wall time per case) |
+| | `prefix` mode (decided) | `reset` mode | Today (measured median wall time per case) |
 |---|---|---|---|
 | Clean prefix, once per worker start (461 tokens) | about 6.4 s | none | |
 | Prompt per call (claim + context + passage, about 130–210 tokens; full prompt about 590–670 under `reset`) | about 1.8–2.9 s | about 8.2–9.3 s | |
@@ -419,6 +514,25 @@ and 1 with two facts.
 | Claim record | about 10 s | about 12 s | |
 | **Model time per claim** | **about 68 s** | **about 109 s** | 63–86 s |
 | Worst case per call (462 output tokens) | about 63 s | about 69 s | |
+
+**Estimates, revision 3 schema (v3).**
+- **Inputs:** the typical one-fact output is 95 tokens (measured); a two-fact output is about 175
+  (*estimate*).
+- **The v3 system prompt is not yet written.** It is *estimated* at about 600 tokens, because it
+  has more field definitions.
+
+| | `prefix` (decided) | `reset` (fallback) |
+|---|---|---|
+| Clean prefix, once per worker start (≈600 tokens) | ≈8 s | none |
+| Prompt per call | ≈1.8–2.9 s | ≈10–11 s |
+| Output per claim (2×12 + 3×95 + 175 ≈ 484 tokens) | ≈63 s | ≈63 s |
+| Claim record | ≈12 s | ≈14 s |
+| **Model time per claim** | **≈89 s** | **≈140 s** |
+| Worst case per call: 3 facts at limits, 846–986 tokens (measured size) | ≈110–130 s | ≈120–140 s |
+
+- **Calls per claim with the fixed splitter:** see `../splitter/README.md`. The number of
+  candidates changed slightly.
+- **The section scan** is Python only: negligible.
 
 **Memory:**
 - No change from today: one 1.8 GB worker, the 124 MB MiniLM worker and the main process, about
@@ -447,11 +561,29 @@ and 1 with two facts.
 | T10 | Page leads start with boilerplate ("From Wikipedia, the free encyclopedia", "Key facts", "Attachments"). | The title lead check must skip known boilerplate lines. |
 | T11 | The current classifier's `reason` and `quote` have no `maxLength`. | Unbounded outputs and truncation (C48). P3 avoids this; the current classifier keeps the risk until replaced. |
 | T12 | The human-reviewed set is empty. | The end-to-end P3 evaluation cannot start until reviewed cases exist. Extraction gold records also need a human annotator. |
-| **T13** | **Passage segmentation drops text (measured, `context/README.md`).** `passages()` splits at every `.`, decimal points included, merges short fragments, and **never matches a line without `.`, `!` or `?` at its end**. 9.0% of the non-space text in the 25 sources used by the cases is in no passage. 6 of 178 labelled passages are invisible and 9 are under 80% covered, including C26, C32 and C14. | **3 of the 10 "retrieval/ranking" misses in the post-validation analysis are segmentation failures.** No ranking or context can recover them. A segmentation fix (line-aware for infobox lines and hard-wrapped text, decimal-aware) is a prerequisite for P3 on infobox-heavy pages (Q11). |
+| T16 | **Decision 8 (300-token hard ceiling for the current classifier) is not applied in this round.** Today's classifier already stops at **200** tokens (`max_tokens=200`). Output cut off at the limit is invalid JSON: it is rejected by validation, counted as an unusable model judgement, and the passage is recorded as "context (relation not judged)". A truncated verdict is never accepted. Raising the limit to 300 changes outputs: C48 call 1 under `reset` then completes as "context" (measured). | The behaviour is already "invalid, so unverified". The **300** value needs the PO's go-ahead as a production change (Q-R3-2). |
+| T17 | Schema v3's list and attribution fields push the worst-case output to 846–986 tokens for 3 facts (measured). | Either cap the facts per call at 2 (worst case 559–654 tokens), or set `max_tokens` to about 1,000 and accept about 2 minutes for a worst-case call (Q-R3-1). |
+| **T13 (RESOLVED 2026-11-29)** | **Passage segmentation dropped text (measured, `context/README.md`).** Fixed by the separately authorised splitter change: 100% of characters are now classified, and all 15 affected labelled passages are recovered (`../splitter/README.md`). The original finding follows. | `passages()` splits at every `.`, decimal points included, merges short fragments, and **never matches a line without `.`, `!` or `?` at its end**. 9.0% of the non-space text in the 25 sources used by the cases is in no passage. 6 of 178 labelled passages are invisible and 9 are under 80% covered, including C26, C32 and C14. | **3 of the 10 "retrieval/ranking" misses in the post-validation analysis are segmentation failures.** No ranking or context can recover them. A segmentation fix (line-aware for infobox lines and hard-wrapped text, decimal-aware) is a prerequisite for P3 on infobox-heavy pages (Q11). |
 | **T15** | **Extraction reliability with the 1.5B model is the main risk (probe, `context/README.md`).** It copied claim text in 34 of 37 rejected spans; usable facts in 1–3 of 8 passages; one cross-clause misbinding that verbatim checks alone would accept. | Claim-blind prompts and span binding are now in the design. Their effect is **not yet measured**: the extraction spike must measure it before any comparison code is written. If extraction stays weak, P3 abstains on most claims: safe, but of little use. |
 | T14 | Some legitimate spans exceed the schema limits: a 96-character list value (X21), an 87-character attribution qualifier (X20). | The grammar would cut them to a prefix. Lists and attributions need their own representation (Q10). |
 
-## 11. Unresolved questions
+## 11. Unresolved questions (revision 3)
+
+The eleven questions of revision 2 were decided by the PO on 2026-11-29 (section 0). Open now:
+- **Q-R3-1 (T17):** cap facts per call at 2, or allow 3 with `max_tokens` about 1,000? This is a
+  resource versus recall trade-off. Trend series such as C51 need 3 values.
+- **Q-R3-2 (T16):** apply the 300-token ceiling to today's classifier now? It changes production
+  outputs; for example C48 call 1 completes instead of being unusable.
+- **Q-R3-3:** approve the proposed alias table entries (`benchmark/aliases.json`)?
+- **Q-R3-4:** who annotates the 15 gold templates? The PO approves each one. Should the set grow to
+  the 178 labelled passages after the first round?
+- **Q-R3-5:** the section-scan marker list (§4.4) is fixed in advance. Should it be extended only
+  after the gold `section_qualifications` show misses?
+- **Q-R3-6 (splitter):** three residual false merges, of list items without bullets ending in ","
+  or of a table cell with code. Leave them, or treat lines ending in "," inside a list block as
+  items? See `../splitter/README.md`.
+
+### Revision 2 questions (decided 2026-11-29; kept for the record)
 
 1. **(Decision 3)** Does a source's own label of a belief as mistaken ("wrongly thought",
    "misconceptions … such as the belief that X") count as an explicit correction? The current
