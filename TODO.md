@@ -75,10 +75,13 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] P3 investigation (evaluation/r3/post/p3/): schema, 15 examples, abstention rules, cost estimate, test strategy
 - [x] PO decisions on P3 (2026-11-28) applied to the design: evaluation/r3/post/p3/README.md (revision 2)
 - [ ] PO: review human labels in evaluation/r3/human_review/ (group 1: C03, C07, C14, C31, C21)
-- [ ] PO: P3 revision 2 open questions (Q1-Q11), including segmentation (T13) and the extraction spike;
-      P3 not authorised for implementation; P1 not applied (must not ship alone)
-- [ ] PO: whether to evaluate every classifier call from an identical state (order independence; ~+20% per call
-      with llm.reset(), estimate)
+- [x] PO decided Q1-Q11 (2026-11-29); P3 design revision 3; isolation decided: cut-back (prefix) with self-check
+- [x] Passage splitter fixed (2026-11-29): 100% of source text classified, 15 labelled passages recovered
+      (evaluation/r3/post/splitter/README.md)
+- [ ] PO: review the splitter fix and the 15 blank gold templates (evaluation/r3/post/p3/benchmark/)
+- [ ] Human annotation of the gold templates, PO approval per record; P3 still not authorised
+- [ ] PO: Q-R3-1..6 (facts per call / max_tokens, 300-token ceiling on today's classifier, alias entries,
+      annotator, section-scan markers, residual splitter merges); P1 not applied (must not ship alone)
 - [ ] R3 weakness: false support 12/33 and contradicted recall 1/25 on real sources after P2 (qwen2.5-1.5b
       "supports" bias); verdicts not repeatable across call order (evaluation/r3/post/README.md section 4)
 - [ ] R4 report + background task + ChatGPT clipboard handoff (optional; import as unverified)

@@ -1,0 +1,3275 @@
+{
+ "summary": {
+  "classifier_calls_all_58_cases": {
+   "legacy": 360,
+   "new": 367
+  },
+  "proposed": {
+   "labelled_pairs": 87,
+   "found_legacy": 67,
+   "found_new": 70,
+   "contradicts_pairs": 39,
+   "contradicts_found_legacy": 29,
+   "contradicts_found_new": 32,
+   "gained": [
+    "C07#26(contradicts)",
+    "C24#9(contradicts)",
+    "C26#23(contradicts)",
+    "C32#12(contradicts)"
+   ],
+   "lost": [
+    "C51#18(contradicts)"
+   ]
+  },
+  "blind_labels": {
+   "labelled_pairs": 91,
+   "found_legacy": 70,
+   "found_new": 74,
+   "contradicts_pairs": 35,
+   "contradicts_found_legacy": 28,
+   "contradicts_found_new": 30,
+   "gained": [
+    "C07#26(insufficient)",
+    "C25#9(context)",
+    "C26#23(contradicts)",
+    "C32#12(contradicts)",
+    "C34#11(contradicts)"
+   ],
+   "lost": [
+    "C51#18(contradicts)"
+   ]
+  },
+  "case_source_pairs_with_changed_candidates": "71/101"
+ },
+ "rows": [
+  {
+   "case": "C01",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C01",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C01",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C01",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C01",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C01",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C02",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C02",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C02",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C02",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C02",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C02",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C03",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C03",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C03",
+   "source": 3,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C03",
+   "source": 3,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C03",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C03",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C04",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C04",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C04",
+   "source": 4,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C04",
+   "source": 4,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C04",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C04",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C05",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C05",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C05",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C05",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C06",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C06",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C06",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C06",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C07",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C07",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C07",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C07",
+   "source": 27,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C07",
+   "source": 27,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 1,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 1,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C08",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C09",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C09",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C09",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C09",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C10",
+   "source": 25,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C10",
+   "source": 25,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C10",
+   "source": 26,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C10",
+   "source": 26,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C11",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C11",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C11",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C11",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C12",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C12",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C12",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C12",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C13",
+   "source": 2,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C13",
+   "source": 2,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C13",
+   "source": 5,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C13",
+   "source": 5,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C14",
+   "source": 21,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C14",
+   "source": 21,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C14",
+   "source": 22,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C15",
+   "source": 21,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C15",
+   "source": 21,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C15",
+   "source": 22,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C15",
+   "source": 22,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C16",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C16",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C17",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C18",
+   "source": 6,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C18",
+   "source": 6,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C19",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C20",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C20",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C21",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C21",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C22",
+   "source": 7,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C22",
+   "source": 7,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C22",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C22",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C23",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C23",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C23",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C23",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C24",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C24",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C24",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C24",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C25",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C25",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C25",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C26",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C27",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C27",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C28",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C28",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C29",
+   "source": 23,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C29",
+   "source": 23,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C30",
+   "source": 9,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C30",
+   "source": 9,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C30",
+   "source": 10,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C30",
+   "source": 10,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C31",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C31",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C31",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C31",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C32",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C33",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C33",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C34",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C34",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": false,
+    "new": true
+   }
+  },
+  {
+   "case": "C35",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C35",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C36",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C36",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C37",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C37",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C37",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C37",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C38",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C38",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C38",
+   "source": 12,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C38",
+   "source": 12,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C39",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C39",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C40",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C40",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C41",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C41",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C42",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C42",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C43",
+   "source": 13,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C43",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C44",
+   "source": 14,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C44",
+   "source": 14,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C45",
+   "source": 13,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C45",
+   "source": 14,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C45",
+   "source": 14,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C46",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C46",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C46",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C46",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C47",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C47",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C47",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C47",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C48",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C48",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C49",
+   "source": 16,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C49",
+   "source": 16,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C50",
+   "source": 15,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C51",
+   "source": 18,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": false
+   }
+  },
+  {
+   "case": "C51",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": false
+   }
+  },
+  {
+   "case": "C52",
+   "source": 18,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C52",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C53",
+   "source": 24,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C53",
+   "source": 24,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C54",
+   "source": 11,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C54",
+   "source": 11,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C54",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C54",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "contradicts",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C55",
+   "source": 19,
+   "annotator": "proposed",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C55",
+   "source": 19,
+   "annotator": "blind_labels",
+   "relation": "insufficient",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C56",
+   "source": 20,
+   "annotator": "proposed",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C56",
+   "source": 20,
+   "annotator": "blind_labels",
+   "relation": "supports",
+   "found": {
+    "legacy": true,
+    "new": true
+   }
+  },
+  {
+   "case": "C57",
+   "source": 20,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  },
+  {
+   "case": "C58",
+   "source": 18,
+   "annotator": "blind_labels",
+   "relation": "context",
+   "found": {
+    "legacy": false,
+    "new": false
+   }
+  }
+ ],
+ "candidates": {
+  "C01": {
+   "1": {
+    "legacy": [
+     "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+     "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023.",
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+    ],
+    "new": [
+     "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+     "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023.",
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+    ]
+   },
+   "4": {
+    "legacy": [
+     "[3] In 2024, some 282 million cases of malaria worldwide resulted in an estimated 610,000 deaths, up from 273 million cases in 2023.",
+     "The number of deaths attributed to malaria stood at 610,000 in 2024.",
+     "Global malaria deaths from 2015 to 2023 (in thousands).",
+     "According to the World Health Organization's 2025 World Malaria Report,[4] there were an estimated 282 million new malaria cases globally in 2024, in 80 endemic"
+    ],
+    "new": [
+     "In 2024, some 282 million cases of malaria worldwide resulted in an estimated 610,000 deaths, up from 273 million cases in 2023.[4]",
+     "The number of deaths attributed to malaria stood at 610,000 in 2024.",
+     "According to the World Health Organization's 2025 World Malaria Report,[4] there were an estimated 282 million new malaria cases globally in 2024, in 80 endemic"
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous",
+     "8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+     "Progress in reducing the malaria deaths – a key target of the Global technical strategy for malaria 2016-2030 – remains far off track. In 2024, there were 610 0",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli"
+    ],
+    "new": [
+     "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous",
+     "This corresponds to 13.8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+     "Progress in reducing the malaria deaths – a key target of the Global technical strategy for malaria 2016-2030 – remains far off track. In 2024, there were 610 0",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli"
+    ]
+   }
+  },
+  "C02": {
+   "1": {
+    "legacy": [
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.",
+     "In 2024 the Region was home to about 95% of all malaria cases and deaths.",
+     "The WHO African Region carries a disproportionately high share of the global malaria burden.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023."
+    ],
+    "new": [
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths.",
+     "In 2024 the Region was home to about 95% of all malaria cases and deaths.",
+     "The WHO African Region carries a disproportionately high share of the global malaria burden.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023."
+    ]
+   },
+   "4": {
+    "legacy": [
+     "[4] The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024.",
+     "The African region continues to bear a disproportionate share of the global malaria burden, accounting for 95% of all cases and 95% of deaths.",
+     "[231] From 2000 to 2015, global malaria cases declined from about 262 million to 214 million, a reduction of roughly 18 percent, with the WHO African Region acc"
+    ],
+    "new": [
+     "The WHO African Region accounted approximately 94% of global malaria cases and 95% of total deaths occurred in 2024.[4][17]",
+     "The African region continues to bear a disproportionate share of the global malaria burden, accounting for 95% of all cases and 95% of deaths.[160]",
+     "A 2025 Malaria Atlas Project analysis estimated that malaria interventions in Africa prevented 1.57 billion cases from 2000 to 2024, with ITNs accounting for 72"
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous",
+     "8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli"
+    ],
+    "new": [
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Despite this significant progress, there were an estimated 282 million malaria cases and 610 000 deaths in 2024 – roughly 9 million more cases than the previous",
+     "This corresponds to 13.8 malaria deaths per 100 000 population, more than 3 times the global target of 4.5 deaths per 100 000.",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli"
+    ]
+   }
+  },
+  "C03": {
+   "1": {
+    "legacy": [
+     "There are 5 Plasmodium parasite species that cause malaria in humans and 2 of these species – P. falciparum and P. vivax – pose the greatest threat.",
+     "Malaria is a life-threatening disease spread to humans by some types of mosquitoes. It is mostly found in tropical countries. It is preventable and curable.",
+     "Malaria mostly spreads to people through the bites of some infected female Anopheles mosquitoes.",
+     "vivax is the dominant malaria parasite in most countries outside of sub-Saharan Africa. The other malaria species which can infect humans are P. malariae, P. ov"
+    ],
+    "new": [
+     "There are 5 Plasmodium parasite species that cause malaria in humans and 2 of these species – P. falciparum and P. vivax – pose the greatest threat.",
+     "the type of malaria",
+     "The other malaria species which can infect humans are P. malariae, P. ovale and P. knowlesi."
+    ]
+   },
+   "3": {
+    "legacy": [
+     "Malaria is a disease caused by a parasite. Anopheles mosquitoes are the type of mosquito that transmit malaria from one person to another.",
+     "Malaria is a serious disease caused by a parasite that infects a certain type of mosquito.",
+     "Malaria can be a deadly disease if not diagnosed and treated quickly."
+    ],
+    "new": [
+     "About Malaria",
+     "The type of malaria,",
+     "Malaria is a disease caused by a parasite. Anopheles mosquitoes are the type of mosquito that transmit malaria from one person to another."
+    ]
+   },
+   "4": {
+    "legacy": [
+     "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi.[39] Among th",
+     "Malaria is caused by infection with parasites in the genus Plasmodium, which are transmitted between the human hosts by mosquitoes in the genus Anopheles.",
+     "Malaria is caused by single-celled parasites of the genus Plasmodium,[3] generally spread through the bites of an infected female Anopheles mosquito.",
+     "[10] After a few days the mature parasites spread into the bloodstream, where they infect and destroy red blood cells, causing the symptoms of infection.[11] Fi"
+    ],
+    "new": [
+     "In humans, malaria is caused by six Plasmodium species: P. falciparum, P. malariae, P. ovale curtisi, P. ovale wallikeri, P. vivax and P. knowlesi.[39]",
+     "Malaria is caused by infection with parasites in the genus Plasmodium, which are transmitted between the human hosts by mosquitoes in the genus Anopheles.[36]",
+     "Malaria is caused by single-celled parasites of the genus Plasmodium,[3] generally spread through the bites of an infected female Anopheles mosquito.[3][9]",
+     "After a few days the mature parasites spread into the bloodstream, where they infect and destroy red blood cells, causing the symptoms of infection.[11] Five sp",
+     "While none of the main four species of malaria parasite that cause human infections are known to have animal reservoirs,[282] P. knowlesi is known to infect bot"
+    ]
+   }
+  },
+  "C04": {
+   "1": {
+    "legacy": [
+     "The vaccine has been shown to significantly reduce malaria, and deadly severe malaria, among young children.",
+     "In October 2023, WHO recommended a second safe and effective malaria vaccine, R21/Matrix-M.",
+     "Since October 2021, WHO has recommended broad use of the RTS,S/AS01 malaria vaccine among children living in regions with moderate to high P. falciparum malaria"
+    ],
+    "new": [
+     "The vaccine has been shown to significantly reduce malaria, and deadly severe malaria, among young children.",
+     "Since October 2021, WHO has recommended broad use of the RTS,S/AS01 malaria vaccine among children living in regions with moderate to high P. falciparum malaria",
+     "In October 2023, WHO recommended a second safe and effective malaria vaccine, R21/Matrix-M. Vaccines are now being rolled out in routine childhood immunization "
+    ]
+   },
+   "4": {
+    "legacy": [
+     "[3] As of 2023, two malaria vaccines have been endorsed by the World Health Organization.",
+     "[83] Up to 2023, three million children had received the vaccine,[84] showing a significantly reduced incidence of malaria as well as a reduction in childhood m",
+     "Children under 5-years old, pregnant women, and some experts recommend school age children, in malaria endemic areas are recommended to receive malaria preventa",
+     "The first promising vaccine studies into a malaria vaccine were performed in 1967 by immunising mice with live, radiation-attenuated Plasmodium sporozoites, whi",
+     "The WHO adopted a cautious approach to awarding it prequalification and, as part of the Malaria Vaccine Implementation Programme (MVIP) approved pilot programs "
+    ],
+    "new": [
+     "As of 2023, two malaria vaccines have been endorsed by the World Health Organization.[14]",
+     "Up to 2023, three million children had received the vaccine,[84] showing a significantly reduced incidence of malaria as well as a reduction in childhood mortal",
+     "The R-21/Matrix M malaria vaccine was endorsed by the WHO for the prevention of malaria in children in 2023.[14]",
+     "The first promising vaccine studies into a malaria vaccine were performed in 1967 by immunising mice with live, radiation-attenuated Plasmodium sporozoites, whi",
+     "The WHO adopted a cautious approach to awarding it prequalification and, as part of the Malaria Vaccine Implementation Programme (MVIP) approved pilot programs "
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli",
+     "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from abo"
+    ],
+    "new": [
+     "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+     "Wider use of new tools against malaria, including dual-ingredient nets and WHO-recommended vaccines helped to prevent an estimated 170 million cases and 1 milli",
+     "Seasonal malaria chemoprevention has also been expanded and is now being implemented in 20 countries, reaching 54 million children in 2024, an increase from abo"
+    ]
+   }
+  },
+  "C05": {
+   "1": {
+    "legacy": [
+     "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned about confirmed partial artemisinin resista",
+     "In 2022, WHO developed a strategy to curb antimalarial drug resistance in Africa.",
+     "Artemisinin-based combination therapy medicines are the most effective treatment for P. falciparum malaria.",
+     "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detect"
+    ],
+    "new": [
+     "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned about confirmed partial artemisinin resista",
+     "In 2022, WHO developed a strategy to curb antimalarial drug resistance in Africa.",
+     "Artemisinin-based combination therapy medicines are the most effective treatment for P. falciparum malaria.",
+     "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detect"
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the d",
+     "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of",
+     "“The World Malaria Report is clear: drug resistance is advancing."
+    ],
+    "new": [
+     "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the d",
+     "The World malaria report spotlights evidence on partial resistance to artemisinin derivatives, which became the backbone of malaria treatments after failures of",
+     "“The World Malaria Report is clear: drug resistance is advancing."
+    ]
+   }
+  },
+  "C06": {
+   "1": {
+    "legacy": [
+     "Anopheles stephensi presents an added challenge for malaria control in Africa.",
+     "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detect",
+     "Progress in global malaria control is threatened by emerging resistance to insecticides among Anopheles mosquitoes."
+    ],
+    "new": [
+     "Anopheles stephensi presents an added challenge for malaria control in Africa.",
+     "Originally native to parts of south Asia and the Arabian Peninsula, the invasive mosquito species has been expanding its range over the last decade, with detect",
+     "Progress in global malaria control is threatened by emerging resistance to insecticides among Anopheles mosquitoes."
+    ]
+   },
+   "27": {
+    "legacy": [
+     "At the same time, Anopheles stephensi mosquitoes – resistant to many commonly used insecticides – have now invaded 9 African countries, posing a serious challen",
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 4",
+     "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the d"
+    ],
+    "new": [
+     "At the same time, Anopheles stephensi mosquitoes – resistant to many commonly used insecticides – have now invaded 9 African countries, posing a serious challen",
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Malaria parasites with pfhrp2 gene deletions remain prevalent, undermining the reliability of rapid diagnostic tests, while confirmed pyrethroid resistance in 4",
+     "Antimalarial drug resistance has now been confirmed or suspected in at least 8 countries in Africa, and there are potential signs of declining efficacy of the d"
+    ]
+   }
+  },
+  "C07": {
+   "25": {
+    "legacy": [
+     "Eleven countries have been certified malaria over the last 2 decades: United Arab Emirates (2007), Morocco (2010), Turkmenistan (2010), Armenia (2011), Sri Lank",
+     "Certification of malaria elimination is the official recognition by WHO of a country’s malaria-free status.",
+     "By the end of 2020, 24 countries had reported interrupting malaria transmission for 3 years or more. Of these, 11 were certified malaria-free by WHO."
+    ],
+    "new": [
+     "Eleven countries have been certified malaria over the last 2 decades: United Arab Emirates (2007), Morocco (2010), Turkmenistan (2010), Armenia (2011), Sri Lank",
+     "Certification of malaria elimination is the official recognition by WHO of a country’s malaria-free status.",
+     "By the end of 2020, 24 countries had reported interrupting malaria transmission for 3 years or more. Of these, 11 were certified malaria-free by WHO."
+    ]
+   },
+   "26": {
+    "legacy": [
+     "recognition by WHO of a country’s malaria-free status.",
+     "By the end of 2020, 24 countries had reported interrupting malaria transmission for 3 years or more. Of these, 11 were certified malaria-free by WHO.",
+     "“Many of the countries we are recognizing today carried, at one time, a very high burden of malaria.",
+     "“This commitment is translated into domestic funding that is often sustained over many decades, even after a country is malaria-free,” he added."
+    ],
+    "new": [
+     "WHO malaria-free certification",
+     "have been certified malaria over the last 2 decades: United Arab",
+     "Certification of malaria elimination is the official\nrecognition by WHO of a country’s malaria-free status. WHO grants the\ncertification when a country has prov",
+     "By the end of 2020, 24 countries had reported interrupting malaria transmission for 3 years or more. Of these, 11 were certified malaria-free by WHO."
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+     "With the leadership of the most-affected countries and targeted investment, the vision of a malaria-free world remains achievable.\""
+    ],
+    "new": [
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Since WHO approved the world's first malaria vaccines in 2021, 24 countries have introduced the vaccines into their routine immunization programmes.",
+     "With the leadership of the most-affected countries and targeted investment, the vision of a malaria-free world remains achievable.\""
+    ]
+   }
+  },
+  "C08": {
+   "1": {
+    "legacy": [
+     "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+     "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023.",
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+    ],
+    "new": [
+     "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries.",
+     "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 million cases (3%) compared with 2023.",
+     "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023.",
+     "In 2024, the WHO African Region was home to 95% of malaria cases (265 million) and 95% (579 000) of malaria deaths."
+    ]
+   },
+   "25": {
+    "legacy": [
+     "In 2019, there were an estimated 229 million cases of malaria and 409 000 malaria-related deaths in 87 countries.",
+     "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000.",
+     "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019."
+    ],
+    "new": [
+     "In 2019, there were an estimated 229 million cases of malaria and 409 000 malaria-related deaths in 87 countries.",
+     "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000.",
+     "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019."
+    ]
+   },
+   "26": {
+    "legacy": [
+     "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000.",
+     "malaria-related deaths in 87 countries.",
+     "deaths from malaria."
+    ],
+    "new": [
+     "there were an estimated 229 million cases of malaria and 409 000\nmalaria-related deaths in 87 countries. Children under the age of 5 years in\nsub-Saharan Africa",
+     "Of the 87 countries with malaria, 46 reported fewer than 10 000 cases of the disease in 2019 compared to 26 countries in 2000.",
+     "2019. About 3% per cent of malaria cases in 2019 were reported in the WHO"
+    ]
+   }
+  },
+  "C09": {
+   "25": {
+    "legacy": [
+     "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number ",
+     "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+     "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019.",
+     "Between 2000 and 2020, 24 countries reported zero indigenous cases of malaria for 3 or more years."
+    ],
+    "new": [
+     "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number ",
+     "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+     "The WHO African Region shouldered 94% of all malaria cases and deaths worldwide in 2019.",
+     "Between 2000 and 2020, 24 countries reported zero indigenous cases of malaria for 3 or more years."
+    ]
+   },
+   "26": {
+    "legacy": [
+     "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number ",
+     "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+     "deaths from malaria."
+    ],
+    "new": [
+     "In the 6 countries of the subregion – Cambodia, China (Yunnan Province), Lao People’s Democratic Republic, Myanmar, Thailand and Viet Nam – the reported number ",
+     "Malaria deaths were reduced by more than 99% in this same period of time, from 6000 to 15.",
+     "African Region shouldered 94% of all malaria cases and deaths worldwide in",
+     "in the global response to malaria has stalled in recent years, a growing number\nof countries with a low burden of malaria are approaching, and achieving, the\nta"
+    ]
+   }
+  },
+  "C10": {
+   "25": {
+    "legacy": [
+     "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero m",
+     "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025.",
+     "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+    ],
+    "new": [
+     "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero m",
+     "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025.",
+     "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+    ]
+   },
+   "26": {
+    "legacy": [
+     "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero m",
+     "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025.",
+     "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+    ],
+    "new": [
+     "Through the E-2025 initiative, launched today, these countries will receive specialized support and technical guidance as they work towards the target of zero m",
+     "A new initiative launched today aims to halt transmission of the disease in 25 more countries by 2025.",
+     "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria cases within the 2020 timeline."
+    ]
+   },
+   "27": {
+    "legacy": [
+     "Progress in reducing the malaria deaths – a key target of the Global technical strategy for malaria 2016-2030 – remains far off track. In 2024, there were 610 0",
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Unity and action under the Big Push initiative will help global malaria community mitigate current and future threats to achieve a malaria-free future."
+    ],
+    "new": [
+     "Progress in reducing the malaria deaths – a key target of the Global technical strategy for malaria 2016-2030 – remains far off track. In 2024, there were 610 0",
+     "Progress is also being made in eliminating malaria. To date, a total of 47 countries and 1 territory have been certified malaria-free by WHO – Cabo Verde and Eg",
+     "Unity and action under the Big Push initiative will help global malaria community mitigate current and future threats to achieve a malaria-free future."
+    ]
+   }
+  },
+  "C11": {
+   "2": {
+    "legacy": [
+     "Globally, TB is the world’s leading cause of death from a single infectious agent and ranks 13th among all causes of death.",
+     "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance.",
+     "Tuberculosis (TB) is an infectious disease caused by bacteria that most often affects the lungs.",
+     "People living with HIV are 12 times more likely to fall ill with TB disease than people without HIV. TB is the leading cause of death among people with HIV."
+    ],
+    "new": [
+     "Globally, TB is the world’s leading cause of death from a single infectious agent and ranks 13th among all causes of death.",
+     "TB was also both the leading killer of people with HIV in 2025 and a major cause of deaths related to antimicrobial resistance.",
+     "Tuberculosis (TB) is an infectious disease caused by bacteria that most often affects the lungs.",
+     "People living with HIV are 12 times more likely to fall ill with TB disease than people without HIV. TB is the leading cause of death among people with HIV."
+    ]
+   },
+   "5": {
+    "legacy": [
+     "TB is the leading cause of death among people with HIV, who are about 12 times more likely to develop active TB than people without HIV.",
+     "23 million deaths, making it the leading cause of death from a infectious agent worldwide.",
+     "HIV weakens the immune system, making individuals more susceptible to TB infection and increasing the likelihood of progression from latent to active TB. TB is "
+    ],
+    "new": [
+     "TB is also a leading cause of death among people with HIV.[152][1]",
+     "TB is the leading cause of death among people with HIV, who are about 12 times more likely to develop active TB than people without HIV.[1]",
+     "Tuberculosis may infect many organs, even though it most commonly occurs in the lungs (known as pulmonary tuberculosis).[5]",
+     "In 2024, new cases per year reached an estimated 10.7 million people and caused 1.23 million deaths, making it the leading cause of death from a infectious agen"
+    ]
+   }
+  },
+  "C12": {
+   "2": {
+    "legacy": [
+     "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+     "Global efforts to combat TB have saved an estimated 86 million lives since the year 2000.",
+     "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in al"
+    ],
+    "new": [
+     "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+     "Global efforts to combat TB have saved an estimated 86 million lives since the year 2000.",
+     "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in al"
+    ]
+   },
+   "5": {
+    "legacy": [
+     "TB is a major health challenge in Indonesia, with an estimated one million cases annually and around 134,000 deaths each year.",
+     "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+     "[82] People with this disseminated TB have a high fatality rate even with treatment (about 30%).",
+     "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10."
+    ],
+    "new": [
+     "The World Health Organization estimates that roughly one-quarter of the world's population carry infection with M. tuberculosis (prevalence), with new infection",
+     "TB is a major health challenge in Indonesia, with an estimated one million cases annually and around 134,000 deaths each year.[160]",
+     "In 2024, new cases per year reached an estimated 10.7 million people and caused 1.23 million deaths, making it the leading cause of death from a infectious agen"
+    ]
+   }
+  },
+  "C13": {
+   "2": {
+    "legacy": [
+     "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in al",
+     "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+     "The percentage of people who fell ill with TB and had a documented HIV test result was 83% in 2025. This was a slight increase from 82% in 2024."
+    ],
+    "new": [
+     "In 2025, an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children. TB is present in al",
+     "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+     "Globally in 2025, there were an estimated 0.96 million new TB cases that were attributable to undernutrition, 0.92 million to diabetes, 0.73 million to alcohol ",
+     "The percentage of people who fell ill with TB and had a documented HIV test result was 83% in 2025. This was a slight increase from 82% in 2024."
+    ]
+   },
+   "5": {
+    "legacy": [
+     "Latent TB is estimated to affect one-quarter of the world's population, approximately 2 billion people.[11] In 2024, new cases per year reached an estimated 10.",
+     "3 million people began TB preventive treatment, far short of the 30 million target.",
+     "[82] People with this disseminated TB have a high fatality rate even with treatment (about 30%).",
+     "tuberculosis (prevalence), with new infections occurring in about 10.7 million people each year (incidence).[1] Most infections with M.",
+     "Tuberculosis spreads through the air when people with active pulmonary TB cough, sneeze, speak, or sing, releasing tiny airborne droplets containing the bacteri"
+    ],
+    "new": [
+     "In 2024, new cases per year reached an estimated 10.7 million people and caused 1.23 million deaths, making it the leading cause of death from a infectious agen",
+     "The World Health Organization estimates that roughly one-quarter of the world's population carry infection with M. tuberculosis (prevalence), with new infection",
+     "People with this disseminated TB have a high fatality rate even with treatment (about 30%).[27][83]",
+     "Tuberculosis spreads through the air when people with active pulmonary TB cough, sneeze, speak, or sing, releasing tiny airborne droplets containing the bacteri"
+    ]
+   }
+  },
+  "C14": {
+   "21": {
+    "legacy": [
+     "In 2025, an estimated 570 000 people died from HIV-related causes and an estimated 1.2 million people acquired HIV.",
+     "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date. Transmission is ongoing in all countries globally.",
+     "There were an estimated 41.0 million people living with HIV at the end of 2025, 64% of whom are in the WHO African Region."
+    ],
+    "new": [
+     "In 2025, an estimated 570 000 people died from HIV-related causes and an estimated 1.2 million people acquired HIV.",
+     "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date. Transmission is ongoing in all countries globally.",
+     "There were an estimated 41.0 million people living with HIV at the end of 2025, 64% of whom are in the WHO African Region."
+    ]
+   },
+   "22": {
+    "legacy": [
+     "2 million people aged ≥13 years were living with HIV, resulting in about 18,500 deaths in 2020.",
+     "[231] Between the first recognition of AIDS (in 1981) and 2009, it has led to nearly 30 million deaths.",
+     "[22] Between the first time AIDS was readily identified through 2024, the disease is estimated to have caused at least 42.3 million deaths worldwide.[5] In 2025",
+     "9 million people worldwide were living with HIV, including 1.2 million who had acquired it that year. This was down steeply from 2.1 million new infections in 2"
+    ],
+    "new": [
+     "Between the first recognition of AIDS (in 1981) and 2009, it has led to nearly 30 million deaths.[232]",
+     "Between the first time AIDS was readily identified through 2024, the disease is estimated to have caused at least 42.3 million deaths worldwide.[5]",
+     "At the end of 2019, United States indicated that approximately 1.2 million people aged ≥13 years were living with HIV, resulting in about 18,500 deaths in 2020.",
+     "In 2025, 1.2 million people acquired HIV and an estimated 40.9 million people worldwide were living with HIV.[7]"
+    ]
+   }
+  },
+  "C15": {
+   "21": {
+    "legacy": [
+     "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.",
+     "HIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen, and vaginal secretions.",
+     "HIV is spread from the body fluids of an infected person, including blood, breast milk, semen and vaginal fluids. It is not spread by kisses, hugs or sharing fo"
+    ],
+    "new": [
+     "People cannot become infected with HIV through ordinary day-to-day contact such as kissing, hugging, shaking hands, or sharing personal objects, food or water.",
+     "HIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen, and vaginal secretions.",
+     "HIV is spread from the body fluids of an infected person, including blood, breast milk, semen and vaginal fluids. It is not spread by kisses, hugs or sharing fo"
+    ]
+   },
+   "22": {
+    "legacy": [
+     "The most frequent mode of transmission of HIV is through sexual contact with an infected person.",
+     "HIV is spread primarily by unprotected sex (including anal, oral, and vaginal sex), contaminated hypodermic needles or blood transfusions, and from mother to ch",
+     "[21] Ways to avoid catching HIV and preventing the spread include safe sex, treatment to prevent infection (\"PrEP\"), treatment to stop infection in someone who "
+    ],
+    "new": [
+     "HIV is spread primarily by unprotected sex (including anal, oral, and vaginal sex), contaminated hypodermic needles or blood transfusions, and from mother to ch",
+     "HIV/AIDS",
+     "Ways to avoid catching HIV and preventing the spread include safe sex, treatment to prevent infection (\"PrEP\"), treatment to stop infection in someone who has b"
+    ]
+   }
+  },
+  "C16": {
+   "6": {
+    "legacy": [
+     "Measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+     "Vaccination decreased an estimated measles deaths from 770 000 in 2000 to 72 000 in 2025 (1).",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under ",
+     "Accelerated immunization activities by countries, WHO, the Measles & Rubella Partnership, and other international partners successfully prevented more than 60 m"
+    ],
+    "new": [
+     "Measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+     "Vaccination decreased an estimated measles deaths from 770 000 in 2000 to 72 000 in 2025 (1).",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under ",
+     "Accelerated immunization activities by countries, WHO, the Measles & Rubella Partnership, and other international partners successfully prevented more than 60 m"
+    ]
+   }
+  },
+  "C17": {
+   "6": {
+    "legacy": [
+     "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first b",
+     "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under "
+    ],
+    "new": [
+     "In 2025, 77% of children received both doses of the measles vaccine, and about 84% of the world's children received one dose of measles vaccine by their first b",
+     "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under "
+    ]
+   }
+  },
+  "C18": {
+   "6": {
+    "legacy": [
+     "Measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+     "Routine measles vaccination, combined with mass immunization campaigns in countries with high case rates are crucial for reducing global measles deaths.",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under ",
+     "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+     "Before the introduction of measles vaccine in 1963 and widespread vaccination, major epidemics occurred approximately every two to three years and caused an est"
+    ],
+    "new": [
+     "Measles vaccination averted more than 60 million deaths between 2000 and 2025.",
+     "Routine measles vaccination, combined with mass immunization campaigns in countries with high case rates are crucial for reducing global measles deaths.",
+     "Even though a safe and cost-effective vaccine is available, in 2025, there were an estimated 72 000 measles deaths globally, mostly among unvaccinated or under ",
+     "The proportion of children receiving a first dose of measles vaccine was 84% in 2025, slightly below the 2019 level of 86%.",
+     "Before the introduction of measles vaccine in 1963 and widespread vaccination, major epidemics occurred approximately every two to three years and caused an est"
+    ]
+   },
+   "13": {
+    "legacy": [
+     "The Human Rights Measurement Initiative (HRMI)[9] finds that Rwanda is fulfilling only 73.",
+     "While taking into consideration Rwanda's income level, the nation is achieving 94.",
+     "In 1997-1998 Rwanda had a total of 5,571 students enrolled in higher education."
+    ],
+    "new": [
+     "In 1997-1998 Rwanda had a total of 5,571 students enrolled in higher education.",
+     "Rwanda Polytechnic comprises eight colleges and ten campuses located across the country.",
+     "The Human Rights Measurement Initiative (HRMI)[9] finds that Rwanda is fulfilling only 73.1 percent of what it should be fulfilling for the right to education b"
+    ]
+   }
+  },
+  "C19": {
+   "7": {
+    "legacy": [
+     "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+     "M-PESA was launched in Tanzania by Vodacom in 2008 but its initial ability to attract customers fell short of expectations.",
+     "Many other companies business models rely on the M-PESA system in Kenya, such as M-kopa and SportPesa.",
+     "Safaricom and Vodafone launched M-PESA, a mobile-based payment service targeting the un-banked, pre-pay mobile subscribers in Kenya on a pilot basis in October ",
+     "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by"
+    ],
+    "new": [
+     "By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+     "Many other companies business models rely on the M-PESA system in Kenya, such as M-kopa and SportPesa.[32]",
+     "M-PESA was launched in Tanzania by Vodacom in 2008 but its initial ability to attract customers fell short of expectations.",
+     "Safaricom and Vodafone launched M-PESA, a mobile-based payment service targeting the un-banked, pre-pay mobile subscribers in Kenya on a pilot basis in October ",
+     "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by"
+    ]
+   },
+   "8": {
+    "legacy": [
+     "In Europe, the first experimentations of mobile payment took place in Germany during 6 months, from May 2005, with a deferred payment at the end of each month o"
+    ],
+    "new": [
+     "In Europe, the first experimentations of mobile payment took place in Germany during 6 months, from May 2005, with a deferred payment at the end of each month o"
+    ]
+   }
+  },
+  "C20": {
+   "7": {
+    "legacy": [
+     "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+     "[15] M-PESA quickly captured a significant market share for cash transfers, and grew to 17 million subscribers by December 2011 in Kenya alone.",
+     "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households",
+     "In an article published in 2015, Anja Bengelstorff cites the Central Bank of Kenya when she states that CHF 1 billion is moved in fiscal year 2014, with a profi",
+     "As at November 2014, M-PESA transactions for the 11 months of 2014 were valued at KSh2."
+    ],
+    "new": [
+     "As at November 2014, M-PESA transactions for the 11 months of 2014 were valued at KSh2.1 trillion, a 28% increase from 2013, and almost half the value of the co",
+     "By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya.",
+     "M-PESA quickly captured a significant market share for cash transfers, and grew to 17 million subscribers by December 2011 in Kenya alone.[1]"
+    ]
+   }
+  },
+  "C21": {
+   "7": {
+    "legacy": [
+     "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households",
+     "In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\"",
+     "[4] By 2012, a stock of about 17 million M-PESA accounts had been registered in Kenya."
+    ],
+    "new": [
+     "The much cited result of the paper was that \"access to M-PESA increased per capita consumption levels and lifted 194,000 households, or 2 % of Kenyan households",
+     "In Kenya, the expansion of mobile money lifted two per cent of households in the country above the poverty line.\"[28]",
+     "With the support of Financial Sector Deepening Kenya and the Bill & Melinda Gates Foundation, Tavneet Suri from the Massachusetts Institute of Technology and Wi"
+    ]
+   }
+  },
+  "C22": {
+   "7": {
+    "legacy": [
+     "A full listing of countries in which M-PESA currently operates can be found on M-Pesa's website.",
+     "M-PESA expanded into Mozambique, Lesotho, and Egypt in May, June, and July 2013, respectively.",
+     "Despite efforts, as at March 2015, M-PESA still struggled to grow its customer base. South Africa lags behind Tanzania and Kenya with only ca. 1 million subscri",
+     "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by",
+     "M-PESA is operated by Safaricom and Vodacom, mobile network operators (MNO) not classed as deposit-taking institutions, such as a bank."
+    ],
+    "new": [
+     "A full listing of countries in which M-PESA currently operates can be found on M-Pesa's website.[citation needed ]",
+     "M-PESA expanded into Mozambique, Lesotho, and Egypt in May, June, and July 2013, respectively.",
+     "Many other companies business models rely on the M-PESA system in Kenya, such as M-kopa and SportPesa.[32]",
+     "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by",
+     "M-PESA is operated by Safaricom and Vodacom, mobile network operators (MNO) not classed as deposit-taking institutions, such as a bank."
+    ]
+   },
+   "8": {
+    "legacy": [
+     "Operator/bank co-operation, emerging in Haiti."
+    ],
+    "new": [
+     "Operator/bank co-operation, emerging in Haiti.[13]"
+    ]
+   },
+   "23": {
+    "legacy": [
+     "Implementation: The Rwanda Information Society Authority (RISA) is a public institution established in 2017 that coordinates and implements government ICT progr",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+     "Rwanda Space Agency’s Teleport and satellite ground station in Mwulire (Rwamagana District) is intended to support satellite communications and ground-station s",
+     "The insolvent former operator Rwandatel went into liquidation, and its assets, including copper and fibre network infrastructure, were acquired by Liquid Intell",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda."
+    ],
+    "new": [
+     "Implementation: The Rwanda Information Society Authority (RISA) is a public institution established in 2017 that coordinates and implements government ICT progr",
+     "See also: Telephone numbers in Rwanda",
+     "Rwanda Space Agency’s Teleport and satellite ground station in Mwulire (Rwamagana District) is intended to support satellite communications and ground-station s",
+     "The insolvent former operator Rwandatel went into liquidation, and its assets, including copper and fibre network infrastructure, were acquired by Liquid Intell",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.[7]"
+    ]
+   }
+  },
+  "C23": {
+   "9": {
+    "legacy": [
+     "Why was Python created in the first place?",
+     "The latest Python source distribution is always available from python.",
+     "releases are announced on the comp.lang.python and comp.lang.python.",
+     "publicize the use of Python."
+    ],
+    "new": [
+     "The very first article about Python was",
+     "The latest Python source distribution is always available from python.org, at",
+     "Python will have a new feature release every 12 months (PEP 602).",
+     "(PEPs). PEPs are design documents describing a suggested new feature for Python,\nproviding a concise technical specification and a rationale. Look for a PEP\ntit",
+     "The Python Software Foundation is an independent non-profit organization that\nholds the copyright on Python versions 2.1 and newer. The PSF’s mission is to\nadva"
+    ]
+   },
+   "10": {
+    "legacy": [
+     "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+     "0, released in 2008, was a major revision and not completely backward-compatible with earlier versions. Beginning with Python 3.",
+     "Guido van Rossum began working on Python in the late 1980s as a successor to the ABC programming language. Python 3.",
+     "[43] It was designed as a successor to the ABC programming language, which was inspired by SETL,[44] capable of exception handling and interfacing with the Amoe"
+    ],
+    "new": [
+     "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.[43]",
+     "Main article: History of Python",
+     "Starting with Python 3.9, these releases are expected to occur annually.[183][184]",
+     "It was designed as a successor to the ABC programming language, which was inspired by SETL,[44] capable of exception handling and interfacing with the Amoeba op",
+     "First appeared\n20 February 1991; 35 years ago (1991-02-20)[2]"
+    ]
+   }
+  },
+  "C24": {
+   "9": {
+    "legacy": [
+     "decided to call the language Python.",
+     "Why was Python created in the first place?",
+     "What is Python?",
+     "Python is an interpreted, interactive, object-oriented programming language.",
+     "Is Python a good language for beginning programmers?"
+    ],
+    "new": [
+     "The very first article about Python was",
+     "Python references; or perhaps search for “Python” and “language”.",
+     "When he began implementing Python, Guido van Rossum was also reading the\npublished scripts from “Monty Python’s Flying Circus”, a BBC comedy series from the 197",
+     "Python is an interpreted, interactive, object-oriented programming language. It\nincorporates modules, exceptions, dynamic typing, very high level dynamic data\nt",
+     "Python combines remarkable power with very clear syntax. It has interfaces to\nmany system calls and libraries, as well as to various window systems, and is\nexte"
+    ]
+   },
+   "10": {
+    "legacy": [
+     "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+     "Cobra has an Acknowledgements document that lists Python first among influencing languages.",
+     "The Snek[153][154][155] embedded computing language \"is Python-inspired, but it is not Python.",
+     "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant inden",
+     "Guido van Rossum began working on Python in the late 1980s as a successor to the ABC programming language. Python 3."
+    ],
+    "new": [
+     "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.[43]",
+     "Cobra has an Acknowledgements document that lists Python first among influencing languages.[193]",
+     "Main article: History of Python",
+     "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant inden",
+     "Guido van Rossum began working on Python in the late 1980s as a successor to the ABC programming language."
+    ]
+   }
+  },
+  "C25": {
+   "9": {
+    "legacy": [
+     "releases are announced on the comp.lang.python and comp.lang.python.",
+     "The latest Python source distribution is always available from python.",
+     "PEP 387 to learn more about Python’s backward compatibility policy."
+    ],
+    "new": [
+     "Python 2.x is not maintained anymore.",
+     "Python 3.x is the recommended version and supported by most widely used libraries.",
+     "The latest Python source distribution is always available from python.org, at",
+     "PEP 387 to learn more about Python’s backward compatibility policy. See also\nthe documentation for sys.version, sys.hexversion, and\nsys.version_info."
+    ]
+   },
+   "10": {
+    "legacy": [
+     "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and c",
+     "0, released in 2008, was a major revision and not completely backward-compatible with earlier versions. Beginning with Python 3.",
+     "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and"
+    ],
+    "new": [
+     "Python 3.0, released in 2008, was a major revision and not completely backward-compatible with earlier versions.",
+     "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and c",
+     "Python 2.7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-po"
+    ]
+   }
+  },
+  "C26": {
+   "23": {
+    "legacy": [
+     "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda."
+    ],
+    "new": [
+     "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.[30]",
+     "See also: Telephone numbers in Rwanda",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+     "Internet users:\n5.5 million individual users, ~38% of the population (Mid-2025);[26]",
+     "10.1 million active mobile internet subscriptions (2025);[7]"
+    ]
+   }
+  },
+  "C27": {
+   "23": {
+    "legacy": [
+     "The market is a duopoly: MTN Rwanda holds approximately 61.8% of the market, while Airtel Rwanda holds 38.2% (2024).",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet."
+    ],
+    "new": [
+     "Airtel Rwanda controls over 80% of the market[18]",
+     "The market is a duopoly: MTN Rwanda holds approximately 61.8% of the market, while Airtel Rwanda holds 38.2% (2024).[19]",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.[7]"
+    ]
+   }
+  },
+  "C28": {
+   "23": {
+    "legacy": [
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.",
+     "The government-sponsored fiber-optic cable rollout was largely completed by 2011, and 4G LTE coverage now reaches over 97% of the population (2024).[20] 5G serv",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet."
+    ],
+    "new": [
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.[7]",
+     "The government-sponsored fiber-optic cable rollout was largely completed by 2011, and 4G LTE coverage now reaches over 97% of the population (2024).[20] 5G serv",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet."
+    ]
+   }
+  },
+  "C29": {
+   "23": {
+    "legacy": [
+     "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda."
+    ],
+    "new": [
+     "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.[30]",
+     "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet.",
+     "As of 2025, the mobile telecommunications market is dominated by two operators, MTN Rwanda and Airtel Rwanda.[7]"
+    ]
+   }
+  },
+  "C30": {
+   "9": {
+    "legacy": [
+     "Python 2.x is not maintained anymore.",
+     "Python will have a new feature release every 12 months (PEP 602).",
+     "releases are announced on the comp.lang.python and comp.lang.python.",
+     "Python 3.x is the recommended version and supported by most widely used libraries."
+    ],
+    "new": [
+     "Python 2.x is not maintained anymore.",
+     "Python will have a new feature release every 12 months (PEP 602).",
+     "Python 3.x is the recommended version and supported by most widely used libraries.",
+     "Python is an interpreted, interactive, object-oriented programming language. It\nincorporates modules, exceptions, dynamic typing, very high level dynamic data\nt"
+    ]
+   },
+   "10": {
+    "legacy": [
+     "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and",
+     "Python 3.0 was released on 3 December 2008, and was a major revision and not completely backward-compatible with earlier versions, with some new semantics and c",
+     "7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-ported to P",
+     "Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing.",
+     "[40] As of 2026[update], the Python Software Foundation supports Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11."
+    ],
+    "new": [
+     "Python 2.7.18, released in 2020, was the last release of Python 2.[55]",
+     "Python 2.7's end-of-life was initially set for 2015, and then postponed to 2020 out of concern that a large body of existing code could not easily be forward-po",
+     "Python 2.0 was released on 16 October 2000, featuring many new features such as list comprehensions, cycle-detecting garbage collection, reference counting, and",
+     "Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing.",
+     "As of 2026[update], the Python Software Foundation supports Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 that all were \"expedited security releases\"[41]"
+    ]
+   }
+  },
+  "C31": {
+   "11": {
+    "legacy": [
+     "[24] By 2002 tea became Rwanda's largest export, with export earnings from tea reaching US$18 million equating to 15,000 tonnes of dried tea. Rwanda's natural r",
+     "Rwanda produced in 2019:[36] Bananas, pineapples, tea, coffee, and tobacco are high-value, export-oriented products.",
+     "Reliance on agricultural exports makes Rwanda vulnerable to shifts in their prices.",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto"
+    ],
+    "new": [
+     "Rwanda produced in 2019:[36] Bananas, pineapples, tea, coffee, and tobacco are high-value, export-oriented products.[36]",
+     "See also: Tourism in Rwanda",
+     "By 2002 tea became Rwanda's largest export, with export earnings from tea reaching US$18 million equating to 15,000 tonnes of dried tea. Rwanda's natural resour",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto"
+    ]
+   },
+   "12": {
+    "legacy": [
+     "Uganda and its neighbouring regions are the main export destinations for Kenyan products.",
+     "Kenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports).",
+     "Africa is Kenya's largest export market, followed by the European Union.",
+     "Kenya's main exports to the United States are garments traded under the terms of the African Growth and Opportunity Act."
+    ],
+    "new": [
+     "Uganda and its neighbouring regions are the main export destinations for Kenyan products.[98]",
+     "Kenya is the dominant trade partner for Uganda (12.3% exports, 15.6% imports) and Rwanda (30.5% exports, 17.3% imports).[93][94]",
+     "Africa is Kenya's largest export market, followed by the European Union.[71]",
+     "Kenya's main exports to the United States are garments traded under the terms of the African Growth and Opportunity Act."
+    ]
+   }
+  },
+  "C32": {
+   "12": {
+    "legacy": [
+     "Kenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150 million, about 10 times the value of Ken",
+     "Africa is Kenya's largest export market, followed by the European Union.",
+     "The principal cash crops in Kenyan agriculture are tea, horticultural produce, and coffee.",
+     "Kenya's largest bilateral lender since 2011 has been China, and the largest multilateral lender since 1963 has been the World Bank."
+    ],
+    "new": [
+     "See also: Coffee industry of Kenya and Tea Production in Kenya",
+     "Kenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150 million, about 10 times the value of Ken",
+     "Africa is Kenya's largest export market, followed by the European Union.[71]",
+     "492 thousand tons of tea (3rd largest producer in the world, losing only to China and India);",
+     "Kenya's largest bilateral lender since 2011 has been China, and the largest multilateral lender since 1963 has been the World Bank.[82]"
+    ]
+   }
+  },
+  "C33": {
+   "12": {
+    "legacy": [
+     "Tourism, both domestic and international, accounted for around 6% of Kenya’s economy in 2023.[104] In 2019, foreign tourist revenues stood at $1.76 billion, acc",
+     "6% of Kenya's GDP and approximately 12% of all international tourism receipts in Eastern Africa.",
+     "[18] According to data by the Central Bank of Kenya,[19] remittances from Kenyans living abroad make up over 3.4 percent of the Gross Domestic Product (GDP).",
+     "[55] Despite this robust growth, concerns remained about Kenya's debt sustainability, current account deficit, fiscal consolidation and revenue growth."
+    ],
+    "new": [
+     "In 2019, foreign tourist revenues stood at $1.76 billion, accounting for only 1.6% of Kenya's GDP and approximately 12% of all international tourism receipts in",
+     "Tourism, both domestic and international, accounted for around 6% of Kenya’s economy in 2023.[104]",
+     "Main article: Tourism in Kenya",
+     "Despite this robust growth, concerns remained about Kenya's debt sustainability, current account deficit, fiscal consolidation and revenue growth.[56][57]"
+    ]
+   }
+  },
+  "C34": {
+   "11": {
+    "legacy": [
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.",
+     "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto"
+    ],
+    "new": [
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.[5]",
+     "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.[42]",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto",
+     "In 2025 the economy grew by 9.4%; services contributed 52% of GDP, industry 22% and agriculture 20%.[5]"
+    ]
+   }
+  },
+  "C35": {
+   "11": {
+    "legacy": [
+     "[37] The economy is managed by the central National Bank of Rwanda and the currency is the Rwandan franc; in June 2010, the exchange rate was 588 francs to the ",
+     "Rwanda enjoys the presence of a number of high-profile accounting firms.",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto",
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.",
+     "[58] The sector rebounded in 2010, becoming the country's largest sector by economic output and contributing 43.6% of the country's GDP. [37] By 2025, services "
+    ],
+    "new": [
+     "Historical evolution of GDP per capita (nominal) of Rwanda during the period 1980-2030",
+     "Estimated development of real GDP per capita in Rwanda, since 1950",
+     "Historical evolution of GDP per capita (PPP) of Rwanda during the period 1980-2030",
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.[5]",
+     "The sector rebounded in 2010, becoming the country's largest sector by economic output and contributing 43.6% of the country's GDP. [37] By 2025, services accou"
+    ]
+   }
+  },
+  "C36": {
+   "11": {
+    "legacy": [
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.",
+     "Rwanda's economy suffered heavily during the 1994 Genocide, with widespread loss of life, failure to maintain the infrastructure, looting, and neglect of import",
+     "[31] From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contrac",
+     "This sustained economic growth has succeeded in reducing poverty and also reducing fertility rates, with growth between 2006 and 2011 reducing the percentage of"
+    ],
+    "new": [
+     "Agriculture accounted for 29% of the economy of Rwanda in 2019,[35] falling to 20% of GDP by 2025, although the sector itself grew by 7% that year.[5]",
+     "Rwanda's economy suffered heavily during the 1994 Genocide, with widespread loss of life, failure to maintain the infrastructure, looting, and neglect of import",
+     "From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contracted 2",
+     "This sustained economic growth has succeeded in reducing poverty and also reducing fertility rates, with growth between 2006 and 2011 reducing the percentage of"
+    ]
+   }
+  },
+  "C37": {
+   "11": {
+    "legacy": [
+     "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visi",
+     "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous ",
+     "Several memorial sites associated with the Rwandan genocide have begun to generate significant dark tourism."
+    ],
+    "new": [
+     "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visi",
+     "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous ",
+     "See also: Tourism in Rwanda"
+    ]
+   },
+   "19": {
+    "legacy": [
+     "There have been occasional infiltrations by Rwandan rebels from the Democratic Forces for the Liberation of Rwanda in subsequent years, but these are always sto",
+     "It borders Virunga National Park in the Democratic Republic of the Congo and Mgahinga Gorilla National Park in Uganda.",
+     "The research centre was abandoned, and all tourist activities (including visiting the gorillas) were stopped."
+    ],
+    "new": [
+     "There have been occasional infiltrations by Rwandan rebels from the Democratic Forces for the Liberation of Rwanda in subsequent years, but these are always sto",
+     "It borders Virunga National Park in the Democratic Republic of the Congo and Mgahinga Gorilla National Park in Uganda.",
+     "The research centre was abandoned, and all tourist activities (including visiting the gorillas) were stopped."
+    ]
+   }
+  },
+  "C38": {
+   "11": {
+    "legacy": [
+     "Rwanda has a developing economy. It is a low-income developmental state based on services, agriculture and industry.",
+     "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans.",
+     "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto",
+     "[31] From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contrac"
+    ],
+    "new": [
+     "Rwanda has a developing economy. It is a low-income developmental state based on services, agriculture and industry.",
+     "Rwanda is a country of few natural resources,[41] and the economy is based mostly on subsistence agriculture by local farmers using simple tools.[42]",
+     "Rwanda currently ranks 13th, just below Hong Kong, of 50 countries.[30]",
+     "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated privatization of state enterprises to sto",
+     "This sustained economic growth has succeeded in reducing poverty and also reducing fertility rates, with growth between 2006 and 2011 reducing the percentage of"
+    ]
+   },
+   "12": {
+    "legacy": [
+     "From 1991 to 1993, Kenya had its worst economic performance since independence.",
+     "[37] The paper argued that Kenya should instead concentrate on African socialism, while avoiding linking Kenya's economic fortunes to any country or group of co",
+     "Poor governance and corruption also have had a negative impact on growth, making it expensive to do business in Kenya.",
+     "Currently a lower middle income nation, Kenya plans to be a newly industrialised nation by 2030.",
+     "From 1994 to 1996, Kenya's real GDP growth rate averaged just over 4% a year."
+    ],
+    "new": [
+     "List of counties of Kenya by poverty rate",
+     "The paper argued that Kenya should instead concentrate on African socialism, while avoiding linking Kenya's economic fortunes to any country or group of countri",
+     "From 1991 to 1993, Kenya had its worst economic performance since independence.",
+     "Currently a lower middle income nation, Kenya plans to be a newly industrialised nation by 2030.",
+     "From 1994 to 1996, Kenya's real GDP growth rate averaged just over 4% a year.[44]"
+    ]
+   }
+  },
+  "C39": {
+   "11": {
+    "legacy": [
+     "[39] Rwanda joined the East African Community in 2007 and there were plans for a common East African shilling, which it had been hoped would be in place by 2015",
+     "[17] Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans.",
+     "[31] From 2006 to 2026, Rwanda has sustained a growth rate oscillating between six and nine percent, with the exception of the COVID pandemic, where GDP contrac"
+    ],
+    "new": [
+     "Rwanda joined the East African Community in 2007 and there were plans for a common East African shilling, which it had been hoped would be in place by 2015,[40]",
+     "See also: History of Rwanda",
+     "Since the early 2000s, Rwanda has witnessed an economic boom, which improved the living standards of many Rwandans."
+    ]
+   },
+   "23": {
+    "legacy": [
+     "Rwanda ranked in first place in Africa for broadband download speeds and 62nd globally with a speed of 7.88 Mbit/s in February 2013.",
+     "[32] Rwanda remains predominantly rural; the 2022 Population and Housing Census reports that 72.1% of the population lives in rural areas.",
+     "The 2021 UNDP report highlights Rwanda's advancements in incorporating technology in education, specifically aiding students with disabilities.",
+     "Communications cables: landlocked; international connectivity provided via terrestrial fiber links to regional submarine cable landing points, including Eastern"
+    ],
+    "new": [
+     "See also: Media of Rwanda",
+     "Media of Rwanda",
+     "See also: Telephone numbers in Rwanda",
+     "Communications cables: landlocked; international connectivity provided via terrestrial fiber links to regional submarine cable landing points, including Eastern"
+    ]
+   }
+  },
+  "C40": {
+   "13": {
+    "legacy": [
+     "In 2008, in an effort to stimulate Rwanda's integration with the East African Community (EAC), English was adopted as the national teaching language.",
+     "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all le",
+     "As a member of the Commonwealth of Nations, Rwanda officially adheres to Commonwealth English (British English) conventions in education.",
+     "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three yea"
+    ],
+    "new": [
+     "In 2008, in an effort to stimulate Rwanda's integration with the East African Community (EAC), English was adopted as the national teaching language.",
+     "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all le",
+     "As a member of the Commonwealth of Nations, Rwanda officially adheres to Commonwealth English (British English) conventions in education.",
+     "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three yea"
+    ]
+   }
+  },
+  "C41": {
+   "13": {
+    "legacy": [
+     "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all le",
+     "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three yea",
+     "In 2008, in an effort to stimulate Rwanda's integration with the East African Community (EAC), English was adopted as the national teaching language.",
+     "From 1977 on, primary school was eight years of education in Kinyarwanda, while three years of post-primary and secondary education were taught in French."
+    ],
+    "new": [
+     "In December 2019, the Government of Rwanda revised its language-in-education policy, declaring that English would be used as the medium of instruction at all le",
+     "In 2015, the Government of Rwanda introduced a new language-in-education policy that designated Kinyarwanda as the medium of instruction for the first three yea",
+     "List of schools in Rwanda",
+     "From 1977 on, primary school was eight years of education in Kinyarwanda, while three years of post-primary and secondary education were taught in French."
+    ]
+   }
+  },
+  "C42": {
+   "13": {
+    "legacy": [
+     "As at 2024[update], Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024.",
+     "The EdQual initiative in Rwanda has been working with teachers in twelve primary and secondary schools in Rwanda.",
+     "The general mission of the Ministry of Education shall be to transform the Rwandan citizen into skilled human capital for socio-economic development of the coun"
+    ],
+    "new": [
+     "Valentine Uwamariya - Minister of Education[1]",
+     "As at 2024[update], Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024.",
+     "Education in Rwanda"
+    ]
+   }
+  },
+  "C43": {
+   "13": {
+    "legacy": [
+     "In Rwanda, the government implemented policies over the years to ensure there is a high literacy rate among the population.",
+     "The country's literacy rate, defined as those aged 15 or over who can read and write, was 71 percent in 2009, up from 38 percent in 1978 and 58 percent in 1991.",
+     "The number of Rwandans admitted into schools has increased between 2001 and 2008, but the facilities and resources have not increased at the same rate."
+    ],
+    "new": [
+     "In Rwanda, the government implemented policies over the years to ensure there is a high literacy rate among the population.",
+     "The country's literacy rate, defined as those aged 15 or over who can read and write, was 71 percent in 2009, up from 38 percent in 1978 and 58 percent in 1991.",
+     "While taking into consideration Rwanda's income level, the nation is achieving 94.7 percent of what should be possible based on its resources (income) for prima"
+    ]
+   },
+   "14": {
+    "legacy": [
+     "In Mali in 2015, the adult literacy rate was 33%, one of the lowest in the world, with males having a 43.1% literacy rate and females having a 24.6% rate.",
+     "Egypt has a relatively high literacy rate. The adult literacy rate in 2010 was estimated at 72%.",
+     "[108] According to 2013 data, the youth literacy rate (ages 15 to 24) is 84% in South Asia and North Africa and 70% in sub-Saharan Africa.",
+     "[106] In other regions, illiteracy persists at higher rates; as of 2013, the adult literacy rate in South Asia and North Africa was 67.55% and 59.76% in Sub-Sah",
+     "In 2009, the National Adult Literacy Agency in Ireland commissioned a cost–benefit analysis of adult literacy training, which concluded that there were economic"
+    ],
+    "new": [
+     "In Mali in 2015, the adult literacy rate was 33%, one of the lowest in the world, with males having a 43.1% literacy rate and females having a 24.6% rate.[248]",
+     "Adult literacy rate",
+     "In other regions, illiteracy persists at higher rates; as of 2013, the adult literacy rate in South Asia and North Africa was 67.55% and 59.76% in Sub-Saharan A",
+     "In 2009, the National Adult Literacy Agency in Ireland commissioned a cost–benefit analysis of adult literacy training, which concluded that there were economic"
+    ]
+   }
+  },
+  "C44": {
+   "14": {
+    "legacy": [
+     "Due to rapid population growth, while the percentage of adults who were illiterate decreased, the actual number of illiterate adults increased from 700 million ",
+     "The number of illiterate adults remains higher than in 1950, \"despite decades of universal education policies, literacy interventions and the spread of print ma",
+     "In 20 years, illiterate population has been reduced significantly."
+    ],
+    "new": [
+     "Due to rapid population growth, while the percentage of adults who were illiterate decreased, the actual number of illiterate adults increased from 700 million ",
+     "The number of illiterate adults remains higher than in 1950, \"despite decades of universal education policies, literacy interventions and the spread of print ma",
+     "As a result, the number of illiterate adults has risen by 27% over the last 20 years, reaching 169 million in 2010.[233]"
+    ]
+   }
+  },
+  "C45": {
+   "13": {
+    "legacy": [
+     "Education was divided by gender whereby women and men had a different education relevant to their responsibilities in day-to-day life.",
+     "Women were mostly taught housekeeping while men were mainly taught how to hunt, raise animals, and fish."
+    ],
+    "new": [
+     "Education was divided by gender whereby women and men had a different education relevant to their responsibilities in day-to-day life.",
+     "Women were mostly taught housekeeping while men were mainly taught how to hunt, raise animals, and fish."
+    ]
+   },
+   "14": {
+    "legacy": [
+     "According to 2015 data collected by the UNESCO Institute for Statistics, about two-thirds (63%) of the world's illiterate adults are women.",
+     "While women and girls comprise the majority of the global illiterate population, in many developed countries, a literacy-gender gap exists in the opposite direc",
+     "In many contexts, female illiteracy coexists with other aspects of gender inequality.",
+     "[233] Thus, out of the 775 million illiterate adults in the world in 2010, more than one fifth (20%) were in sub-Saharan Africa."
+    ],
+    "new": [
+     "According to 2015 data collected by the UNESCO Institute for Statistics, about two-thirds (63%) of the world's illiterate adults are women.",
+     "While women and girls comprise the majority of the global illiterate population, in many developed countries, a literacy-gender gap exists in the opposite direc",
+     "In many contexts, female illiteracy coexists with other aspects of gender inequality.",
+     "Thus, out of the 775 million illiterate adults in the world in 2010, more than one fifth (20%) were in sub-Saharan Africa."
+    ]
+   }
+  },
+  "C46": {
+   "15": {
+    "legacy": [
+     "The years 2016 and 2020 are tied for the warmest year on record.",
+     "4 Most of the warming occurred in the past 40 years, with the seven most recent years being the warmest.",
+     "The number of record high temperature events in the United States has been increasing, while the number of record low temperature events has been decreasing, si"
+    ],
+    "new": [
+     "The years 2016 and 2020 are tied for the warmest year on record.5",
+     "The planet's average surface temperature has risen about 2 degrees Fahrenheit (1 degrees Celsius) since the late 19th century, a change driven largely by increa",
+     "Global Temperature Is Rising"
+    ]
+   },
+   "16": {
+    "legacy": [
+     "The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024).",
+     "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The globa",
+     "When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record."
+    ],
+    "new": [
+     "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850.",
+     "The ten warmest years in the 175-year record have all occurred during the last decade (2015–2024).",
+     "When the new century started in 2000, the first year to set a new high-temperature record was 2005. Now, 2005 is just the 13th-warmest year on record.",
+     "The 2024 global temperature anomaly (anomaly means “difference from average”) is 0.18 degrees F (0.10 degrees C) warmer than the previous record, set the year b"
+    ]
+   }
+  },
+  "C47": {
+   "15": {
+    "legacy": [
+     "The planet's average surface temperature has risen about 2 degrees Fahrenheit (1 degrees Celsius) since the late 19th century, a change driven largely by increa",
+     "While Earth’s climate has changed throughout its history, the current warming is happening at a rate not seen in the past 10,000 years.",
+     "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees C"
+    ],
+    "new": [
+     "The planet's average surface temperature has risen about 2 degrees Fahrenheit (1 degrees Celsius) since the late 19th century, a change driven largely by increa",
+     "While Earth’s climate has changed throughout its history, the current warming is happening at a rate not seen in the past 10,000 years.",
+     "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees C"
+    ]
+   },
+   "16": {
+    "legacy": [
+     "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in N",
+     "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000).",
+     "The likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚",
+     "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The globa"
+    ],
+    "new": [
+     "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in N",
+     "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsi",
+     "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000).",
+     "Yearly temperatures compared to the 20th-century average (bar chart) show that it has been 48 years since Earth had a cooler-than-average year."
+    ]
+   }
+  },
+  "C48": {
+   "16": {
+    "legacy": [
+     "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year since global records began in 1850. The globa",
+     "The likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚",
+     "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000)."
+    ],
+    "new": [
+     "The global average surface temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the 20th-century average (57.0 degrees Fahrenheit, or 13.9 degrees Celsi",
+     "The likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚",
+     "The 2024 global temperature anomaly (anomaly means “difference from average”) is 0.18 degrees F (0.10 degrees C) warmer than the previous record, set the year b",
+     "Yearly surface temperature from 1880–2024 compared to the 20th-century average (1901-2000)."
+    ]
+   }
+  },
+  "C49": {
+   "16": {
+    "legacy": [
+     "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+     "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades.",
+     "Human activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C ab",
+     "06 degrees Celsius) per decade since 1850 and more than three times that rate (0.36 degrees Fahrenheit, or 0.20 degrees Celsius) per decade since 1975."
+    ],
+    "new": [
+     "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+     "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of warming has accelerated in recent decades.",
+     "Human activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C ab",
+     "According to NOAA's 2024 Annual Climate Report the combined land and ocean temperature has warmed at an average rate of 0.11 degrees Fahrenheit (0.06 degrees Ce"
+    ]
+   }
+  },
+  "C50": {
+   "15": {
+    "legacy": [
+     "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+     "Mitchum, \"Climate-change–driven accelerated sea-level rise detected in the altimeter era.\" PNAS 15, no. 9 (12 Feb. 2018): 2022-2025. https://doi.org/10.1073/pna",
+     "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming of 0.67 degrees Fahrenheit (0.33 degrees C",
+     "Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades."
+    ],
+    "new": [
+     "Global sea level rose about 8 inches (20 centimeters) in the last century.",
+     "Sea Level Is Rising",
+     "10. R.S. Nerem, B.D. Beckley, J. T. Fasullo, B.D. Hamlington, D. Masters, and G.T. Mitchum, \"Climate-change–driven accelerated sea-level rise detected in the al",
+     "Both the extent and thickness of Arctic sea ice has declined rapidly over the last several decades.11"
+    ]
+   },
+   "16": {
+    "legacy": [
+     "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+     "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in N",
+     "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature ev"
+    ],
+    "new": [
+     "Recent rates of global warming (1994-2024, bottom) are larger than the longer-term average rates (1901-2024, top).",
+     "The roughly 2-degree-Fahrenheit (1-degree-Celsius) increase in global average surface temperature that has occurred since the pre-industrial era (1850-1900 in N",
+     "Given the tremendous size and heat capacity of the global oceans, it takes a massive amount of added heat energy to raise Earth’s average surface temperature ev"
+    ]
+   }
+  },
+  "C51": {
+   "18": {
+    "legacy": [
+     "[9] In 2025 nearly 90% of global deforestation was caused by agriculture, with cropland expansion and pasture creation the primary drivers, this is up from more",
+     "[45] A 2005 report by the United Nations Food and Agriculture Organization (FAO) estimated that although the Earth's total forest area continued to decrease at ",
+     "Between 2015 and 2020, the rate of deforestation was estimated at 10 million hectares per year, down from 16 million hectares per year in the 1990s.",
+     "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation ha",
+     "An estimated 489 million ha of forest has been lost worldwide through deforestation since 1990, but the rate of loss has slowed. The deforestation rate was esti"
+    ],
+    "new": [
+     "Global deforestation[34] sharply accelerated around 1852.[35][36]",
+     "A 2005 report by the United Nations Food and Agriculture Organization (FAO) estimated that although the Earth's total forest area continued to decrease at about",
+     "In 2025 nearly 90% of global deforestation was caused by agriculture, with cropland expansion and pasture creation the primary drivers, this is up from more tha",
+     "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation ha"
+    ]
+   }
+  },
+  "C52": {
+   "18": {
+    "legacy": [
+     "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation ha",
+     "An estimated 420 million ha of forest has been lost worldwide through deforestation since 1990, but the rate of forest loss has declined substantially.",
+     "Between 2015 and 2020, the rate of deforestation was estimated at 10 million hectares per year, down from 16 million hectares per year in the 1990s."
+    ],
+    "new": [
+     "Since 1990, it is estimated that some 420 million hectares of forest have been lost through conversion to other land uses, although the rate of deforestation ha",
+     "An estimated 420 million ha of forest has been lost worldwide through deforestation since 1990, but the rate of forest loss has declined substantially.",
+     "An estimated 489 million ha of forest has been lost worldwide through deforestation since 1990, but the rate of loss has slowed."
+    ]
+   },
+   "24": {
+    "legacy": [
+     "For example, biomass is often associated with unsustainable deforestation.",
+     "Bioenergy can be environmentally destructive if old-growth forests are cleared to make way for crop production.",
+     "In particular, demand for palm oil to produce biodiesel has contributed to the deforestation of tropical rainforests in Brazil and Indonesia."
+    ],
+    "new": [
+     "For example, biomass is often associated with unsustainable deforestation.[28]",
+     "Bioenergy can be environmentally destructive if old-growth forests are cleared to make way for crop production.",
+     "In particular, demand for palm oil to produce biodiesel has contributed to the deforestation of tropical rainforests in Brazil and Indonesia.[129]"
+    ]
+   }
+  },
+  "C53": {
+   "24": {
+    "legacy": [
+     "[9] In 2025, renewables accounted for 34% of global electricity generation, up from 32% in 2024, and are projected to reach over 43% by 2030.",
+     "[340] In 2022, renewables accounted for 30% of global electricity generation, up from 21% in 1985.",
+     "As of 2022, an estimated 28% of the world's electricity was generated by renewables. This is up from 19% in 1990.",
+     "[30] The European Union aimed in 2022 to generate 40% of its electricity from renewables by the same year,[31] and by 2025, 48% of EU electricity generation was"
+    ],
+    "new": [
+     "In 2025, renewables accounted for 34% of global electricity generation, up from 32% in 2024, and are projected to reach over 43% by 2030.[10][11]",
+     "At the end of 2025, renewables constituted 49.4% of global installed electricity generating capacity.[202][203]",
+     "In 2022, renewables accounted for 30% of global electricity generation, up from 21% in 1985.[341]",
+     "The European Union aimed in 2022 to generate 40% of its electricity from renewables by the same year,[31] and by 2025, 48% of EU electricity generation was by r"
+    ]
+   }
+  },
+  "C54": {
+   "11": {
+    "legacy": [
+     "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous ",
+     "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visi"
+    ],
+    "new": [
+     "Rwanda's tourism is centred on the attractions of Volcanoes National Park with its five volcanoes and the protected population of mountain gorillas made famous ",
+     "Rwanda is one of only two countries in which mountain gorillas can be visited safely; gorilla tracking in the Volcanoes National Park attracts thousands of visi"
+    ]
+   },
+   "19": {
+    "legacy": [
+     "Volcanoes National Park is a national park in northwestern Rwanda.",
+     "It covers 160 km2 (62 sq mi) of rainforest and encompasses five of the eight volcanoes in the Virunga Mountains, namely Karisimbi, Bisoke, Muhabura, Gahinga and",
+     "For the National Park in Hawaii, US, see Hawaiʻi Volcanoes National Park.",
+     "Buhanga Eco-Park, an ancient woodland containing Rwanda's most interesting folklore, and Musanze Caves, constructed 62 million years ago after the last estimate"
+    ],
+    "new": [
+     "Volcanoes National Park",
+     "Location of Volcanoes National Park",
+     "Volcanoes National Park is a national park in northwestern Rwanda.",
+     "It covers 160 km2 (62 sq mi) of rainforest and encompasses five of the eight volcanoes in the Virunga Mountains, namely Karisimbi, Bisoke, Muhabura, Gahinga and",
+     "Buhanga Eco-Park, an ancient woodland containing Rwanda's most interesting folklore, and Musanze Caves, constructed 62 million years ago after the last estimate"
+    ]
+   }
+  },
+  "C55": {
+   "19": {
+    "legacy": [
+     "Volcanoes National Park is a national park in northwestern Rwanda.",
+     "For the National Park in Hawaii, US, see Hawaiʻi Volcanoes National Park.",
+     "In 2022, the Government of Rwanda announced plans to expand this national park from 13,000 ha (50 mi2) to 23,000 ha (89 mi2)."
+    ],
+    "new": [
+     "Volcanoes National Park",
+     "Location of Volcanoes National Park",
+     "Volcanoes National Park is a national park in northwestern Rwanda.",
+     "For the National Park in Hawaii, US, see Hawaiʻi Volcanoes National Park."
+    ]
+   }
+  },
+  "C56": {
+   "20": {
+    "legacy": [
+     "Kigali became the capital upon Rwandan independence in 1962.",
+     "Kigali remained the seat of colonial administration for Rwanda but Ruanda-Urundi's capital was at Usumbura (now Bujumbura) in Burundi and Kigali remained a smal",
+     "The founding of Kigali is generally dated to 1907, when German administrator and explorer Richard Kandt was appointed as the first resident of Rwanda, and estab",
+     "Founded in 1907 as a German administrative outpost, it served as a minor administrative centre until it became the national capital at independence in 1962, shi"
+    ],
+    "new": [
+     "Kigali became the capital upon Rwandan independence in 1962.[54][28]",
+     "Kigali remained the seat of colonial administration for Rwanda but Ruanda-Urundi's capital was at Usumbura (now Bujumbura) in Burundi and Kigali remained a smal",
+     "The founding of Kigali is generally dated to 1907, when German administrator and explorer Richard Kandt was appointed as the first resident of Rwanda, and estab",
+     "Founded in 1907 as a German administrative outpost, it served as a minor administrative centre until it became the national capital at independence in 1962, shi"
+    ]
+   }
+  },
+  "C57": {
+   "18": {
+    "legacy": [],
+    "new": []
+   },
+   "20": {
+    "legacy": [
+     "[36] Despite a German ordinance written in 1905, which prohibited \"non-indigenous natives\" from entering Rwanda,[37] Kandt began permitting the entry of foreign",
+     "[43] In early 1917, Belgium attempted to assert direct rule on the mandate, placing King Musinga under arrest and sidelining Rwandans in the judiciary.",
+     "Also notable, before cancellation in July 2024, the Rwanda asylum plan or \"Rwanda Plan\" was an agreement to accept deported migrants from the United Kingdom."
+    ],
+    "new": [
+     "Rwanda",
+     "Despite a German ordinance written in 1905, which prohibited \"non-indigenous natives\" from entering Rwanda,[37] Kandt began permitting the entry of foreign trad",
+     "In early 1917, Belgium attempted to assert direct rule on the mandate, placing King Musinga under arrest and sidelining Rwandans in the judiciary.[44]"
+    ]
+   }
+  },
+  "C58": {
+   "18": {
+    "legacy": [
+     "The rate of net forest loss has increased in Africa in each of the three decades since 1990.",
+     "Africa had the largest annual rate of net forest loss in 2010–2020, at 3.9 million ha, followed by South America, at 2.6 million ha.",
+     "In decades since 1990, South America and Africa have shown the greatest loss of forest area, with global net loss in the 2010s still about 60% of the 1990s valu",
+     "The FAO estimates that the global forest carbon stock has decreased 0.9%, and tree cover 4.2% between 1990 and 2020.",
+     "[45] A 2005 report by the United Nations Food and Agriculture Organization (FAO) estimated that although the Earth's total forest area continued to decrease at "
+    ],
+    "new": [
+     "The rate of net forest loss has increased in Africa in each of the three decades since 1990.",
+     "Africa had the largest annual rate of net forest loss in 2010–2020, at 3.9 million ha, followed by South America, at 2.6 million ha.",
+     "In decades since 1990, South America and Africa have shown the greatest loss of forest area, with global net loss in the 2010s still about 60% of the 1990s valu",
+     "The FAO estimates that the global forest carbon stock has decreased 0.9%, and tree cover 4.2% between 1990 and 2020.[18]: 16, 52",
+     "A 2005 report by the United Nations Food and Agriculture Organization (FAO) estimated that although the Earth's total forest area continued to decrease at about"
+    ]
+   },
+   "19": {
+    "legacy": [
+     "In 2022, the Government of Rwanda announced plans to expand this national park from 13,000 ha (50 mi2) to 23,000 ha (89 mi2).",
+     "Volcanoes National Park is a national park in northwestern Rwanda.",
+     "In 1929, the borders of the park were extended further into Rwanda and into the Belgian Congo, to form the Albert National Park, an area of 8,090 km2 (3,120 sq "
+    ],
+    "new": [
+     "In 2022, the Government of Rwanda announced plans to expand this national park from 13,000 ha (50 mi2) to 23,000 ha (89 mi2).",
+     "Rwanda",
+     "In 1929, the borders of the park were extended further into Rwanda and into the Belgian Congo, to form the Albert National Park, an area of 8,090 km2 (3,120 sq "
+    ]
+   }
+  }
+ }
+}

@@ -647,3 +647,158 @@ def test_extractor_never_judges_a_citation_line(lib):
     EvidenceExtractor(store, library, classifier=Recorder([])).extract(claim.id)
     assert not any("Retrieved" in p or "Archived" in p for p in seen)
     assert store.for_claim(claim.id) == []
+
+
+# -- segmentation (fixed 2026-11-29: 9% of real source text was in no passage) ------------------------------
+import json as _json  # noqa: E402
+import random  # noqa: E402
+import shutil  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from avite.hands.research.evidence import TEXT_KINDS, segments, source_coverage  # noqa: E402
+
+
+def _kinds(doc):
+    return [(s.kind, doc[s.start:s.end]) for s in segments(doc)]
+
+
+def _assert_invariants(doc):
+    segs = segments(doc)
+    assert all(0 <= s.start < s.end <= len(doc) for s in segs)
+    assert all(a.end <= b.start for a, b in zip(segs, segs[1:])), "segments overlap or are out of order"
+    assert all(not doc[s.start].isspace() and not doc[s.end - 1].isspace() for s in segs)
+    assert source_coverage(doc)["uncovered"] == 0
+    assert all(doc[p.start:p.end] == p.text for p in passages(doc))
+
+
+def test_decimal_points_urls_and_domains_do_not_end_sentences():
+    doc = ("The temperature was 2.32 Fahrenheit (1.29 degrees Celsius) above the average. "
+           "See NOAA Climate.gov or https://www.ipcc.ch/srocc/ for 5.5 million records.")
+    texts = [t for _, t in _kinds(doc)]
+    assert texts[0].startswith("The temperature was 2.32 Fahrenheit (1.29 degrees Celsius)")
+    assert any("Climate.gov or https://www.ipcc.ch/srocc/ for 5.5 million records." in t for t in texts)
+    _assert_invariants(doc)
+
+
+def test_abbreviations_initials_and_list_numbers_do_not_end_sentences():
+    doc = ("In humans, malaria is caused by P. falciparum and P. vivax, among other species found in many regions of "
+           "the world. Values in the U.S. differ, e.g. by state, according to Dr. Smith and colleagues working at the "
+           "university.\n1. IPCC Sixth Assessment Report, WG1, Chapter 2\n")
+    segs = _kinds(doc)
+    assert segs[0][1].endswith("among other species found in many regions of the world.")
+    assert segs[1][1].startswith("Values in the U.S. differ, e.g. by state, according to Dr. Smith")
+    assert segs[2] == ("line", "1. IPCC Sixth Assessment Report, WG1, Chapter 2")
+    _assert_invariants(doc)
+
+
+def test_lines_without_final_punctuation_are_kept():
+    doc = ("Overview of the network.\n5.5 million individual users, ~38% of the population (Mid-2025);[26]\n"
+           "10.1 million subscriptions\n")
+    texts = [p.text for p in passages(doc)]
+    assert "5.5 million individual users, ~38% of the population (Mid-2025);[26]" in texts
+    assert "10.1 million subscriptions" in texts
+    _assert_invariants(doc)
+
+
+def test_label_and_value_lines_are_one_segment():
+    doc = ("Deaths\n43.2 million total deaths (cumulative since 1981)\nInternet users:\n5.5 million individual users\n"
+           "Founded\n2007\n")
+    assert _kinds(doc) == [("label_value", "Deaths\n43.2 million total deaths (cumulative since 1981)"),
+                           ("label_value", "Internet users:\n5.5 million individual users"),
+                           ("label_value", "Founded\n2007")]
+    _assert_invariants(doc)
+
+
+def test_hard_wrapped_prose_is_joined_but_paragraphs_and_lists_are_not():
+    doc = ("When he began implementing Python, Guido van Rossum was also reading the\n"
+           "published scripts from a BBC comedy series from the 1970s.\n"
+           "\n"
+           "lower-case line in a new paragraph stays separate.\n"
+           "Early symptoms usually last 4 to 7 days. They include:\n"
+           "fever\nrunning nose\nred and watery eyes\n")
+    segs = _kinds(doc)
+    assert segs[0] == ("sentence", "When he began implementing Python, Guido van Rossum was also reading the\n"
+                                   "published scripts from a BBC comedy series from the 1970s.")
+    assert ("sentence", "lower-case line in a new paragraph stays separate.") in segs
+    assert [t for k, t in segs if k == "list_item"] == ["fever", "running nose", "red and watery eyes"]
+    _assert_invariants(doc)
+
+
+def test_headings_and_markup_are_classified_not_dropped_and_not_evidence():
+    doc = ("History\n[edit]\nThe full commercial launch was initiated in March 2007.\n"
+           "Global temperature in 2024\n"
+           "According to the annual report from NOAA, 2024 was the warmest year since global records began.\n"
+           "Why is it called Python?¶\nThe name comes from a comedy series.\n")
+    segs = _kinds(doc)
+    assert ("heading", "History") in segs and ("markup", "[edit]") in segs
+    assert ("heading", "Global temperature in 2024") in segs and ("heading", "Why is it called Python?¶") in segs
+    texts = [p.text for p in passages(doc)]
+    assert "History" not in texts and "Global temperature in 2024" not in texts
+    cov = source_coverage(doc)
+    assert cov["heading"] > 0 and cov["markup"] == len("[edit]") and cov["uncovered"] == 0
+
+
+def test_citation_markers_after_a_sentence_end():
+    doc = ("Between the first time AIDS was identified through 2024, the disease caused at least 42.3 million deaths."
+           "[5] In 2025, 1.2 million people acquired HIV and an estimated 40.9 million people were living with HIV.")
+    texts = [p.text for p in passages(doc)]
+    assert texts[0].endswith("42.3 million deaths.[5]") and texts[1].startswith("In 2025, 1.2 million people")
+    _assert_invariants(doc)
+
+
+def test_reference_material_is_classified_as_reference():
+    cov = source_coverage(WIKI)
+    assert cov["reference"] > 0 and cov["uncovered"] == 0
+
+
+def test_segmentation_invariants_on_generated_text():
+    rnd = random.Random(20261129)
+    vocab = ["word", "2.32", "U.S.", "P.", "e.g.", "Rwanda", "(1981)", "[5]", "5.5", "million", "—", "¶",
+             "[edit]", "...", "?", "!", ".", ",", ";", ":", "http://x.org/a.b", " ", "\t", "1.", "~38%",
+             "“q”", "\r"]
+    for _ in range(300):
+        parts = []
+        for _ in range(rnd.randint(0, 60)):
+            parts.append(rnd.choice(vocab))
+            parts.append(rnd.choice([" ", " ", " ", "\n", "\n\n", "", "  "]))
+        _assert_invariants("".join(parts))
+
+
+def test_long_unpunctuated_runs_are_cut_with_full_coverage():
+    doc = ("word " * 400).strip()
+    segs = segments(doc)
+    assert all(s.end - s.start <= 500 for s in segs if s.kind in TEXT_KINDS)
+    _assert_invariants(doc)
+
+
+_SNAPSHOT = Path(__file__).resolve().parent.parent / "data" / "eval" / "r3" / "avite.db"
+
+
+@pytest.mark.skipif(not _SNAPSHOT.exists(), reason="local R3 evaluation snapshot not present (data/ is git-ignored)")
+def test_source_coverage_invariant_on_the_r3_snapshot(tmp_path):
+    shutil.copy(_SNAPSHOT, tmp_path / "s.db")
+    db = Database(tmp_path / "s.db")
+    try:
+        library = ResearchLibrary(SourceRepository(db), None)
+        manifest = _json.loads((_SNAPSHOT.parent / "manifest.json").read_text(encoding="utf-8"))
+        docs = {m["id"]: library.document(m["id"]).text for m in manifest}
+        assert len(docs) == 26
+        for text in docs.values():
+            assert source_coverage(text)["uncovered"] == 0
+            assert all(text[p.start:p.end] == p.text for p in passages(text))
+        # labelled passages that the old splitter never produced (or covered under 80%) are now fully covered
+        root = Path(__file__).resolve().parent.parent / "evaluation" / "r3"
+        for name in ("cases_proposed.json", "cases_blind_labels.json"):
+            for case in _json.loads((root / name).read_text(encoding="utf-8")):
+                for sid, label in case["per_source"].items():
+                    gold = (label.get("passage") or "").strip()
+                    if not gold or case["id"] == "C22":  # C22/B: an infobox label with a text value reads as a heading
+                        continue
+                    text = docs[int(sid)]
+                    a = text.find(gold[:200])
+                    covered = set()
+                    for p in passages(text):
+                        covered.update(range(max(p.start, a), min(p.end, a + len(gold))))
+                    assert all(i in covered for i in range(a, a + len(gold)) if not text[i].isspace()), (case["id"], sid)
+    finally:
+        db.close()

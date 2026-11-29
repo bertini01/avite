@@ -1,0 +1,5773 @@
+{
+ "cross_line_joins": [
+  {
+   "source": 4,
+   "kind": "label_value",
+   "start": 869,
+   "text": "Frequency\n282 million (2024)[4]"
+  },
+  {
+   "source": 4,
+   "kind": "label_value",
+   "start": 901,
+   "text": "Deaths\n610,000 (2024)[4]"
+  },
+  {
+   "source": 5,
+   "kind": "label_value",
+   "start": 942,
+   "text": "Frequency\n10.7 million new infections per year (2024)[1]"
+  },
+  {
+   "source": 5,
+   "kind": "label_value",
+   "start": 999,
+   "text": "Deaths\n1.23 million per year[1]"
+  },
+  {
+   "source": 6,
+   "kind": "label_value",
+   "start": 9360,
+   "text": "References\n1) Progress towards measles elimination – worldwide, 2000–2025, Weekly epidemiological record, No 47, 2026, 101, 591–604"
+  },
+  {
+   "source": 7,
+   "kind": "label_value",
+   "start": 212,
+   "text": "Founded\n2007"
+  },
+  {
+   "source": 8,
+   "kind": "line",
+   "start": 7604,
+   "text": "Direct operator billing, also known as mobile content billing, WAP billing, and carrier billing,\nrequires integration with the mobile network operator. It provides certain benefits:"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 58,
+   "text": "Python is an interpreted, interactive, object-oriented programming language. It\nincorporates modules, exceptions, dynamic typing, very high level dynamic data\ntypes, and classes. It supports multiple programming paradigms beyond\nobject-oriented programming, such as procedural and functional programming."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 363,
+   "text": "Python combines remarkable power with very clear syntax. It has interfaces to\nmany system calls and libraries, as well as to various window systems, and is\nextensible in C or C++. It is also usable as an extension language for\napplications that need a programmable interface. Finally, Python is portable:"
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 936,
+   "text": "The Python Software Foundation is an independent non-profit organization that\nholds the copyright on Python versions 2.1 and newer. The PSF’s mission is to\nadvance open source technology related to the Python programming language and to\npublicize the use of Python. The PSF’s home page is at"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 1257,
+   "text": "Donations to the PSF are tax-exempt in the US. If you use Python and find it\nhelpful, please contribute via the PSF donation page."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 1444,
+   "text": "You can do anything you want with the source, as long as you leave the\ncopyrights in and display those copyrights in any documentation about Python\nthat you produce. If you honor the copyright rules, it’s OK to use Python for\ncommercial use, to sell copies of Python in source or binary form (modified or\nunmodified), or to sell products that incorporate Python in some form. We would\nstill like to know about all commercial use of Python, of course."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 1983,
+   "text": "The Python logo is trademarked, and in certain cases permission is required to\nuse it. Consult the Trademark Usage Policy for more information."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 2328,
+   "text": "ABC group at CWI, and from working with this group I had learned a lot about\nlanguage design. This is the origin of many Python features, including the\nuse of indentation for statement grouping and the inclusion of\nvery-high-level data types (although the details are all different in"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 2622,
+   "text": "I had a number of gripes about the ABC language, but also liked many of its\nfeatures. It was impossible to extend the ABC language (or its\nimplementation) to remedy my complaints – in fact its lack of extensibility\nwas one of its biggest problems. I had some experience with using Modula-2+\nand talked with the designers of Modula-3 and read the Modula-3 report."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 2985,
+   "text": "Modula-3 is the origin of the syntax and semantics used for exceptions, and\nsome other Python features."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 3089,
+   "text": "I was working in the Amoeba distributed operating system group at CWI. We\nneeded a better way to do system administration than by writing either C\nprograms or Bourne shell scripts, since Amoeba had its own system call\ninterface which wasn’t easily accessible from the Bourne shell. My\nexperience with error handling in Amoeba made me acutely aware of the\nimportance of exceptions as a programming language feature."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 3504,
+   "text": "It occurred to me that a scripting language with a syntax like ABC but with\naccess to the Amoeba system calls would fill the need. I realized that it\nwould be foolish to write an Amoeba-specific language, so I decided that I\nneeded a language that was generally extensible."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 3778,
+   "text": "During the 1989 Christmas holidays, I had a lot of time on my hand, so I\ndecided to give it a try. During the next year, while still mostly working\non it in my own time, Python was used in the Amoeba project with increasing\nsuccess, and the feedback from colleagues made me add many early\nimprovements."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 4231,
+   "text": "Python is a high-level general-purpose programming language that can be applied\nto many different classes of problems."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 4350,
+   "text": "The language comes with a large standard library that covers areas such as\nstring processing (regular expressions, Unicode, calculating differences between\nfiles), internet protocols (HTTP, FTP, SMTP, XML-RPC, POP, IMAP),\nsoftware engineering (unit testing, logging, profiling, parsing"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 4636,
+   "text": "Python code), and operating system interfaces (system calls, filesystems, TCP/IP\nsockets). Look at the table of contents for The Python standard library to get an idea\nof what’s available. A wide variety of third-party extensions are also\navailable. Consult the Python Package Index to\nfind packages of interest to you."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 5055,
+   "text": "A is the major version number – it is only incremented for really major\nchanges in the language."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 5152,
+   "text": "B is the minor version number – it is incremented for less earth-shattering\nchanges."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 5312,
+   "text": "Not all releases are bugfix releases. In the run-up to a new feature release, a\nseries of development releases are made, denoted as alpha, beta, or release\ncandidate. Alphas are early releases in which interfaces aren’t yet finalized;"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 5622,
+   "text": "Betas are more stable, preserving existing interfaces but possibly adding new\nmodules, and release candidates are frozen, making no changes except as needed\nto fix critical bugs."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 6297,
+   "text": "These are unreleased versions, built directly from the CPython development\nrepository. After the first beta release is made, the version is\nincremented to the next feature version, which becomes the “a0” version,\nsuch as “3.16.0a0”."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 6610,
+   "text": "PEP 387 to learn more about Python’s backward compatibility policy. See also\nthe documentation for sys.version, sys.hexversion, and\nsys.version_info."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 6884,
+   "text": "https://www.python.org/downloads/. The latest development sources can be obtained\nat https://github.com/python/cpython/."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 7085,
+   "text": "Sphinx-formatted documentation, Python library modules, example programs, and\nseveral useful pieces of freely distributable software. The source will compile\nand run out of the box on most UNIX platforms."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 7290,
+   "text": "Consult the Getting Started section of the Python Developer’s Guide for more\ninformation on getting the source code and compiling it."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 7463,
+   "text": "The standard documentation for the current stable version of Python is available\nat https://docs.python.org/3/. EPUB, plain text, and downloadable HTML versions are\nalso available at https://docs.python.org/3/download.html."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 7687,
+   "text": "The documentation is written in reStructuredText and processed by the Sphinx\ndocumentation tool. The reStructuredText source for\nthe documentation is part of the Python source distribution."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 7936,
+   "text": "There are numerous tutorials and books available. The standard documentation\nincludes The Python Tutorial."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 8213,
+   "text": "There is a newsgroup, comp.lang.python, and a mailing list,\npython-list. The\nnewsgroup and mailing list are gatewayed into each other – if you can read news\nit’s unnecessary to subscribe to the mailing list."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 8421,
+   "text": "comp.lang.python is high-traffic, receiving hundreds of postings\nevery day, and Usenet readers are often more able to cope with this volume."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 8562,
+   "text": "Announcements of new software releases and events can be found in\ncomp.lang.python.announce, a low-traffic moderated list that receives about five\npostings per day. It’s available as the python-announce mailing list."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 8779,
+   "text": "More info about other mailing lists and newsgroups\ncan be found at https://www.python.org/community/lists/."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 8932,
+   "text": "Alpha and beta releases are available from https://www.python.org/downloads/. All\nreleases are announced on the comp.lang.python and comp.lang.python.announce\nnewsgroups and on the Python home page at https://www.python.org/; an RSS feed of\nnews is available."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 10298,
+   "text": "The Python project’s infrastructure is located all over the world and is managed\nby the Python Infrastructure Team. Details here."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 10454,
+   "text": "When he began implementing Python, Guido van Rossum was also reading the\npublished scripts from “Monty Python’s Flying Circus”, a BBC comedy series from the 1970s. Van Rossum\nthought he needed a name that was short, unique, and slightly mysterious, so he\ndecided to call the language Python."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 10867,
+   "text": "Very stable. New, stable releases have been coming out roughly every 6 to 18\nmonths since 1991, and this seems likely to continue. As of version 3.9,"
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 11083,
+   "text": "The developers issue bugfix releases of older versions, so the stability of\nexisting releases gradually improves. Bugfix releases, indicated by a third\ncomponent of the version number (e.g. 3.5.3, 3.6.2), are managed for stability;"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 11315,
+   "text": "only fixes for known problems are included in a bugfix release, and it’s\nguaranteed that interfaces will remain the same throughout a series of bugfix\nreleases."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 11708,
+   "text": "There are probably millions of users, though it’s difficult to obtain an exact\ncount."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 11794,
+   "text": "Python is available for free download, so there are no sales figures, and it’s\navailable from many different sites and packaged with many Linux distributions,\nso download statistics don’t tell the whole story either."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 12011,
+   "text": "The comp.lang.python newsgroup is very active, but not all Python users post to\nthe group or even read it."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 12251,
+   "text": "Consulting the proceedings for past Python conferences will reveal contributions from many\ndifferent companies and organizations."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 12484,
+   "text": "Several Linux distributions, most notably Red Hat, have written part or all of their installer and\nsystem administration software in Python. Companies that use Python internally\ninclude Google, Yahoo, and Lucasfilm Ltd."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 12832,
+   "text": "(PEPs). PEPs are design documents describing a suggested new feature for Python,\nproviding a concise technical specification and a rationale. Look for a PEP\ntitled “Python X.Y Release Schedule”, where X.Y is a version that hasn’t been\npublicly released yet."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 13212,
+   "text": "In general, no. There are already millions of lines of Python code around the\nworld, so any change in the language that invalidates more than a very small\nfraction of existing programs has to be frowned upon. Even if you can provide a\nconversion program, there’s still the problem of updating all documentation;"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 13524,
+   "text": "many books have been written about Python, and we don’t want to invalidate them\nall at a single stroke."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 13706,
+   "text": "PEP 5 describes the procedure followed for introducing backward-incompatible\nchanges while minimizing disruption for users."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 13889,
+   "text": "It is still common to start students with a procedural and statically typed\nlanguage such as Pascal, C, or a subset of C++ or Java. Students may be better\nserved by learning Python as their first language. Python has a very simple and\nconsistent syntax and a large standard library and, most importantly, using"
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 14200,
+   "text": "Python in a beginning programming course lets students concentrate on important\nprogramming skills such as problem decomposition and data type design. With"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 14356,
+   "text": "Python, students can be quickly introduced to basic concepts such as loops and\nprocedures. They can probably even work with user-defined objects in their very\nfirst course."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 14529,
+   "text": "For a student who has never programmed before, using a statically typed language\nseems unnatural. It presents additional complexity that the student must master\nand slows the pace of the course. The students are trying to learn to think\nlike a computer, decompose problems, design consistent interfaces, and\nencapsulate data. While learning to use a statically typed language is\nimportant in the long term, it is not necessarily the best topic to address in\nthe students’ first programming course."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 15027,
+   "text": "Many other aspects of Python make it a good first language. Like Java, Python\nhas a large standard library so that students can be assigned programming\nprojects very early in the course that do something. Assignments aren’t\nrestricted to the standard four-function calculator and check balancing\nprograms. By using the standard library, students can gain the satisfaction of\nworking on realistic applications as they learn the fundamentals of programming."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 15483,
+   "text": "Using the standard library also teaches students about code reuse. Third-party\nmodules such as PyGame are also helpful in extending the students’ reach."
+  },
+  {
+   "source": 9,
+   "kind": "line",
+   "start": 15636,
+   "text": "Python’s interactive interpreter enables students to test language features\nwhile they’re programming. They can keep a window with the interpreter running\nwhile they enter their program’s source in another window. If they can’t\nremember the methods for a list, they can do something like this:"
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 16777,
+   "text": "With the interpreter, documentation is never far from the student as they are\nprogramming."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 16868,
+   "text": "There are also good IDEs for Python. IDLE is a cross-platform IDE for Python\nthat is written in Python using Tkinter."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 17062,
+   "text": "Emacs. All of these programming environments provide syntax highlighting,\nauto-indenting, and access to the interactive interpreter while coding. Consult\nthe Python wiki for a full list\nof Python editing environments."
+  },
+  {
+   "source": 9,
+   "kind": "sentence",
+   "start": 17280,
+   "text": "If you want to discuss Python’s use in education, you may be interested in\njoining the edu-sig mailing list."
+  },
+  {
+   "source": 10,
+   "kind": "label_value",
+   "start": 253,
+   "text": "First appeared\n20 February 1991; 35 years ago (1991-02-20)[2]"
+  },
+  {
+   "source": 10,
+   "kind": "label_value",
+   "start": 315,
+   "text": "Stable release\n3.15.2[3]"
+  },
+  {
+   "source": 10,
+   "kind": "label_value",
+   "start": 389,
+   "text": "Preview release\n3.16.0a1"
+  },
+  {
+   "source": 10,
+   "kind": "label_value",
+   "start": 567,
+   "text": "Platform\n64-bit Linux, macOS; 64- and 32-bit Windows 10 and later and more[b]"
+  },
+  {
+   "source": 10,
+   "kind": "label_value",
+   "start": 19297,
+   "text": "immutable\n64-bit double-precision floating-point number (IEEE 754 number with 53 bits of precision, in all supported versions since CPython 3.11.[105]"
+  },
+  {
+   "source": 10,
+   "kind": "line",
+   "start": 20179,
+   "text": "Unordered set, contains no duplicates; can contain mixed types, if hashable\nfrozenset({4.0, 'string', True})"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 797,
+   "text": "Population\n13,798,561 (2024 proj.)[3]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 835,
+   "text": "GDP\n$14.77 billion (nominal; 2025 est.)[4]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 913,
+   "text": "GDP rank\n140th (nominal, 2024)"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 962,
+   "text": "GDP growth\n7.5% (2026f)[4]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1005,
+   "text": "GDP per capita\n$1,040 (nominal, 2025 est.)[4]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1074,
+   "text": "GDP per capita rank\n173rd (nominal, 2024)"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1206,
+   "text": "Inflation (CPI)\n6.3% (2025 est.)[4]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1242,
+   "text": "Population below national poverty line\n38.2% (2016 est.)[6]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1344,
+   "text": "Gini coefficient\n39.4 medium (2023)[8]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1383,
+   "text": "Human Development Index\n0.578 medium (2023)[9] (165th)"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 1464,
+   "text": "Labour force\n5,258,826 (2023)[11]"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 22199,
+   "text": "(percentage of GDP)\n1980"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 22249,
+   "text": "n/a\n1985"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 22282,
+   "text": "n/a\n1990"
+  },
+  {
+   "source": 11,
+   "kind": "label_value",
+   "start": 22315,
+   "text": "n/a\n1995"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 278,
+   "text": "Population\n51,526,000 (2023 est.)[3]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 315,
+   "text": "GDP\n$151.15 billion (nominal; 2026)[4]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 385,
+   "text": "GDP rank\n62nd (nominal; 2025)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 432,
+   "text": "GDP growth\n4.8% (2025)[4]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 458,
+   "text": "GDP per capita\n$2,790 (nominal; 2026)[4]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 521,
+   "text": "GDP per capita rank\n148th (nominal; 2025)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 581,
+   "text": "GDP per capita growth\n2.7% (2024)[5]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 691,
+   "text": "Inflation (CPI)\n4.3% (2026est.) (29 January 2026 est.)[7]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 749,
+   "text": "Population below national poverty line\n14% ( 2022 est.)[8]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 808,
+   "text": "Gini coefficient\n38.7 medium (2021)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 847,
+   "text": "Human Development Index\n0.628 medium (2023)[9] (152nd)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 928,
+   "text": "Corruption Perceptions Index\n32 out of 100 points (2024, 121st rank)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 997,
+   "text": "Labour force\n21,190,309 (2019)[11]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 1151,
+   "text": "Unemployment\n2.98% (2020 est.)[13]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 1475,
+   "text": "Exports\n$13.9 billion (2022 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 1708,
+   "text": "Imports\n$24.4 billion (2022 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 1975,
+   "text": "FDI stock\n$8.738 billion (31 December 2017 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2124,
+   "text": "Gross external debt\n$27.59 billion (31 December 2017 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2201,
+   "text": "Government debt\n54.2% of GDP (2017 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2245,
+   "text": "Foreign reserves\n$12.334 billion (29 January 2026 est.)[7]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2304,
+   "text": "Budget balance\n−6.7% (of GDP) (2017 est.)[6]"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2349,
+   "text": "Revenue\n21.89 billion (2022 est.)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 2383,
+   "text": "Spending\n26.93 billion (2022 est.)"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 12645,
+   "text": "(bil. US$ PPP)\n1980"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 12689,
+   "text": "n/a\n1985"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 12722,
+   "text": "n/a\n1990"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 12755,
+   "text": "n/a\n1995"
+  },
+  {
+   "source": 12,
+   "kind": "label_value",
+   "start": 12787,
+   "text": "n/a\n2000"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 711,
+   "text": "Budget\n492 billion RWF[3]"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 819,
+   "text": "Total\n79%[5]"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 832,
+   "text": "Male\n81%[6]"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 844,
+   "text": "Female\n77%[7]"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 1826,
+   "text": "Schoolchildren in Rwanda\n2018-03-23 OLPC training Rwanda"
+  },
+  {
+   "source": 13,
+   "kind": "line",
+   "start": 14502,
+   "text": "textbook distribution is heavily dependent on the availability of funds, which affects the government's ability to conduct adequate planning, and may not effectively respond to supply and demand\nthe evaluation of textbook publishing bids often take a long time\nteachers feel that they are insufficiently involved in the textbook selection process"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16762,
+   "text": "Year:\n2002-3"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16790,
+   "text": "# of Schools\n2,172"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16827,
+   "text": "# of Pupils\n1,636,563"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16879,
+   "text": "# of Teachers\n26,024"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16921,
+   "text": "% of Qualified Teachers\n85.2%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 16969,
+   "text": "Pupils per teacher\n62.9"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17008,
+   "text": "Gross enrolment ratio (GER)\n100.0%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17064,
+   "text": "Net enrolment rate (NER)\n82.7%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17457,
+   "text": "Year:\n2007"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17478,
+   "text": "# of Schools\n643"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17507,
+   "text": "# of Pupils\n266,518"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17543,
+   "text": "# of Teachers\n12,103"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17578,
+   "text": "% of Qualified Teachers\n53.4%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17620,
+   "text": "Pupils per teacher\n22.0"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17654,
+   "text": "Gross enrolment ratio (GER)\n20.5%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 17700,
+   "text": "Net enrolment rate (NER)\n13.1%"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 19116,
+   "text": "Lower Secondary\n336,442"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 19146,
+   "text": "Upper Secondary - General (GSS)\n131,267"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 19192,
+   "text": "Upper Secondary - Technical (TSS)\n67,456"
+  },
+  {
+   "source": 13,
+   "kind": "label_value",
+   "start": 19239,
+   "text": "Upper Secondary - Teacher (TTC)\n8,771"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25195,
+   "text": "Nation\n1500"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25212,
+   "text": "Netherlands\n10"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25230,
+   "text": "England\n6"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25243,
+   "text": "Belgium\n10"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25257,
+   "text": "Germany\n6"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25270,
+   "text": "France\n7"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25282,
+   "text": "Austria/Hungary\n6"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25303,
+   "text": "Poland\n6"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25315,
+   "text": "Italy\n9"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 25326,
+   "text": "Spain\n9"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80197,
+   "text": "Algeria\n81.4% (2025)[citation needed ]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80236,
+   "text": "Angola\n72.6% (2024)[235]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80261,
+   "text": "Botswana\n88.5% (2025)[citation needed ]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80301,
+   "text": "Burkina Faso\n28.7%[236]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80325,
+   "text": "Chad\n35.4%[234]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80341,
+   "text": "Djibouti\n70% (est.)[237]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80366,
+   "text": "Egypt\n72%[238]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80381,
+   "text": "Equatorial Guinea\n94%[234]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80408,
+   "text": "Eritrea\n80% (est.)[239]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80432,
+   "text": "Ethiopia\n37% (unofficial); 63% (official) (1984)[240]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80486,
+   "text": "Guinea\n41%[236]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80502,
+   "text": "Kenya\n83% (2025)[citation needed ]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80537,
+   "text": "Mali\n33.4%[234]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80553,
+   "text": "Mauritius\n89.8% (2011)[241]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80581,
+   "text": "Niger\n28.7%[234]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80598,
+   "text": "Senegal\n49.7%[236]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80638,
+   "text": "Sierra Leone\n43.3%[243]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80662,
+   "text": "Uganda\n72.2%[236]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 80680,
+   "text": "Zimbabwe\n86.5% (2016 est.)[236]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86394,
+   "text": "Afghanistan\n43% (2020)[252]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86438,
+   "text": "Bangladesh\n72.76% (2016)[253]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86487,
+   "text": "China\n96.7% (2015)[254]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86511,
+   "text": "India\n74.04% (2011)[255]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86580,
+   "text": "Nepal\n67.5% (2007)"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86617,
+   "text": "Pakistan\n58% (2017)[258]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86660,
+   "text": "Philippines\n91.6% (2019)[260]"
+  },
+  {
+   "source": 14,
+   "kind": "label_value",
+   "start": 86690,
+   "text": "Sri Lanka\n92.63% (2015)[261]"
+  },
+  {
+   "source": 15,
+   "kind": "label_value",
+   "start": 6736,
+   "text": "References\n1. IPCC Sixth Assessment Report, WGI, Technical Summary."
+  },
+  {
+   "source": 15,
+   "kind": "label_value",
+   "start": 9136,
+   "text": "http://data.giss.nasa.gov/gistemp\n5. https://www.giss.nasa.gov/research/news/20170118/"
+  },
+  {
+   "source": 15,
+   "kind": "label_value",
+   "start": 10844,
+   "text": "World Glacier Monitoring Service\n9. National Snow and Ice Data Center"
+  },
+  {
+   "source": 16,
+   "kind": "sentence",
+   "start": 1593,
+   "text": "warmest year on record for both the Northern and Southern Hemispheres individually,\nwarmest year on record for land and ocean areas individually,\nupper ocean heat content was highest on record."
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5317,
+   "text": "Region\n1990"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5334,
+   "text": "Europe (including Russia)\n158.7"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5372,
+   "text": "North America\n136.6"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5398,
+   "text": "Africa\n94.3"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5415,
+   "text": "South and Southeast Asia combined\n45.8"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5459,
+   "text": "Oceania\n33.4"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5477,
+   "text": "Central America\n5.0"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 5501,
+   "text": "South America\n161.8"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19140,
+   "text": "Asia-Pacific\n5%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19319,
+   "text": "Asia-Pacific\n5%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19427,
+   "text": "Asia-Pacific\n7%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19592,
+   "text": "Asia-Pacific\n7%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19734,
+   "text": "South America\n8%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 19925,
+   "text": "Asia-Pacific\n8%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 20032,
+   "text": "North America\n10%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 20164,
+   "text": "Africa\n10%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 20300,
+   "text": "Africa\n10%"
+  },
+  {
+   "source": 18,
+   "kind": "label_value",
+   "start": 20437,
+   "text": "Africa\n11%"
+  },
+  {
+   "source": 19,
+   "kind": "label_value",
+   "start": 453,
+   "text": "Coordinates\n01°28′03″S 29°29′33″E﻿ / ﻿1.46750°S 29.49250°E﻿ / -1.46750; 29.49250"
+  },
+  {
+   "source": 19,
+   "kind": "label_value",
+   "start": 534,
+   "text": "Area\n160 km2 (62 sq mi)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 866,
+   "text": "Founded\n1907; 119 years ago (1907)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1013,
+   "text": "• Total\n730 km2 (280 sq mi)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1041,
+   "text": "Elevation\n1,567 m (5,141 ft)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1070,
+   "text": "Highest elevation\n2,071 m (6,795 ft)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1107,
+   "text": "Lowest elevation\n1,300 m (4,300 ft)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1171,
+   "text": "• Total\n1,745,555"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1220,
+   "text": "• Density\n2,400/km2 (6,200/sq mi)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1308,
+   "text": "• Male\n888,882 (50.92%)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 1332,
+   "text": "• Female\n856,673 (49.08%)"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 22183,
+   "text": "Record high °C (°F)\n33.4"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 22359,
+   "text": "Mean daily maximum °C (°F)\n27.5"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 22542,
+   "text": "Daily mean °C (°F)\n21.9"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 22717,
+   "text": "Mean daily minimum °C (°F)\n16.2"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 22900,
+   "text": "Record low °C (°F)\n12.0"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 23073,
+   "text": "Average precipitation mm (inches)\n84.2"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 23365,
+   "text": "Average relative humidity (%)\n73.8"
+  },
+  {
+   "source": 20,
+   "kind": "label_value",
+   "start": 23460,
+   "text": "Mean monthly sunshine hours\n263.6"
+  },
+  {
+   "source": 20,
+   "kind": "sentence",
+   "start": 42180,
+   "text": "The festival \"aims to establish Kigali as the cinema capital of Africa, a place where audiences and professionals converge to\ndiscuss and explore the aesthetics in cinema\".[192] It is a non-competitive festival, and also aims to bring together the local film industry with international ones, and \"celebrate and elevate Rwandan cinema\"."
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 1536,
+   "text": "Frequency\n83.5 million total cases (cumulative since 1981)[7]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 1669,
+   "text": "Deaths\n43.2 million total deaths (cumulative since 1981)[7]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11041,
+   "text": "Blood transfusion\n90%[47]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11067,
+   "text": "Childbirth (to child)\n25% without treatment;"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11151,
+   "text": "Needle-sharing injection drug use\n0.67%[49]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11195,
+   "text": "Percutaneous needle stick\n0.30%[50]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11231,
+   "text": "Receptive anal intercourse*\n0.04–3.0%[51]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11273,
+   "text": "Insertive anal intercourse*\n0.03%[52]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11311,
+   "text": "Receptive penile-vaginal intercourse*\n0.05–0.30%[51][53]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11368,
+   "text": "Insertive penile-vaginal intercourse*\n0.01–0.38%[51][53]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11425,
+   "text": "Receptive oral intercourse*§\n0–0.04%[51]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 11466,
+   "text": "Insertive oral intercourse*§\n0–0.005%[54]"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 25620,
+   "text": "PCR\n10–33"
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 71557,
+   "text": "References\n1 2 3 4 \"What Are HIV and AIDS?\". HIV.gov. May 15, 2017. Archived from the original on September 22, 2019. Retrieved September 10, 2017."
+  },
+  {
+   "source": 22,
+   "kind": "label_value",
+   "start": 143410,
+   "text": "HIV/AIDS\n1981 in biology"
+  },
+  {
+   "source": 23,
+   "kind": "label_value",
+   "start": 3704,
+   "text": "Main lines:\n11,215 lines in use, 188th in the world (2019)[16]"
+  },
+  {
+   "source": 23,
+   "kind": "label_value",
+   "start": 3879,
+   "text": "Mobile cellular:\n13.4 million active subscriptions (September 2024).[19]"
+  },
+  {
+   "source": 23,
+   "kind": "label_value",
+   "start": 5482,
+   "text": "Internet users:\n5.5 million individual users, ~38% of the population (Mid-2025);[26]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 12171,
+   "text": "Share of global electricity generation\n5.5% (2023)[62]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 18863,
+   "text": "Share of global electricity generation\n7.8% (2023)[62]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 21565,
+   "text": "Share of global electricity generation\n14.3% (2023)[62]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 24650,
+   "text": "Global electricity generation capacity\n150.3 GW (2023)[123]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 24790,
+   "text": "Share of global electricity generation\n2.4% (2022)[62]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 44951,
+   "text": "Cost development\n2010–2019[221]"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 44983,
+   "text": "Solar PV\n0.580"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45029,
+   "text": "Solar CSP\n0.006"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45078,
+   "text": "Wind Offshore\n0.028"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45131,
+   "text": "Wind Onshore\n0.594"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45181,
+   "text": "Hydro\n1.310"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45220,
+   "text": "Bioenergy\n0.12"
+  },
+  {
+   "source": 24,
+   "kind": "label_value",
+   "start": 45261,
+   "text": "Geothermal\n0.014"
+  },
+  {
+   "source": 26,
+   "kind": "sentence",
+   "start": 5369,
+   "text": "there were an estimated 229 million cases of malaria and 409 000\nmalaria-related deaths in 87 countries. Children under the age of 5 years in\nsub-Saharan Africa continued to account for approximately two thirds of global\ndeaths from malaria."
+  },
+  {
+   "source": 26,
+   "kind": "sentence",
+   "start": 5847,
+   "text": "The WHO Western Pacific Region and the WHO Region of the Americas each\naccounted for fewer than 1% of all cases."
+  },
+  {
+   "source": 26,
+   "kind": "line",
+   "start": 5999,
+   "text": "in the global response to malaria has stalled in recent years, a growing number\nof countries with a low burden of malaria are approaching, and achieving, the\ntarget of zero malaria transmission. Between 2000 and 2020, 24 countries\nreported zero indigenous cases of malaria for 3 or more years. These countries\ninclude: Algeria, Argentina, Armenia, Azerbaijan, Cabo Verde, China, Egypt, El"
+  },
+  {
+   "source": 26,
+   "kind": "line",
+   "start": 6637,
+   "text": "Certification of malaria elimination is the official\nrecognition by WHO of a country’s malaria-free status. WHO grants the\ncertification when a country has proven that the chain of indigenous malaria\ntransmission has been interrupted nationwide for at least the past three\nconsecutive years. A country must also demonstrate the capacity to prevent the\nre-establishment of transmission. Globally, 39 countries and territories have achieved this milestone. Eleven countries"
+  },
+  {
+   "source": 26,
+   "kind": "sentence",
+   "start": 7374,
+   "text": "Countries that have been certified malaria-free must remain\nvigilant to prevent a return of the disease. Any imported cases of the disease\nmust be identified and treated rapidly. Countries should maintain up-to-date\nmalaria surveillance systems and ensure that health workers at all levels are\ncontinuously trained in how to prevent, detect and treat the disease."
+  }
+ ],
+ "headings": [
+  {
+   "source": 1,
+   "start": 0,
+   "text": "Key facts",
+   "next_line": "Globally in 2024, there were an estimated 282 million malaria cases and 610 000 malaria deaths in 80 countries."
+  },
+  {
+   "source": 1,
+   "start": 409,
+   "text": "Overview",
+   "next_line": "Malaria is a life-threatening disease spread to humans by some types of mosquitoes. It is mostly found in tropical coun"
+  },
+  {
+   "source": 1,
+   "start": 1885,
+   "text": "Symptoms",
+   "next_line": "The most common early symptoms of malaria are fever, headache and chills."
+  },
+  {
+   "source": 1,
+   "start": 2869,
+   "text": "Disease burden",
+   "next_line": "According to the latest World malaria report, there were 282 million cases of malaria in 2024, an increase of about 9 m"
+  },
+  {
+   "source": 1,
+   "start": 3642,
+   "text": "Prevention",
+   "next_line": "Malaria can be prevented by avoiding mosquito bites and by taking medicines. Talk to a doctor about taking medicines su"
+  },
+  {
+   "source": 1,
+   "start": 4123,
+   "text": "Vector control",
+   "next_line": "Vector control is a vital component of malaria control and elimination strategies as it is highly effective in preventi"
+  },
+  {
+   "source": 1,
+   "start": 5151,
+   "text": "Chemoprophylaxis",
+   "next_line": "Travellers to malaria endemic areas should consult their doctor several weeks before departure. The medical professiona"
+  },
+  {
+   "source": 1,
+   "start": 5718,
+   "text": "Preventive chemotherapies",
+   "next_line": "Preventive chemotherapy is the use of medicines, either alone or in combination, to prevent malaria infections and thei"
+  },
+  {
+   "source": 1,
+   "start": 6646,
+   "text": "Vaccine",
+   "next_line": "Since October 2021, WHO has recommended broad use of the RTS,S/AS01 malaria vaccine among children living in regions wi"
+  },
+  {
+   "source": 1,
+   "start": 7440,
+   "text": "Treatment",
+   "next_line": "Early diagnosis and treatment of malaria reduces disease, prevents deaths and contributes to reducing transmission. WHO"
+  },
+  {
+   "source": 1,
+   "start": 8607,
+   "text": "Antimalarial drug resistance",
+   "next_line": "Subsequent to the emergence of partial artemisinin resistance in the Greater Mekong subregion, WHO is very concerned ab"
+  },
+  {
+   "source": 1,
+   "start": 9379,
+   "text": "Genetic mutations",
+   "next_line": "Most rapid diagnostic tests (RDTs) for malaria target one or two specific proteins produced by the P. falciparum malari"
+  },
+  {
+   "source": 1,
+   "start": 10038,
+   "text": "Elimination",
+   "next_line": "Malaria elimination is defined as the interruption of local transmission of a specified malaria parasite species in a d"
+  },
+  {
+   "source": 1,
+   "start": 11047,
+   "text": "Surveillance",
+   "next_line": "Malaria surveillance is the continuous and systematic collection, analysis and interpretation of malaria-related data,"
+  },
+  {
+   "source": 1,
+   "start": 11631,
+   "text": "WHO response",
+   "next_line": "The WHO Global technical strategy for malaria 2016–2030, updated in 2021, provides a technical framework for all malari"
+  },
+  {
+   "source": 2,
+   "start": 0,
+   "text": "Key facts",
+   "next_line": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV). Globally,"
+  },
+  {
+   "source": 2,
+   "start": 855,
+   "text": "Overview",
+   "next_line": "Tuberculosis (TB) is an infectious disease caused by bacteria that most often affects the lungs. It spreads through the"
+  },
+  {
+   "source": 2,
+   "start": 1885,
+   "text": "Symptoms",
+   "next_line": "In general, people with TB infection don’t feel sick and are not contagious. Only a small proportion of people who get"
+  },
+  {
+   "source": 2,
+   "start": 3771,
+   "text": "Diagnosis",
+   "next_line": "WHO recommends the use of rapid diagnostic tests as the initial diagnostic tests in all persons with signs and symptoms"
+  },
+  {
+   "source": 2,
+   "start": 4847,
+   "text": "Treatment",
+   "next_line": "Tuberculosis disease is treated with special antibiotics. Treatment is recommended for both TB infection and disease."
+  },
+  {
+   "source": 2,
+   "start": 5399,
+   "text": "Multidrug-resistant TB (MDR-TB)",
+   "next_line": "Drug resistance emerges when TB medicines are used inappropriately, through incorrect prescription by health care provi"
+  },
+  {
+   "source": 2,
+   "start": 7171,
+   "text": "TB and HIV",
+   "next_line": "People living with HIV are 12 times more likely to fall ill with TB disease than people without HIV. TB is the leading"
+  },
+  {
+   "source": 2,
+   "start": 8209,
+   "text": "Impact",
+   "next_line": "TB mostly affects adults in their most productive years. However, all age groups are at risk. Over 80% of cases and dea"
+  },
+  {
+   "source": 2,
+   "start": 9640,
+   "text": "Investments to end TB",
+   "next_line": "US$ 22 billion are needed annually for TB prevention, diagnosis, treatment and care to achieve global targets by 2027 a"
+  },
+  {
+   "source": 2,
+   "start": 10571,
+   "text": "WHO response",
+   "next_line": "WHO is working closely with countries, partners and civil society to scale up the TB response. Six core functions are b"
+  },
+  {
+   "source": 3,
+   "start": 28,
+   "text": "Key points",
+   "next_line": "Malaria is a serious disease caused by a parasite that infects a certain type of mosquito."
+  },
+  {
+   "source": 3,
+   "start": 347,
+   "text": "Overview",
+   "next_line": "Malaria is not endemic in the United States. This means it does not regularly occur or spread in the U.S. In a typical"
+  },
+  {
+   "source": 3,
+   "start": 1245,
+   "text": "Causes and Risk",
+   "next_line": "Malaria is a disease caused by a parasite. Anopheles mosquitoes are the type of mosquito that transmit malaria from one"
+  },
+  {
+   "source": 3,
+   "start": 1723,
+   "text": "You are experiencing any of the symptoms of malaria, and",
+   "next_line": "You have traveled in the last year to or from an area where malaria occurs."
+  },
+  {
+   "source": 3,
+   "start": 2272,
+   "text": "Prevention",
+   "next_line": "If traveling to an area where malaria spreads, talk with your healthcare provider about medications you can take to pre"
+  },
+  {
+   "source": 4,
+   "start": 4253,
+   "text": "Signs and symptoms",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 5358,
+   "text": "Complications",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 7228,
+   "text": "Cause",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 7743,
+   "text": "Life cycle",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 10787,
+   "text": "Plasmodium species",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 11715,
+   "text": "Recurrent malaria",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 12421,
+   "text": "Pathophysiology",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 14381,
+   "text": "Immune system evasion",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 14631,
+   "text": "Liver",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 14644,
+   "text": "Illustration of a merosome budding off from an infected hepatocyte",
+   "next_line": "Specialised macrophages called Kupffer cells defend the liver; they identify alien material in the bloodstream and dest"
+  },
+  {
+   "source": 4,
+   "start": 15392,
+   "text": "Circulation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 16844,
+   "text": "Genetic resistance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 16870,
+   "text": "Main article: Human genetic resistance to malaria",
+   "next_line": "Due to the high levels of mortality and morbidity caused by malaria—especially the P. falciparum species—it has placed"
+  },
+  {
+   "source": 4,
+   "start": 18745,
+   "text": "Diagnosis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 18856,
+   "text": "Ring-forms and gametocytes of Plasmodium falciparum in human blood",
+   "next_line": "Due to the non-specific nature of malaria symptoms, diagnosis is typically suspected based on symptoms and travel histo"
+  },
+  {
+   "source": 4,
+   "start": 22347,
+   "text": "Prevention",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 22726,
+   "text": "Vaccines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 22742,
+   "text": "Main article: Malaria vaccine",
+   "next_line": "It has proved very difficult to develop an effective malaria vaccine. The parasite has evolved several strategies to ev"
+  },
+  {
+   "source": 4,
+   "start": 25385,
+   "text": "Mosquito control",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 25478,
+   "text": "Main article: Mosquito control",
+   "next_line": "The objective of mosquito control is to stop mosquitoes from biting humans - either by using some forms of barrier, or"
+  },
+  {
+   "source": 4,
+   "start": 25857,
+   "text": "Personal protection",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 26101,
+   "text": "Environmental control",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 26593,
+   "text": "Indoors",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 27152,
+   "text": "Insecticide-treated nets",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 27184,
+   "text": "A mosquito net in use",
+   "next_line": "Mosquito nets help keep mosquitoes away from people and reduce infection rates and transmission of malaria. Nets are no"
+  },
+  {
+   "source": 4,
+   "start": 28699,
+   "text": "Indoor residual spraying",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 29923,
+   "text": "Structures",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 30702,
+   "text": "Limitations in vector control",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 32790,
+   "text": "Medication",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 32808,
+   "text": "Main article: Malaria prophylaxis",
+   "next_line": "There are a number of medications that can help prevent or interrupt malaria in travellers to places where infection is"
+  },
+  {
+   "source": 4,
+   "start": 35145,
+   "text": "Others",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 35858,
+   "text": "Treatment",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 35875,
+   "text": "An advertisement for quinine as a malaria treatment from 1927",
+   "next_line": "Malaria is treated with antimalarial medications. To ensure a complete cure and prevent the parasite from developing dr"
+  },
+  {
+   "source": 4,
+   "start": 37391,
+   "text": "Uncomplicated malaria",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 38291,
+   "text": "Severe and complicated malaria",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 38794,
+   "text": "Pregnancy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 39181,
+   "text": "Drug resistance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 40125,
+   "text": "Prognosis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 40908,
+   "text": "Epidemiology",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 40928,
+   "text": "Incidence of malaria (new cases per 1,000 population)",
+   "next_line": "According to the World Health Organization's 2025 World Malaria Report,[4] there were an estimated 282 million new mala"
+  },
+  {
+   "source": 4,
+   "start": 43409,
+   "text": "Climate change",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 43431,
+   "text": "Further information: Climate change and infectious diseases § Malaria",
+   "next_line": "Climate change is likely to affect malaria transmission, but the degree of effect and the areas affected is uncertain.["
+  },
+  {
+   "source": 4,
+   "start": 44285,
+   "text": "Changes in geographic distribution",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 44899,
+   "text": "Increased transmission season",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 45755,
+   "text": "Extreme weather",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 46579,
+   "text": "Resistance and adaptation of vectors",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 47147,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 47224,
+   "text": "Ancient malaria oocysts preserved in Dominican amber",
+   "next_line": "Although the parasite responsible for P. falciparum malaria has been in existence for 50,000–100,000 years, the populat"
+  },
+  {
+   "source": 4,
+   "start": 51856,
+   "text": "Artemisia annua, source of the antimalarial drug artemisinin",
+   "next_line": "The first effective treatment for malaria came from the bark of cinchona tree, which contains quinine. This tree grows"
+  },
+  {
+   "source": 4,
+   "start": 54225,
+   "text": "U.S. Marines with malaria in a field hospital on Guadalcanal, October 1942",
+   "next_line": "The first pesticide used for indoor residual spraying was DDT.[213] Although it was initially used exclusively to comba"
+  },
+  {
+   "source": 4,
+   "start": 55278,
+   "text": "Terminology",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 55626,
+   "text": "Eradication efforts",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 55653,
+   "text": "Main article: Eradication of malaria",
+   "next_line": "There have been two major global malaria eradication efforts: the first, led by the World Health Organization between 1"
+  },
+  {
+   "source": 4,
+   "start": 56329,
+   "text": "WHO program (1955–1969)",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 57780,
+   "text": "Roll Back Malaria Partnership",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 58026,
+   "text": "21st century",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 58177,
+   "text": "Global malaria deaths from 2015 to 2023 (in thousands). Source: WHO",
+   "next_line": "At the start of the 21st century, several global initiatives renewed efforts to control and eventually eradicate malari"
+  },
+  {
+   "source": 4,
+   "start": 63367,
+   "text": "Society and culture",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 63394,
+   "text": "Economics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 63411,
+   "text": "Malaria clinic in Tanzania",
+   "next_line": "Malaria is not just a disease commonly associated with poverty; some evidence suggests that it is also a cause of pover"
+  },
+  {
+   "source": 4,
+   "start": 65091,
+   "text": "Counterfeit and substandard drugs",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 66947,
+   "text": "War",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 66958,
+   "text": "World War II poster",
+   "next_line": "Throughout history, the contraction of malaria has played a prominent role in the fates of government rulers, nation-st"
+  },
+  {
+   "source": 4,
+   "start": 69012,
+   "text": "Research directions",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 69039,
+   "text": "Global coordination",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 69801,
+   "text": "Vaccines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 70820,
+   "text": "Drugs",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 71385,
+   "text": "Vector biology and control",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 71680,
+   "text": "Socioeconomic research",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 72131,
+   "text": "Early warning systems",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 73174,
+   "text": "Emerging technologies",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 74327,
+   "text": "Other animals",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 75701,
+   "text": "References and notes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 133864,
+   "text": "Sources",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 4,
+   "start": 134097,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 100,
+   "text": "Phthisis, phthisis pulmonalis, consumption, white death, great white plague",
+   "next_line": "Chest X-ray of a person with advanced tuberculosis: Infection in both lungs is marked by white arrowheads, and black ar"
+  },
+  {
+   "source": 5,
+   "start": 3319,
+   "text": "Signs and symptoms",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 3615,
+   "text": "Tuberculosis of the lip, secondary to pulmonary TB",
+   "next_line": "There is a popular misconception that tuberculosis is purely a disease of the lungs that manifests as coughing.[18] Tub"
+  },
+  {
+   "source": 5,
+   "start": 4138,
+   "text": "Latent tuberculosis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 4165,
+   "text": "Main article: Latent tuberculosis",
+   "next_line": "The majority of individuals with TB infection show no symptoms, a state known as inactive or latent tuberculosis.[4] Th"
+  },
+  {
+   "source": 5,
+   "start": 4644,
+   "text": "Lungs",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 5561,
+   "text": "Extrapulmonary",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 5583,
+   "text": "Main article: Extrapulmonary tuberculosis",
+   "next_line": "In 15–20% of active cases, the infection spreads outside the lungs, causing other kinds of TB.[25] These are collective"
+  },
+  {
+   "source": 5,
+   "start": 7112,
+   "text": "Causes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 7126,
+   "text": "Mycobacteria",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 7187,
+   "text": "Scanning electron micrograph of M. tuberculosis",
+   "next_line": "The principal microbial cause of TB is Mycobacterium tuberculosis (MTB), a small, aerobic, non-motile and rod-shaped ba"
+  },
+  {
+   "source": 5,
+   "start": 9500,
+   "text": "Spread",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 10018,
+   "text": "Risk factors",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 10082,
+   "text": "Tuberculosis cases attributable to risk factors",
+   "next_line": "Risk factors for TB include exposure to droplets from people with active TB, as well as environmental and health-condit"
+  },
+  {
+   "source": 5,
+   "start": 12562,
+   "text": "Genetics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 13109,
+   "text": "Close contact",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 13689,
+   "text": "Environmental factors",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 13979,
+   "text": "Immunodeficiency",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 14003,
+   "text": "Tuberculosis patients with hiv share",
+   "next_line": "The most important risk factor for developing active TB is concurrent human immunodeficiency virus (HIV) infection; in"
+  },
+  {
+   "source": 5,
+   "start": 15055,
+   "text": "Pathogenesis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 15075,
+   "text": "The spleen in a person with miliary tuberculosis showing granulomas (tubercles)",
+   "next_line": "TB infection begins when an M. tuberculosis bacterium, inhaled from the air, penetrates the lungs and reaches the alveo"
+  },
+  {
+   "source": 5,
+   "start": 18258,
+   "text": "Diagnosis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 18275,
+   "text": "Main article: Diagnosis of tuberculosis",
+   "next_line": "Diagnosis of tuberculosis is often difficult. Symptoms manifest slowly and are generally non-specific, e.g., cough, fat"
+  },
+  {
+   "source": 5,
+   "start": 19665,
+   "text": "Mantoux test",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 20546,
+   "text": "Interferon-gamma release assay",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 21294,
+   "text": "Chest radiograph",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 21623,
+   "text": "Microbiological studies",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 22137,
+   "text": "Other tests",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 23292,
+   "text": "Prevention",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 23987,
+   "text": "Vaccines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 24056,
+   "text": "BCG immunization coverage for TB among 1 year olds",
+   "next_line": "The only available vaccine as of 2025[update] is bacillus Calmette-Guérin (BCG).[106][107] In areas where tuberculosis"
+  },
+  {
+   "source": 5,
+   "start": 24752,
+   "text": "Public health",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 25662,
+   "text": "Royal Navy sailors being screened for tuberculosis (1940)",
+   "next_line": "Public health campaigns in the 1920s tried to halt the spread of TB."
+  },
+  {
+   "source": 5,
+   "start": 25789,
+   "text": "Campaigns",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 25806,
+   "text": "Further information: Elimination of tuberculosis",
+   "next_line": "The World Health Organization (WHO) declared TB a \"global health emergency\" in 1993,[12] and in 2006, the Stop TB Partn"
+  },
+  {
+   "source": 5,
+   "start": 27203,
+   "text": "Global programs",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 29498,
+   "text": "Treatment",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 29556,
+   "text": "Percentage of cases detected and treated",
+   "next_line": "The antibiotic drugs used for treating TB are generally classified as either first-line or second-line. Treatment with"
+  },
+  {
+   "source": 5,
+   "start": 30182,
+   "text": "Drug susceptible",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 31089,
+   "text": "Drug-resistant",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 32146,
+   "text": "Adherence and support",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 33093,
+   "text": "Prognosis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 33110,
+   "text": "Tuberculosis death rates",
+   "next_line": "Tuberculosis is generally curable with prompt and appropriate treatment, but can be fatal if left untreated. The progno"
+  },
+  {
+   "source": 5,
+   "start": 34714,
+   "text": "Epidemiology",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 36922,
+   "text": "Trends",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 37703,
+   "text": "By country",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 38625,
+   "text": "India",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 38638,
+   "text": "Main article: Tuberculosis in India",
+   "next_line": "It is estimated that approximately 40% of the population of India carry tuberculosis infection.[158] This is attributed"
+  },
+  {
+   "source": 5,
+   "start": 39370,
+   "text": "Indonesia",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 39842,
+   "text": "China",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 39855,
+   "text": "Main article: Tuberculosis in China",
+   "next_line": "The incidence of TB in China has decreased over time, from 67 new cases per 100,000 of population in 2010 to 40 in 2023"
+  },
+  {
+   "source": 5,
+   "start": 40344,
+   "text": "Philippines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 40844,
+   "text": "Lesotho",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 41350,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 41365,
+   "text": "Main article: History of tuberculosis",
+   "next_line": "An Egyptian mummy in the British Museum – tubercular decay has been found in the spine."
+  },
+  {
+   "source": 5,
+   "start": 41812,
+   "text": "Identification",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 42972,
+   "text": "Development of treatments",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 46300,
+   "text": "Drug-resistance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 50046,
+   "text": "Society and culture",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 50073,
+   "text": "Names",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 50809,
+   "text": "Art and literature",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 51011,
+   "text": "Main article: Cultural depictions of tuberculosis",
+   "next_line": "Tuberculosis was for centuries associated with poetic and artistic qualities among those infected, and was also known a"
+  },
+  {
+   "source": 5,
+   "start": 52421,
+   "text": "Folklore",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 52744,
+   "text": "Law",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 53283,
+   "text": "Stigma",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 54391,
+   "text": "Research directions",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 54631,
+   "text": "Diagnostics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 55058,
+   "text": "Treatment",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 56371,
+   "text": "Vaccines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 56820,
+   "text": "Other areas",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 57133,
+   "text": "Other animals",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 58318,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 58468,
+   "text": "Notes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 58567,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 116661,
+   "text": "Sources",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 116971,
+   "text": "Further reading",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 5,
+   "start": 117083,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 6,
+   "start": 0,
+   "text": "Key facts",
+   "next_line": "Measles is a highly contagious, serious airborne disease caused by a virus that can lead to severe complications and de"
+  },
+  {
+   "source": 6,
+   "start": 543,
+   "text": "Overview",
+   "next_line": "Measles is a highly contagious disease caused by a virus. It spreads easily when an infected person breathes, coughs or"
+  },
+  {
+   "source": 6,
+   "start": 1784,
+   "text": "Signs and symptoms",
+   "next_line": "Symptoms of measles usually begin 7–14 days after exposure to the virus. A prominent rash is the most visible symptom."
+  },
+  {
+   "source": 6,
+   "start": 3949,
+   "text": "Transmission",
+   "next_line": "Measles is one of the world’s most contagious diseases, spread by contact with infected nasal or throat secretions (cou"
+  },
+  {
+   "source": 6,
+   "start": 4733,
+   "text": "Treatment",
+   "next_line": "There is no specific treatment for measles. Caregiving should focus on relieving symptoms, making the person comfortabl"
+  },
+  {
+   "source": 6,
+   "start": 5707,
+   "text": "Prevention",
+   "next_line": "Community-wide vaccination is the most effective way to prevent measles. All children should be vaccinated against meas"
+  },
+  {
+   "source": 6,
+   "start": 7624,
+   "text": "WHO response",
+   "next_line": "In 2020, WHO and global stakeholders endorsed the Immunization Agenda 2021–2030. The Agenda aims to achieve the regiona"
+  },
+  {
+   "source": 6,
+   "start": 8777,
+   "text": "The IA2030 Measles & Rubella Partnership",
+   "next_line": "The Immunization Agenda 2030 Measles & Rubella Partnership (M&RP) is a partnership led by the American Red Cross, Unite"
+  },
+  {
+   "source": 7,
+   "start": 112,
+   "text": "Operating area",
+   "next_line": "Kenya, Tanzania, Lesotho, DRC, Ghana, Mozambique, Egypt, Ethiopia."
+  },
+  {
+   "source": 7,
+   "start": 2133,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 5709,
+   "text": "Concept",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 6547,
+   "text": "Services",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 7314,
+   "text": "Mobile loans - Mshwari",
+   "next_line": "Partnerships with Kenyan banks offer expanded banking services like interest-bearing accounts, loans, and insurance.[20"
+  },
+  {
+   "source": 7,
+   "start": 7781,
+   "text": "Cost, transaction charges, statistics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 9314,
+   "text": "Effect on poverty in Kenya",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 11060,
+   "text": "Markets",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 11075,
+   "text": "Kenya",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 11088,
+   "text": "An M-PESA payment register at a Kenyan coffee shop",
+   "next_line": "M-PESA was first launched by the Kenyan mobile network operator Safaricom, where Vodafone is technically a minority sha"
+  },
+  {
+   "source": 7,
+   "start": 12727,
+   "text": "Tanzania",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 13156,
+   "text": "Afghanistan",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 14289,
+   "text": "South Africa",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 16180,
+   "text": "India",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 16896,
+   "text": "Europe",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 17412,
+   "text": "Other markets",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 17643,
+   "text": "Regulation and KYC rules",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 18569,
+   "text": "Third-party integration",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 19065,
+   "text": "Criticism",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 22136,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 22169,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 31963,
+   "text": "Bibliography",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 7,
+   "start": 32837,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 181,
+   "text": "Mobile money account usage",
+   "next_line": "Mobile payment, also referred to as mobile money, mobile money transfer and mobile wallet, is any of various payment pr"
+  },
+  {
+   "source": 8,
+   "start": 2486,
+   "text": "Models",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 2617,
+   "text": "Independent service provider model",
+   "next_line": "In models connected to a bank or operator, a bank/operator is the central node of the model, manages the transactions a"
+  },
+  {
+   "source": 8,
+   "start": 3657,
+   "text": "Mobile wallets",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 4079,
+   "text": "Credit card",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 4839,
+   "text": "Carrier billing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 5913,
+   "text": "Remote payment by SMS and credit card tokenization",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 7573,
+   "text": "Direct operator billing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 9176,
+   "text": "Contactless near-field communication",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 14138,
+   "text": "Other mobile payment methods",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 14174,
+   "text": "QR code payments",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 15440,
+   "text": "Cloud-based mobile payments",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 16120,
+   "text": "Audio signal-based payments",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 16612,
+   "text": "Direct carrier and bank co-operation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 17244,
+   "text": "Magnetic secure transmission",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 17280,
+   "text": "Main article: Magnetic secure transmission",
+   "next_line": "In magnetic secure transmission (MST), a smartphone emits a magnetic signal that resembles the one created by swiping a"
+  },
+  {
+   "source": 8,
+   "start": 17567,
+   "text": "Bank transfer systems",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 21001,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 8,
+   "start": 21225,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 9,
+   "start": 0,
+   "text": "General Python FAQ¶",
+   "next_line": "General Information¶"
+  },
+  {
+   "source": 9,
+   "start": 20,
+   "text": "General Information¶",
+   "next_line": "What is Python?¶"
+  },
+  {
+   "source": 9,
+   "start": 41,
+   "text": "What is Python?¶",
+   "next_line": "Python is an interpreted, interactive, object-oriented programming language. It"
+  },
+  {
+   "source": 9,
+   "start": 895,
+   "text": "What is the Python Software Foundation?¶",
+   "next_line": "The Python Software Foundation is an independent non-profit organization that"
+  },
+  {
+   "source": 9,
+   "start": 1388,
+   "text": "Are there copyright restrictions on the use of Python?¶",
+   "next_line": "You can do anything you want with the source, as long as you leave the"
+  },
+  {
+   "source": 9,
+   "start": 2127,
+   "text": "Why was Python created in the first place?¶",
+   "next_line": "Here’s a very brief summary of what started it all, written by Guido van"
+  },
+  {
+   "source": 9,
+   "start": 4205,
+   "text": "What is Python good for?¶",
+   "next_line": "Python is a high-level general-purpose programming language that can be applied"
+  },
+  {
+   "source": 9,
+   "start": 4956,
+   "text": "How does the Python version numbering scheme work?¶",
+   "next_line": "Python versions are numbered “A.B.C” or “A.B”:"
+  },
+  {
+   "source": 9,
+   "start": 6760,
+   "text": "How do I obtain a copy of the Python source?¶",
+   "next_line": "The latest Python source distribution is always available from python.org, at"
+  },
+  {
+   "source": 9,
+   "start": 7424,
+   "text": "How do I get documentation on Python?¶",
+   "next_line": "The standard documentation for the current stable version of Python is available"
+  },
+  {
+   "source": 9,
+   "start": 7877,
+   "text": "I’ve never programmed before. Is there a Python tutorial?¶",
+   "next_line": "There are numerous tutorials and books available. The standard documentation"
+  },
+  {
+   "source": 9,
+   "start": 8156,
+   "text": "Is there a newsgroup or mailing list devoted to Python?¶",
+   "next_line": "There is a newsgroup, comp.lang.python, and a mailing list,"
+  },
+  {
+   "source": 9,
+   "start": 8887,
+   "text": "How do I get a beta test version of Python?¶",
+   "next_line": "Alpha and beta releases are available from https://www.python.org/downloads/. All"
+  },
+  {
+   "source": 9,
+   "start": 9305,
+   "text": "How do I submit bug reports and patches for Python?¶",
+   "next_line": "To report a bug or submit a patch, use the issue tracker at"
+  },
+  {
+   "source": 9,
+   "start": 9547,
+   "text": "Are there any published articles about Python that I can reference?¶",
+   "next_line": "It’s probably best to cite your favorite book about Python."
+  },
+  {
+   "source": 9,
+   "start": 9946,
+   "text": "Are there any books on Python?¶",
+   "next_line": "Yes, there are many, and more are being published. See the python.org wiki at"
+  },
+  {
+   "source": 9,
+   "start": 10109,
+   "text": "You can also search online bookstores for “Python” and filter out the Monty",
+   "next_line": "Python references; or perhaps search for “Python” and “language”."
+  },
+  {
+   "source": 9,
+   "start": 10251,
+   "text": "Where in the world is www.python.org located?¶",
+   "next_line": "The Python project’s infrastructure is located all over the world and is managed"
+  },
+  {
+   "source": 9,
+   "start": 10428,
+   "text": "Why is it called Python?¶",
+   "next_line": "When he began implementing Python, Guido van Rossum was also reading the"
+  },
+  {
+   "source": 9,
+   "start": 10746,
+   "text": "Do I have to like “Monty Python’s Flying Circus”?¶",
+   "next_line": "No, but it helps. :)"
+  },
+  {
+   "source": 9,
+   "start": 10818,
+   "text": "Python in the real world¶",
+   "next_line": "How stable is Python?¶"
+  },
+  {
+   "source": 9,
+   "start": 10844,
+   "text": "How stable is Python?¶",
+   "next_line": "Very stable. New, stable releases have been coming out roughly every 6 to 18"
+  },
+  {
+   "source": 9,
+   "start": 11673,
+   "text": "How many people are using Python?¶",
+   "next_line": "There are probably millions of users, though it’s difficult to obtain an exact"
+  },
+  {
+   "source": 9,
+   "start": 12118,
+   "text": "Have any significant projects been done in Python?¶",
+   "next_line": "See https://www.python.org/about/success for a list of projects that use Python."
+  },
+  {
+   "source": 9,
+   "start": 12704,
+   "text": "What new developments are expected for Python in the future?¶",
+   "next_line": "See https://peps.python.org/ for the Python Enhancement Proposals"
+  },
+  {
+   "source": 9,
+   "start": 13151,
+   "text": "Is it reasonable to propose incompatible changes to Python?¶",
+   "next_line": "In general, no. There are already millions of lines of Python code around the"
+  },
+  {
+   "source": 9,
+   "start": 13830,
+   "text": "Is Python a good language for beginning programmers?¶",
+   "next_line": "Yes."
+  },
+  {
+   "source": 10,
+   "start": 1269,
+   "text": "Python Programming at Wikibooks",
+   "next_line": "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-"
+  },
+  {
+   "source": 10,
+   "start": 2568,
+   "text": "The designer of Python, Guido van Rossum, at PyCon US 2024",
+   "next_line": "Python was conceived in the late 1980s[11] by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlan"
+  },
+  {
+   "source": 10,
+   "start": 5307,
+   "text": "Design philosophy and features",
+   "next_line": "Python is a multi-paradigm programming language. Object-oriented programming and structured programming are fully suppo"
+  },
+  {
+   "source": 10,
+   "start": 9905,
+   "text": "Enhancement Proposals",
+   "next_line": "Python Enhancement Proposals[note 1] are a design document for either providing information to the Python community, or"
+  },
+  {
+   "source": 10,
+   "start": 10656,
+   "text": "Main article: Python syntax and semantics",
+   "next_line": "Python is meant to be an easily readable language. Its formatting is visually uncluttered and often uses English keywor"
+  },
+  {
+   "source": 10,
+   "start": 11085,
+   "text": "Further information: Python syntax and semantics § Indentation",
+   "next_line": "Python uses whitespace indentation, rather than curly brackets or keywords, to delimit blocks. An increase in indentati"
+  },
+  {
+   "source": 10,
+   "start": 11656,
+   "text": "Statements",
+   "next_line": "The with statement, which encloses a code block within a context manager, allowing resource-acquisition-is-initializati"
+  },
+  {
+   "source": 10,
+   "start": 12931,
+   "text": "Expressions",
+   "next_line": "Python has a type of expression called a list comprehension, and a more general expression called a generator expressio"
+  },
+  {
+   "source": 10,
+   "start": 17164,
+   "text": "The standard type hierarchy in Python 3",
+   "next_line": "Python uses duck typing, and it has typed objects but untyped variable names. Type constraints are not checked at defin"
+  },
+  {
+   "source": 10,
+   "start": 21431,
+   "text": "Arithmetic operations",
+   "next_line": "Python includes conventional symbols for arithmetic operators (+, -, *, /), the floor-division operator //, and the mod"
+  },
+  {
+   "source": 10,
+   "start": 24887,
+   "text": "# already there",
+   "next_line": "To assign a default value to a function parameter in case no actual value is provided at run time, variable-definition"
+  },
+  {
+   "source": 10,
+   "start": 25482,
+   "text": "Libraries",
+   "next_line": "Python's large standard library[121] is commonly cited as one of its greatest strengths. For Internet-facing applicatio"
+  },
+  {
+   "source": 10,
+   "start": 26513,
+   "text": "See also: Comparison of integrated development environments § Python",
+   "next_line": "Most[which?] Python implementations (including CPython) include a read–eval–print loop (REPL); this permits the environ"
+  },
+  {
+   "source": 10,
+   "start": 27371,
+   "text": "PythonAnywhere, a browser-based IDE and hosting environment; and",
+   "next_line": "Canopy, a commercial IDE from Enthought that emphasizes scientific computing.[129][130]"
+  },
+  {
+   "source": 10,
+   "start": 27599,
+   "text": "Reference implementation",
+   "next_line": "CPython is the reference implementation of Python. This implementation is written in C, meaning the C11 standard[131] s"
+  },
+  {
+   "source": 10,
+   "start": 29024,
+   "text": "Other implementations",
+   "next_line": "All alternative implementations have at least slightly different semantics. For example, an alternative may include uno"
+  },
+  {
+   "source": 10,
+   "start": 31730,
+   "text": "Unsupported implementations",
+   "next_line": "Stackless Python is a significant fork of CPython that implements microthreads. This implementation uses the call stack"
+  },
+  {
+   "source": 10,
+   "start": 35727,
+   "text": "Performance",
+   "next_line": "A performance comparison among various Python implementations, using a non-numerical (combinatorial) workload, was pres"
+  },
+  {
+   "source": 10,
+   "start": 37156,
+   "text": "Language development",
+   "next_line": "Python's development is conducted mostly through the Python Enhancement Proposal (PEP) process; this process is the pri"
+  },
+  {
+   "source": 10,
+   "start": 39598,
+   "text": "Naming",
+   "next_line": "Python's name is inspired by the British comedy group Monty Python, whom Python creator Guido van Rossum enjoyed while"
+  },
+  {
+   "source": 10,
+   "start": 40133,
+   "text": "Languages influenced by Python",
+   "next_line": "Cobra has an Acknowledgements document that lists Python first among influencing languages.[193]"
+  },
+  {
+   "source": 10,
+   "start": 75804,
+   "text": "Further reading",
+   "next_line": "Downey, Allen (July 2024). Think Python: How to Think Like a Computer Scientist (3rd ed.). O'Reilly Media. ISBN 978-1-0"
+  },
+  {
+   "source": 10,
+   "start": 76288,
+   "text": "The Python Tutorial",
+   "next_line": "CultRepo (28 August 2025). The Story of Python and how it took over the world | Python: The Documentary. Retrieved 22 J"
+  },
+  {
+   "source": 11,
+   "start": 2384,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 2494,
+   "text": "Before the civil war and genocide",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 3772,
+   "text": "After the genocide (1994–2005)",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 5750,
+   "text": "A coffee farmer in Rwanda",
+   "next_line": "The Government of Rwanda posted a 13% GDP growth rate in 1996 through improved collection of tax revenues, accelerated"
+  },
+  {
+   "source": 11,
+   "start": 8789,
+   "text": "2006–present",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 11366,
+   "text": "Agriculture and primary resources",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 11407,
+   "text": "See also: Ministry of Agriculture and Animal Resources",
+   "next_line": "Coffee beans drying in Maraba. Coffee is one of Rwanda's major cash crops."
+  },
+  {
+   "source": 11,
+   "start": 14829,
+   "text": "Mining",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 14843,
+   "text": "See also: Mining in Rwanda",
+   "next_line": "Rwanda's mining industry is an important contributor, generating US$93 million in 2008.[48] Minerals mined include cass"
+  },
+  {
+   "source": 11,
+   "start": 15371,
+   "text": "Energy and electrification",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 16092,
+   "text": "Manufacturing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 16536,
+   "text": "Financial services",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 16562,
+   "text": "See also: National Bank of Rwanda",
+   "next_line": "Rwanda is positioning itself as a regional hub for financial services through the Kigali International Financial Centre"
+  },
+  {
+   "source": 11,
+   "start": 17787,
+   "text": "Tourism and services",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 17843,
+   "text": "Mountain gorillas in Volcanoes National Park",
+   "next_line": "Rwanda's service sector suffered during the late 2000s recession as banks reduced lending and foreign aid projects and"
+  },
+  {
+   "source": 11,
+   "start": 21607,
+   "text": "Historical statistics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 21636,
+   "text": "GDP per capita (nominal)",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 21801,
+   "text": "GDP per capita (PPP)",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 23190,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 23352,
+   "text": "Further reading",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 23468,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 30118,
+   "text": "Works cited",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 33054,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 11,
+   "start": 33215,
+   "text": "World Bank Summary Trade Statistics Rwanda",
+   "next_line": "Dawson, Neil M. (2018). \"Leaving no-one behind? Social inequalities and contrasting development impacts in rural Rwanda"
+  },
+  {
+   "source": 12,
+   "start": 4636,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 12374,
+   "text": "Macroeconomic trend",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 12401,
+   "text": "Main indicators",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 13584,
+   "text": "Vision 2030 plan",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 13608,
+   "text": "Further information: Kenya Vision 2030",
+   "next_line": "Vision 2030 is Kenya's current blueprint for its economic future, with the goal of creating a prosperous, globally-comp"
+  },
+  {
+   "source": 12,
+   "start": 13936,
+   "text": "Economic pillar",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 13959,
+   "text": "Vision 2030 seeks economic growth averaging greater than 10% for 23 years, beginning in the year 2007. Economic areas targeted are tourism, agriculture, wholesale and retail trade, manufacturing, IT-enabled services, and financial services.[61]",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 14617,
+   "text": "Political pillar",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 15130,
+   "text": "Currency, exchange rate, and inflation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 16224,
+   "text": "Government finances",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 16251,
+   "text": "Revenue and spending",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 16894,
+   "text": "Government debt",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 19789,
+   "text": "Economic Stimulus Programme",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 19824,
+   "text": "Main article: Kenya Economic Stimulus Program",
+   "next_line": "The Kenya Economic Stimulus Programme was introduced in the 2010–2011 budget plan.[85] The initiative aimed to stimulat"
+  },
+  {
+   "source": 12,
+   "start": 20367,
+   "text": "Integrated Financial Management Information System",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 20788,
+   "text": "Funds for the Inclusion of Informal Sector",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 21043,
+   "text": "Investor compensation fund",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 21254,
+   "text": "Foreign economic relations",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 22555,
+   "text": "Exports",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 22926,
+   "text": "Weapons",
+   "next_line": "Kenya's chief exports are horticultural products and tea. In 2005, the combined value of these commodities was US$1,150"
+  },
+  {
+   "source": 12,
+   "start": 24235,
+   "text": "Balance of trade",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 24926,
+   "text": "Foreign investment policies",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 25573,
+   "text": "Import procedures",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 26027,
+   "text": "Industries",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 26045,
+   "text": "Agriculture",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 28578,
+   "text": "Forestry and fishing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 29090,
+   "text": "Mining and minerals",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 29117,
+   "text": "Soda ash train, Lake Magadi, Kajiado County",
+   "next_line": "Kenya has no significant mineral endowment. The mining and quarrying sector makes a negligible contribution to the econ"
+  },
+  {
+   "source": 12,
+   "start": 30036,
+   "text": "Industry and manufacturing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 30070,
+   "text": "Main article: Automotive industry in Kenya",
+   "next_line": "Although Kenya is the most industrially developed country in East Africa, manufacturing still accounts for only 14% of"
+  },
+  {
+   "source": 12,
+   "start": 31665,
+   "text": "Energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 31716,
+   "text": "Electricity generation in Kenya in terawatt-hours",
+   "next_line": "The largest segment of Kenya's electricity supply comes from hydroelectric stations at dams along the upper Tana River,"
+  },
+  {
+   "source": 12,
+   "start": 33689,
+   "text": "Tourism",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 35104,
+   "text": "Financial services",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 35906,
+   "text": "Shipbuilding",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 36183,
+   "text": "Labour",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 37570,
+   "text": "Informal economy (\"Jua Kali\")",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 39320,
+   "text": "Human capital",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 39761,
+   "text": "Challenges",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 40780,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 41076,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 59525,
+   "text": "Notes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 60119,
+   "text": "Further reading",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 12,
+   "start": 60249,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 0,
+   "text": "From Wikipedia, the free encyclopedia",
+   "next_line": "This article needs more citations. Please help improve this article by adding citations to reliable sources. Unsourced"
+  },
+  {
+   "source": 13,
+   "start": 2419,
+   "text": "History of Rwandan education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 2455,
+   "text": "Prior to 1900",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 2719,
+   "text": "1900 to 1960",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 2739,
+   "text": "Education in Rwanda",
+   "next_line": "Belgium created a plan to provide elementary school to as many children as possible from World War I to World War II, u"
+  },
+  {
+   "source": 13,
+   "start": 3548,
+   "text": "1960 to 1994",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 4034,
+   "text": "1994 to 2012",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 5314,
+   "text": "2012 to 2016",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 6116,
+   "text": "2019 to present",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 6939,
+   "text": "Ministry of Education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 6968,
+   "text": "See also: Ministry of Education (Rwanda)",
+   "next_line": "As at 2024[update], Hon. Gaspard Twagirayezu is the Minister of Education; he replaced Dr Valentine Uwamariya in 2024."
+  },
+  {
+   "source": 13,
+   "start": 7630,
+   "text": "Education Finance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 8070,
+   "text": "Standards in education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 8100,
+   "text": "Classroom in Mpushi",
+   "next_line": "The following bodies oversee educational standards, having responsibility for the specific areas shown."
+  },
+  {
+   "source": 13,
+   "start": 8599,
+   "text": "ICT in education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 8623,
+   "text": "OLPC classroom teaching in Primary school",
+   "next_line": "The Rwandan government has formed a national strategy for information and communications technology (ICT). This is co-o"
+  },
+  {
+   "source": 13,
+   "start": 11620,
+   "text": "Literacy Rate",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 11820,
+   "text": "Education Issues in Rwanda",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 14849,
+   "text": "textbooks may be damaged because of poor distribution and stock management",
+   "next_line": "These factors result in discrepancies in pupil to textbook ratios between schools and within districts. This goes to sh"
+  },
+  {
+   "source": 13,
+   "start": 16385,
+   "text": "Primary schools",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 17370,
+   "text": "Secondary schools",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 19283,
+   "text": "Higher education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 22926,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 22968,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 13,
+   "start": 27178,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 1976,
+   "text": "Definition",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 6224,
+   "text": "Multiliteracy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 6861,
+   "text": "Other uses of the word \"literacy\"",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 8551,
+   "text": "Functional illiteracy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 9541,
+   "text": "Historical overview",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 9622,
+   "text": "Origins",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 13371,
+   "text": "Alphabetic writing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 18585,
+   "text": "Antiquity",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 23224,
+   "text": "Medieval and early modern eras",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 26815,
+   "text": "Industrialization",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 26840,
+   "text": "Further information: Industrial Revolution",
+   "next_line": "In the 19th century, reading became even more common in the United Kingdom. Public notes, broadsides, handbills, catchp"
+  },
+  {
+   "source": 14,
+   "start": 29402,
+   "text": "Modern proliferation (1950 – present)",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 30398,
+   "text": "Regional disparities",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 32613,
+   "text": "Literacy has rapidly spread in several regions in the last twenty-five years,[104] and the United Nations's global initiative with Sustainable Development Goal 4 is also gaining momentum.[110]",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 34109,
+   "text": "Gender",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 35955,
+   "text": "Challenges of increasing female literacy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 37170,
+   "text": "Gender gap for boys in developed countries",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 37877,
+   "text": "Socioeconomic impact",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 38972,
+   "text": "Effects on literacy learning",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 43108,
+   "text": "Health impacts",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 44239,
+   "text": "Economic impacts",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 45023,
+   "text": "Lifespan development and promotion efforts",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 48085,
+   "text": "Literacy in the digital age",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 49098,
+   "text": "Literacy as a development indicator",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 49141,
+   "text": "Youth and adult literacy rate, 2000–2016 and projections to 2030",
+   "next_line": "The Human Development Index, produced by the United Nations Development Programme (UNDP), uses education as one of its"
+  },
+  {
+   "source": 14,
+   "start": 52101,
+   "text": "Measuring literacy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 53463,
+   "text": "Students in grade 2 who can't read a single word",
+   "next_line": "These indirect measurements are potentially problematic, as many countries measure literacy based on years of schooling"
+  },
+  {
+   "source": 14,
+   "start": 54636,
+   "text": "Literacy as a human right",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 56277,
+   "text": "Teaching literacy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 56630,
+   "text": "Brain areas involved in literacy acquisition",
+   "next_line": "In school, reading and writing are often taught as separate skills. However, children show curiosity about the written"
+  },
+  {
+   "source": 14,
+   "start": 64367,
+   "text": "Post-conflict settings",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 65233,
+   "text": "Teaching migrant, immigrant, and non-native users",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 66664,
+   "text": "Sample milestone sketch",
+   "next_line": "In another series of pilot studies, alternatives to instructing literacy to migrant English-language learners were inve"
+  },
+  {
+   "source": 14,
+   "start": 68462,
+   "text": "Integrating Common Core content into language training with MELL",
+   "next_line": "A pressing challenge in education is the instruction of literacy to migrant English-language learners (MELLs), a term c"
+  },
+  {
+   "source": 14,
+   "start": 71157,
+   "text": "Stencil/tracing activities: 60%",
+   "next_line": "More research would need to be conducted to confirm such trends."
+  },
+  {
+   "source": 14,
+   "start": 71509,
+   "text": "Sample covers of completed authorship-created books",
+   "next_line": "The collection of such writings into books can trigger both intrinsic and extrinsic motivation. Feedback by students in"
+  },
+  {
+   "source": 14,
+   "start": 71803,
+   "text": "By continent",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 71823,
+   "text": "See also: Literacy rate by country",
+   "next_line": "Most illiterate people now live in southern Asia or sub-Saharan Africa."
+  },
+  {
+   "source": 14,
+   "start": 71930,
+   "text": "Europe",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 71944,
+   "text": "United Kingdom",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 72269,
+   "text": "England",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 73572,
+   "text": "Wales",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 74888,
+   "text": "Continental Europe",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 74914,
+   "text": "Dutch schoolmaster and children, 1662",
+   "next_line": "Until the beginning of 20th century, most of the population in the Russian Empire was illiterate (map of 1897 census li"
+  },
+  {
+   "source": 14,
+   "start": 77312,
+   "text": "North America",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 77333,
+   "text": "Canada",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 77380,
+   "text": "Mexico",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 78386,
+   "text": "United States",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 78500,
+   "text": "South America",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 78612,
+   "text": "Brazil",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 79120,
+   "text": "Africa",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 80712,
+   "text": "Algeria",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 80848,
+   "text": "Burkina Faso",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 81212,
+   "text": "Egypt",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 81327,
+   "text": "Ethiopia",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 81739,
+   "text": "Guinea",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 82323,
+   "text": "Kenya",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 82816,
+   "text": "Mali",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 82828,
+   "text": "Main article: Education in Mali",
+   "next_line": "In Mali in 2015, the adult literacy rate was 33%, one of the lowest in the world, with males having a 43.1% literacy ra"
+  },
+  {
+   "source": 14,
+   "start": 83649,
+   "text": "Mauritius",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 83801,
+   "text": "Niger",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 84955,
+   "text": "Senegal",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 85613,
+   "text": "Somalia",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 85892,
+   "text": "Sierra Leone",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 86326,
+   "text": "Asia",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 86735,
+   "text": "Afghanistan",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 86754,
+   "text": "Young school girls in Paktia Province of Afghanistan",
+   "next_line": "According to UNESCO, Afghanistan has one of the lowest literacy rates in the world. As of 2020, over 10 million youth a"
+  },
+  {
+   "source": 14,
+   "start": 87958,
+   "text": "China",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 87971,
+   "text": "Main article: Literacy in China",
+   "next_line": "While literacy in Chinese can be assessed by reading comprehension tests, just as in other languages, historically, lit"
+  },
+  {
+   "source": 14,
+   "start": 88582,
+   "text": "India",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 88595,
+   "text": "Main article: Literacy in India",
+   "next_line": "Literacy is defined by the Registrar General and Census Commissioner of India as the ability of \"a person aged 7 years"
+  },
+  {
+   "source": 14,
+   "start": 88883,
+   "text": "Iran",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 89264,
+   "text": "Laos",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 90811,
+   "text": "Pakistan",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 94066,
+   "text": "Philippines",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 94085,
+   "text": "Main article: Literacy in the Philippines",
+   "next_line": "About 91.6% of Filipinos ages 10–64 were functionally literate in 2019, according to the results of the 2019 Functional"
+  },
+  {
+   "source": 14,
+   "start": 95375,
+   "text": "Sri Lanka",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 96194,
+   "text": "Oceania",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 96209,
+   "text": "Australia",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 96904,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 97790,
+   "text": "Notes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 98288,
+   "text": "Citations",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 145067,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 145809,
+   "text": "Further reading",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 14,
+   "start": 146843,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 15,
+   "start": 0,
+   "text": "Takeaways",
+   "next_line": "While Earth’s climate has changed throughout its history, the current warming is happening at a rate not seen in the pa"
+  },
+  {
+   "source": 15,
+   "start": 3948,
+   "text": "The Ocean Is Getting Warmer",
+   "next_line": "The ocean has absorbed much of this increased heat, with the top 100 meters (about 328 feet) of ocean showing warming o"
+  },
+  {
+   "source": 15,
+   "start": 8845,
+   "text": "Vostok ice core data; NOAA Mauna Loa CO2 record",
+   "next_line": "O. Gaffney, W. Steffen, \"The Anthropocene Equation.\" The Anthropocene Review 4, issue 1 (April 2017): 53-61. https://do"
+  },
+  {
+   "source": 15,
+   "start": 13017,
+   "text": "Earth Science in Action",
+   "next_line": "NASA's unique vantage point helps us inform solutions to enhance decision-making, improve livelihoods, and protect our"
+  },
+  {
+   "source": 16,
+   "start": 274,
+   "text": "Global temperature in 2024",
+   "next_line": "According to the annual report from NOAA National Centers for Environmental Information, 2024 was the warmest year sinc"
+  },
+  {
+   "source": 16,
+   "start": 1937,
+   "text": "Why global surface temperature matters",
+   "next_line": "The global average surface temperature is an indicator of the state of Earth’s energy balance: how much sunlight it abs"
+  },
+  {
+   "source": 16,
+   "start": 3403,
+   "text": "About surface temperature",
+   "next_line": "The concept of an average temperature for the entire globe may seem odd. After all, at this very moment, the highest an"
+  },
+  {
+   "source": 16,
+   "start": 5127,
+   "text": "Past and future change in global temperature",
+   "next_line": "Temperature change has not been uniform across the planet, but more areas are warming than cooling. And the rate of war"
+  },
+  {
+   "source": 16,
+   "start": 8784,
+   "text": "Key resources",
+   "next_line": "Climate at a Glance for NOAA global and national surface temperature maps, graphs, and underlying data."
+  },
+  {
+   "source": 16,
+   "start": 9070,
+   "text": "References",
+   "next_line": "Global Carbon Project. (2024, November 13). Fossil fuel CO2 emissions increase again in 2024. Accessed May, 21, 2025, f"
+  },
+  {
+   "source": 18,
+   "start": 385,
+   "text": "Annual deforestation",
+   "next_line": "Deforestation or forest clearance is the removal and destruction of a forest or stand of trees from land that is then c"
+  },
+  {
+   "source": 18,
+   "start": 3240,
+   "text": "Forest area net change rate per country in 2020",
+   "next_line": "Deforestation is defined as the conversion of forest to other land uses (regardless of whether it is human-induced).[15"
+  },
+  {
+   "source": 18,
+   "start": 9636,
+   "text": "Rates of deforestation",
+   "next_line": "The period since 1950 has brought \"the most rapid transformation of the human relationship with the natural world in th"
+  },
+  {
+   "source": 18,
+   "start": 11312,
+   "text": "Rates of change",
+   "next_line": "In decades since 1990, South America and Africa have shown the greatest loss of forest area, with global net loss in th"
+  },
+  {
+   "source": 18,
+   "start": 15167,
+   "text": "Main articles: Reforestation and Afforestation",
+   "next_line": "In many parts of the world, especially in East Asian countries, reforestation and afforestation are increasing the area"
+  },
+  {
+   "source": 18,
+   "start": 15949,
+   "text": "Global annual net change of naturally regenerating forest, 1990–2025",
+   "next_line": "Rates of deforestation vary around the world. Up to 90% of West Africa's coastal rainforests have disappeared since 190"
+  },
+  {
+   "source": 18,
+   "start": 19156,
+   "text": "Tropical and subtropical moist broadleaf forests",
+   "next_line": "Rivers, floodplain wetlands, mangrove forests. Burma, Thailand, Laos, Vietnam, Cambodia, India.[84]"
+  },
+  {
+   "source": 18,
+   "start": 19443,
+   "text": "Tropical and subtropical moist broadleaf forests",
+   "next_line": "Western half of the Indo-Malayan archipelago including southern Borneo and Sumatra.[86]"
+  },
+  {
+   "source": 18,
+   "start": 19608,
+   "text": "Tropical and subtropical moist broadleaf forests",
+   "next_line": "Forests over the entire country including 7,100 islands.[87]"
+  },
+  {
+   "source": 18,
+   "start": 19751,
+   "text": "Tropical and subtropical moist broadleaf forests",
+   "next_line": "Forests along Brazil's Atlantic coast, extends to parts of Paraguay, Argentina and Uruguay.[88]"
+  },
+  {
+   "source": 18,
+   "start": 20497,
+   "text": "Montane grasslands and shrublands",
+   "next_line": "Forests scattered along the eastern edge of Africa, from Saudi Arabia in the north to Zimbabwe in the south.[93]"
+  },
+  {
+   "source": 18,
+   "start": 20887,
+   "text": "Drivers of tropical deforestration",
+   "next_line": "The last batch of sawnwood from the peat forest in Indragiri Hulu, Sumatra, Indonesia. Deforestation for oil palm plant"
+  },
+  {
+   "source": 18,
+   "start": 22425,
+   "text": "Further information: Agricultural expansion",
+   "next_line": "The overwhelming direct cause of deforestation is agriculture.[9] Subsistence farming is responsible for 48% of defores"
+  },
+  {
+   "source": 18,
+   "start": 23164,
+   "text": "Anthropogenic biomes of the world",
+   "next_line": "Most deforestation also occurs in tropical regions. The estimated amount of total land mass used by agriculture is arou"
+  },
+  {
+   "source": 18,
+   "start": 24666,
+   "text": "Livestock ranching",
+   "next_line": "Consumption and production of beef is the primary driver of deforestation in the Amazon, with around 80% of all convert"
+  },
+  {
+   "source": 18,
+   "start": 25614,
+   "text": "Further information: Wood industry",
+   "next_line": "A large contributing factor to deforestation is the lumber industry. A total of almost 4 million hectares (9.9 million"
+  },
+  {
+   "source": 18,
+   "start": 26284,
+   "text": "Economic development",
+   "next_line": "Other causes of contemporary deforestation may include corruption of government institutions,[117][118][119] the inequi"
+  },
+  {
+   "source": 18,
+   "start": 29655,
+   "text": "Climate change",
+   "next_line": "Globally, wildfires and deforestation have reduced forests' net absorption of greenhouse gases, reducing their effectiv"
+  },
+  {
+   "source": 18,
+   "start": 31631,
+   "text": "U.S. Army Huey helicopter spraying Agent Orange during the Vietnam War",
+   "next_line": "Operations in war can also cause deforestation. For example, in the 1945 Battle of Okinawa, bombardment and other comba"
+  },
+  {
+   "source": 18,
+   "start": 32565,
+   "text": "Further information: Deforestation and climate change",
+   "next_line": "Biophysical mechanisms by which forests influence climate.[156]"
+  },
+  {
+   "source": 18,
+   "start": 42735,
+   "text": "On the environment",
+   "next_line": "According to a 2020 study, if deforestation continues at current rates it can trigger a total or almost total extinctio"
+  },
+  {
+   "source": 18,
+   "start": 43360,
+   "text": "Changes to the water cycle",
+   "next_line": "The water cycle is also affected by deforestation. Trees extract groundwater through their roots and release it into th"
+  },
+  {
+   "source": 18,
+   "start": 47909,
+   "text": "Other changes to the soil",
+   "next_line": "Clearing forests changes the environment of the microbial communities within the soil, and causes a loss of biodiversit"
+  },
+  {
+   "source": 18,
+   "start": 48952,
+   "text": "Further information: Biodiversity loss",
+   "next_line": "Deforestation on a human scale results in decline in biodiversity,[223] and on a natural global scale is known to cause"
+  },
+  {
+   "source": 18,
+   "start": 51368,
+   "text": "Temperate/subtropical rainforest",
+   "next_line": "Scientific understanding of the process of extinction is insufficient to accurately make predictions about the impact o"
+  },
+  {
+   "source": 18,
+   "start": 52294,
+   "text": "Oxygen-supply misconception",
+   "next_line": "Rainforests are widely believed by lay people to provide a significant amount of the world's oxygen.[216] However, scie"
+  },
+  {
+   "source": 18,
+   "start": 52718,
+   "text": "On human health",
+   "next_line": "Deforestation reduces safe working hours for millions of people in the tropics, especially for those performing heavy l"
+  },
+  {
+   "source": 18,
+   "start": 53564,
+   "text": "Infectious diseases",
+   "next_line": "Deforestation eliminates a great number of species of plants and animals which also often results in exposure of people"
+  },
+  {
+   "source": 18,
+   "start": 60441,
+   "text": "International, national and subnational policies",
+   "next_line": "An incomplete concept of a framework of policy mix sequencing for zero-deforestation governance. Non-intervention in pr"
+  },
+  {
+   "source": 18,
+   "start": 64103,
+   "text": "International pledges",
+   "next_line": "In 2014, about 40 countries signed the New York Declaration on Forests, a voluntary pledge to halve deforestation by 20"
+  },
+  {
+   "source": 18,
+   "start": 66049,
+   "text": "Land rights",
+   "next_line": "Transferring land rights to indigenous inhabitants is argued to efficiently conserve forests."
+  },
+  {
+   "source": 18,
+   "start": 66970,
+   "text": "Further information: Forest management",
+   "next_line": "In areas where \"slash-and-burn\" is practiced, switching to \"slash-and-char\" would prevent the rapid deforestation and s"
+  },
+  {
+   "source": 18,
+   "start": 68570,
+   "text": "Main article: Reducing emissions from deforestation and forest degradation",
+   "next_line": "Reducing emissions from deforestation and forest degradation (REDD) in developing countries has emerged as a new potent"
+  },
+  {
+   "source": 18,
+   "start": 80646,
+   "text": "Steamboats",
+   "next_line": "In the 19th century, the introduction of steamboats in the United States was the cause of deforestation of banks of maj"
+  },
+  {
+   "source": 18,
+   "start": 81497,
+   "text": "Society and culture",
+   "next_line": "Different cultures of different places in the world have different interpretations of the actions of the cutting down o"
+  },
+  {
+   "source": 18,
+   "start": 82070,
+   "text": "Sources",
+   "next_line": "This article incorporates text from a free content work. Licensed under CC BY 4.0 (license statement/permission). Text"
+  },
+  {
+   "source": 18,
+   "start": 144656,
+   "text": "Sources",
+   "next_line": "This article incorporates text from a free content work. Licensed under CC BY-SA 3.0 (license statement/permission). Te"
+  },
+  {
+   "source": 18,
+   "start": 145447,
+   "text": "Deforestation and Climate Change",
+   "next_line": "Ritchie, Hannah; Roser, Max (9 February 2021). \"Drivers of Deforestation\". Our World in Data."
+  },
+  {
+   "source": 19,
+   "start": 120,
+   "text": "National park in Rwanda",
+   "next_line": "For the National Park in Hawaii, US, see Hawaiʻi Volcanoes National Park."
+  },
+  {
+   "source": 19,
+   "start": 1025,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 3629,
+   "text": "Flora and fauna",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 3652,
+   "text": "Flora",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 4476,
+   "text": "Fauna",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 4489,
+   "text": "Mountain gorilla in the park",
+   "next_line": "The park is best known for the mountain gorilla (Gorilla beringei beringei). Other mammals include: golden monkey (Cerc"
+  },
+  {
+   "source": 19,
+   "start": 5151,
+   "text": "Expansion",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 5935,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 5969,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 19,
+   "start": 7114,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 117,
+   "text": "Capital and largest city of Rwanda",
+   "next_line": "This article is about the capital and province-level administrative unit of Rwanda. For the sector within Nyarugenge Di"
+  },
+  {
+   "source": 20,
+   "start": 5020,
+   "text": "Etymology",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 5037,
+   "text": "Kigali monument in the Kigali Car-Free Zone",
+   "next_line": "The name Kigali comes from the Kinyarwanda prefix ki- combined with the adjective suffix -gali, which means wide or bro"
+  },
+  {
+   "source": 20,
+   "start": 5815,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 5859,
+   "text": "Pre-colonial period",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 7335,
+   "text": "Colonial period",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 11133,
+   "text": "Post-independence era",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 14055,
+   "text": "A large gold model of a heart rests against an apartment building, Kigali",
+   "next_line": "Since the war and genocide, the city has experienced rapid population growth as a result of migration from other areas,"
+  },
+  {
+   "source": 20,
+   "start": 14930,
+   "text": "Geography",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 14954,
+   "text": "Suburbs on the slopes of Mount Kigali",
+   "next_line": "Kigali is located in the centre of Rwanda, at 1°57′S 30°4′E.[78] Like the rest of Rwanda it uses Central Africa Time, a"
+  },
+  {
+   "source": 20,
+   "start": 17348,
+   "text": "Cityscape",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 17365,
+   "text": "Map showing major suburbs of Kigali",
+   "next_line": "Kigali's central business district (CBD), sometimes known by the Kinyarwanda term mu mujyi (\"in town\"), is on Nyarugeng"
+  },
+  {
+   "source": 20,
+   "start": 19371,
+   "text": "Kigali Golf Club in Nyarutarama",
+   "next_line": "The remainder of Kigali's suburbs lie to the east of the CBD, with an urban sprawl spanning the many hills and ridges."
+  },
+  {
+   "source": 20,
+   "start": 20883,
+   "text": "Climate",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 23621,
+   "text": "Demographics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 23641,
+   "text": "The Green Mosque (Masjid-al-Fatah) in Nyamirambo",
+   "next_line": "As of the 2022 Rwandan census, the population of Kigali was 1,745,555.[5] The population density was 2,391 inhabitants"
+  },
+  {
+   "source": 20,
+   "start": 27770,
+   "text": "Economy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 27785,
+   "text": "Buildings in Kigali CBD, including Kigali City Tower (right)",
+   "next_line": "Kigali is the economic and financial hub of Rwanda, serving as the country's main port of entry and largest business ce"
+  },
+  {
+   "source": 20,
+   "start": 29161,
+   "text": "A market in Kigali",
+   "next_line": "In 2013, the economy was reported to be dependent on foreign aid and illegal resource extraction from the DRC.[133] The"
+  },
+  {
+   "source": 20,
+   "start": 33276,
+   "text": "Governance and politics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 33307,
+   "text": "Kigali City Hall (right)",
+   "next_line": "Kigali is a province-level city, one of the five provinces of Rwanda. The area under the city's jurisdiction has been e"
+  },
+  {
+   "source": 20,
+   "start": 36201,
+   "text": "Crime and policing",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 36227,
+   "text": "Rwanda National Police car on a Kigali street",
+   "next_line": "In common with the rest of the country, policing in Kigali is provided by the Rwanda National Police (RNP).[166] The ci"
+  },
+  {
+   "source": 20,
+   "start": 38749,
+   "text": "Culture",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 38824,
+   "text": "Music and dance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 40313,
+   "text": "Film industry",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 42929,
+   "text": "Significant days",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 43655,
+   "text": "Cuisine",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 44523,
+   "text": "Education",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 48592,
+   "text": "Sport",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 51186,
+   "text": "Infrastructure",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 51208,
+   "text": "Transportation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 51230,
+   "text": "Dual carriageway on the approach to Kigali CBD",
+   "next_line": "The Rwandan government has increased investment in the transport infrastructure of Rwanda since the 1994 genocide, with"
+  },
+  {
+   "source": 20,
+   "start": 52373,
+   "text": "Buses and minibuses at Nyabugogo bus station",
+   "next_line": "Car ownership in Kigali is low, with just six per cent of households possessing one as of 2011.[249] Therefore, most re"
+  },
+  {
+   "source": 20,
+   "start": 53552,
+   "text": "Motorcycle taxis are very popular in Kigali",
+   "next_line": "International coaches run from Nyabugogo to other destinations in East Africa. Until 2019, this included the Ugandan ca"
+  },
+  {
+   "source": 20,
+   "start": 55252,
+   "text": "Power",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 56856,
+   "text": "Healthcare",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 56874,
+   "text": "A Rwandan youth receiving his COVID-19 vaccine",
+   "next_line": "Rwanda has five national referral hospitals, of which four are located in Kigali.[280] The largest of these is the Univ"
+  },
+  {
+   "source": 20,
+   "start": 58662,
+   "text": "Media",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 60473,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 60644,
+   "text": "Explanatory notes",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 61652,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 61670,
+   "text": "Citations",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 91043,
+   "text": "General and cited references",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 20,
+   "start": 97892,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 21,
+   "start": 0,
+   "text": "Key facts",
+   "next_line": "HIV remains a major global public health issue, having claimed an estimated 44.2 million lives to date. Transmission is"
+  },
+  {
+   "source": 21,
+   "start": 1069,
+   "text": "Overview",
+   "next_line": "Human immunodeficiency virus (HIV) is a virus that attacks the body’s immune system. Acquired immunodeficiency syndrome"
+  },
+  {
+   "source": 21,
+   "start": 2025,
+   "text": "Signs and symptoms",
+   "next_line": "The signs and symptoms of HIV vary depending on the stage of infection."
+  },
+  {
+   "source": 21,
+   "start": 2860,
+   "text": "Transmission",
+   "next_line": "HIV can be transmitted via the exchange of body fluids from people living with HIV, including blood, breast milk, semen"
+  },
+  {
+   "source": 21,
+   "start": 4205,
+   "text": "Diagnosis",
+   "next_line": "HIV can be diagnosed through rapid diagnostic tests that provide same-day results. This greatly facilitates early diagn"
+  },
+  {
+   "source": 21,
+   "start": 6788,
+   "text": "Antiretroviral drugs given to people without HIV can prevent infection",
+   "next_line": "When given before possible exposures to HIV it is called pre-exposure prophylaxis (PrEP) and when given after an exposu"
+  },
+  {
+   "source": 21,
+   "start": 7178,
+   "text": "Treatment",
+   "next_line": "There is no cure for HIV infection. It is treated with antiretroviral drugs, which stop the virus from replicating in t"
+  },
+  {
+   "source": 21,
+   "start": 8474,
+   "text": "WHO response",
+   "next_line": "Global health sector strategies on HIV, viral hepatitis, and sexually transmitted infections for the period 2022–2030 ("
+  },
+  {
+   "source": 22,
+   "start": 363,
+   "text": "Spectrum of conditions caused by HIV infection",
+   "next_line": "This article is about the infectious disease. For the virus that causes the disease, see HIV."
+  },
+  {
+   "source": 22,
+   "start": 6077,
+   "text": "Main article: Signs and symptoms of HIV/AIDS",
+   "next_line": "There are three main stages of HIV infection: acute infection, clinical latency, and AIDS.[1][30]"
+  },
+  {
+   "source": 22,
+   "start": 6236,
+   "text": "Main symptoms of acute HIV infection",
+   "next_line": "The initial period following infection with HIV is called acute HIV, primary HIV or acute retroviral syndrome.[30][31]"
+  },
+  {
+   "source": 22,
+   "start": 7497,
+   "text": "Clinical latency",
+   "next_line": "The initial symptoms are followed by a stage called clinical latency, asymptomatic HIV, or chronic HIV.[1] Without trea"
+  },
+  {
+   "source": 22,
+   "start": 8811,
+   "text": "Main symptoms of AIDS",
+   "next_line": "Acquired immunodeficiency syndrome (AIDS) is defined as an HIV infection with either a CD4+ T cell count below 200 cell"
+  },
+  {
+   "source": 22,
+   "start": 11569,
+   "text": "performed on a man",
+   "next_line": "HIV is spread by three main routes: sexual contact, significant exposure to infected body fluids or tissues, and from m"
+  },
+  {
+   "source": 22,
+   "start": 12084,
+   "text": "Sexual",
+   "next_line": "The most frequent mode of transmission of HIV is through sexual contact with an infected person.[19] However, an HIV-po"
+  },
+  {
+   "source": 22,
+   "start": 15499,
+   "text": "CDC poster from 1989 highlighting the threat of AIDS associated with drug use",
+   "next_line": "The second-most frequent mode of HIV transmission is via blood and blood products.[19] Blood-borne transmission can be"
+  },
+  {
+   "source": 22,
+   "start": 18014,
+   "text": "Main articles: HIV and pregnancy and HIV and breastfeeding",
+   "next_line": "HIV can be transmitted from mother to child during pregnancy, during delivery, or through breast milk, resulting in the"
+  },
+  {
+   "source": 22,
+   "start": 21803,
+   "text": "HIV replication cycle",
+   "next_line": "After the virus enters the body, there is a period of rapid viral replication, leading to an abundance of virus in the"
+  },
+  {
+   "source": 22,
+   "start": 26274,
+   "text": "HIV rapid self-test",
+   "next_line": "Most people infected with HIV develop seroconverted (antigen-specific) antibodies within three to twelve weeks after th"
+  },
+  {
+   "source": 22,
+   "start": 27368,
+   "text": "Classifications",
+   "next_line": "Two main clinical staging systems are used to classify HIV and HIV-related disease for surveillance purposes: the WHO d"
+  },
+  {
+   "source": 22,
+   "start": 29716,
+   "text": "Stage 3: CD4 count ≤ 200 cells/μL or AIDS-defining conditions",
+   "next_line": "Unknown: if insufficient information is available to make any of the above classifications."
+  },
+  {
+   "source": 22,
+   "start": 32413,
+   "text": "Pre-exposure",
+   "next_line": "Antiretroviral treatment among people with HIV whose CD4 count ≤ 550 cells/μL is a very effective way to prevent HIV in"
+  },
+  {
+   "source": 22,
+   "start": 33514,
+   "text": "Post-exposure",
+   "next_line": "A course of antiretrovirals administered within 48 to 72 hours after exposure to HIV-positive blood or genital secretio"
+  },
+  {
+   "source": 22,
+   "start": 34489,
+   "text": "Share of pregnant women with HIV that receive antiretroviral therapy",
+   "next_line": "Programs to prevent the vertical transmission of HIV (from mothers to children) can reduce rates of transmission by 92–"
+  },
+  {
+   "source": 22,
+   "start": 35401,
+   "text": "Main article: HIV vaccine development",
+   "next_line": "Currently there is no licensed vaccine for HIV or AIDS.[14] The most effective vaccine trial to date, RV 144, was publi"
+  },
+  {
+   "source": 22,
+   "start": 35749,
+   "text": "Main article: Management of HIV/AIDS",
+   "next_line": "HIV/AIDS is a chronic condition, as there is currently no cure. Treatment consists of highly active antiretroviral ther"
+  },
+  {
+   "source": 22,
+   "start": 42152,
+   "text": "Main article: Opportunistic infection § Opportunistic Infection and HIV/AIDS",
+   "next_line": "Measures to prevent opportunistic infections are effective in many people with HIV/AIDS. In addition to improving curre"
+  },
+  {
+   "source": 22,
+   "start": 43697,
+   "text": "Main article: Nutrition and HIV/AIDS",
+   "next_line": "The World Health Organization (WHO) has issued recommendations regarding nutrient requirements in HIV/AIDS.[190] A gene"
+  },
+  {
+   "source": 22,
+   "start": 45155,
+   "text": "Alternative medicine",
+   "next_line": "In the US, approximately 60% of people with HIV use various forms of complementary or alternative medicine,[199] whose"
+  },
+  {
+   "source": 22,
+   "start": 45546,
+   "text": "Prognosis",
+   "next_line": "HIV/AIDS has become a chronic rather than an acutely fatal disease in many areas of the world.[203] Prognosis varies be"
+  },
+  {
+   "source": 22,
+   "start": 51797,
+   "text": "Discovery",
+   "next_line": "The Morbidity and Mortality Weekly Report reported in 1981 on what was later to be called \"AIDS\"."
+  },
+  {
+   "source": 22,
+   "start": 60141,
+   "text": "Main article: Discrimination against people with HIV/AIDS",
+   "next_line": "Ryan White became a poster child for HIV after being expelled from school because he was infected.[273]"
+  },
+  {
+   "source": 22,
+   "start": 63266,
+   "text": "Changes in life expectancy in some African countries, 1960–2012",
+   "next_line": "HIV/AIDS affects the economics of both individuals and countries.[286] The gross domestic product of the most affected"
+  },
+  {
+   "source": 22,
+   "start": 65402,
+   "text": "Main article: Religion and HIV/AIDS",
+   "next_line": "The topic of religion and AIDS has become highly controversial, primarily because some religious authorities have publi"
+  },
+  {
+   "source": 22,
+   "start": 66489,
+   "text": "Main article: Media portrayal of HIV/AIDS",
+   "next_line": "One of the first high-profile cases of AIDS was the American gay actor Rock Hudson. He had been diagnosed during 1984,"
+  },
+  {
+   "source": 22,
+   "start": 68180,
+   "text": "Main article: Criminal transmission of HIV",
+   "next_line": "Criminal transmission of HIV is the intentional or reckless infection of a person with HIV, and a specific type of crim"
+  },
+  {
+   "source": 22,
+   "start": 70549,
+   "text": "Main article: HIV/AIDS research",
+   "next_line": "HIV/AIDS research includes all medical research which attempts to prevent, treat, or cure HIV/AIDS, along with fundamen"
+  },
+  {
+   "source": 22,
+   "start": 142525,
+   "text": "Notes",
+   "next_line": "Mandell GL, Bennett JE, Dolin R, eds. (2010). Mandell, Douglas, and Bennett's Principles and Practice of Infectious Dis"
+  },
+  {
+   "source": 22,
+   "start": 142952,
+   "text": "External links",
+   "next_line": "Wikipedia's health care articles can be viewed offline with the Medical Wikipedia app."
+  },
+  {
+   "source": 23,
+   "start": 38,
+   "text": "(Redirected from Internet in Rwanda)",
+   "next_line": "Telecommunications in Rwanda include radio, television, fixed and mobile telephony, and the Internet. The sector was li"
+  },
+  {
+   "source": 23,
+   "start": 307,
+   "text": "Regulation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 1626,
+   "text": "Radio and television",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 3545,
+   "text": "Telephones",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 5444,
+   "text": "Internet",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 7782,
+   "text": "Digital Progress",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 8104,
+   "text": "Internet censorship and surveillance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 8148,
+   "text": "See also: Human rights in Rwanda",
+   "next_line": "Rwanda was rated \"partly free\" in Freedom on the Net 2013 by Freedom House with a score of 48, somewhat past the midway"
+  },
+  {
+   "source": 23,
+   "start": 11102,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 11183,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 23,
+   "start": 15928,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 3887,
+   "text": "Overview",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 3903,
+   "text": "See also: Lists of renewable energy topics",
+   "next_line": "Renewable energy sources, especially solar photovoltaic and wind, are generating an increasing share of electricity.[23"
+  },
+  {
+   "source": 24,
+   "start": 4193,
+   "text": "Definition",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 5531,
+   "text": "Role in addressing climate change",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 6373,
+   "text": "Other benefits",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 6395,
+   "text": "Main article: Climate change mitigation § Co-benefits",
+   "next_line": "Renewable energy is more evenly distributed around the world than fossil fuels, which are concentrated in a limited num"
+  },
+  {
+   "source": 24,
+   "start": 6797,
+   "text": "Intermittency",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 6818,
+   "text": "Main article: Variable renewable energy",
+   "next_line": "Energy from sunlight or other renewable energy is converted to potential energy for storage in devices such as electric"
+  },
+  {
+   "source": 24,
+   "start": 9077,
+   "text": "Electrical energy storage",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 9110,
+   "text": "Main articles: Energy storage and Grid energy storage",
+   "next_line": "Electrical energy storage is a collection of methods used to store electrical energy. Electrical energy is stored durin"
+  },
+  {
+   "source": 24,
+   "start": 9857,
+   "text": "Energy supply security",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 11713,
+   "text": "Mainstream technologies",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 11744,
+   "text": "Share of electricity from renewables",
+   "next_line": "Renewable energy capacity has steadily grown, led by solar photovoltaic power.[59]"
+  },
+  {
+   "source": 24,
+   "start": 11864,
+   "text": "Solar energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 12532,
+   "text": "Komekurayama photovoltaic power station in Kofu, Japan",
+   "next_line": "Solar power produced around 1.3 terrawatt-hours (TWh) worldwide in 2022,[12] representing 4.6% of the world's electrici"
+  },
+  {
+   "source": 24,
+   "start": 14699,
+   "text": "Photovoltaics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 16360,
+   "text": "Solar thermal",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 16381,
+   "text": "Main article: Solar thermal energy",
+   "next_line": "Unlike photovoltaic cells that convert sunlight directly into electricity, solar thermal systems convert it into heat."
+  },
+  {
+   "source": 24,
+   "start": 17133,
+   "text": "Floatovoltaics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 17155,
+   "text": "Main article: Floating solar",
+   "next_line": "Floatovoltiacs, or floating solar panels, are solar panels floating on bodies of water. There are both positive and neg"
+  },
+  {
+   "source": 24,
+   "start": 17508,
+   "text": "Agrivoltaics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 17528,
+   "text": "Main article: Agrivoltaics",
+   "next_line": "Agrivoltaics is where there is simultaneous use of land for energy production and agriculture. There are again both pos"
+  },
+  {
+   "source": 24,
+   "start": 18449,
+   "text": "Wind power",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 19051,
+   "text": "Electricity, pumping water (windpump)",
+   "next_line": "Humans have harnessed wind energy since at least 3500 BC. Until the 20th century, it was primarily used to power ships,"
+  },
+  {
+   "source": 24,
+   "start": 21173,
+   "text": "Hydropower",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 24481,
+   "text": "Bioenergy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 24958,
+   "text": "Electricity, heating, cooking, transportation fuels",
+   "next_line": "Biomass is biological material derived from living, or recently living organisms. Most commonly, it refers to plants or"
+  },
+  {
+   "source": 24,
+   "start": 26251,
+   "text": "Biofuel",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 26365,
+   "text": "A CHP power station using wood to supply 30,000 households in France",
+   "next_line": "Biofuels are primarily used in transportation, providing 3.5% of the world's transport energy demand in 2022,[132] up f"
+  },
+  {
+   "source": 24,
+   "start": 26693,
+   "text": "A bus fueled by biodiesel",
+   "next_line": "Aside from wood, the major sources of bioenergy are bioethanol and biodiesel.[14] Bioethanol is usually produced by fer"
+  },
+  {
+   "source": 24,
+   "start": 27677,
+   "text": "Sugarcane plantation to produce ethanol in Brazil",
+   "next_line": "There are many other sources of bioenergy that are more niche, or not yet viable at large scales. For instance, bioetha"
+  },
+  {
+   "source": 24,
+   "start": 28331,
+   "text": "Geothermal energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 29064,
+   "text": "Electricity, heating",
+   "next_line": "Geothermal energy is thermal energy (heat) extracted from the Earth's crust. Earth's internal heat originates from seve"
+  },
+  {
+   "source": 24,
+   "start": 31493,
+   "text": "Emerging technologies",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 31991,
+   "text": "Enhanced geothermal systems",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 32026,
+   "text": "Main article: Enhanced geothermal systems",
+   "next_line": "Enhanced geothermal systems (EGS) are a new type of geothermal power which does not require natural hot water reservoir"
+  },
+  {
+   "source": 24,
+   "start": 32821,
+   "text": "Piezoelectricity",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 34258,
+   "text": "Marine energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 34307,
+   "text": "Aerial view of Sihwa Tidal Power Station in South Korea",
+   "next_line": "Marine energy (also sometimes referred to as ocean energy) is the energy carried by ocean waves, tides, salinity, and o"
+  },
+  {
+   "source": 24,
+   "start": 35122,
+   "text": "Earth infrared thermal radiation",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 35550,
+   "text": "Others",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 35564,
+   "text": "Algae fuels",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 35583,
+   "text": "Main article: Algae fuels",
+   "next_line": "Producing liquid fuels from oil-rich (fat-rich) varieties of algae is an ongoing research topic. Various microalgae gro"
+  },
+  {
+   "source": 24,
+   "start": 35852,
+   "text": "Space-based solar power",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 35883,
+   "text": "Main article: Space-based solar power",
+   "next_line": "There have been numerous proposals for space-based solar power, in which very large satellites with photovoltaic panels"
+  },
+  {
+   "source": 24,
+   "start": 36324,
+   "text": "Water vapor",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 36550,
+   "text": "Nuclear energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 37621,
+   "text": "Artificial photosynthesis",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 37654,
+   "text": "Main article: Artificial photosynthesis",
+   "next_line": "Artificial photosynthesis uses techniques including nanotechnology to store solar electromagnetic energy in chemical bo"
+  },
+  {
+   "source": 24,
+   "start": 39264,
+   "text": "Technical potential",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 40328,
+   "text": "Market and industry trends",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 40362,
+   "text": "Main article: Renewable energy commercialization",
+   "next_line": "Production of technology such as renewable energy sources starts a positive feedback loop to form what has been called"
+  },
+  {
+   "source": 24,
+   "start": 42593,
+   "text": "Usage by sector or application",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 43950,
+   "text": "Cost comparison",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 45345,
+   "text": "Growth of renewables",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 45373,
+   "text": "Investment and sources",
+   "next_line": "Investment: Companies, governments and households have committed increasing amounts to decarbonization, including renew"
+  },
+  {
+   "source": 24,
+   "start": 46048,
+   "text": "Costs",
+   "next_line": "Levelized cost: With increasingly widespread implementation of renewable energy sources, costs have declined, most nota"
+  },
+  {
+   "source": 24,
+   "start": 48127,
+   "text": "Future projections",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 48153,
+   "text": "See also: Energy transition",
+   "next_line": "Solar and wind power are scaling up faster than previous sources of electricity. Declining costs, modular design, and i"
+  },
+  {
+   "source": 24,
+   "start": 50319,
+   "text": "Demand",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 51348,
+   "text": "Developing countries",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 52925,
+   "text": "Policy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 55064,
+   "text": "Finance",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 57479,
+   "text": "Debates",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 57674,
+   "text": "Nuclear power proposed as renewable energy",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 59113,
+   "text": "Geopolitics",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 59213,
+   "text": "A concept of a super grid",
+   "next_line": "The geopolitical impact of the growing use of renewable energy is a subject of ongoing debate and research.[276] Many c"
+  },
+  {
+   "source": 24,
+   "start": 62849,
+   "text": "Metal and mineral extraction",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 65736,
+   "text": "Conservation areas",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 66899,
+   "text": "Impact of climate change on renewable energy production",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 67584,
+   "text": "Society and culture",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 67611,
+   "text": "Public support",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 69397,
+   "text": "History",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 69412,
+   "text": "See also: History of climate change policy and politics",
+   "next_line": "Prior to the development of coal in the mid 19th century, nearly all energy used was renewable. The oldest known use of"
+  },
+  {
+   "source": 24,
+   "start": 72057,
+   "text": "Ancient Historical Examples",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 73924,
+   "text": "See also",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 74448,
+   "text": "References",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 137739,
+   "text": "Sources",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 24,
+   "start": 139083,
+   "text": "External links",
+   "next_line": "[edit]"
+  },
+  {
+   "source": 25,
+   "start": 131,
+   "text": "(PDF | 362.4 KB | Chinese version)",
+   "next_line": "Ahead of World Malaria Day, marked annually on 25 April, WHO congratulates the growing number of countries that are app"
+  },
+  {
+   "source": 25,
+   "start": 1050,
+   "text": "Key drivers of success",
+   "next_line": "Though each country’s elimination journey is unique, common drivers of success have been seen across all regions."
+  },
+  {
+   "source": 25,
+   "start": 2042,
+   "text": "New report: “Zeroing in on malaria elimination”",
+   "next_line": "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria"
+  },
+  {
+   "source": 25,
+   "start": 3192,
+   "text": "Malaria elimination in the Greater Mekong",
+   "next_line": "In the face of the ongoing threat of antimalarial drug resistance, countries of the Greater Mekong subregion have also"
+  },
+  {
+   "source": 25,
+   "start": 3725,
+   "text": "Tackling malaria during a global pandemic",
+   "next_line": "In 2020, COVID-19 emerged as a serious challenge to malaria responses worldwide. Since the early days of the pandemic,"
+  },
+  {
+   "source": 25,
+   "start": 5479,
+   "text": "Malaria by numbers: global and regional burden",
+   "next_line": "In 2019, there were an estimated 229 million cases of malaria and 409 000 malaria-related deaths in 87 countries. Child"
+  },
+  {
+   "source": 25,
+   "start": 6126,
+   "text": "Target: zero malaria",
+   "next_line": "Although progress in the global response to malaria has stalled in recent years, a growing number of countries with a l"
+  },
+  {
+   "source": 25,
+   "start": 6772,
+   "text": "WHO malaria-free certification",
+   "next_line": "Certification of malaria elimination is the official recognition by WHO of a country’s malaria-free status. WHO grants"
+  },
+  {
+   "source": 26,
+   "start": 884,
+   "text": "Key drivers of success",
+   "next_line": "Though each country’s elimination journey is unique, common drivers of success have been seen across all regions."
+  },
+  {
+   "source": 26,
+   "start": 1876,
+   "text": "New report: “Zeroing in on malaria elimination”",
+   "next_line": "Through the E-2020 initiative, launched in 2017, WHO has supported 21 countries in their efforts to get to zero malaria"
+  },
+  {
+   "source": 26,
+   "start": 3026,
+   "text": "Malaria elimination in the Greater Mekong",
+   "next_line": "In the face of the ongoing threat of antimalarial drug resistance, countries of the Greater Mekong subregion have also"
+  },
+  {
+   "source": 26,
+   "start": 3559,
+   "text": "Tackling malaria during a global pandemic",
+   "next_line": "In 2020, COVID-19 emerged as a serious challenge to malaria responses worldwide. Since the early days of the pandemic,"
+  },
+  {
+   "source": 27,
+   "start": 2539,
+   "text": "Complex challenges to progress",
+   "next_line": "This year’s report underscores a growing array of risks to malaria elimination efforts in addition to the threat of ant"
+  }
+ ],
+ "abbreviation_or_initial_ends": [
+  {
+   "source": 13,
+   "start": 5014,
+   "text": " of education programs, overseeing curriculum development, education standards, national examinations for sciences, etc."
+  },
+  {
+   "source": 24,
+   "start": 79037,
+   "text": "mbardozzi, Danica; Marland, Gregg; McGuire, Patrick C.; Melton, Joe R.; Metzl, Nicolas; Munro, David R.; Nabel, Julia E."
+  }
+ ],
+ "decimal_splits": []
+}

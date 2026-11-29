@@ -429,7 +429,10 @@ Wikipedia contact info stays off by default.
 
 ```text
 research claim <statement>  ->  research extract <claim id> [source ids]
-  for each stored source: sentence passages with exact offsets
+  for each stored source: segments with exact offsets. Every non-whitespace character is classified as
+     sentence / line / label_value / list_item (evidence candidates), heading, markup or reference
+     (P2); nothing is dropped (source_coverage() invariant, fixed 2026-11-29). Sentences end only at
+     . ! ? followed by whitespace (decimals, URLs and abbreviations are safe)
   -> ranking: keyword pre-filter; MiniLM semantic top-k PLUS keyword top-2 (hybrid);
      for "fell/rose" claims, passages that state a change rank first
   -> numeric rule: "X in 2024 compared to Y in 2023" / "from X in Y1 to Y2 in Y2" -> direction

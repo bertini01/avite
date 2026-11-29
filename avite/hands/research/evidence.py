@@ -48,36 +48,210 @@ class Passage:
     text: str
 
 
-_SENTENCE = re.compile(r"[^\n.!?]+(?:[.!?]+[\"')\]]*|$)")
+@dataclass(frozen=True)
+class Segment:
+    """A classified piece of a document. Every non-whitespace character belongs to exactly one."""
+    start: int
+    end: int
+    kind: str  # sentence | line | label_value | list_item (evidence candidates) | heading | markup (structure)
+
+
+TEXT_KINDS = frozenset({"sentence", "line", "label_value", "list_item"})
+
+# Segmentation (fixed 2026-11-29; R3 post-validation found 9% of source text in no passage):
+# * a sentence ends only at . ! ? FOLLOWED BY WHITESPACE (closing quotes, brackets and citation markers
+#   such as [5] may come in between), so decimals (2.32), URLs and "Climate.gov" never split;
+# * not after an abbreviation, a single-letter initial ("P. falciparum") or a numbered-list marker ("1. ");
+# * a line without final punctuation (infobox values, list items) is its own segment instead of vanishing;
+# * hard-wrapped prose is joined across ONE line break when the next line continues in lower case;
+# * a short label line ("Deaths", "Internet users:") is joined with the value line that follows;
+# * headings and markup ("[edit]", symbol-only lines) are classified as structure, not evidence.
+_SENTENCE_END = re.compile(r"[.!?]+[\"'”’)\]]*(?:\[\d{1,3}\])*(?=\s|$)")
+_ABBREVIATIONS = frozenset({
+    "e.g", "i.e", "u.s", "u.k", "u.n", "a.m", "p.m", "vs", "dr", "mr", "mrs", "ms", "prof", "st", "no", "nos", "fig",
+    "figs", "vol", "approx", "ca", "cf", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov",
+    "dec", "inc", "ltd", "co", "corp", "jr", "sr", "pp", "ed", "eds", "al", "est", "gen", "gov", "dept", "univ",
+})
+_TOKEN_BEFORE = re.compile(r"([A-Za-z][A-Za-z.]*)$")
+_LIST_MARKER = re.compile(r"\s*\d{1,3}\.$")
+_MARKUP = re.compile(r"^(?:\[edit\]|[\W_]+)$")
+_TERMINAL = re.compile(r"[.!?][\"'”’)\]]*(?:\[\d{1,3}\])*$")
+
+
+def _is_boundary(line: str, dot: int) -> bool:
+    """Is the punctuation run starting at line[dot] a sentence end? (Whitespace after it is already checked.)"""
+    if line[dot] != ".":
+        return True
+    before = line[:dot]
+    if _LIST_MARKER.match(before):  # "1." "10." at the start of a line: a list number, not a sentence
+        return False
+    m = _TOKEN_BEFORE.search(before)
+    if not m:
+        return True
+    token = m.group(1)
+    if len(token) == 1 and token.isupper():  # an initial: "P. falciparum", "John F. Kennedy"
+        return False
+    parts = token.lower().split(".")
+    if len(parts) > 1 and all(len(p) == 1 for p in parts if p):  # "B.D", "U.S"
+        return False
+    return token.lower() not in _ABBREVIATIONS
+
+
+def _split_line(line: str) -> list[tuple[int, int, bool]]:
+    """(start, end, ends_with_punctuation) pieces of one line, offsets relative to the line, covering
+    every non-whitespace character."""
+    pieces, start = [], 0
+    for m in _SENTENCE_END.finditer(line):
+        if _is_boundary(line, m.start()):
+            pieces.append((start, m.end(), True))
+            start = m.end()
+    pieces.append((start, len(line), False))
+    out = []
+    for s, e, terminal in pieces:
+        while s < e and line[s].isspace():
+            s += 1
+        while e > s and line[e - 1].isspace():
+            e -= 1
+        if e > s:
+            out.append((s, e, terminal))
+    return out
+
+
+def segments(document: str, max_chars: int = MAX_PASSAGE) -> list[Segment]:
+    """Classify the whole document into segments with exact offsets; no text is dropped."""
+    lines, pos = [], 0
+    for raw in document.split("\n"):
+        lines.append((pos, raw))
+        pos += len(raw) + 1
+    nonblank = [i for i, (_, raw) in enumerate(lines) if raw.strip()]
+    nxt = {a: b for a, b in zip(nonblank, nonblank[1:])}
+
+    def stripped(i):
+        return lines[i][1].strip()
+
+    def is_markup(i):
+        return bool(_MARKUP.match(stripped(i)))
+
+    def is_heading(i):
+        text = stripped(i)
+        j = nxt.get(i)
+        if j is not None and stripped(j) == "[edit]":
+            return True
+        if text.endswith("¶"):  # Sphinx/docs heading permalink marker
+            return True
+        if len(text) > 80 or _TERMINAL.search(text) or text[-1] in ",;:" or text[0].isdigit() or j is None:
+            return False
+        if "://" in text or text.lower().startswith("www.") or "[" in text:  # URLs and cited values are not titles
+            return False
+        following = stripped(j)  # the next non-blank line: a short title line followed by prose
+        return (not is_markup(j) and following[:1].isupper() and len(following) >= 60
+                and bool(_TERMINAL.search(following)) and not following[:1].isdigit())
+
+    def is_label(i):
+        text = stripped(i)
+        j = i + 1  # the value must be on the very next line
+        return (len(text) <= 40 and not any(ch.isdigit() for ch in text) and not _TERMINAL.search(text)
+                and j < len(lines) and lines[j][1].strip()[:1] != "" and not is_markup(j)
+                and bool(re.match(r"[~$€£−-]?\d", lines[j][1].strip())))
+
+    # 0) lists: lower-case lines directly after a line ending in ":" (and after each other) are list items;
+    #    they are never joined to the lead-in or to each other
+    in_list = [False] * len(lines)
+    for i in range(1, len(lines)):
+        text, above = lines[i][1].strip(), lines[i - 1][1].strip()
+        if text[:1].islower() and above and (above.endswith(":") or in_list[i - 1]):
+            in_list[i] = True
+
+    # 1) pieces per line, with line-level classification
+    pieces: list[list] = []  # [start, end, kind, line_index, terminal]
+    for i, (off, raw) in enumerate(lines):
+        if not raw.strip():
+            continue
+        if is_markup(i) or is_heading(i):
+            s = off + raw.find(raw.strip()[0])
+            e = off + len(raw.rstrip())
+            pieces.append([s, e, "markup" if is_markup(i) else "heading", i, False])
+            continue
+        line_pieces = _split_line(raw)
+        merged = []  # short sentences merge with a neighbour on the same line (unchanged rule)
+        for s, e, terminal in line_pieces:
+            if merged and (e - merged[-1][0] <= max_chars) and (merged[-1][1] - merged[-1][0] < 60 or e - s < 60):
+                merged[-1] = [merged[-1][0], e, terminal]
+            else:
+                merged.append([s, e, terminal])
+        for s, e, terminal in merged:
+            kind = "list_item" if in_list[i] else ("sentence" if terminal else "line")
+            pieces.append([off + s, off + e, kind, i, terminal])
+
+    # 2) joins across one line break: hard-wrapped prose, and label + value
+    out: list[list] = []
+    for k, p in enumerate(pieces):
+        prev = out[-1] if out else None
+        # prev always ends with pieces[k-1]; p starts a line and prev ends the line just above it
+        if (prev and prev[2] in TEXT_KINDS and p[2] in TEXT_KINDS and pieces[k - 1][3] != p[3]
+                and pieces[k - 1][3] == p[3] - 1):
+            prev_text = document[prev[0]:prev[1]]
+            this_text = document[p[0]:p[1]]
+            line_len = len(stripped(prev[3]))
+            # hard-wrapped prose: the line above stops mid-sentence and this one continues in lower case;
+            # not after a citation marker or closing bracket (end of a list item), not onto a URL line
+            wrapped = (not prev[4] and this_text[:1].islower() and (line_len >= 40 or "\n" in prev_text)
+                       and not prev_text.endswith(("]", ")", ":", ";")) and not in_list[p[3]]
+                       and not this_text.startswith(("http", "www.")))
+            labelled = is_label(prev[3]) and prev_text == stripped(prev[3])
+            if (wrapped or labelled) and p[1] - prev[0] <= max_chars:
+                prev[1] = p[1]
+                prev[2] = "label_value" if labelled else ("sentence" if p[4] else "line")
+                prev[3] = p[3]
+                prev[4] = p[4]
+                continue
+        out.append(list(p))
+
+    # 3) very long runs: cut at word boundaries (every character still covered)
+    result: list[Segment] = []
+    for s, e, kind, _i, _t in out:
+        if e - s <= max_chars or kind not in TEXT_KINDS:
+            result.append(Segment(s, e, kind))
+            continue
+        pos = s
+        while pos < e:
+            cut = min(e, pos + max_chars)
+            if cut < e:
+                space = document.rfind(" ", pos, cut)
+                cut = space if space > pos else cut
+            piece_end = cut
+            while piece_end > pos and document[piece_end - 1].isspace():
+                piece_end -= 1
+            result.append(Segment(pos, piece_end, kind))
+            pos = cut
+            while pos < e and document[pos].isspace():
+                pos += 1
+    return result
 
 
 def passages(document: str, max_chars: int = MAX_PASSAGE) -> list[Passage]:
-    """Sentences (with exact offsets), short ones merged with their neighbour within a line."""
-    out: list[Passage] = []
-    for m in _SENTENCE.finditer(document):
-        start, end = m.start(), m.end()
-        while start < end and document[start].isspace():
-            start += 1
-        while end > start and document[end - 1].isspace():
-            end -= 1
-        if end - start < 3:
-            continue
-        prev = out[-1] if out else None
-        if (prev and end - prev.start <= max_chars and "\n" not in document[prev.end:start]
-                and (prev.end - prev.start < 60 or end - start < 60)):
-            out[-1] = Passage(prev.start, end, document[prev.start:end])
-        elif end - start <= max_chars:
-            out.append(Passage(start, end, document[start:end]))
-        else:  # very long run-on text: cut at word boundaries
-            pos = start
-            while pos < end:
-                cut = min(end, pos + max_chars)
-                if cut < end:
-                    space = document.rfind(" ", pos, cut)
-                    cut = space if space > pos else cut
-                out.append(Passage(pos, cut, document[pos:cut]))
-                pos = cut + 1 if cut < end and document[cut] == " " else cut
-    return out
+    """Evidence candidates: sentences, punctuation-free lines and label+value pairs, with exact offsets."""
+    return [Passage(s.start, s.end, document[s.start:s.end]) for s in segments(document, max_chars)
+            if s.kind in TEXT_KINDS]
+
+
+def source_coverage(document: str) -> dict[str, int]:
+    """Non-whitespace characters per class. The invariant is ``uncovered == 0``: every character is evidence
+    text, a heading, markup, or reference material (P2); nothing disappears silently."""
+    spans = reference_spans(document)
+    owner = bytearray(len(document))  # 0 uncovered, 1 text, 2 heading, 3 markup
+    for s in segments(document):
+        owner[s.start:s.end] = bytes([{"heading": 2, "markup": 3}.get(s.kind, 1)]) * (s.end - s.start)
+    for a, b in spans:
+        for i in range(a, b):
+            if owner[i]:
+                owner[i] = 4
+    counts = {"text": 0, "heading": 0, "markup": 0, "reference": 0, "uncovered": 0}
+    names = {0: "uncovered", 1: "text", 2: "heading", 3: "markup", 4: "reference"}
+    for i, ch in enumerate(document):
+        if not ch.isspace():
+            counts[names[owner[i]]] += 1
+    return counts
 
 
 # A bibliography entry describes another document (its authors, title, publication and retrieval dates),

@@ -126,6 +126,14 @@ Post-validation investigation (`evaluation/r3/post/README.md`):
   stored sources: passages, context, titles and spans.
 - Run model experiments one at a time. Each one starts only with at least 2,200 MB available and
   stops below 600 MB.
+- `py scripts\r3_splitter_audit.py --out-dir data\eval\r3\post\splitter` (text only): coverage and
+  offsets for the old and new splitters, labelled-passage recovery, and boundary and join review
+  lists.
+- `py scripts\r3_splitter_retrieval.py --out x.json` (MiniLM only): the old vs new splitter through
+  the unchanged ranking.
+- `py scripts\r3_gold_templates.py --out evaluation\r3\post\p3\benchmark\gold_templates.json`
+  builds the blank gold-extraction templates. `py scripts\r3_gold_check.py` validates human-filled
+  records: form and provenance only.
 
 ### Message assistance on qwen2.5-1.5b (manual review, `scripts/try_communication.py`)
 

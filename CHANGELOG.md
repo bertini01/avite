@@ -1,5 +1,42 @@
 # Changelog
 
+## Passage splitter fix (2026-11-29)
+
+- `segments()`, `source_coverage()` and a rewritten `passages()` in
+  `avite/hands/research/evidence.py`:
+  - a sentence ends only at `.`, `!` or `?` followed by whitespace, so decimal points, URLs,
+    abbreviations, initials and list numbers no longer split;
+  - punctuation-free lines are kept;
+  - infobox labels are joined with their values, and hard-wrapped prose is joined;
+  - list items and paragraphs stay separate;
+  - headings and markup are classified, not dropped.
+  - Exact offsets. Evidence judgement, ranking and P2 are unchanged.
+- **Measured on the 26-source snapshot:**
+  - silently lost text 9.08% → 0 (100% classified);
+  - decimal splits 559 → 0;
+  - all 15 invisible or partly covered labelled passages recovered;
+  - 0 offset failures in 23,485 checks.
+- **Retrieval, same ranking:**
+  - labelled contradictions retrieved 29/39 → 32/39 (A);
+  - candidates 360 → 367;
+  - one loss, C51, explained in the report.
+- **Rules-only statuses:** 58/58 unchanged.
+- 11 tests; report in `evaluation/r3/post/splitter/README.md`.
+
+## P3 design revision 3 and the gold benchmark templates (2026-11-29, design only)
+
+- `evaluation/r3/post/p3/README.md` revision 3 applies the PO's eleven decisions:
+  - characterization is not a correction; context for extraction only;
+  - unknown precision for round numbers; maintained aliases;
+  - compatible cumulative totals with a revision guard;
+  - a bounded section scan;
+  - cut-back isolation with a self-check and reset fallback;
+  - human gold; list and attribution fields.
+- Schema v3 is in `schema.json`; its output size was measured with the tokenizer.
+- `evaluation/r3/post/p3/benchmark/`: 15 examples (17 passages) as **blank** human gold templates,
+  a passage view, a proposed alias table, `scripts/r3_gold_templates.py` and
+  `scripts/r3_gold_check.py`. No gold is filled in. P3 is not implemented.
+
 ## P3 design revision 2 after the PO decisions (2026-11-28, design only)
 
 - `evaluation/r3/post/p3/`, design revision 2:
