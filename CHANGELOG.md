@@ -1,5 +1,22 @@
 # Changelog
 
+## R1: desktop window (2026-11-29)
+
+- `pythonw app.py --gui [--ai]`: a Tkinter window (standard library; no new package) over the
+  unchanged core.
+- **One core thread** owns the app and runs every command through the CLI's own `handle`. Tk stays
+  on the main thread, and the two talk through queues.
+- **Confirmations** use the core's existing `confirm` hook:
+  - a modal dialog shows the exact rendered request;
+  - only the Confirm button approves;
+  - fingerprint, expiry, audit and permission checks are unchanged.
+- **Cancel** stops only local-model steps. It is reported as "requested"; the actual result is
+  shown.
+- **Errors** are shown in the window: startup failures, missing AI packages (falls back to exact
+  commands), low memory (the existing safeguard's message).
+- **CLI unchanged.** 13 tests. `scripts/gui_demo.py` drives the real window and captures
+  window-only screenshots (`PrintWindow`).
+
 ## Passage splitter fix (2026-11-29)
 
 - `segments()`, `source_coverage()` and a rewritten `passages()` in

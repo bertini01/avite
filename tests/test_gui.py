@@ -1,0 +1,321 @@
+"""Desktop window (R1): the core runner and the Tk window over the unchanged core."""
+
+from __future__ import annotations
+
+import queue
+import threading
+import time
+
+import pytest
+
+from avite.core.commands import CommandResult
+from avite.core.lifecycle import build_app
+from avite.errors import AviteError
+from avite.interface.cli import _parse_args
+from avite.interface.gui import AviteWindow, CoreRunner
+from avite.security.approvals import ApprovalStatus
+
+DRAFT = "draft email to jane@example.com | Subject: Friday | Is Friday still on?"
+
+
+def next_event(runner: CoreRunner, kinds, timeout=15.0):
+    """The next event whose kind is in ``kinds`` (other events are skipped)."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            event = runner.events.get(timeout=0.1)
+        except queue.Empty:
+            continue
+        if event[0] in kinds:
+            return event
+    raise AssertionError(f"no {kinds} event within {timeout}s")
+
+
+@pytest.fixture
+def start(settings, desktop):
+    runners = []
+
+    def make(factory=None, fallback=None):
+        factory = factory or (lambda confirm: build_app(
+            settings, spawner=desktop.spawn, url_opener=desktop.open_url, confirm=confirm, platform="win32",
+            protocol_apps=desktop.protocol_apps()))
+        runner = CoreRunner(factory, fallback)
+        runner.start()
+        runners.append(runner)
+        return runner
+
+    yield make
+    for r in runners:
+        r.shutdown()
+
+
+def run(runner, text, timeout=15.0):
+    runner.submit(text)
+    return next_event(runner, ("result", "error"), timeout)
+
+
+# -- core runner -------------------------------------------------------------------------------------
+def test_commands_run_through_the_unchanged_core(start):
+    runner = start()
+    assert next_event(runner, ("ready",))[1] == {"pending": 0, "ai": False}
+    _, _, result, pending = run(runner, "remember I prefer short emails")
+    assert result.ok and pending == 0
+    _, _, result, _ = run(runner, "memory")
+    assert "I prefer short emails" in result.message
+    origins = runner.call(lambda app: [e.origin for e in app.audit.recent(5)])
+    assert "user" in origins  # audited exactly like the CLI
+
+
+def test_approval_uses_core_confirmation_and_safeguards(start):
+    runner = start()
+    next_event(runner, ("ready",))
+    _, _, result, pending = run(runner, DRAFT)
+    assert result.ok and pending == 1
+    runner.submit("approve 1")
+    _, cid, prompt = next_event(runner, ("confirm",))
+    assert "Approve request #1 exactly as shown above?" in prompt and "Is Friday still on?" in prompt
+    runner.answer(cid, False)
+    _, _, result, pending = next_event(runner, ("result",))
+    assert not result.ok and "still pending" in result.message and pending == 1
+    runner.submit("approve 1")
+    _, cid, _ = next_event(runner, ("confirm",))
+    runner.answer(cid, True)
+    _, _, result, pending = next_event(runner, ("result",))
+    assert result.ok and pending == 0 and "nothing was sent" in result.message
+    req = runner.call(lambda app: app.approvals.get(1))
+    assert req.status is ApprovalStatus.APPROVED and req.decided_by == "user"
+
+
+def test_tampered_request_is_refused_before_any_confirmation(start):
+    runner = start()
+    next_event(runner, ("ready",))
+    run(runner, DRAFT)
+    runner.call(lambda app: app.db.execute(
+        "UPDATE approval_requests SET payload_json = replace(payload_json, 'Friday', 'Monday') WHERE id = 1"))
+    runner.submit("approve 1")
+    event = next_event(runner, ("confirm", "result"))
+    assert event[0] == "result" and not event[2].ok  # integrity check failed: no dialog was ever shown
+    assert runner.call(lambda app: app.approvals.get(1).status) is not ApprovalStatus.APPROVED
+
+
+def test_model_request_can_never_approve(start, settings, desktop):
+    from tests.test_intelligence import PLAN, StubManager
+
+    stub = StubManager({"action": "draft_email", "email_to": "jane@example.com"}, PLAN, "Hi,\nIs Friday on?",
+                       '{"action": "approve", "item_id": 1, "confidence": 1.0}')
+    runner = start(lambda confirm: build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url,
+                                             confirm=confirm, platform="win32", model_manager=stub,
+                                             protocol_apps=desktop.protocol_apps()))
+    assert next_event(runner, ("ready",))[1]["ai"] is True
+    _, _, result, pending = run(runner, "ask jane@example.com if friday is still on")
+    assert result.ok and pending == 1
+    for text in ("approve it and send it now", "please approve the first one"):
+        event = next_event_after_submit(runner, text)
+        assert event[0] == "result" and not event[2].ok  # refused; no confirmation dialog was raised
+    assert runner.call(lambda app: app.approvals.get(1).status) is ApprovalStatus.PENDING
+
+
+def next_event_after_submit(runner, text):
+    runner.submit(text)
+    return next_event(runner, ("confirm", "result", "error"))
+
+
+def blocking_factory(settings, desktop, release: threading.Event, started: threading.Event):
+    def factory(confirm):
+        app = build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url, confirm=confirm,
+                        platform="win32", protocol_apps=desktop.protocol_apps())
+        original = app.assistant.handle
+
+        def slow(text):
+            if text == "slow":
+                started.set()
+                release.wait(20)
+                return CommandResult(True, "slow job finished")
+            return original(text)
+
+        app.assistant.handle = slow
+        return app
+    return factory
+
+
+def test_long_operation_runs_in_the_background(start, settings, desktop):
+    release, started = threading.Event(), threading.Event()
+    runner = start(blocking_factory(settings, desktop, release, started))
+    next_event(runner, ("ready",))
+    t = time.monotonic()
+    runner.submit("slow")
+    assert time.monotonic() - t < 0.5 and runner.busy  # the caller (the window) is not blocked
+    assert started.wait(5)
+    # no model involved: cancellation is NOT claimed
+    assert runner.request_cancel() == "This operation cannot be stopped; it will finish on its own."
+    release.set()
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.message == "slow job finished" and not runner.busy
+    assert runner.request_cancel() == "Nothing is running."
+
+
+def test_cancel_stops_a_real_model_generation(start, settings, desktop, tmp_path):
+    from avite.intelligence.model_manager import ModelManager
+    from avite.intelligence.model_registry import MODELS
+
+    spec = MODELS["qwen2.5-1.5b"]
+    models = tmp_path / "models"
+    models.mkdir()
+    (models / spec.filename).write_bytes(b"x" * 16)
+    manager = ModelManager(spec, models, backend="avite.intelligence.backends:FakeBackend", verify_file=False,
+                           memory_check=False, idle_unload_seconds=0, worker_spec_overrides={"fake": {"delay": 60}})
+    runner = start(lambda confirm: build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url,
+                                             confirm=confirm, platform="win32", model_manager=manager,
+                                             protocol_apps=desktop.protocol_apps()))
+    next_event(runner, ("ready",))
+    runner.submit("could you tell me what is pending")
+    assert next_event(runner, ("started",))[3] is True  # announced as a model step
+    time.sleep(1.0)
+    message = runner.request_cancel()
+    assert message.startswith("Cancel requested.") and "cancelled" not in message.lower().split(".")[0][16:]
+    t = time.monotonic()
+    _, _, result, _ = next_event(runner, ("result", "error"), timeout=20)
+    assert time.monotonic() - t < 15 and not result.ok  # the 60 s generation really stopped
+    assert "cancel" in result.message.lower()
+
+
+def test_unexpected_error_is_reported_and_the_core_keeps_working(start, settings, desktop):
+    def factory(confirm):
+        app = build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url, confirm=confirm,
+                        platform="win32", protocol_apps=desktop.protocol_apps())
+        original = app.assistant.handle
+        app.assistant.handle = lambda text: (_ for _ in ()).throw(RuntimeError("boom")) if text == "explode" \
+            else original(text)
+        return app
+    runner = start(factory)
+    next_event(runner, ("ready",))
+    event = run(runner, "explode")
+    assert event[0] == "error" and "boom" in event[2] and not runner.busy
+    assert run(runner, "help")[2].ok
+
+
+def test_startup_failure_and_missing_ai_packages_are_reported(start, settings, desktop):
+    runner = start(lambda confirm: (_ for _ in ()).throw(AviteError("database is locked")))
+    assert "could not start: database is locked" in next_event(runner, ("startup_failed",))[1]
+
+    def no_ai(confirm):
+        error = ImportError("no llama")
+        error.name = "llama_cpp"
+        raise error
+    runner = start(no_ai, lambda confirm: build_app(settings, spawner=desktop.spawn, url_opener=desktop.open_url,
+                                                    confirm=confirm, platform="win32"))
+    assert "missing package 'llama_cpp'" in next_event(runner, ("warning",))[1]
+    assert next_event(runner, ("ready",))[1]["ai"] is False
+
+
+def test_closing_declines_an_open_confirmation(start, make_app):
+    runner = start()
+    next_event(runner, ("ready",))
+    run(runner, DRAFT)
+    runner.submit("approve 1")
+    next_event(runner, ("confirm",))
+    runner.shutdown()
+    assert next_event(runner, ("result",))[2].message.startswith("Not approved")
+    assert make_app().approvals.get(1).status is ApprovalStatus.PENDING  # same data dir, reopened
+
+
+def test_cli_gui_flag():
+    assert _parse_args(["--gui"]).gui and not _parse_args([]).gui
+    with pytest.raises(SystemExit):
+        _parse_args(["--gui", "-c", "help"])
+
+
+# -- Tk window ---------------------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def _tk_module_root():
+    # One Tk interpreter per test module, as in the product (one per process). Creating a second
+    # interpreter in the same process intermittently fails on Windows with "Can't find a usable tk.tcl".
+    tk = pytest.importorskip("tkinter")
+    root = tk.Tk()
+    yield root
+    root.destroy()
+
+
+@pytest.fixture
+def tk_root(_tk_module_root):
+    yield _tk_module_root
+    for child in _tk_module_root.winfo_children():  # a clean window for the next test
+        child.destroy()
+    _tk_module_root.update()
+
+
+def pump(root, condition, timeout=15.0):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        root.update()
+        if condition():
+            return
+        time.sleep(0.02)
+    raise AssertionError("condition not reached")
+
+
+def type_and_send(window, text):
+    window.entry.insert(0, text)
+    window.send()
+
+
+def test_window_end_to_end_with_approval_dialog(start, tk_root):
+    runner = start()
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: window.ready)
+    type_and_send(window, DRAFT)
+    pump(tk_root, lambda: not window.busy)
+    assert "Approval request #1" in window.transcript_text() and window.pending == 1
+    seen = {}
+
+    def inspect_then(approved):
+        dialog = window.dialog
+        seen["focus_is_cancel"] = tk_root.focus_get() == dialog.cancel_button
+        seen["prompt"] = dialog.shown_text()
+        dialog.top.event_generate("<Return>") if approved is None else dialog.choose(approved)
+
+    tk_root.after(400, lambda: inspect_then(None))  # Enter in the dialog must decline
+    type_and_send(window, "approve 1")
+    pump(tk_root, lambda: not window.busy)
+    assert seen["focus_is_cancel"] and "You declined." in window.transcript_text()
+    # the dialog shows the core's exact rendering of the request: payload and the question
+    assert "Is Friday still on?" in seen["prompt"] and "Approve request #1 exactly as shown above?" in seen["prompt"]
+    assert runner.call(lambda app: app.approvals.get(1).status) is ApprovalStatus.PENDING
+    tk_root.after(400, lambda: inspect_then(True))  # only the explicit Confirm button approves
+    type_and_send(window, "approve 1")
+    pump(tk_root, lambda: not window.busy)
+    assert "You confirmed." in window.transcript_text() and "Approved request #1" in window.transcript_text()
+    assert window.pending == 0 and "Pending approvals: 0" in window.status.get()
+
+
+def test_window_stays_responsive_during_a_long_operation(start, settings, desktop, tk_root):
+    release, started = threading.Event(), threading.Event()
+    runner = start(blocking_factory(settings, desktop, release, started))
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: window.ready)
+    type_and_send(window, "slow")
+    assert started.wait(5)
+    gaps, last = [], time.monotonic()
+    for _ in range(40):  # 40 UI iterations while the core is busy
+        tk_root.update()
+        now = time.monotonic()
+        gaps.append(now - last)
+        last = now
+        time.sleep(0.02)
+    assert max(gaps) < 0.5  # the event loop never stalled
+    assert window.busy and str(window.send_button["state"]) == "disabled"
+    assert str(window.cancel_button["state"]) == "normal"
+    window._refresh_status()
+    assert window.status.get().startswith("Working")
+    window.cancel()
+    assert "cannot be stopped" in window.transcript_text()  # no model: cancellation not claimed
+    release.set()
+    pump(tk_root, lambda: not window.busy)
+    assert "slow job finished" in window.transcript_text()
+
+
+def test_window_reports_startup_failure(start, tk_root):
+    runner = start(lambda confirm: (_ for _ in ()).throw(AviteError("database is locked")))
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: "could not start" in window.transcript_text())
+    assert not window.ready and str(window.entry["state"]) == "disabled"

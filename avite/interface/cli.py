@@ -47,8 +47,13 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--ai", action="store_true",
                         help=f"Enable natural-language requests with the local model (default: {DEFAULT_MODEL}).")
     parser.add_argument("--model", help="Local model to use (implies --ai). See 'avite.intelligence.model_registry'.")
+    parser.add_argument("--gui", action="store_true",
+                        help="Open the desktop window instead of the command line (use pythonw for no console).")
     parser.add_argument("--version", action="version", version=f"Avite {__version__}")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.gui and args.command:
+        parser.error("--gui cannot be combined with -c")
+    return args
 
 
 def handle(app: Avite, text: str) -> CommandResult:
@@ -100,6 +105,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.model or args.ai:
         settings = dataclasses.replace(settings, model=args.model or settings.model or DEFAULT_MODEL)
     configure_logging(settings)
+    if args.gui:  # same core, same settings; the window builds the app on its own core thread
+        from avite.interface.gui import run as run_gui
+
+        return run_gui(settings)
     try:
         app = build_app(settings, confirm=make_confirm())
     except ImportError as exc:

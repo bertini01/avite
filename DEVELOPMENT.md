@@ -100,6 +100,18 @@ Real-source validation: `py scripts\r3_validation.py --cases evaluation\r3\cases
   work.
 - Close other applications first: one run was stopped by the OS for low memory.
 
+### Desktop window (R1)
+
+- `pythonw app.py --gui [--ai]`. The code is in `avite/interface/gui.py`: `CoreRunner` (the core
+  thread) and `AviteWindow` (Tk).
+- `py scripts\gui_demo.py --demo-dir <folder> [--ai] [--no-shots]` drives the real window on a
+  separate data folder:
+  - it records step times and UI stalls;
+  - it captures window-only screenshots;
+  - with `--ai`, it runs the real-model validation if the memory guard allows it, and records it as
+    PENDING otherwise.
+- `py scripts\gui_memory_check.py --demo-dir <folder>`: memory per component and model-worker count.
+
 Post-validation investigation (`evaluation/r3/post/README.md`):
 - `py scripts\r3_compare.py --labels L.json --before a.json [b.json] --after c.json
   [--snapshot data\eval\r3\avite.db] [--out x.json]` prints before/after confusion matrices,

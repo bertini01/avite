@@ -23,6 +23,23 @@ py app.py -c "memory"             # run one or more commands and exit (-c is rep
 py app.py --data-dir D:\AviteData # use another data directory
 ```
 
+**Desktop window:**
+
+```powershell
+pythonw app.py --gui              # window, no console
+pythonw app.py --gui --ai         # with plain-language requests (local model)
+```
+
+- **Same core as the command line,** with the same commands.
+- **Approvals and other confirmations** open a dialog that shows exactly what will happen.
+  - Only the **Confirm** button approves; Enter, Escape and closing the dialog all decline.
+- **Long operations** run in the background. **Cancel** can stop a step that is using the local
+  model, but not other steps, such as a web fetch.
+- **The status bar** shows the model state and the number of pending approvals.
+- **Memory needed:** plain-language requests need about **2 GB of free memory** to load the local
+  model. Below that, Avite refuses to load it and says so, and exact commands keep working.
+  Measurements: `docs/r1-desktop-window.md`.
+
 Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), unless
 `AVITE_DATA_DIR` is set (environment variable or `.env`; see `.env.example`).
 
