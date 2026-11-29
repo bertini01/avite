@@ -69,6 +69,38 @@ as gold, and nothing has been evaluated. The PO reviews and approves every recor
 6. **Validate** with `py scripts\r3_gold_check.py`. The PO then reviews the record and sets
    `po_review.approved`.
 
+## Annotating with the tool (recommended)
+
+```powershell
+py scripts\r3_annotate.py list            # progress
+py scripts\r3_annotate.py show G01        # read the example first
+py scripts\r3_annotate.py annotate G01    # type the answers; every span is checked as you type
+py scripts\r3_annotate.py approve G01     # after review
+```
+
+**Where the answers go:** only to `gold_human.json`, with the annotator's user name and a timestamp.
+That file is created by the first annotation. No model output and nothing pre-filled ever goes
+there. `gold_templates.json` stays blank.
+
+## Conventions (formatting rules, not answers; decide any change once and apply it everywhere)
+
+1. **Facts:** record each fact the passage states about the claim's **subject** (up to 3), not only
+   facts about the claim's exact measure. Comparing measures is the comparison layer's job, not the
+   annotator's.
+2. **value:** copy the number with its unit or scale words. Include an approximation or comparator
+   word directly before it ("about 84%", "more than 1.2 million"). Include a parenthetical directly
+   after it **only** if it restates the same quantity in another unit ("8 inches (20
+   centimeters)"). Treat any other parenthetical figure as a separate fact, if you record it.
+3. **"estimated", "an estimated":** a qualifier, not part of the value.
+4. **entity:** the shortest phrase naming who or what, copied as written ("children", "the WHO
+   African Region"). Leave it empty if the passage does not state it, unless the context or the
+   title supplies it; the tool records the origin.
+5. **period:** the time words as written, including a leading preposition ("In 2025", "in the last
+   century").
+6. **Empty means not stated.** Never type words that are not in the source.
+7. **When unsure:** choose the reading you would defend, explain it in `notes`, and mark the passage
+   `needs_discussion`.
+
 ## How the gold records will be used (after PO approval; not started)
 
 - **Extraction accuracy only:** per field and per origin, against the approved gold records. This
