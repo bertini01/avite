@@ -33,6 +33,8 @@ from avite.memory.repositories import ApprovalRepository, ContactRepository, Dra
 from avite.security.approvals import ApprovalService
 from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
+from avite.hands.employment.service import EmploymentService
+from avite.hands.employment.sources import RemotiveSource
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +53,7 @@ class Avite:
     dispatcher: Dispatcher
     assistant: Assistant
     backups: BackupService
+    employment: EmploymentService | None = None
     backup_warning: str | None = None
     model_manager: object | None = None  # ModelManager when local AI is enabled
     embedding_manager: object | None = None  # embedding ModelManager for semantic memory
@@ -127,6 +130,9 @@ def build_app(
         message_assistant = MessageAssistant(model_manager, memory)
     research_fetcher = fetcher if fetcher is not None else Fetcher(contact=settings.research_contact)  # R1 + R2
     research_library = ResearchLibrary(SourceRepository(db), research_fetcher)
+    employment = EmploymentService(
+        db, settings.employment_dir, memory.repo, (RemotiveSource(research_fetcher),),
+    )
     research_model = evidence_classifier = None
     evidence_store = EvidenceStore(db)
     if model_manager is not None:
@@ -159,6 +165,7 @@ def build_app(
         evidence=(evidence_store, EvidenceExtractor(evidence_store, research_library, embedder=embedding_manager,
                                                     classifier=evidence_classifier)),
         backups=backups,
+        employment=employment,
     )
     interpreter = composer = None
     if model_manager is not None:
@@ -171,6 +178,6 @@ def build_app(
     return Avite(
         settings=settings, db=db, audit=audit, memory=memory, drafts=drafts, approvals=approvals,
         email_drafts=email_drafts, launcher=launcher, web=web, dispatcher=dispatcher, assistant=assistant,
-        backups=backups, backup_warning=backup_warning, model_manager=model_manager,
+        backups=backups, employment=employment, backup_warning=backup_warning, model_manager=model_manager,
         embedding_manager=embedding_manager, contacts=contacts, message_drafts=message_drafts,
     )

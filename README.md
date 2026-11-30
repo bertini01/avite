@@ -38,6 +38,7 @@ explores the opposite design:
 | **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
+| **Employment discovery** | Retrieve software, IT and data/analytics listings from Remotive's public API; evaluate location, pay, internship and schedule fit; show evidence-based reasons and evaluation history; save/manual-track opportunities. Imported documents and profile stay local; no applications are submitted. |
 | **Plain language** | Everyday phrasings ("could you open the calculator", "what do I have saved about my goals?", "keep in mind that…") are recognized deterministically, with no model needed. Other requests ("email jane@example.com and ask if Friday is still on") go to the optional local model. Either way the result is an exact command that goes through the same checks. |
 | **Permissions** | Manage named app/site allowlists in `data\permissions.json` (or the selected data folder); custom apps require local absolute `.exe` paths, websites require safe `http(s)` URLs, and built-ins can be disabled. Invalid files stop startup rather than silently reverting to defaults. |
 | **Data protection** | Verified local SQLite backups are created daily and before each migration. Use `backup`, `backups`, and confirmed `restore <backup ID>`. Startup recovery (`--restore-backup <ID>`) preserves the old database and sidecars before replacing a damaged database. |
@@ -116,8 +117,9 @@ refuses a mismatching file. Without the models, every exact command still works.
 
 **Desktop window:**
 - The tabs provide Chat, Memory, Approvals, Research and Backups views over the same commands and
-  security checks as the CLI. You can review/confirm or forget memories, inspect and decide approval
-  requests, add/show/refresh research sources, and create/list/restore backups.
+  security checks as the CLI. Employment adds discovery, local document import, document-use choice,
+  evaluation and save/dismiss actions. You can review/confirm or forget memories, inspect and decide
+  approval requests, add/show/refresh research sources, and create/list/restore backups.
 - Commands run in the background, so the window stays responsive.
 - **Cancel** stops a step that is using the local model. It is honest about steps it cannot stop,
   such as a web fetch.
@@ -204,10 +206,11 @@ Type `help` for the full command list.
 
 ## Security and privacy boundaries
 
-- **Local by default:** the database, memories, drafts, audit log and models stay on your PC.
-- **Network:** exactly one module may use the network (research fetching, enforced by a test). It
-  runs only on a research command you type, and discovery queries go out only after you approve
-  them.
+- **Local by default:** the database, memories, drafts, employment profile and documents, audit log
+  and models stay on your PC.
+- **Network:** research and employment retrieval use the existing bounded fetch module. Employment
+  sends only a fixed software-development category request to Remotive; candidate details and
+  document contents are never sent. Retrieval runs only on an employment command you type.
 - **Sending:** none. No code sends email, messages or applications. Approval only records your
   decision.
 - **The model is untrusted:**
@@ -251,7 +254,14 @@ including which parts are deterministic and which use AI.
 - **Not yet built:** tray icon, global hotkey and voice (planned, not started).
 - **Research:** there is no general web search, only key-free APIs and pages you add.
   JavaScript-only pages, PDFs and paywalled pages are not readable.
-- **Database:** no automatic backup.
+- **Employment:** the first discovery asks whether to use imported documents or the profile alone.
+  TXT, Markdown and DOCX text can be extracted locally; other file types are inventoried but not
+  text-extracted. Worldwide-only listings stay eligibility-unclear unless they explicitly include
+  Rwanda/Africa. The current database backup does not include imported document files; back up
+  `data\employment` separately. Listings are not independently verified and scores do not predict
+  hiring success.
+- **Backups:** database snapshots are local and unencrypted; imported employment document files
+  require a separate local backup.
 - **Approval fingerprints** detect changes but are not keyed. Someone who can already write to
   your files could forge a request (see SECURITY.md).
 
@@ -261,6 +271,7 @@ including which parts are deterministic and which use AI.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Components, data flow, deterministic vs AI, external boundaries |
 | [SECURITY.md](SECURITY.md) | Implemented protections, how they are tested, known gaps |
+| [docs/employment-workspace.md](docs/employment-workspace.md) | Local document workspace, commands, source access terms and current limits |
 | [docs/portfolio.md](docs/portfolio.md) | Product overview, five-minute demo, engineering decisions, future work |
 | [docs/design-notes.md](docs/design-notes.md) | Detailed design record (decisions, measurements, history) |
 | [DEVELOPMENT.md](DEVELOPMENT.md) / [TESTING.md](TESTING.md) | Working on the code; test strategy |

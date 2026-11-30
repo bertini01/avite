@@ -242,6 +242,14 @@ class Settings:
     def models_dir(self) -> Path:
         return self.data_dir / "models"
 
+    @property
+    def employment_dir(self) -> Path:
+        return self.data_dir / "employment"
+
+    @property
+    def employment_documents_dir(self) -> Path:
+        return self.employment_dir / "profile" / "documents"
+
     @classmethod
     def load(cls, data_dir: Path | str | None = None, *, env_file: Path | None = None) -> "Settings":
         env = load_dotenv(env_file if env_file is not None else PROJECT_ROOT / ".env")
@@ -270,3 +278,10 @@ class Settings:
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.log_dir.mkdir(parents=True, exist_ok=True)
+        for directory in (
+            self.employment_documents_dir,
+            self.employment_dir / "opportunities",
+            self.employment_dir / "saved",
+            self.employment_dir / "applications",
+        ):
+            directory.mkdir(parents=True, exist_ok=True)

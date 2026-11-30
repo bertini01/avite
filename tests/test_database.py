@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from avite.errors import DatabaseVersionError
+from avite.errors import DatabaseOpenError, DatabaseVersionError
 from avite.memory.database import MIGRATIONS, SCHEMA_VERSION, Database
 from avite.security.audit import AuditLog
 
@@ -20,6 +20,7 @@ def test_reopen_is_idempotent(tmp_path):
     Database(path).close()
     db = Database(path)
     assert db.schema_version == SCHEMA_VERSION
+    assert db.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'employment_documents'").fetchone()[0] == 1
     db.close()
 
 
@@ -115,4 +116,29 @@ def test_every_supported_schema_upgrades_without_losing_existing_memory_or_workf
     )
     assert db.execute("SELECT details_json FROM audit_log WHERE id = 12").fetchone()[0] == '{"kept":true}'
     assert db.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
+    assert db.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'employment_evaluations'").fetchone()[0] == 1
     db.close()
+
+
+def test_failed_employment_migration_rolls_back_without_changing_v7_data(tmp_path):
+    path = tmp_path / "v7-conflict.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:7]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO memories (id, content, created_at) VALUES (17, 'Keep this memory', 'created')"
+    )
+    conn.execute("CREATE TABLE employment_profile (preexisting_marker TEXT)")
+    conn.execute("PRAGMA user_version = 7")
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(DatabaseOpenError):
+        Database(path, backup_before_migration=False)
+
+    conn = sqlite3.connect(path)
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert conn.execute("SELECT content FROM memories WHERE id = 17").fetchone()[0] == "Keep this memory"
+    assert conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'employment_profile'").fetchone()[0] == "employment_profile"
+    assert conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'employment_documents'").fetchone()[0] == 0
+    conn.close()

@@ -94,6 +94,9 @@ attacker can edit the database, the code or the models directly.
   the update transaction. A changed target is refused. Previous and new states are kept in
   append-only revision records; memory contents are not copied into audit details.
 - **User-only:** all research commands. The model can never cause a network request.
+- **Employment:** all profile, document, discovery and opportunity-management commands are user-only.
+  The model cannot trigger retrieval, import or update candidate information, or change application
+  status. No application is submitted by Avite.
 - **Applications:**
   - built-in entries use absolute paths under `%SystemRoot%`; optional user entries in
     `data\permissions.json` must name an existing local absolute `.exe` path;
@@ -149,7 +152,7 @@ attacker can edit the database, the code or the models directly.
   (`tests/test_reliability.py`).
 - **MiniLM failure:** memory search falls back to keyword search, labelled as such.
 
-### 8. Research source restrictions
+### 8. Research and employment source restrictions
 - **One network module:** `hands/research/fetch.py` is the only module allowed to touch the
   network. This is enforced by a static import test and by a runtime test that disables sockets
   everywhere else.
@@ -173,6 +176,18 @@ attacker can edit the database, the code or the models directly.
     Stack Exchange); `Retry-After`/backoff honoured.
 - **Tests:** `test_research.py` and `test_discovery.py`, against local servers. No live network in
   tests.
+- **Employment discovery:** uses Remotive's documented public JSON API through `fetch_api`, with an
+  exact HTTPS host allowlist, a 2 MB response cap, a six-hour minimum interval, and a persistent
+  maximum of four requests per UTC day. The adapter sends a fixed software-development category
+  query, then locally retains only software development, IT, and data/analytics categories because
+  the live response included out-of-category listings. Profile fields and document contents are
+  not part of the request. Each displayed listing links to Remotive and names it as the source, as
+  its API terms require; its feed is delayed by 24 hours. Every listing is treated as untrusted,
+  unverified data.
+- Other checked sources are not automatically fetched: Himalayas' terms prohibit data mining and
+  automated gathering; Workafro's terms prohibit automated bulk copying for republication; Akazi
+  redirects to Job in Rwanda and no API or automated-use permission was verified; WorkRwanda could
+  not be reached during source verification.
 
 ### 9. Untrusted retrieved content
 - **Fenced in prompts:** copied messages and research passages are passed to the model inside a
@@ -188,8 +203,9 @@ attacker can edit the database, the code or the models directly.
 ### 10. Local-first operation and privacy boundaries
 - **Stored locally:** the database, memories, contacts, drafts, audit log and models stay in the
   Avite data folder.
-- **Leaves the PC only on a research command you type,** and discovery queries only after you
-  approve them.
+- **Leaves the PC only on a research or employment command you type.** Research query plans require
+  approval. Employment requests contain only the fixed source category; no candidate profile or
+  document text leaves the PC.
 - **Clipboard:** read once, inside `reply`, `explain` or `research paste`. It is never monitored.
 - **Model downloads:** only by `setup.cmd`, after a typed `yes`, with SHA-256 verification.
 - **No accounts, API keys, telemetry or cloud inference.**
@@ -208,6 +224,8 @@ attacker can edit the database, the code or the models directly.
   data; disk use grows until the user removes copies manually.
 - **Limits:** backups remain on the same device, are not encrypted, and do not protect against disk
   loss or a person with access to the Windows account. Copy important backups to another drive.
+  Employment metadata is in the database, but imported document bytes in `data\employment` are not
+  included in the database snapshot; back up those files separately.
 - **Tests:** `tests/test_backups.py` covers snapshots, pre-migration protection, validation,
   confirmation, recovery, old-schema migration and data preservation.
 

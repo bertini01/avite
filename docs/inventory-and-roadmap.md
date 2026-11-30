@@ -1,9 +1,9 @@
 # Avite: feature inventory and engineering roadmap
 
-**Basis.** Compiled from the repository at `263de24`, 2026-11-30. Sources: the code paths, the test
-suite (693 tests in 20 files), the benchmark results in `data/benchmarks/` and the verification
-records in `docs/`. Maintained milestone by milestone; when this document and the code disagree,
-the code wins.
+**Basis.** Historical baseline compiled from `263de24` on 2026-11-30. Since then, M2–M5 have
+landed; this inventory now includes the employment discovery delivery. The
+historical 693-test count is not a current suite result. Verification is stated per capability;
+when this document and the code disagree, the code wins.
 
 ## Verification levels
 
@@ -26,7 +26,7 @@ the code wins.
 | Default-deny permissions per origin | `security/policies.py`; unknown and malformed intents refused | U, I | — |
 | Approval queue with SHA-256 binding | `security/approvals.py`: checked when shown, approved and executed; edits supersede; 24 h TTL for execution | U, I, E (window dialog) | Unkeyed hash (a local attacker with file access can forge) |
 | Append-only audit log | `security/audit.py` + database triggers; private text kept out | U, I | Unbounded growth; no viewer beyond `audit [n]` |
-| SQLite persistence and migrations | `memory/database.py`, v1→v7, one transaction per migration; validated local backups and recovery | U, I, E (upgrade from v1–v6; hard kill at migration points; CLI/GUI restore) | Backups are unencrypted, same-device and unbounded; no export |
+| SQLite persistence and migrations | `memory/database.py`, v1→v8, additive migrations in transactions; validated local backups and recovery | U, I (migration from every v1–v7 schema; existing memory IDs/provenance/confirmation/expiry, drafts, approvals and audit records preserved; v7 failure rollback) | Backups are unencrypted, same-device and unbounded; no export |
 | App and website launcher | Built-ins plus validated `data/permissions.json` additions/removals; custom apps are local absolute existing `.exe` files; sites use safe `http(s)` URLs; user-added entries stay user-only for model-origin requests | U, I, E (bad config refuses startup; custom entry launch; model policy) | Common shells/interpreters are blocked; custom permissions require file editing and restart |
 | Personal memory answers and updates | `memory/personal.py`; category-independent grounded answers from confirmed, unexpired records; exact-field correction proposals, confirmation and immutable history | U, I, E (CLI and GUI confirmation path) | Conservative field vocabulary; unsupported corrections ask instead of updating; no free-form synthesis |
 | Semantic memory search | MiniLM worker, vector cache, keyword fallback | U, I, M (16/16 top-1 on paraphrases vs 2/16 keyword, 2026-11-26) | Small paraphrase set |
@@ -50,6 +50,7 @@ the code wins.
 | Research: automatic relation (model) | M on 58 real claims: **false support 12/33, contradicted recall 1/25**; order-dependent | Shown as UNVERIFIED by design; structured extraction (P3) designed, not authorized; human gold annotations not yet made | Medium (blocked on human gold set) |
 | Research: model-suggested plans | U (validated, labelled); no recorded real-model measurement | Value unmeasured | Low |
 | Conversation context | U: last 4 turns, in memory only | Not measured with the real model; lost on restart (by design) | Low |
+| **Employment discovery** | U, I; live Remotive API + temporary-data discovery smoke (5 listings: 0 eligible, 1 unclear, 4 ineligible on that fetch); schema v8 migration tests | Local profile/document inventory, source adapter, conservative eligibility, explainable evaluations, visible evaluation history and saved/manual tracking; GUI not yet E-tested; no mandatory-document classifier or closed-status inference; TXT/Markdown/DOCX extraction only; database backup excludes imported document bytes; listings require employer-side verification | Medium |
 
 ### C. Partially implemented
 

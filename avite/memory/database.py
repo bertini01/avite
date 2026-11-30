@@ -300,6 +300,105 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         BEGIN SELECT RAISE(ABORT, 'memory revisions are append-only'); END;
         """,
     ),
+    (
+        8,
+        # Employment records are local and additive. Imported document bytes
+        # remain in the employment workspace; the existing SQLite backups
+        # preserve profiles, inventory metadata, opportunities and evaluations.
+        """
+        CREATE TABLE employment_profile (
+            id         INTEGER PRIMARY KEY CHECK (id = 1),
+            data_json  TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE employment_profile_revisions (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            previous_json TEXT NOT NULL,
+            current_json  TEXT NOT NULL,
+            changed_at    TEXT NOT NULL,
+            changed_by    TEXT NOT NULL
+        );
+        CREATE TRIGGER employment_profile_revisions_no_update BEFORE UPDATE ON employment_profile_revisions
+        BEGIN SELECT RAISE(ABORT, 'employment profile revisions are append-only'); END;
+        CREATE TRIGGER employment_profile_revisions_no_delete BEFORE DELETE ON employment_profile_revisions
+        BEGIN SELECT RAISE(ABORT, 'employment profile revisions are append-only'); END;
+
+        CREATE TABLE employment_preferences (
+            id                         INTEGER PRIMARY KEY CHECK (id = 1),
+            data_json                  TEXT NOT NULL,
+            document_choice            TEXT CHECK (document_choice IS NULL OR
+                                         document_choice IN ('use_documents', 'without_documents')),
+            document_choice_fingerprint TEXT,
+            updated_at                 TEXT NOT NULL
+        );
+
+        CREATE TABLE employment_documents (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            stored_name    TEXT NOT NULL UNIQUE,
+            file_name      TEXT NOT NULL,
+            category       TEXT NOT NULL CHECK (category IN
+                               ('cv', 'academic_certificate', 'professional_certificate', 'project', 'other')),
+            file_type      TEXT NOT NULL,
+            source_mtime   TEXT NOT NULL,
+            content_sha256 TEXT NOT NULL CHECK (length(content_sha256) = 64),
+            active         INTEGER NOT NULL CHECK (active IN (0, 1)),
+            added_at       TEXT NOT NULL,
+            last_used_at   TEXT
+        );
+        CREATE INDEX idx_employment_documents_active ON employment_documents (active, category);
+
+        CREATE TABLE employment_opportunities (
+            id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+            source             TEXT NOT NULL,
+            external_id        TEXT NOT NULL,
+            duplicate_key      TEXT NOT NULL,
+            duplicate_of       INTEGER REFERENCES employment_opportunities (id),
+            title              TEXT NOT NULL,
+            company            TEXT NOT NULL,
+            category           TEXT NOT NULL,
+            work_type          TEXT NOT NULL,
+            location           TEXT NOT NULL,
+            salary             TEXT NOT NULL,
+            description        TEXT NOT NULL,
+            source_url         TEXT NOT NULL,
+            application_url    TEXT,
+            published_at       TEXT NOT NULL,
+            disposition        TEXT NOT NULL DEFAULT 'new' CHECK (disposition IN
+                                   ('new', 'saved', 'interesting', 'dismissed')),
+            application_status TEXT NOT NULL DEFAULT 'not_started' CHECK (application_status IN
+                                   ('not_started', 'preparing', 'submitted', 'interviewing',
+                                    'rejected', 'offer', 'withdrawn')),
+            notes              TEXT NOT NULL DEFAULT '',
+            deadline           TEXT,
+            first_seen_at      TEXT NOT NULL,
+            last_seen_at       TEXT NOT NULL,
+            UNIQUE (source, external_id)
+        );
+        CREATE INDEX idx_employment_opportunities_disposition ON employment_opportunities (disposition);
+        CREATE INDEX idx_employment_opportunities_duplicate ON employment_opportunities (duplicate_key);
+
+        CREATE TABLE employment_evaluations (
+            id                    INTEGER PRIMARY KEY AUTOINCREMENT,
+            opportunity_id        INTEGER NOT NULL REFERENCES employment_opportunities (id) ON DELETE CASCADE,
+            evaluated_at          TEXT NOT NULL,
+            profile_fingerprint   TEXT NOT NULL,
+            document_fingerprint  TEXT NOT NULL,
+            score                 INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100),
+            eligibility           TEXT NOT NULL CHECK (eligibility IN ('eligible', 'ineligible', 'unclear')),
+            evaluation_json       TEXT NOT NULL
+        );
+        CREATE INDEX idx_employment_evaluations_opportunity ON employment_evaluations (opportunity_id, id);
+
+        CREATE TABLE employment_source_usage (
+            source          TEXT NOT NULL,
+            day             TEXT NOT NULL,
+            request_count   INTEGER NOT NULL DEFAULT 0 CHECK (request_count BETWEEN 0 AND 4),
+            last_attempt_at TEXT NOT NULL,
+            PRIMARY KEY (source, day)
+        );
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

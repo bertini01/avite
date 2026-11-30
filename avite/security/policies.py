@@ -85,6 +85,9 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.RESEARCH_EVIDENCE: _USER,
     Intent.RESEARCH_MARK: _USER,
     Intent.RESEARCH_REJECT: _USER,
+    # Employment profile changes, document selection and external discovery are
+    # explicit user actions. The model cannot trigger retrieval or alter them.
+    Intent.EMPLOYMENT: _USER,
 }
 
 # Extra per-argument conditions for specific (intent, origin) pairs.

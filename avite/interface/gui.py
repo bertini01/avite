@@ -39,6 +39,7 @@ _PANEL_COMMANDS = {
     "approvals": "queue",
     "research": "research sources",
     "backups": "backups",
+    "employment": "employment list",
 }
 
 
@@ -305,9 +306,11 @@ class AviteWindow:
         self.approvals_tab = ttk.Frame(self.notebook)
         self.research_tab = ttk.Frame(self.notebook)
         self.backups_tab = ttk.Frame(self.notebook)
+        self.employment_tab = ttk.Frame(self.notebook)
         for tab, title in (
             (self.chat_tab, "Chat"), (self.memory_tab, "Memory"), (self.approvals_tab, "Approvals"),
             (self.research_tab, "Research"), (self.backups_tab, "Backups"),
+            (self.employment_tab, "Employment"),
         ):
             self.notebook.add(tab, text=title)
 
@@ -450,6 +453,39 @@ class AviteWindow:
             fill="x", padx=8,
         )
 
+        self.employment_tree = self._make_table(ttk, self.employment_tab, (
+            ("id", "ID", 45), ("eligibility", "Eligibility", 95), ("score", "Evidence", 75),
+            ("title", "Opportunity", 260), ("company", "Employer", 150), ("type", "Type", 95),
+            ("location", "Location", 150), ("status", "Status", 85),
+        ))
+        document_row = ttk.Frame(self.employment_tab, padding=(8, 0, 8, 4))
+        document_row.pack(fill="x")
+        self.employment_doc_type = tk.StringVar(value="cv")
+        ttk.Label(document_row, text="Document type:").pack(side="left", padx=(0, 6))
+        self.employment_doc_type_box = ttk.Combobox(
+            document_row, textvariable=self.employment_doc_type, state="readonly",
+            values=("cv", "academic_certificate", "professional_certificate", "project", "other"), width=25,
+        )
+        self.employment_doc_type_box.pack(side="left", padx=(0, 8))
+        self._action(ttk, document_row, "Add document", self._add_employment_document)
+        employment_actions = ttk.Frame(self.employment_tab, padding=(8, 0, 8, 8))
+        employment_actions.pack(fill="x")
+        self._action(ttk, employment_actions, "Discover / refresh source", self._discover_employment)
+        self._action(ttk, employment_actions, "Refresh local list", lambda: self._refresh_panel("employment"))
+        self._action(ttk, employment_actions, "Use current documents", self._use_employment_documents)
+        self._action(ttk, employment_actions, "Use profile only", self._use_employment_profile_only)
+        self._action(ttk, employment_actions, "Show selected", self._show_selected_employment)
+        self._action(ttk, employment_actions, "Evaluation history", self._show_employment_history)
+        self._action(ttk, employment_actions, "Save selected", self._save_selected_employment)
+        self._action(ttk, employment_actions, "Dismiss selected", self._dismiss_selected_employment)
+        self._action(ttk, employment_actions, "Mark interesting", self._mark_employment_interesting)
+        self._panel_status["employment"] = tk.StringVar(
+            value="Local-only candidate profile and documents. Type 'employment setup' for document choices."
+        )
+        ttk.Label(self.employment_tab, textvariable=self._panel_status["employment"], anchor="w").pack(
+            fill="x", padx=8,
+        )
+
     def _refresh_panel(self, view: str) -> None:
         if not self.ready or self.busy or self.closing:
             return
@@ -542,6 +578,55 @@ class AviteWindow:
         if source_id is not None:
             self._submit_command(f"research refresh {source_id}", refresh_view="research")
 
+    def _add_employment_document(self) -> None:
+        from tkinter import filedialog
+
+        path = filedialog.askopenfilename(
+            parent=self.root,
+            title="Import a local employment document",
+            filetypes=(
+                ("Documents", "*.pdf *.docx *.txt *.md *.rtf"),
+                ("All files", "*.*"),
+            ),
+        )
+        if path:
+            category = self.employment_doc_type.get()
+            self._submit_command(f'employment docs add {category} "{path}"')
+
+    def _discover_employment(self) -> None:
+        self._submit_command("employment discover", refresh_view="employment")
+
+    def _use_employment_documents(self) -> None:
+        self._submit_command("employment docs use", refresh_view="employment")
+
+    def _use_employment_profile_only(self) -> None:
+        self._submit_command("employment docs none", refresh_view="employment")
+
+    def _show_selected_employment(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment show {opportunity_id}")
+
+    def _show_employment_history(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment history {opportunity_id}")
+
+    def _save_selected_employment(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment save {opportunity_id}", refresh_view="employment")
+
+    def _dismiss_selected_employment(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment dismiss {opportunity_id}", refresh_view="employment")
+
+    def _mark_employment_interesting(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment interesting {opportunity_id}", refresh_view="employment")
+
     def _create_backup(self) -> None:
         self._submit_command("backup", refresh_view="backups")
 
@@ -588,6 +673,27 @@ class AviteWindow:
                 for info in records
             ))
             self._panel_status[view].set(f"{len(records)} verified backup records")
+        elif view == "employment":
+            self._replace_rows(self.employment_tree, (
+                (
+                    record.id,
+                    (
+                        record.id,
+                        record.evaluation.eligibility if record.evaluation else "not evaluated",
+                        f"{record.evaluation.score}/100" if record.evaluation else "-",
+                        record.title,
+                        record.company,
+                        record.work_type or "unspecified",
+                        record.location or "not stated",
+                        record.disposition,
+                    ),
+                )
+                for record in records
+            ))
+            self._panel_status[view].set(
+                f"{len(records)} listings. Scores are evidence summaries, not hiring predictions; "
+                "external listings must be verified."
+            )
 
     def _refresh_status(self) -> None:
         if not self.ready and not self.closing:

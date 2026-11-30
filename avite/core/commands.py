@@ -62,6 +62,7 @@ class Intent(StrEnum):
     RESEARCH_EVIDENCE = "research_evidence"
     RESEARCH_MARK = "research_mark"
     RESEARCH_REJECT = "research_reject"
+    EMPLOYMENT = "employment"
     INVALID = "invalid"  # recognised verb, malformed arguments
     UNKNOWN = "unknown"  # not a supported command
 

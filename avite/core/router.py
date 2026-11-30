@@ -78,6 +78,8 @@ class Router:
             return Command(Intent.RESEARCH_LIST, raw)
         if verb == "research":
             return self._research(raw, rest)
+        if verb in {"employment", "jobs"}:
+            return self._employment(raw, rest)
         if verb == "contacts" and not rest:
             return Command(Intent.CONTACT_LIST, raw)
         if verb == "contact":
@@ -212,6 +214,109 @@ class Router:
                       "forget": Intent.RESEARCH_FORGET}[sub]
             return Command(intent, raw, {"id": int(_ID.match(arg).group(1))})
         return _invalid(raw, RESEARCH_USAGE)
+
+    @staticmethod
+    def _employment(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 1)
+        sub = parts[0].lower() if parts else ""
+        arg = parts[1].strip() if len(parts) > 1 else ""
+        if sub in {"setup", "discover", "refresh", "list", "saved", "show", "save", "dismiss", "interesting",
+                   "history",
+                   "evaluate", "docs", "profile", "filters", "note", "deadline", "application"}:
+            if sub in {"setup", "discover", "refresh", "list", "saved", "docs", "profile", "filters"}:
+                if sub not in {"docs", "profile", "filters"} and arg:
+                    return _invalid(raw, "Usage: employment setup|discover|refresh|list|saved")
+                if sub == "refresh":
+                    sub = "discover"
+                if sub in {"docs", "profile", "filters"} and not arg:
+                    return _invalid(raw, f"Usage: employment {sub} <action>")
+                if sub in {"setup", "discover", "list", "saved"}:
+                    return Command(Intent.EMPLOYMENT, raw, {"action": sub})
+            if sub in {"show", "save", "dismiss", "interesting", "evaluate", "history"}:
+                match = _ID.fullmatch(arg)
+                if match:
+                    return Command(Intent.EMPLOYMENT, raw, {"action": sub, "id": int(match.group(1))})
+                return _invalid(raw, f"Usage: employment {sub} <opportunity id>")
+            if sub == "note":
+                match = re.match(r"^([#]?[1-9]\d{0,8})\s*\|\s*(.*)$", arg, re.DOTALL)
+                if match:
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": sub, "id": int(_ID.fullmatch(match.group(1)).group(1)), "text": match.group(2),
+                    })
+                return _invalid(raw, "Usage: employment note <id> | <private note>")
+            if sub == "deadline":
+                pieces = arg.split(None, 1)
+                if len(pieces) == 2 and _ID.fullmatch(pieces[0]):
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": sub, "id": int(_ID.fullmatch(pieces[0]).group(1)), "date": pieces[1],
+                    })
+                return _invalid(raw, "Usage: employment deadline <id> YYYY-MM-DD")
+            if sub == "application":
+                pieces = arg.split(None, 1)
+                if len(pieces) == 2 and _ID.fullmatch(pieces[0]):
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": sub, "id": int(_ID.fullmatch(pieces[0]).group(1)), "status": pieces[1].lower(),
+                    })
+                return _invalid(raw, "Usage: employment application <id> <manual status>")
+            if sub == "docs":
+                doc_parts = arg.split(None, 1)
+                doc_action = doc_parts[0].lower() if doc_parts else ""
+                doc_arg = doc_parts[1].strip() if len(doc_parts) > 1 else ""
+                if doc_action in {"list", "use", "none"} and not doc_arg:
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": "documents_" + ("without" if doc_action == "none" else doc_action),
+                    })
+                if doc_action == "add":
+                    match = re.fullmatch(
+                        r"(cv|academic_certificate|professional_certificate|project|other)\s+"
+                        r"(?:\"([^\"]+)\"|'([^']+)'|(.+))",
+                        doc_arg,
+                        re.IGNORECASE | re.DOTALL,
+                    )
+                    if match:
+                        path = next(value for value in match.groups()[1:] if value is not None).strip()
+                        return Command(Intent.EMPLOYMENT, raw, {
+                            "action": "document_add", "category": match.group(1).lower(), "path": path,
+                        })
+                return _invalid(raw, 'Usage: employment docs list|use|none | employment docs add <type> "<path>"')
+            if sub == "profile":
+                profile_parts = arg.split(None, 1)
+                profile_action = profile_parts[0].lower() if profile_parts else ""
+                profile_arg = profile_parts[1].strip() if len(profile_parts) > 1 else ""
+                if profile_action == "show" and not profile_arg:
+                    return Command(Intent.EMPLOYMENT, raw, {"action": "profile_show"})
+                if profile_action == "memories" and not profile_arg:
+                    return Command(Intent.EMPLOYMENT, raw, {"action": "profile_memories"})
+                if profile_action in {"remove", "use-memory"} and _ID.fullmatch(profile_arg):
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": "profile_" + profile_action.replace("-", "_"),
+                        "id": int(_ID.fullmatch(profile_arg).group(1)),
+                    })
+                if profile_action == "add":
+                    match = re.match(r"^([a-z_]+)\s*\|\s*(.*)$", profile_arg, re.DOTALL)
+                    if match:
+                        return Command(Intent.EMPLOYMENT, raw, {
+                            "action": "profile_add", "field": match.group(1).lower(), "text": match.group(2),
+                        })
+                return _invalid(
+                    raw,
+                    "Usage: employment profile show|memories|remove <entry id>|use-memory <memory id>|"
+                    "add <field> | <user-confirmed fact>",
+                )
+            if sub == "filters":
+                filter_parts = arg.split(None, 2)
+                if len(filter_parts) == 1 and filter_parts[0].lower() == "show":
+                    return Command(Intent.EMPLOYMENT, raw, {"action": "filters_show"})
+                if len(filter_parts) == 3 and filter_parts[0].lower() == "set":
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": "filters_set", "key": filter_parts[1].lower(), "value": filter_parts[2],
+                    })
+                return _invalid(raw, "Usage: employment filters show|set <filter> <value>")
+        return _invalid(
+            raw,
+            "Usage: employment setup|discover|list|saved|show|save|dismiss|interesting <id>|"
+            "history|docs|profile|filters|note|deadline|application",
+        )
 
     @staticmethod
     def _contact(raw: str, rest: str) -> Command:

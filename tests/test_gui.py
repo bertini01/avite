@@ -11,6 +11,7 @@ import pytest
 from avite.core.commands import CommandResult
 from avite.core.lifecycle import build_app
 from avite.errors import AviteError
+from avite.hands.employment.models import OpportunityListing
 from avite.interface.cli import _parse_args
 from avite.interface.gui import AviteWindow, CoreRunner
 from avite.security.approvals import ApprovalStatus
@@ -386,7 +387,7 @@ def test_memory_panel_confirms_an_unconfirmed_memory(start, tk_root):
     window = AviteWindow(tk_root, runner)
     pump(tk_root, lambda: window.ready)
     assert [window.notebook.tab(tab, "text") for tab in window.notebook.tabs()] == [
-        "Chat", "Memory", "Approvals", "Research", "Backups",
+        "Chat", "Memory", "Approvals", "Research", "Backups", "Employment",
     ]
     memory = runner.call(lambda app: app.memory.suggest("A suggested memory").memory)
 
@@ -400,6 +401,45 @@ def test_memory_panel_confirms_an_unconfirmed_memory(start, tk_root):
     pump(tk_root, lambda: not window.busy and
          window.memory_tree.item(str(memory.id))["values"][2] == "confirmed")
     assert runner.call(lambda app: app.memory.get(memory.id).confirmed)
+
+
+def test_employment_panel_discovers_and_saves_through_the_shared_core(start, tk_root):
+    class LocalSource:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [OpportunityListing(
+                source_id="remotive", external_id="gui-1", title="Junior Python Developer",
+                company="Example", category="Software Development", work_type="part_time",
+                location="Rwanda", salary="$10/hour", description="Flexible Python role.",
+                source_url="https://remotive.com/remote-jobs/software-dev/gui-1",
+                application_url=None, published_at="2026-11-25",
+            )]
+
+    runner = start()
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: window.ready)
+    runner.call(lambda app: setattr(app.employment, "sources", (LocalSource(),)))
+
+    window._use_employment_profile_only()
+    pump(tk_root, lambda: not window.busy)
+    window._discover_employment()
+    pump(tk_root, lambda: len(window.employment_tree.get_children()) == 1)
+
+    listing_id = int(window.employment_tree.get_children()[0])
+    assert window.employment_tree.item(str(listing_id))["values"][3] == "Junior Python Developer"
+    window.employment_tree.selection_set(str(listing_id))
+    window._save_selected_employment()
+    pump(tk_root, lambda: window.employment_tree.item(str(listing_id))["values"][-1] == "saved")
+    assert runner.call(lambda app: app.employment.get_opportunity(listing_id).disposition) == "saved"
+    pump(tk_root, lambda: not window.busy)
+    window.employment_tree.selection_set(str(listing_id))
+    window._show_employment_history()
+    pump(tk_root, lambda: not window.busy)
+    assert f"Evaluation history for opportunity #{listing_id}" in window.transcript_text(), window.transcript_text()
 
 
 def test_backup_panel_restore_keeps_existing_confirmation(start, tk_root):
