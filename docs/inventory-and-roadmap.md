@@ -1,0 +1,153 @@
+# Avite: feature inventory and engineering roadmap
+
+**Basis.** Compiled from the repository at `263de24`, 2026-11-30. Sources: the code paths, the test
+suite (693 tests in 20 files), the benchmark results in `data/benchmarks/` and the verification
+records in `docs/`. Maintained milestone by milestone; when this document and the code disagree,
+the code wins.
+
+## Verification levels
+
+| Level | Meaning |
+|---|---|
+| **U** | unit-tested |
+| **I** | integration-tested (real SQLite, real worker processes with the scripted backend, local HTTP servers) |
+| **E** | end-to-end on this machine, through the real CLI or window |
+| **M** | with the real local model (qwen2.5-1.5b / MiniLM) |
+| **H** | manually inspected by a human |
+| **—** | not verified |
+
+## 1. Inventory
+
+### A. Fully implemented and verified
+
+| Capability | Implementation | Evidence | Known limits |
+|---|---|---|---|
+| Deterministic command routing | `core/router.py`, `dispatcher.py`: text → Command → policy → handler → audit | U, I, E (82 router tests, integration suite) | English command syntax only |
+| Default-deny permissions per origin | `security/policies.py`; unknown and malformed intents refused | U, I | — |
+| Approval queue with SHA-256 binding | `security/approvals.py`: checked when shown, approved and executed; edits supersede; 24 h TTL for execution | U, I, E (window dialog) | Unkeyed hash (a local attacker with file access can forge) |
+| Append-only audit log | `security/audit.py` + database triggers; private text kept out | U, I | Unbounded growth; no viewer beyond `audit [n]` |
+| SQLite persistence and migrations | `memory/database.py`, v1→v6, one transaction per migration | U, I, E (upgrade from v1–v5; hard kill at 3 points) | **No backup or export** |
+| App and website launcher | Allowlisted executables by absolute path, `shell=False`; http(s) only | U, I, H (manual launch checklist) | 3 apps and 4 catalog sites; allowlist not user-editable |
+| Personal memory (categories, provenance, expiry) | `memory/personal.py`; keyword classifier; AI-sourced memories unconfirmed | U, I, E | Category by keywords only; no contradiction handling (see C) |
+| Semantic memory search | MiniLM worker, vector cache, keyword fallback | U, I, M (16/16 top-1 on paraphrases vs 2/16 keyword, 2026-11-26) | Small paraphrase set |
+| Local model lifecycle | `model_manager.py`: worker per model, SHA-256 check, memory guard, cancel, crash recovery, idle unload | U, I, E, M (load + answer 32–36 s; cancel 1.4–1.8 s; peak 1,843 MiB) | First request ~30 s (model load) |
+| Desktop window | `interface/gui.py`: core thread + Tk; confirm dialog; Cancel; status bar | U, I, E, M (stall ≤ 79 ms) | Console-style UI (see C) |
+| Command line | `interface/cli.py`: REPL / `-c`; startup errors reported | U, I, E | — |
+| Setup and launch | `setup.cmd` + `install/installer.py`; consent-gated, verified downloads; shortcuts; repair | U, E (3 clean installs, rebuilt broken venv, re-runs byte-identical) | Python must be preinstalled; no .exe |
+| Failure handling | DB damaged/locked/newer, missing packages, worker crash, unusable data folder | U, I, E (`docs/r3-reliability.md`, 10 scenarios) | — |
+| Research: page ingestion | `hands/research/fetch.py` (only network module), robots, SSRF guard, caps; stdlib extractor | U, I (local servers), E (real pages, 2026-11-27) | No JS pages, no PDFs |
+| Research: discovery | 7 key-free APIs, plan → approve → run → select; privacy screen; rate limits, daily caps | U, I (recorded responses), E (live run 2026-11-27) | No general web search; arXiv 429s on this network |
+| Research: evidence ledger (quotations) | Segmenter with 100% coverage; exact, offset-verified quotes; STALE detection; numeric rule | U, I, E, M (quotes 347/347 verified on 58 real claims) | — |
+
+### B. Implemented but incompletely verified or unreliable
+
+| Capability | Evidence | Problem | Priority |
+|---|---|---|---|
+| **Plain-language interpretation** | M: 60-case eval (2026-11-26): 58/60 valid JSON, **45/60 correct action**, 43/60 exact; 0 invented addresses accepted. Not re-run since later prompt changes. | Everyday phrasings fail: saving ("keep in mind…", "don't forget…") and asking about memories ("what do you know about my work"), and queue questions ("anything pending?"). Each needs a ~30 s model load, and **with < ~2 GB free (common on this machine) nothing plain-language works**. `confidence` is recorded but never used. | **High** |
+| Memory questions | M (R1 validation 2026-11-30): "what do I prefer for emails?" → a clarifying question, twice | Wording-dependent. And when it works, the answer is a **list**, not an answer. | **High** |
+| Two-pass email drafting | U, I; M: 15–37 s per draft | Writing quality modest; "I'll be late" drifted into invented content (flagged) | Medium |
+| Message help (reply / explain / revise) | U, I (fencing, scoping, grounding); M + H (manual review): apology good; recruiter replies written from the wrong side (all dropped safely); explain varies run to run | 1.5B writing quality is the limiting factor | Medium |
+| Research: automatic relation (model) | M on 58 real claims: **false support 12/33, contradicted recall 1/25**; order-dependent | Shown as UNVERIFIED by design; structured extraction (P3) designed, not authorized; human gold annotations not yet made | Medium (blocked on human gold set) |
+| Research: model-suggested plans | U (validated, labelled); no recorded real-model measurement | Value unmeasured | Low |
+| Conversation context | U: last 4 turns, in memory only | Not measured with the real model; lost on restart (by design) | Low |
+
+### C. Partially implemented
+
+| Capability | What exists | What is missing |
+|---|---|---|
+| Memory lifecycle | Exact-duplicate refusal; "similar memory" notice; edit / move / confirm; temporary expiry | No contradiction or update flow ("actually it's 13 March" does not offer to replace #4); no "why was this retrieved" for answers |
+| Desktop experience | Transcript, input, history (Up/Down), Cancel, status bar, approval dialog | No approvals panel, memory browser or research view; long research steps cannot be cancelled; no progress for multi-step work |
+| Deterministic automation | Launch allowlisted apps and sites; WhatsApp Desktop via protocol | User-editable allowlist (TODO); no other local workflows |
+| Data protection | Integrity checks; failures reported without modifying data | **No backup, export or restore**; database not encrypted |
+
+### D. Planned, not implemented
+
+- **Sending** (email/WhatsApp): requires a separate security design; `consume_for_execution` is the
+  only gate.
+- **Research reports:** synthesis with citation enforcement, background tasks and history; ChatGPT
+  clipboard handoff.
+- **Desktop integration:** tray icon, global hotkey, notifications, start with Windows.
+- **Voice:** push-to-talk STT, TTS, wake word; RAM must be measured first.
+- **Packaged installer:** PyInstaller and Inno Setup (deferred in R2).
+
+### E. Intentionally excluded
+
+- DuckDuckGo or other search scraping.
+- Paid or keyed APIs and cloud inference.
+- Automatic message monitoring.
+- Automatic memory creation from research.
+- Running a headless browser together with the model.
+- Qwen3-4B as the default on 8 GB.
+
+### F. Experiments (not product capabilities)
+
+- `evaluation/r3/**` and `scripts/r3_*.py`: evidence-classification studies, splitter audit,
+  isolation probes, the P3 design and the gold-annotation tool. These inform decisions but are not
+  user-facing features.
+
+## 2. Engineering backlog (prioritized)
+
+| ID | Severity | Finding | Evidence |
+|---|---|---|---|
+| B1 | **High** | Everyday plain-language requests depend entirely on a 1.8 GB model that often cannot load on this machine; 15/60 eval requests got the wrong action | Benchmark 2026-11-26; guard refusals in R1/R4 runs |
+| B2 | **High** | Memory questions return a list, or a clarifying question, instead of an answer | R1 real-model validation |
+| B3 | **High** | No database backup, export or restore. A damaged `avite.db` is reported but not recoverable. | R3 scenario 8c |
+| B4 | Medium | No contradiction or update handling in memory | `personal.py` (`SIMILAR_NOTICE` only) |
+| B5 | Medium | Window is console-like: approvals and memories only via typed commands; research steps not cancellable | `gui.py` |
+| B6 | Medium | App/site allowlist fixed in code | `config.py`; TODO |
+| B7 | Medium | Research relation quality (false support 12/33) | `evaluation/r3/post/` |
+| B8 | Low | `confidence` unused in decisions | `assistant.py` |
+| B9 | Low | Audit log grows without bound | No retention code |
+| B10 | Low | No CI on GitHub; screenshots 05–07 show older wording; one public commit (`60e0060`) carries a personal email | Repository state |
+| B11 | Decision | Licence not chosen; P3 not authorized; open research questions Q-R3-1..6 | PO |
+
+No Critical finding: no authorization bypass, secret exposure in the current tree, or data-loss
+path was found in this review. B3 is the closest: an *absence* of recovery, not an active loss.
+
+## 3. Roadmap
+
+Each milestone follows the cycle: investigate → plan → smallest complete change → verify → review →
+report → PO review.
+
+| # | Milestone | Addresses | Depends on | Measurable acceptance criteria |
+|---|---|---|---|---|
+| **M1** | **Reliable everyday intents without the model** | B1, B8 | — | Baseline and after-measurement on `scripts/nl_eval.json` (60 cases); deterministic coverage ≥ 20/60 with **0 wrong runnable commands**; those requests answer in < 100 ms without loading a model; real-model accuracy not lower than baseline (re-run when ≥ 2 GB free, or recorded as pending); same policy and confirmation rules as model proposals; no approval/reject path |
+| M2 | Memory answers and updates | B2, B4 | M1 (shared phrase layer) | "what do I prefer for emails?"-style questions answered from confirmed memories with provenance; no invented content (answer = stored text); contradiction flow proposes `memory edit` and needs a confirmation; tests plus real-model check |
+| M3 | Local backup and restore | B3 | — | Automatic copy before every migration and a rotating daily backup (SQLite backup API, kept in the data folder); `backup` / restore instructions; restore verified end to end; no data ever overwritten without a copy |
+| M4 | Desktop workflow views | B5 | M1–M3 (stable commands) | Pending-approvals panel (approve still only via the existing dialog and core); memory list view; research progress with honest cancel; CLI parity; responsiveness ≤ 100 ms stalls |
+| M5 | User-editable allowlist | B6 | — | JSON in the data folder, validated with the same rules (absolute paths, http(s) only); invalid entries refused at startup with a clear message; tests |
+| M6 | Research evidence quality (P3) | B7 | Human gold set (PO) | Per the P3 design: extraction benchmark against human gold; false support measurably below 12/33 without losing quote verification |
+| — | Repository hygiene (PO decisions) | B10, B11 | — | Licence chosen; CI (pytest on `windows-latest`); screenshots refreshed; email in `60e0060` resolved |
+
+## 4. Recommended first milestone: M1
+
+**Why first**
+- **User value:** most of Avite's daily use is a few intents (remember, recall, queue, open). Today
+  every paraphrase of them waits ~30 s for a model, or fails outright when free memory is below
+  ~2 GB, which happens often on the target machine.
+- **Cost:** a deterministic phrase layer costs no RAM, adds no dependency, and makes these requests
+  instant and predictable. It also directly embodies the principle "execute deterministically".
+- **Foundation:** M2 builds on it.
+
+**Proposed approach** (for review; not started)
+- **Investigate first:** re-run the 60-case eval for a current baseline (real model, only if the
+  memory guard allows; otherwise recorded as pending). Measure which cases a deterministic layer
+  could resolve.
+- **A small `phrases` step before the interpreter.** It covers explicit, unambiguous phrasings only,
+  such as:
+  - "remember / keep in mind / don't forget (that) X";
+  - "what do you know/remember about X";
+  - "anything pending" / "what's waiting for approval";
+  - "open/launch/start the X (please)".
+
+  Each one is rewritten to the exact command.
+- **Same rules as model proposals:** the rewritten command runs through the same policy. Writes
+  (remember, forget, edit) show "Interpreted as: …" and need confirmation, exactly as a model
+  proposal does. Anything not matched still goes to the model, unchanged.
+- **Risks:**
+  - over-matching, mitigated by anchored patterns, a negative test set and "0 wrong runnable
+    commands" as a hard gate;
+  - surprising the user, mitigated by always showing "Interpreted as".
+- **Open decision for the PO:** should a deterministic rewrite of a *write* ("keep in mind that I'm
+  vegetarian") run after confirmation, as model proposals do today (recommended for consistency),
+  or directly, as if typed?
