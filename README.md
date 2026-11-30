@@ -1,145 +1,229 @@
 # Avite
 
-A personal, local-first desktop assistant for Windows 11. Phase 1 (**Avite Core**) is a
-command-line assistant that launches allowlisted apps, opens websites, remembers things
-about you, and prepares email drafts that wait in an approval queue.
+**A local-first personal assistant for Windows that thinks with a small local AI model, but acts
+only through deterministic, permission-checked code and your explicit approval.**
 
-**Nothing leaves your computer.** Phase 1 contains no code capable of sending email or
-messages; approving a draft only records your decision. All data stays in a local SQLite
-database.
+> Think intelligently. Execute deterministically. Ask when uncertain. Never exceed authorization.
+
+![The Avite desktop window: an approval request with its exact payload and SHA-256 fingerprint](docs/screenshots/03-approval-dialog.png)
+
+## The problem
+
+General-purpose AI assistants are cloud services. Your requests, memories and drafts leave your
+computer, and when an AI is allowed to act it can do things you did not quite ask for. Avite
+explores the opposite design:
+- everything runs on an ordinary 8 GB laptop with no GPU;
+- nothing is sent anywhere unless you start it;
+- the language model is an *advisor* that proposes commands, never an *actor* that runs them.
+
+## Core ideas
+
+- **Think intelligently:** a small local model (Qwen2.5-1.5B) turns plain language into a
+  *proposed* command. A local embedding model (MiniLM) makes memory search semantic.
+- **Execute deterministically:** every proposal is validated, then re-enters the same router,
+  permission policy, approval queue and audit log as a typed command. The model cannot reach any
+  code path a typed command could not.
+- **Ask when uncertain:** a missing draft detail becomes one focused question. An address, website
+  or item the model cannot ground in your words is refused, not invented. The model may also
+  answer with a clarifying question instead of a command.
+- **Never exceed authorization:** default-deny permissions. Approvals are bound to a SHA-256
+  fingerprint of the exact content you reviewed. The model can never approve anything.
+
+## What it can do (implemented and tested)
+
+| Area | Capabilities |
+|---|---|
+| **Desktop** | Open allowlisted apps (Notepad, Calculator, File Explorer) and known websites. Any other `http(s)` address requires your confirmation when the model proposes it. |
+| **Personal memory** | Remember things in categories (preferences, goals, projects, facts, temporary notes that expire after 24 h). Records who said it (you or the AI; AI suggestions stay unconfirmed until you confirm them). Search by keyword, or semantically with the local embedding model. |
+| **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
+| **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
+| **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
+| **Plain language** (optional) | Requests like "could you open the calculator", "what do I have saved about my goals?", "email jane@example.com and ask if Friday is still on" become a proposed exact command, which then goes through the same checks. |
+| **Interfaces** | A desktop window (Tkinter) and a command line, both over the same core. |
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Memory with categories and provenance](docs/screenshots/08-memory.png) | ![The append-only audit trail, including a refused command](docs/screenshots/09-audit-trail.png) |
+| Memory: categories, provenance, expiry | Audit trail: every action and refusal |
+| ![Research evidence ledger with a verified quotation](docs/screenshots/10-research-evidence.png) | ![Cancel stops a real model generation](docs/screenshots/07-cancelled.png) |
+| Research: verified quotation; relation computed by rule, labelled unverified | Cancelling a real local-model generation |
+
+More screenshots are in [docs/screenshots](docs/screenshots); all of them show demo data only.
 
 ## Requirements
 
-- Windows 11
-- Python 3.11 or newer (developed on 3.12.1)
-- No third-party runtime packages (standard library only)
+| | |
+|---|---|
+| OS | Windows 11 (64-bit) |
+| Python | 64-bit **Python 3.12** (verified). 3.13 is accepted by setup but untested. |
+| Memory | 8 GB RAM total. Without the model, Avite uses about 50 MB. Plain-language requests need **about 2 GB free** to load the local model; below that, Avite refuses to load it and says so. |
+| Disk | About 300 MB for packages, plus 1.1 GB for the two model files |
+| GPU, accounts, API keys | None. Avite uses no paid service and no API key. |
 
-## Install on Windows (no administrator rights)
+## Install
 
-1. Install **64-bit Python 3.12**, free, from [python.org](https://www.python.org/downloads/), or run
+1. Install 64-bit **Python 3.12**, free, from [python.org](https://www.python.org/downloads/), or run
    `winget install Python.Python.3.12`.
-2. Put the Avite folder where you want to keep it, then double-click **`setup.cmd`**. It:
-   - creates an isolated environment (`.venv`) with pinned packages;
-   - checks the model files (size and SHA-256);
-   - offers to download the missing ones (about 1.1 GB from Hugging Face) **only if you type `yes`**;
-   - adds Start Menu shortcuts.
-3. Start Avite from the **Start Menu: Avite > Avite**, which opens the desktop window without a
-   console. You can also double-click `start-avite.cmd`.
+2. Put the Avite folder where you want to keep it, then double-click **`setup.cmd`**. It needs no
+   administrator rights. It:
+   - creates an isolated environment (`.venv`) from fully pinned packages (`requirements.txt`, wheels
+     only; the llama-cpp-python wheel is checked against its SHA-256);
+   - checks the model files' size and SHA-256 against the model registry;
+   - lists any missing model files (about 1.1 GB from Hugging Face, free, no account) and downloads
+     them **only if you type `yes`**, verifying each one before use;
+   - adds Start Menu shortcuts: **Avite** (window) and **Avite (command line)**;
+   - runs a final check.
+3. Start Avite from **Start Menu > Avite > Avite**.
 
-**Running setup again** is always safe: it repairs the environment, re-checks the models and never
-changes your data. **If a step fails,** setup says what to do; the details are in `setup.log`.
+**Running setup again is safe:**
+- it reuses or repairs the environment, including rebuilding a `.venv` whose Python was removed;
+- it re-verifies the models;
+- it never changes your data.
+
+If a step fails, setup says what to do, and the details are in `setup.log`.
 
 **To remove Avite:**
-- Delete the Start Menu folder `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Avite`.
-- Delete the Avite folder. Your data is in its `data` subfolder unless you set `AVITE_DATA_DIR`, so
-  keep a copy if you want it.
+- delete the Start Menu folder `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Avite`;
+- delete the Avite folder. Your data is in its `data` subfolder, so keep a copy if you want it.
 
-## Run
+There is no standalone `.exe` installer; see [docs/r2-setup.md](docs/r2-setup.md) for why.
 
-```powershell
-cd C:\Users\user\Desktop\avite
-py app.py                         # interactive
-py app.py -c "memory"             # run one or more commands and exit (-c is repeatable)
-py app.py --data-dir D:\AviteData # use another data directory
-```
+### Model download and verification
+
+| Model | Use | File | Size | Licence |
+|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (Q4_K_M GGUF) | Plain-language interpretation, drafting, reply suggestions | `qwen2.5-1.5b-instruct-q4_k_m.gguf` | 1.12 GB | Apache-2.0 |
+| all-MiniLM-L6-v2 (F16 GGUF) | Semantic memory and passage ranking | `all-MiniLM-L6-v2-f16.gguf` | 46 MB | Apache-2.0 |
+
+Downloads resume after an interruption. A file whose size or SHA-256 does not match is discarded.
+Avite itself re-checks a model's size and SHA-256 before it first loads it in each session, and
+refuses a mismatching file. Without the models, every exact command still works.
+
+## Start
+
+| How | What |
+|---|---|
+| Start Menu > Avite > Avite | Desktop window with plain-language requests (`pythonw app.py --gui --ai`) |
+| Start Menu > Avite > Avite (command line) | Interactive command line with plain-language requests |
+| `.venv\Scripts\python.exe app.py` | Command line, exact commands only (no model) |
+| `.venv\Scripts\python.exe app.py -c "memory" -c "queue"` | Run commands and exit (`-c` is repeatable) |
+| `--data-dir <folder>` | Use another data folder (default `data\`, or `AVITE_DATA_DIR`) |
 
 **Desktop window:**
+- Commands run in the background, so the window stays responsive.
+- **Cancel** stops a step that is using the local model. It is honest about steps it cannot stop,
+  such as a web fetch.
+- Approvals open a dialog showing exactly what will be approved. Only the **Confirm** button
+  approves; Enter, Escape and closing the dialog all decline.
+- The status bar shows the model state and the number of pending approvals.
 
-```powershell
-pythonw app.py --gui              # window, no console
-pythonw app.py --gui --ai         # with plain-language requests (local model)
+## Example session
+
+```text
+> remember I prefer short, friendly emails
+Remembered (#1) as communication preference.
+
+> draft email to jane@example.com | Subject: Friday | Hi Jane,\nIs Friday still on?\nThanks
+Draft #1 saved locally. Approval request #1 queued (pending).
+    Payload SHA-256: 8f4a0f38…
+Nothing has been sent. Review with 'queue', then 'approve 1' or 'reject 1'.
+
+> approve 1                      (shows the exact request; you type 'yes')
+Approved request #1. Sending is not implemented in Phase 1: nothing was sent.
+
+> open cmd
+'cmd' is not an allowlisted application. Allowed: calculator, file explorer, notepad.
+
+> research add https://www.who.int/news-room/fact-sheets/detail/malaria
+> research claim Malaria deaths fell globally in 2024
+> research extract 1
+> research evidence 1
+Status (UNVERIFIED automatic suggestion, not a fact check): Contradicted …
+  [E1] "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023."
+        chars 3041-3133; quote verified against stored text; computed by rule from stated figures
 ```
 
-- **Same core as the command line,** with the same commands.
-- **Approvals and other confirmations** open a dialog that shows exactly what will happen.
-  - Only the **Confirm** button approves; Enter, Escape and closing the dialog all decline.
-- **Long operations** run in the background. **Cancel** can stop a step that is using the local
-  model, but not other steps, such as a web fetch.
-- **The status bar** shows the model state and the number of pending approvals.
-- **Memory needed:** plain-language requests need about **2 GB of free memory** to load the local
-  model. Below that, Avite refuses to load it and says so, and exact commands keep working.
-  Measurements: `docs/r1-desktop-window.md`.
-
-Data lives in `data\` next to `app.py` (database `avite.db`, logs in `logs\`), unless
-`AVITE_DATA_DIR` is set (environment variable or `.env`; see `.env.example`).
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `open notepad` / `open calculator` / `open file explorer` | Launch an allowlisted app |
-| `open youtube` / `open whatsapp` / `open gmail` / `open google` | Open a known website |
-| `open example.com`, `open https://...` | Open any http(s) website |
-| `remember I prefer concise email drafts` | Save a memory (category guessed: preference, communication, goal, project, fact) |
-| `remember goal: ...`, `remember temporarily: ...` | Choose the category; temporary memories expire after 24 h |
-| `memory` / `memory goals` / `memory birthday` | List by category / one category / search (semantic with `--ai`) |
-| `memory edit 3 <text>`, `memory move 3 goal`, `memory confirm 3` | Correct, recategorise, accept an AI-suggested memory |
-| `forget 3` | Delete memory #3 |
-| `contact add Sam \| relationship: girlfriend \| tone: warm, short` | Add a contact (`contact set`, `contact note`, `contact forget`, `contacts`) |
-| `reply to Sam \| say sorry, I was in meetings` | Copy their message first (Ctrl+C): suggests replies with `--ai` |
-| `explain from Sam`, `revise make it warmer` | What the copied message seems to say; change the suggestion |
-| `research add https://...` | Fetch one page you choose (robots.txt respected, polite, 2 MB cap) and keep its text |
-| `research paste` | Same for links on the clipboard (lists them and asks first) |
-| `research sources`, `research show 1`, `research refresh 1`, `research forget 1` | Manage retrieved sources |
-| `research plan <question>` | Plan a search: chosen sources (with reasons), sub-questions and the exact queries. Nothing is sent |
-| `research run` | Approve the plan (type `yes`) and search Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Overflow or GitHub |
-| `research results`, `research select 1,3` | Review candidates (authors, dates, DOI or arXiv ID, relevance); fetch the chosen ones (asks first) |
-| `research claim <statement>`, `research extract 1` | Check a claim against your stored sources (offline): exact, verified quotations |
-| `research evidence 1` | Evidence ledger: verified quotations with provenance, conflicts, source facts. Automatic relations and the status are unverified suggestions, not a fact check |
-| `research mark 3 supports`, `research reject 3` | Confirm, correct or discard an evidence item (model labels are unverified until you confirm them) |
-| `research query 2 <words>`, `research drop 2`, `research providers a,b`, `research cancel` | Revise or cancel a plan before it runs |
-| `use 1` / `copy 1` | Queue suggestion 1 as a WhatsApp draft for approval / copy it to paste yourself |
-| `draft email to a@b.com \| Subject: Follow-up \| Hello...` | Save a local draft and queue it for approval (`\n` = line break) |
-| `edit 1 body New text` (or `to` / `subject`) | Change a pending or approved draft; the old request is superseded and the new one needs approval again |
-| `queue` / `queue all` | Pending requests / full history |
-| `show 1` | Full content and SHA-256 of request #1 |
-| `approve 1` | Shows the exact request, asks you to type `yes` |
-| `reject 1` | Reject request #1 |
-| `audit` / `audit 50` | Recent audit-log entries |
-| `help`, `exit` | |
-
-## Natural language (optional local AI)
-
-```powershell
-py app.py --ai                      # default model: qwen2.5-1.5b (see DEVELOPMENT.md to install)
-py app.py --model qwen3-4b
-```
-
-With `--ai`, anything that is not an exact command is interpreted by a small model that
-runs entirely on this PC, e.g. "could you open the calculator", "what do you remember
-about my email preferences", "email jane@example.com and ask if Friday is still on".
-
+With the local model (`--ai`), anything that is not an exact command is interpreted as a
+*proposed* command.
+- **Measured** on a 60-request evaluation on the target machine:
+  - 45/60 requests got the correct action;
+  - the 3 invented email addresses the model proposed were all refused by grounding;
+  - the only 2 runnable wrong commands were refused by the app allowlist.
 - Exact commands never touch the model.
-- Reading actions and preparing drafts run directly; drafts still wait for `approve <id>`.
-- Opening apps, remembering, forgetting and editing show the exact command first and run
-  only after you type `yes`.
-- The model cannot approve, reject or send anything. It also refuses to make up email
-  addresses, websites or item numbers you did not mention.
-- `model` shows its state and memory use; `model unload` frees the memory immediately. It
-  unloads by itself after 5 minutes idle (`AVITE_MODEL_IDLE_SECONDS`).
-- The model needs about 1.9 GB of free RAM. If less is free, Avite refuses to load it and
-  says so; set `AVITE_MODEL_MEMORY_CHECK=warn` to load anyway (slower while Windows pages).
-- Anything containing "approve" or "reject" is never interpreted: type `approve <id>` exactly.
-- Email requests ("email john@example.com that I'll be late") are drafted in two passes (plan,
-  then text). Sentences that add details you didn't give are pointed out, and the draft waits for
-  your approval.
-- `open whatsapp` opens WhatsApp Desktop if it's installed, otherwise WhatsApp Web.
-- Research fetches a page only when you type `research add` (or confirm `research paste`). It
-  respects robots.txt and refuses local/private network addresses. Retrieved text is stored as
-  data and never followed as instructions. It is free: no API keys and no paid services.
-- Message help reads the clipboard only when you ask (`reply`, `explain`, "help me reply to
-  this"). It never reads or monitors messages by itself, and it never sends anything.
+- **Runs directly:** read-only requests, draft preparation (drafts still wait for approval), and
+  opening allowlisted apps and known websites.
+- **Needs your `yes` first:** any other web address, remembering, forgetting and editing. Avite
+  shows the exact command before running it.
+- Anything containing "approve" or "reject" is never interpreted: you must type `approve <id>`.
 
-## Safety model (short version)
+Type `help` for the full command list.
 
-- Only allowlisted apps can launch, by absolute path, with no shell.
-- Only `http`/`https` URLs open; `file:`, `javascript:`, protocol handlers, embedded
-  credentials and non-ASCII hostnames are refused.
-- Approvals are bound to a SHA-256 of the exact payload. If the draft changes, the
-  request is permanently invalidated. Editing a draft supersedes its request (and revokes any
-  approval). Only you (not an AI model) can approve, and an approval is only valid for
-  execution for 24 hours.
-- Every action, refusal and error is written to an append-only audit log.
+## Security and privacy boundaries
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for details, [DEVELOPMENT.md](DEVELOPMENT.md) to
-work on the code and [TESTING.md](TESTING.md) for the test strategy.
+- **Local by default:** the database, memories, drafts, audit log and models stay on your PC.
+- **Network:** exactly one module may use the network (research fetching, enforced by a test). It
+  runs only on a research command you type, and discovery queries go out only after you approve
+  them.
+- **Sending:** none. No code sends email, messages or applications. Approval only records your
+  decision.
+- **The model is untrusted:**
+  - its output is schema-validated and grounded in your own words (addresses, URLs and ids must
+    appear in what you typed);
+  - its proposals cannot approve, reject, send or change memory without your typed confirmation;
+  - permissions are default-deny per origin.
+- **Retrieved and copied text is data, never instructions.**
+- **Audit:** an append-only log (enforced by database triggers) records every action, refusal and
+  error. Message and research text are kept out of it.
+
+Details, including what is *not* protected: [SECURITY.md](SECURITY.md).
+
+## Architecture
+
+The interfaces (window and command line) feed one core. Text goes to the deterministic router; if
+it isn't an exact command, it goes to the model interpreter instead. Either way it then passes the
+policy engine, the handlers, the approval queue for anything outbound, and the audit log, all on
+SQLite. The models run in separate worker processes. See [ARCHITECTURE.md](ARCHITECTURE.md),
+including which parts are deterministic and which use AI.
+
+**Stack:**
+- Python 3.12 (standard library for the core: `sqlite3`, `tkinter`, `urllib`, `ctypes`);
+- llama-cpp-python 0.3.38 (CPU) for both models;
+- Pydantic 2 for validated model output;
+- truststore for HTTPS through the Windows certificate store;
+- pytest.
+
+## Current limitations
+
+- **Model quality:** the 1.5B model is the weak point.
+  - Plain-language understanding depends on wording; it sometimes asks a clarifying question
+    where a lookup was expected.
+  - Writing quality is modest.
+  - In research, automatic relations are often wrong, so they are always labelled *unverified*
+    until you confirm them (measured: [evaluation/r3](evaluation/r3/README.md)).
+- **Speed:** the first plain-language request loads the model, which takes about 30 s on the
+  target machine.
+- **No sending,** no WhatsApp or email integration: drafts are copied or approved, not sent.
+- **No standalone installer;** Python must be installed first.
+- **Not yet built:** tray icon, global hotkey and voice (planned, not started).
+- **Research:** there is no general web search, only key-free APIs and pages you add.
+  JavaScript-only pages, PDFs and paywalled pages are not readable.
+- **Database:** no automatic backup.
+- **Approval fingerprints** detect changes but are not keyed. Someone who can already write to
+  your files could forge a request (see SECURITY.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Components, data flow, deterministic vs AI, external boundaries |
+| [SECURITY.md](SECURITY.md) | Implemented protections, how they are tested, known gaps |
+| [docs/portfolio.md](docs/portfolio.md) | Product overview, five-minute demo, engineering decisions, future work |
+| [docs/design-notes.md](docs/design-notes.md) | Detailed design record (decisions, measurements, history) |
+| [DEVELOPMENT.md](DEVELOPMENT.md) / [TESTING.md](TESTING.md) | Working on the code; test strategy |
+| [docs/r1-desktop-window.md](docs/r1-desktop-window.md), [docs/r2-setup.md](docs/r2-setup.md), [docs/r3-reliability.md](docs/r3-reliability.md) | Release verification records (window, setup, reliability) |
+| [CHANGELOG.md](CHANGELOG.md) | History by milestone |
+
+Status: a working personal project and portfolio piece (version 0.1.0). It is not a
+production-grade or security-certified product.

@@ -3,32 +3,33 @@
 ## Setup
 
 ```powershell
-cd C:\Users\user\Desktop\avite
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\python -m pytest
+setup.cmd                                       # .venv with the pinned runtime packages + model check
+.venv\Scripts\python -m pip install pytest==9.2.0
+.venv\Scripts\python -m pytest                  # full suite, about 2-3 minutes
 ```
 
-The app itself needs only the standard library (`py app.py` works without the venv).
-`pytest==9.2.0` is the only development dependency.
+- `setup.cmd` installs exactly what users get (`requirements.txt`, pinned, wheels only) and checks
+  the models. `docs/r2-setup.md` describes its options, such as `--models check|skip|download`
+  and `--no-shortcuts`.
+- The core (exact commands) needs only the standard library. The tests use fake models, so they
+  need no model files.
+- `pytest==9.2.0` is the only development dependency.
+- `pyproject.toml` still defines `ai`/`dev` extras for an editable install. `requirements.txt` is
+  the source of truth for versions.
 
-## Local AI setup (optional)
+## Local models
+
+Model files go in `data\models\` (git-ignored). `setup.cmd` downloads the default ones after a
+typed `yes` and verifies them. Avite refuses a file whose size or SHA-256 differs from
+`avite/intelligence/model_registry.py`.
+
+| Key | File | Size | Licence | Status |
+|---|---|---|---|---|
+| `qwen2.5-1.5b` | qwen2.5-1.5b-instruct-q4_k_m.gguf | 1.12 GB | Apache-2.0 | default |
+| `minilm-l6` | all-MiniLM-L6-v2-f16.gguf | 46 MB | Apache-2.0 | semantic memory (used automatically with `--ai` if present) |
+| `qwen3-4b` | Qwen3-4B-Q4_K_M.gguf | 2.50 GB | Apache-2.0 | in the registry, but **not recommended on 8 GB** (see the benchmark below); never downloaded by setup |
 
 ```powershell
-.venv\Scripts\python -m pip install -e ".[ai,dev]" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-```
-
-Model files go in `data\models\` (git-ignored). Download from the publisher (Qwen on
-Hugging Face); `data\models\SHA256SUMS` lists the expected checksums, and Avite refuses a
-file whose size or SHA-256 differs from `avite/intelligence/model_registry.py`.
-
-| Key | File | Size | Licence |
-|---|---|---|---|
-| `qwen2.5-1.5b` | qwen2.5-1.5b-instruct-q4_k_m.gguf | 1.12 GB | Apache-2.0 |
-| `qwen3-4b` | Qwen3-4B-Q4_K_M.gguf | 2.50 GB | Apache-2.0 |
-
-```powershell
-curl.exe -L -C - -o data\models\qwen2.5-1.5b-instruct-q4_k_m.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
 py scripts\benchmark_models.py qwen2.5-1.5b     # memory, latency, accuracy on scripts\nl_eval.json
 ```
 
@@ -90,7 +91,7 @@ date kept apart from retrieval time).
 
 ### Research R3 (2026-11-28)
 
-`py scripts\evidence_eval.py [--model]`: see ARCHITECTURE.md for the table. Model mode takes about
+`py scripts\evidence_eval.py [--model]`: see docs/design-notes.md for the table. Model mode takes about
 140 s for 16 pairs on this machine (MiniLM + Qwen, under memory pressure).
 
 Real-source validation: `py scripts\r3_validation.py --cases evaluation\r3\cases_proposed.json

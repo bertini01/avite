@@ -54,7 +54,7 @@
 ## Milestone 4: Independent research (zero-cost design agreed 2026-11-27; not implemented)
 
 Zero-cost policy: no paid APIs, no API keys (including free tiers), no subscriptions or cloud
-inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
+inference. See docs/design-notes.md "Zero-cost policy" and "Research engine".
 
 - [x] PO decision: NO DuckDuckGo scraping (no official API, conflicting robots, CAPTCHAs)
 - [x] R1 source ingestion (2026-11-27): `research add|paste|sources|show|refresh|forget`, stdlib fetch
@@ -99,7 +99,8 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 - [x] R2 setup and launch (2026-11-29): setup.cmd, Start Menu shortcuts, consent-gated verified model download
       (docs/r2-setup.md); PyInstaller/Inno Setup deferred
 - [x] R3 reliability pass (2026-11-30): 10 scenarios, 6 defect groups fixed (docs/r3-reliability.md); awaiting PO review
-- [ ] R4 portfolio presentation (not started; awaits review of R3)
+- [x] R4 portfolio presentation and release preparation (2026-11-30): README, ARCHITECTURE, SECURITY,
+      docs/portfolio.md, screenshots; awaiting PO review
 
 - [ ] Windows installer (PyInstaller + Inno Setup), Start Menu and optional desktop shortcut
 - [ ] Double-click start; no Python commands; first-run model download with checksums

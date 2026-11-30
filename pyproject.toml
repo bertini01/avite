@@ -5,18 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "avite"
 version = "0.1.0"
-description = "Avite: a local-first personal AI desktop assistant (Phase 1: core)."
+description = "Avite: a local-first personal assistant for Windows (local AI proposes, deterministic code executes)."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 # Standard library only, plus truststore: research fetching verifies HTTPS certificates
 # through Windows itself (Python's own view of the Windows store missed GitHub's root CA,
 # measured 2026-11-27). Without it Avite falls back to the standard ssl module.
 dependencies = ["truststore==0.10.5"]
 
 [project.optional-dependencies]
-# Local AI (Milestone 2). llama-cpp-python publishes CPU wheels for Windows on its
-# own index; install with:
-#   pip install -e ".[ai]" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# Local AI. Users install through setup.cmd from requirements.txt (exact pins; llama-cpp-python CPU
+# wheel by release URL + SHA-256). These extras are for editable development installs only.
 ai = ["llama-cpp-python==0.3.38", "pydantic==2.14.4"]
 dev = ["pytest==9.2.0", "pydantic==2.14.4"]
 

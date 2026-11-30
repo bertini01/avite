@@ -1,5 +1,27 @@
 # Changelog
 
+## R4: portfolio presentation and release preparation (2026-11-30)
+
+Documentation only; no product behaviour changed.
+- New README: purpose, principles, capabilities, requirements, setup, model consent and
+  verification, an example session, boundaries and limitations.
+- New `ARCHITECTURE.md`: Mermaid overview, deterministic vs AI components, external boundaries,
+  process and threading model.
+- The previous detailed `ARCHITECTURE.md` is now `docs/design-notes.md`. Statuses were corrected:
+  - the ChatGPT handoff, the research report phase and the research opt-in setting are marked "not
+    implemented";
+  - the desktop window and setup are marked done.
+- New `SECURITY.md`: implemented protections with their tests, and known gaps.
+- New `docs/portfolio.md`: product overview, a five-minute demo, engineering decisions,
+  limitations and future work.
+- Four new screenshots of the real window on demo data, made by `scripts/portfolio_shots.py`:
+  memory, audit trail, research evidence, startup failure.
+- Cleanup:
+  - removed `model.ipynb`, a stray environment-check notebook;
+  - fixed outdated setup instructions in `DEVELOPMENT.md`, the test timing in `TESTING.md`, and
+    the `pyproject.toml` metadata (Python ≥3.12, description);
+  - example contact names in the docs changed to neutral ones.
+
 ## R3: reliability pass (2026-11-30)
 
 - 10 failure scenarios reproduced on isolated data and an isolated copy (`docs/r3-reliability.md`).

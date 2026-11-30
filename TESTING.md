@@ -1,7 +1,7 @@
 # Testing
 
 ```powershell
-.venv\Scripts\python -m pytest          # full suite (~5 s)
+.venv\Scripts\python -m pytest          # full suite: 693 tests, about 2-3 minutes
 .venv\Scripts\python -m pytest -k approv  # subset
 ```
 

@@ -276,7 +276,7 @@ def _github_parse(body: str, query: str) -> list[Candidate]:
 
 
 # Access conditions verified from the providers' official documentation on 2026-11-27
-# (see ARCHITECTURE.md, "R2 provider policies"). Spacing includes a safety margin.
+# (see docs/design-notes.md, "R2 provider policies"). Spacing includes a safety margin.
 PROVIDERS: dict[str, Provider] = {p.key: p for p in (
     Provider("wikipedia", "Wikipedia", "en.wikipedia.org", 6.0, 2,
              "MediaWiki Action API: no key; sequential; maxlag; without contact info in the User-Agent a client "
