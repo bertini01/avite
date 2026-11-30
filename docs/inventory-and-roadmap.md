@@ -27,7 +27,7 @@ the code wins.
 | Approval queue with SHA-256 binding | `security/approvals.py`: checked when shown, approved and executed; edits supersede; 24 h TTL for execution | U, I, E (window dialog) | Unkeyed hash (a local attacker with file access can forge) |
 | Append-only audit log | `security/audit.py` + database triggers; private text kept out | U, I | Unbounded growth; no viewer beyond `audit [n]` |
 | SQLite persistence and migrations | `memory/database.py`, v1→v7, one transaction per migration; validated local backups and recovery | U, I, E (upgrade from v1–v6; hard kill at migration points; CLI/GUI restore) | Backups are unencrypted, same-device and unbounded; no export |
-| App and website launcher | Allowlisted executables by absolute path, `shell=False`; http(s) only | U, I, H (manual launch checklist) | 3 apps and 4 catalog sites; allowlist not user-editable |
+| App and website launcher | Built-ins plus validated `data/permissions.json` additions/removals; custom apps are local absolute existing `.exe` files; sites use safe `http(s)` URLs; user-added entries stay user-only for model-origin requests | U, I, E (bad config refuses startup; custom entry launch; model policy) | Common shells/interpreters are blocked; custom permissions require file editing and restart |
 | Personal memory answers and updates | `memory/personal.py`; category-independent grounded answers from confirmed, unexpired records; exact-field correction proposals, confirmation and immutable history | U, I, E (CLI and GUI confirmation path) | Conservative field vocabulary; unsupported corrections ask instead of updating; no free-form synthesis |
 | Semantic memory search | MiniLM worker, vector cache, keyword fallback | U, I, M (16/16 top-1 on paraphrases vs 2/16 keyword, 2026-11-26) | Small paraphrase set |
 | Local model lifecycle | `model_manager.py`: worker per model, SHA-256 check, memory guard, cancel, crash recovery, idle unload | U, I, E, M (load + answer 32–36 s; cancel 1.4–1.8 s; peak 1,843 MiB) | First request ~30 s (model load) |
@@ -57,7 +57,7 @@ the code wins.
 |---|---|---|
 | Memory lifecycle | Exact-duplicate refusal; "similar memory" notice; edit / move / confirm; temporary expiry | General natural-language correction coverage is intentionally limited to recognized fields; ambiguous updates need a typed clarification |
 | Desktop experience | Chat, memory browser (confirm/forget), pending approvals (show/approve/reject), research source manager, backup/restore, history (Up/Down), Cancel and status bar | Long research steps cannot be cancelled; no progress for multi-step work |
-| Deterministic automation | Launch allowlisted apps and sites; WhatsApp Desktop via protocol | User-editable allowlist (TODO); no other local workflows |
+| Deterministic automation | Launch allowlisted apps and sites; WhatsApp Desktop via protocol | User-editable entries are managed through `permissions.json`; no other local workflows |
 | Data protection | Daily and pre-migration snapshots; explicit backup/list/restore; startup recovery preserves damaged files | U, I, E (`tests/test_backups.py`) | Same-device, unencrypted, indefinite retention; no export |
 
 ### D. Planned, not implemented
@@ -95,8 +95,8 @@ Since M1, everyday phrasings are first handled by the deterministic phrase layer
 | B2 | **High** | Memory questions return a list, or a clarifying question, instead of an answer | R1 real-model validation |
 | B3 | **High → addressed by M3** | Local verified backups and recovery are implemented; no off-device backup or export. | `tests/test_backups.py` |
 | B4 | Medium | No contradiction or update handling in memory | `personal.py` (`SIMILAR_NOTICE` only) |
-| B5 | Medium | Window is console-like: approvals and memories only via typed commands; research steps not cancellable | `gui.py` |
-| B6 | Medium | App/site allowlist fixed in code | `config.py`; TODO |
+| B5 | Medium → partially addressed by M4 | Window previously lacked workflow views; research steps still cannot be cancelled and multi-step work has no progress | `gui.py`; `tests/test_gui.py` |
+| B6 | Medium → addressed by M5 | App/site permissions were fixed in code | `config.py`; `tests/test_permissions_config.py` |
 | B7 | Medium | Research relation quality (false support 12/33) | `evaluation/r3/post/` |
 | B8 | Low | `confidence` unused in decisions | `assistant.py` |
 | B9 | Low | Audit log grows without bound | No retention code |
@@ -117,7 +117,7 @@ report → PO review.
 | **M2** (implemented 2026-11-30; awaiting review) | Memory answers and updates | B2, B4 | M1 (shared phrase layer) | Confirmed, unexpired memories answer paraphrases across categories with IDs/provenance; missing/conflicting data abstains; recognized exact-field corrections require confirmation and stale-target validation; history transaction and v1–v6 upgrades tested |
 | **M3** (implemented 2026-11-30) | Local backup and restore | B3 | — | Verified SQLite snapshots before each migration and daily; manual backup/list; confirmed restore; CLI recovery from corrupt DB; old DB and sidecars preserved; no automatic deletion |
 | M4 (baseline delivered; progress/cancel remain) | Desktop workflow views | B5 | M1–M3 (stable commands) | Shared-core memory, approval, research and backup views/actions; approvals still require the existing core confirmation; CLI parity; responsiveness ≤ 100 ms stalls. Research progress/cancellation remains open. |
-| M5 | User-editable allowlist | B6 | — | JSON in the data folder, validated with the same rules (absolute paths, http(s) only); invalid entries refused at startup with a clear message; tests |
+| **M5 (implemented)** | User-editable allowlist | B6 | — | `permissions.json` overlays built-ins; local absolute existing `.exe` paths and safe `http(s)` URLs; invalid entries refused at startup; model-origin access to custom entries still needs user confirmation |
 | M6 | Research evidence quality (P3) | B7 | Human gold set (PO) | Per the P3 design: extraction benchmark against human gold; false support measurably below 12/33 without losing quote verification |
 | — | Repository hygiene (PO decisions) | B10, B11 | — | Licence chosen; CI (pytest on `windows-latest`); screenshots refreshed; email in `60e0060` resolved |
 

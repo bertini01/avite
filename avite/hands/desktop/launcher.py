@@ -57,7 +57,8 @@ class AppLauncher:
         return self._names.get(" ".join(name.lower().split()))
 
     def executable_for(self, canonical: str) -> Path:
-        return self.system_root / self.apps[canonical]
+        configured = Path(self.apps[canonical])
+        return configured if configured.is_absolute() else self.system_root / configured
 
     def launch(self, name: str) -> str:
         canonical = self.resolve(name)

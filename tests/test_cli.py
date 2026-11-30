@@ -42,6 +42,18 @@ def test_failed_command_sets_exit_code(tmp_path):
     assert r.returncode == 1 and "Blocked" in r.stdout
 
 
+def test_invalid_permissions_fail_startup_with_a_clear_error(tmp_path):
+    (tmp_path / "permissions.json").write_text(
+        '{"apps": {"editor": "relative.exe"}}', encoding="utf-8",
+    )
+    result = avite(tmp_path, "-c", "help")
+    assert result.returncode == 2
+    assert "Avite could not load its permissions" in result.stderr
+    assert "absolute .exe path" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert not (tmp_path / "avite.db").exists()
+
+
 def test_interactive_session_with_approval(tmp_path):
     script = "\n".join([
         "help",

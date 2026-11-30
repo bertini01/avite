@@ -24,7 +24,7 @@ milestone, with the product owner's ("PO") reviews and decisions. Older section 
 
 - [x] `edit` command (Milestone 1)
 - [x] Local database snapshots before migrations and daily; confirmed restore and corrupt-startup recovery
-- Make the app/site allowlist user-editable (JSON in the data directory)
+- [x] User-editable app/site allowlist (`permissions.json` in the data directory)
 - Desktop-app variants (e.g. WhatsApp Desktop) when installed
 
 ## Milestone 1: Core stabilization (done)

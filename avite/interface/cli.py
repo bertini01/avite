@@ -148,7 +148,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")  # never crash on unprintable characters
     args = _parse_args(argv)
-    settings = Settings.load(args.data_dir)
+    try:
+        settings = Settings.load(args.data_dir)
+    except AviteError as exc:
+        return _startup_failed(f"Avite could not load its permissions: {exc}", gui=args.gui)
     if args.model or args.ai:
         settings = dataclasses.replace(settings, model=args.model or settings.model or DEFAULT_MODEL)
     try:

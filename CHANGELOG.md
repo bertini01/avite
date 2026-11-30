@@ -1,5 +1,17 @@
 # Changelog
 
+## M5: user-manageable app and site permissions
+
+- Added optional `data/permissions.json` overlays for custom applications/sites and for
+  disabling built-ins. Custom app paths must be existing local absolute `.exe` files; common shells and
+  script interpreters are refused. Site entries use the existing safe URL validator.
+- Invalid, ambiguous or unreadable permission files fail startup with a user-facing error; Avite
+  never silently broadens permissions by falling back to defaults.
+- Custom app/site entries are user-only for model-origin requests; model proposals require the
+  existing explicit confirmation path. Default model permissions remain unchanged.
+- Tests cover config validation, custom launch/open through fakes, model policy boundaries and
+  clear CLI startup failure.
+
 ## M4: desktop workflow views (baseline delivered)
 
 - Added Chat, Memory, Approvals, Research and Backups tabs to the existing Tk window.

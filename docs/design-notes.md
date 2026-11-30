@@ -15,7 +15,7 @@ decisions, measurements and plans made milestone by milestone. **For the current
 ```text
 app.py                      entry point (py app.py)
 avite/
-  config.py                 Settings, allowlisted apps and websites, .env loading
+  config.py                 Settings, built-in and user-configured app/site allowlists, .env loading
   errors.py                 handled (user-facing) error types
   logging_setup.py          diagnostic log: data/logs/avite.log
   core/

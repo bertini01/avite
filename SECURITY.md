@@ -95,11 +95,20 @@ attacker can edit the database, the code or the models directly.
   append-only revision records; memory contents are not copied into audit details.
 - **User-only:** all research commands. The model can never cause a network request.
 - **Applications:**
-  - a fixed allowlist, started by absolute path under `%SystemRoot%`;
-  - `shell=False`, with no arguments taken from text.
-- **Websites:** `http`/`https` only. `file:`, `javascript:`, `data:`, protocol handlers, embedded
-  credentials, control characters and non-ASCII hosts are refused.
-- **Tests:** `test_hands.py`, `test_validation.py`, `test_intelligence.py`.
+  - built-in entries use absolute paths under `%SystemRoot%`; optional user entries in
+    `data\permissions.json` must name an existing local absolute `.exe` path;
+  - shells and common script interpreters are rejected, and launches use `shell=False` with no
+    arguments taken from text;
+  - custom applications are user-only. A model request for one requires the user to confirm the
+    exact command; adding it does not grant the model a new direct action.
+- **Websites:** built-in and user-added named entries use `http`/`https` validation. `file:`,
+  `javascript:`, `data:`, protocol handlers, embedded credentials, control characters and
+  non-ASCII hosts are refused. User-added sites, like user-added apps, require confirmation when
+  proposed by the model.
+- **Configuration failure:** malformed or unsafe permissions stop startup with a clear error;
+  Avite does not fall back to the wider built-in allowlist.
+- **Tests:** `test_permissions_config.py`, `test_cli.py`, `test_hands.py`, `test_validation.py`,
+  `test_intelligence.py`.
 
 ### 5. Audit logging
 - **Coverage:** every command (except `help`/`exit`), refusal, approval decision and error gets a

@@ -5,8 +5,8 @@ Default deny: an intent missing from the table is refused for every origin.
 The language model (Origin.MODEL) may:
 * read (memories, queue, contacts) and prepare local drafts / reply suggestions
   that never leave the PC without an explicit typed approval;
-* open allowlisted applications and *catalog* websites (PO decision 2026-11-26),
-  but never an arbitrary URL; that needs the user's confirmation.
+* open built-in allowlisted applications and catalog websites (PO decision 2026-11-26);
+  user-added apps/sites and arbitrary URLs need the user's confirmation.
 It can never approve, reject, alter memory or contacts, or exit.
 """
 
@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Mapping
 
+from avite.config import DEFAULT_APP_ALIASES, DEFAULT_APPS, DEFAULT_SITES
 from avite.core.commands import Command, Intent, Origin
 
 _USER = frozenset({Origin.USER})
@@ -91,12 +92,23 @@ ArgumentRule = Callable[[Command], str | None]  # returns a denial reason or Non
 
 
 def _model_websites_only_from_catalog(command: Command) -> str | None:
-    if "site" not in command.args:
+    site = command.args.get("site")
+    if site is None:
         return "Opening an address that is not in the trusted site list needs your confirmation."
+    if site not in DEFAULT_SITES:
+        return "Opening a user-added website needs your confirmation."
+    return None
+
+
+def _model_builtin_apps_only(command: Command) -> str | None:
+    name = " ".join(str(command.args.get("app", "")).lower().split())
+    if name not in DEFAULT_APPS and name not in DEFAULT_APP_ALIASES:
+        return "Opening a user-added application needs your confirmation."
     return None
 
 
 ARGUMENT_RULES: Mapping[tuple[Intent, Origin], ArgumentRule] = {
+    (Intent.OPEN_APP, Origin.MODEL): _model_builtin_apps_only,
     (Intent.OPEN_WEBSITE, Origin.MODEL): _model_websites_only_from_catalog,
 }
 
