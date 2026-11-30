@@ -54,6 +54,8 @@ Avite commands
                              List memories by category, or search them
   memory edit|move|confirm <id> ...
                              Correct, recategorise, or accept an AI-suggested memory
+  memory propose <field> | <new text>
+                             Safely propose a correction to one confirmed memory
   forget <id>                Delete a memory
   draft email to <address> | Subject: <subject> | <body>
                              Save a local email draft and queue it for approval
@@ -152,6 +154,8 @@ class Dispatcher:
             Intent.MEMORY_EDIT: self._memory_edit,
             Intent.MEMORY_MOVE: self._memory_move,
             Intent.MEMORY_CONFIRM: self._memory_confirm,
+            Intent.MEMORY_PROPOSE: self._memory_propose,
+            Intent.MEMORY_REVISE: self._memory_revise,
             Intent.DRAFT_EMAIL: self._draft_email,
             Intent.EDIT_DRAFT: self._edit_draft,
             Intent.QUEUE: self._queue,
@@ -280,14 +284,12 @@ class Dispatcher:
         query, category = command.args.get("query"), command.args.get("category")
         self.memory.purge_expired()
         if query:
-            hits = self.memory.search(query)
-            if not hits:
-                return CommandResult(True, "No matching memories.", data=[])
-            method = hits[0].method
-            lines = [f"Memories matching '{query}' ({method} search):"]
-            lines += [f"  {describe(h.memory)}" + (f"  ({h.score:.2f})" if method != "keyword" else "") for h in hits]
-            return CommandResult(True, "\n".join(lines), data=[h.memory for h in hits],
-                                 audit_details={"count": len(hits), "method": method})
+            answer = self.memory.answer(query)
+            method = answer.method
+            heading = f"Memory answer ({method} search):\n" if method else ""
+            return CommandResult(True, heading + answer.text, data=list(answer.memories),
+                                 audit_details={"count": len(answer.memories), "method": method,
+                                                "conflicting": answer.conflicting})
         memories = self.memory.recall(category=MemoryCategory(category) if category else None)
         if not memories:
             return CommandResult(True, "No memories saved yet." if not category else "No memories in that category.", data=[])
@@ -315,6 +317,25 @@ class Dispatcher:
     def _memory_confirm(self, command: Command, origin: Origin) -> CommandResult:
         m = self.memory.confirm(command.args["id"])
         return CommandResult(True, f"Confirmed: {describe(m)}", data=m, audit_details={"memory_id": m.id})
+
+    def _memory_propose(self, command: Command, origin: Origin) -> CommandResult:
+        field = command.args["field"]
+        proposal = self.memory.propose_correction(
+            command.args["content"], expected_attribute=None if field == "unknown" else field,
+            target_id=command.args.get("target_id"),
+        )
+        if proposal.outcome == "conflict":
+            details = {"memory_id": proposal.memory.id, "field": field, "outcome": proposal.outcome}
+        else:
+            details = {"field": field, "outcome": proposal.outcome}
+        return CommandResult(True, proposal.message, data=proposal, audit_details=details)
+
+    def _memory_revise(self, command: Command, origin: Origin) -> CommandResult:
+        memory = self.memory.edit(
+            command.args["id"], command.args["content"], expected_fingerprint=command.args["fingerprint"],
+        )
+        return CommandResult(True, f"Updated: {describe(memory)}", data=memory,
+                             audit_details={"memory_id": memory.id, "corrected": True})
 
     def _draft_email(self, command: Command, origin: Origin) -> CommandResult:
         a = command.args

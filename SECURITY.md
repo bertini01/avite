@@ -89,6 +89,10 @@ attacker can edit the database, the code or the models directly.
   - Only bare domains or `http(s)` addresses without credentials are offered.
   - The audit records the rule and intent, never the user's words.
   - Tests: `test_phrases.py`, including adversarial inputs.
+- **Memory corrections:** only user-origin correction proposals are eligible. The confirmation shows
+  the old and proposed text; application checks a fingerprint of the complete target record inside
+  the update transaction. A changed target is refused. Previous and new states are kept in
+  append-only revision records; memory contents are not copied into audit details.
 - **User-only:** all research commands. The model can never cause a network request.
 - **Applications:**
   - a fixed allowlist, started by absolute path under `%SystemRoot%`;

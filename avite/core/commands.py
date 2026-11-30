@@ -28,6 +28,8 @@ class Intent(StrEnum):
     MEMORY_EDIT = "memory_edit"
     MEMORY_MOVE = "memory_move"
     MEMORY_CONFIRM = "memory_confirm"
+    MEMORY_PROPOSE = "memory_propose"
+    MEMORY_REVISE = "memory_revise"
     CONTACT_ADD = "contact_add"
     CONTACT_SET = "contact_set"
     CONTACT_NOTE = "contact_note"

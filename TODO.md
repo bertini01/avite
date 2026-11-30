@@ -45,6 +45,13 @@ milestone, with the product owner's ("PO") reviews and decisions. Older section 
 - [x] Semantic memory (MiniLM-L6 GGUF, on demand, keyword fallback)
 - [x] PO decisions: explicit opens run, WhatsApp desktop preferred, visible memory override
 
+## M2: Memory answers and updates (implemented 2026-11-30; awaiting PO review)
+
+- [x] Grounded answers from confirmed, unexpired memories across categories, with IDs and provenance
+- [x] Conservative correction detection; exact-field candidates only, explicit confirmation, stale-target check
+- [x] Transactional, append-only memory revision history; v1–v6 migrations tested
+- [x] CLI and desktop core-flow verification; factual/retrieval and update-target cases covered
+
 ## Milestone 3: Personal communication assistant (core done)
 
 - [x] Contacts (relationship, tone, language, retention, notes)
@@ -99,8 +106,7 @@ inference. See docs/design-notes.md "Zero-cost policy" and "Research engine".
 - [x] R1 desktop window (2026-11-29): `pythonw app.py --gui [--ai]` over the unchanged core (docs/r1-desktop-window.md)
 - [x] R1 real-model validation (2026-11-30): load and answer in 32–36 s, UI stall at most 79 ms, Cancel stopped
       generation in 1.4–1.8 s, approvals unchanged (docs/r1-desktop-window.md)
-- [ ] qwen2.5-1.5b sometimes answers a plain-language memory question with a clarifying question instead of the lookup
-      (wording-dependent; seen in the R1 validation)
+- [x] M2 deterministic memory-answer path fixes wording-dependent clarifications without loading Qwen
 - [x] R2 setup and launch (2026-11-29): setup.cmd, Start Menu shortcuts, consent-gated verified model download
       (docs/r2-setup.md); PyInstaller/Inno Setup deferred
 - [x] R3 reliability pass (2026-11-30): 10 scenarios, 6 defect groups fixed (docs/r3-reliability.md); awaiting PO review

@@ -11,7 +11,7 @@ import re
 from typing import Callable
 
 from avite.core.commands import Command, Intent
-from avite.memory.personal import CATEGORY_ALIASES
+from avite.memory.personal import CATEGORY_ALIASES, MEMORY_ATTRIBUTES
 from avite.security.validation import looks_like_web_address
 
 _ID = re.compile(r"^#?([1-9]\d{0,8})$")
@@ -291,6 +291,30 @@ class Router:
     def _memory(raw: str, rest: str) -> Command:
         parts = rest.split(None, 2)
         sub = parts[0].lower() if parts else ""
+        if sub == "propose":
+            proposal = rest[len(parts[0]):].strip()
+            specification, sep, content = proposal.partition("|")
+            spec_parts = specification.split()
+            topic = spec_parts[0].lower() if spec_parts else ""
+            if topic not in MEMORY_ATTRIBUTES | {"unknown"}:
+                return _invalid(raw, "Usage: memory propose <supported field> [memory id] | <new memory text>")
+            target_id = None
+            if len(spec_parts) == 2 and _ID.match(spec_parts[1]):
+                target_id = int(_ID.match(spec_parts[1]).group(1))
+            elif len(spec_parts) != 1:
+                return _invalid(raw, "Usage: memory propose <field> [memory id] | <new memory text>")
+            content = content.strip()
+            if not sep or not topic or not content or len(content) > 2000:
+                return _invalid(raw, "Usage: memory propose <field> | <new memory text>")
+            return Command(Intent.MEMORY_PROPOSE, raw, {"field": topic, "target_id": target_id, "content": content})
+        if sub == "revise":
+            revised = rest.split(None, 3)
+            if (len(revised) != 4 or not _ID.match(revised[1])
+                    or not re.fullmatch(r"[a-f0-9]{64}", revised[2]) or not revised[3].strip()):
+                return _invalid(raw, "Usage: memory revise <id> <fingerprint> <new text>")
+            return Command(Intent.MEMORY_REVISE, raw, {
+                "id": int(_ID.match(revised[1]).group(1)), "fingerprint": revised[2], "content": revised[3].strip(),
+            })
         if sub == "edit":
             if len(parts) < 3 or not _ID.match(parts[1]):
                 return _invalid(raw, "Usage: memory edit <id> <new text>")

@@ -12,6 +12,8 @@ Rules:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -119,8 +121,128 @@ class SearchHit:
     method: str  # "semantic" | "keyword"
 
 
+@dataclass(frozen=True)
+class MemoryAnswer:
+    text: str
+    memories: tuple[Memory, ...]
+    method: str | None
+    conflicting: bool = False
+
+
+@dataclass(frozen=True)
+class MemoryUpdateProposal:
+    outcome: str  # "conflict" | "duplicate" | "additional" | "unrelated" | "clarify"
+    message: str
+    memory: Memory | None = None
+    new_content: str | None = None
+    fingerprint: str | None = None
+
+
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+_ATTRIBUTE_PATTERNS = (
+    ("email_language", re.compile(r"\b(?:preferred\s+)?(?:e-?mail\s+language|language\s+for\s+(?:my\s+)?e-?mails?)\b", re.I)),
+    ("email_tone", re.compile(r"\b(?:preferred\s+)?(?:e-?mail\s+tone|tone\s+for\s+(?:my\s+)?e-?mails?)\b", re.I)),
+    ("programming_language", re.compile(r"\b(?:preferred\s+)?programming\s+language\b", re.I)),
+    ("university", re.compile(r"\b(?:university|college)\b", re.I)),
+    ("employer", re.compile(r"\b(?:work\s+(?:at|for)|employer|company)\b", re.I)),
+    ("location", re.compile(r"\b(?:live\s+(?:in|at)|moved\s+to|city|location)\b", re.I)),
+)
+MEMORY_ATTRIBUTES = frozenset(name for name, _pattern in _ATTRIBUTE_PATTERNS)
+
+_VALUE_PATTERNS = {
+    "email_language": re.compile(
+        r"(?:e-?mail\s+language|language\s+for\s+(?:my\s+)?e-?mails?)\s+(?:is|are|is now|has changed to)\s+(.+)$", re.I),
+    "email_tone": re.compile(
+        r"(?:e-?mail\s+tone|tone\s+for\s+(?:my\s+)?e-?mails?)\s+(?:is|are|is now|has changed to)\s+(.+)$", re.I),
+    "programming_language": re.compile(
+        r"programming\s+language\s+(?:is|is now|has changed to)\s+(.+)$", re.I),
+    "university": re.compile(
+        r"(?:university|college)\s+(?:is|is now|has changed to)\s+(.+)$", re.I),
+    "employer": re.compile(
+        r"(?:work\s+(?:at|for)|employer\s+is|company\s+is)\s+(.+)$", re.I),
+    "location": re.compile(
+        r"(?:live\s+(?:in|at)|moved\s+to|city\s+is|location\s+is)\s+(.+)$", re.I),
+}
+_DOMAIN_PATTERNS = (
+    ("communication", re.compile(r"\b(?:email|message|reply|tone|writing)\b", re.I)),
+    ("education", re.compile(r"\b(?:study|studying|learn|learning|university|college|degree|student)\b", re.I)),
+    ("work", re.compile(r"\b(?:work|job|employer|company|career)\b", re.I)),
+    ("projects", re.compile(r"\b(?:project|building|developing|thesis)\b", re.I)),
+    ("location", re.compile(r"\b(?:live|moved|city|location)\b", re.I)),
+    ("skills", re.compile(r"\b(?:skill|know|proficient|experienced|programming|language)\b", re.I)),
+    ("preferences", re.compile(r"\b(?:prefer|preference|like|dislike|favorite|favourite)\b", re.I)),
+)
+
+_ANSWER_STOP_WORDS = {
+    "about", "anything", "do", "for", "have", "i", "know", "me", "my", "of", "on", "our",
+    "remember", "the", "what", "you",
+}
+_ANSWER_SYNONYMS = {
+    "skills": {"skill", "skills", "know", "proficient", "experienced", "experience", "worked", "programming"},
+    "languages": {"language", "languages", "speak", "programming"},
+    "work": {"work", "worked", "job", "employer", "company", "career"},
+    "projects": {"project", "projects", "building", "developing", "thesis"},
+    "university": {"university", "college", "degree", "school"},
+    "email": {"email", "emails", "mail", "draft", "tone"},
+}
+
+
+def memory_fingerprint(memory: Memory) -> str:
+    state = {
+        "id": memory.id, "content": memory.content, "created_at": memory.created_at,
+        "category": memory.category.value, "source_type": memory.source_type.value,
+        "confidence": memory.confidence, "status": memory.status, "source_ref": memory.source_ref,
+        "updated_at": memory.updated_at, "expires_at": memory.expires_at, "contact_id": memory.contact_id,
+    }
+    encoded = json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def memory_attribute(content: str) -> str | None:
+    for name, pattern in _ATTRIBUTE_PATTERNS:
+        if pattern.search(content):
+            return name
+    return None
+
+
+def memory_attribute_value(content: str, attribute: str) -> str | None:
+    pattern = _VALUE_PATTERNS.get(attribute)
+    match = pattern.search(content) if pattern else None
+    if not match:
+        return None
+    value = re.sub(r"[.!?]+$", "", match.group(1).strip()).casefold()
+    if attribute == "employer" and re.search(r"\b(?:no longer|do not|don't|not)\b.*\bwork\b", content, re.I):
+        return "not-current:" + value
+    return value
+
+
+def memory_domain(content: str) -> str | None:
+    for domain, pattern in _DOMAIN_PATTERNS:
+        if pattern.search(content):
+            return domain
+    return None
+
+
+def correction_statement(text: str) -> str:
+    return re.sub(r"^(?:actually\s*[, :]\s*|correction\s*[:,]\s*)", "", text.strip(), flags=re.I)
+
+
+def parse_memory_correction(text: str) -> tuple[str, str, str] | None:
+    """Return (attribute, canonical new statement, value) for supported explicit corrections."""
+    statement = correction_statement(text)
+    attribute = memory_attribute(statement)
+    if attribute is None:
+        return None
+    value = memory_attribute_value(statement, attribute)
+    if not value:
+        return None
+    if value in {"another city", "somewhere else", "a different place", "new university", "a new university"}:
+        return None
+    content = re.sub(r"[.!?]+$", "", " ".join(statement.split())).strip()
+    return attribute, content, value
 
 
 class PersonalMemory:
@@ -175,22 +297,29 @@ class PersonalMemory:
                              source_type=SourceType.AI_INFERRED if inferred else SourceType.AI_SUGGESTED,
                              source_ref=source_ref)
 
-    def edit(self, memory_id: int, content: str) -> Memory:
-        self.get(memory_id)
+    def edit(self, memory_id: int, content: str, *, expected_fingerprint: str | None = None) -> Memory:
+        current = self.get(memory_id)
+        if expected_fingerprint is not None and memory_fingerprint(current) != expected_fingerprint:
+            raise ValidationError("This memory changed after the update was proposed. Nothing was changed; review it again.")
         content = " ".join(validate_text(content, "Memory", max_len=MAX_MEMORY_LEN).split())
         # The user wrote the new text: it is now their explicit, confirmed statement.
-        self.repo.update(memory_id, content=content, source_type=SourceType.USER_EXPLICIT,
-                         status="confirmed", confidence=1.0)
+        source_ref = "user:correction" if expected_fingerprint is not None else current.source_ref
+        if not self.repo.update(
+            memory_id, expected=current, content=content, source_type=SourceType.USER_EXPLICIT,
+            status="confirmed", confidence=1.0, source_ref=source_ref,
+        ):
+            raise ValidationError("This memory changed after the update was proposed. Nothing was changed; review it again.")
         return self.get(memory_id)
 
     def move(self, memory_id: int, category: MemoryCategory) -> Memory:
         memory = self.get(memory_id)
-        fields = {"category": category}
         if category is MemoryCategory.TEMPORARY_CONTEXT and memory.expires_at is None:
-            fields["expires_at"] = (self._clock() + DEFAULT_TEMPORARY).isoformat(timespec="seconds")
+            expires_at = (self._clock() + DEFAULT_TEMPORARY).isoformat(timespec="seconds")
+            self.repo.update(memory_id, category=category, expires_at=expires_at)
         elif category is not MemoryCategory.TEMPORARY_CONTEXT:
-            fields["expires_at"] = None
-        self.repo.update(memory_id, **fields)
+            self.repo.update(memory_id, category=category, expires_at=None)
+        else:
+            self.repo.update(memory_id, category=category)
         return self.get(memory_id)
 
     def confirm(self, memory_id: int) -> Memory:
@@ -241,6 +370,161 @@ class PersonalMemory:
             if hits:
                 scored.append(SearchHit(m, hits / len(words), "keyword"))
         return sorted(scored, key=lambda h: -h.score)[:limit]
+
+    def answer(self, query: str) -> MemoryAnswer:
+        """Answer from relevant confirmed, unexpired memories, preserving record provenance."""
+        raw_words = {word for word in re.findall(r"\w+", query.lower())
+                     if word not in _ANSWER_STOP_WORDS and any(char.isalpha() for char in word)}
+        query_words = {word for word in raw_words if len(word) > 2}
+        expanded_words = set(query_words)
+        for key, synonyms in _ANSWER_SYNONYMS.items():
+            if key in raw_words or any(synonym in raw_words for synonym in synonyms):
+                expanded_words.update(synonyms)
+        if not query_words:
+            return MemoryAnswer("No matching memories.", (), None)
+        hits = self.search(query, limit=30, confirmed_only=True)
+        by_id = {hit.memory.id: hit for hit in hits}
+        contact_names: dict[int, str] = {}
+        for memory, name in self.repo.named_contact_memories(query, self._now()):
+            by_id[memory.id] = SearchHit(memory, 1.0, "keyword")
+            contact_names[memory.id] = name
+        for memory in self.repo.list(
+            any_contact=False, include_unconfirmed=False, now=self._now()
+        ):
+            content_words = set(re.findall(r"\w+", memory.content.lower()))
+            matches = expanded_words & content_words
+            if matches and memory.id not in by_id:
+                by_id[memory.id] = SearchHit(memory, len(matches) / max(1, len(expanded_words)), "keyword")
+        relevant = []
+        for hit in by_id.values():
+            content_words = set(re.findall(r"\w+", hit.memory.content.lower()))
+            keyword_match = bool(expanded_words & content_words)
+            name_words = set(re.findall(r"\w+", contact_names.get(hit.memory.id, "").lower()))
+            contact_topic_words = query_words - name_words - _ANSWER_STOP_WORDS
+            contact_match = hit.memory.id in contact_names and (
+                not contact_topic_words or bool(contact_topic_words & content_words)
+            )
+            if keyword_match or contact_match or (hit.method == "semantic" and hit.score >= 0.55):
+                relevant.append(hit)
+        relevant.sort(key=lambda hit: (-hit.score, hit.memory.id))
+        relevant = relevant[:10]
+        if not relevant:
+            topic = query.strip() or "that"
+            return MemoryAnswer(f"I don't currently have a confirmed, unexpired memory about {topic}.", (), None)
+
+        memories = tuple(hit.memory for hit in relevant)
+        fields: dict[str, set[str]] = {}
+        for memory in memories:
+            attribute = memory_attribute(memory.content)
+            value = memory_attribute_value(memory.content, attribute) if attribute else None
+            if attribute and value:
+                fields.setdefault(attribute, set()).add(value)
+        conflicting = any(len(values) > 1 for values in fields.values())
+        intro = ("I have conflicting saved information; I won't choose between these records:"
+                 if conflicting else "Based on these confirmed memories:")
+        lines = [intro]
+        for memory in memories:
+            contact = f"{contact_names[memory.id]} - " if memory.id in contact_names else ""
+            provenance = SOURCE_LABELS[memory.source_type]
+            if memory.source_type in AI_SOURCES:
+                provenance += "; confirmed by you"
+            lines.append(f"  {contact}#{memory.id}: {memory.content} "
+                         f"[{CATEGORY_LABELS[memory.category].lower()}; {provenance}]")
+        method = relevant[0].method
+        return MemoryAnswer("\n".join(lines), memories, method, conflicting)
+
+    def propose_correction(
+        self, text: str, expected_attribute: str | None = None, target_id: int | None = None,
+    ) -> MemoryUpdateProposal:
+        parsed = parse_memory_correction(text)
+        if parsed is None:
+            statement = correction_statement(text)
+            attribute = memory_attribute(statement)
+            if attribute:
+                return MemoryUpdateProposal(
+                    "clarify",
+                    f"I can identify the {attribute.replace('_', ' ')} field, but not its proposed value. "
+                    "What should it be? Nothing was changed.",
+                )
+            domain = memory_domain(statement)
+            related = [
+                memory for memory in self.repo.list(
+                    any_contact=False, include_unconfirmed=False, now=self._now()
+                )
+                if domain and memory_domain(memory.content) == domain
+            ]
+            if related:
+                return MemoryUpdateProposal(
+                    "additional",
+                    f"This appears to be additional {domain} information, not a correction to the same known field. "
+                    "No memory was changed; use 'remember <text>' to save it separately.",
+                )
+            return MemoryUpdateProposal(
+                "unrelated",
+                "I couldn't match this to an existing memory field. It may be unrelated or ambiguous. "
+                "Which existing fact should change? Nothing was changed.",
+            )
+        attribute, content, value = parsed
+        if expected_attribute is not None and expected_attribute != attribute:
+            return MemoryUpdateProposal(
+                "clarify", "The proposed field does not match the statement. Nothing was changed; please clarify."
+            )
+        candidates = [
+            memory for memory in self.repo.list(
+                any_contact=False, include_unconfirmed=False, now=self._now()
+            )
+            if memory_attribute(memory.content) == attribute
+        ]
+        if target_id is not None:
+            candidates = [memory for memory in candidates if memory.id == target_id]
+            if not candidates:
+                return MemoryUpdateProposal(
+                    "clarify",
+                    f"Memory #{target_id} is not a confirmed, unexpired memory of this field. "
+                    "Nothing was changed; review the current memories.",
+                )
+        if len(candidates) > 1:
+            lines = [f"I found multiple confirmed memories about {attribute.replace('_', ' ')}; "
+                     "which one should change? Nothing was changed. To select one, say "
+                     "'Actually, update memory #<id>: <new statement>'."]
+            lines.extend(f"  #{memory.id}: {memory.content}" for memory in candidates)
+            return MemoryUpdateProposal("clarify", "\n".join(lines))
+        if not candidates:
+            domain = memory_domain(content)
+            related = [
+                memory for memory in self.repo.list(
+                    any_contact=False, include_unconfirmed=False, now=self._now()
+                )
+                if domain and memory_domain(memory.content) == domain
+            ]
+            if related:
+                return MemoryUpdateProposal(
+                    "additional",
+                    f"This appears to add {domain} information, not contradict an existing {attribute.replace('_', ' ')} "
+                    "value. No memory was changed; use 'remember <text>' to save it separately.",
+                )
+            return MemoryUpdateProposal(
+                "unrelated",
+                f"I couldn't find an existing confirmed memory about {attribute.replace('_', ' ')}. "
+                "This may be additional information; use 'remember <text>' to save it, or clarify which old fact "
+                "should change. Nothing was changed.",
+            )
+        memory = candidates[0]
+        old_value = memory_attribute_value(memory.content, attribute)
+        if old_value is None:
+            return MemoryUpdateProposal(
+                "clarify",
+                f"I found memory #{memory.id}, but can't safely compare its value. Please identify the exact "
+                "memory to change. Nothing was changed.",
+            )
+        if old_value == value:
+            return MemoryUpdateProposal("duplicate", f"Memory #{memory.id} already records that value. Nothing changed.",
+                                        memory=memory)
+        return MemoryUpdateProposal(
+            "conflict",
+            f"Replace memory #{memory.id}:\n  Old: {memory.content}\n  Proposed: {content}",
+            memory=memory, new_content=content, fingerprint=memory_fingerprint(memory),
+        )
 
     def context_for(self, *, contact_id: int | None = None,
                     categories: Sequence[MemoryCategory] | None = None) -> list[Memory]:

@@ -1,5 +1,23 @@
 # Changelog
 
+## M2: grounded memory answers and safe corrections (2026-11-30)
+
+- Memory questions now answer from confirmed, unexpired records across categories, include record
+  IDs and provenance, and abstain for missing or conflicting information. Retrieval is deterministic
+  with keyword fallback; MiniLM remains ranking-only and Qwen is not needed for these questions.
+- Explicit recognized corrections identify candidates by a known field, not embedding similarity.
+  One exact candidate is shown with its old and proposed text and requires confirmation; duplicate,
+  additional, unrelated, ambiguous and incomplete inputs do not overwrite records.
+- Schema v7 adds transactionally written, append-only memory revision snapshots and stale-target
+  revalidation. Migration coverage verifies preservation from each supported schema v1–v6.
+- Tests cover answer support/relevance/provenance, update classification and target accuracy,
+  refusal/cancellation, rollback, persistence, CLI, GUI and policy boundaries.
+- Focused hand-labeled acceptance cases: memory answers returned the expected records or abstained
+  in 10/10 query scenarios; both explicit target-selection cases updated the intended record;
+  ambiguous targets abstained in 2/2 scenarios; and 3/3 additional or unrelated facts were preserved
+  rather than treated as contradictions. These small regression cases are not population-level
+  accuracy estimates.
+
 ## M1: reliable everyday requests without the model (2026-11-30)
 
 - New `avite/core/phrases.py`: deterministic recognition of explicit everyday phrasings, such as

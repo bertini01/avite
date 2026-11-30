@@ -27,6 +27,7 @@ from avite.core.commands import CommandResult, Intent, Origin
 from avite.core.dispatcher import Confirm, Dispatcher, deny_all
 from avite.core.phrases import PhraseMatch, PhraseRecognizer
 from avite.errors import AviteError
+from avite.memory.personal import MemoryUpdateProposal
 
 if TYPE_CHECKING:
     from avite.intelligence.interpreter import Interpreter, Turn
@@ -88,6 +89,25 @@ class Assistant:
             return CommandResult(False, "That has to be typed as an exact command.")
         details["intent"] = command.intent.value
         shown = f"Interpreted as: {_shown(match.command_text)}"
+        if command.intent is Intent.MEMORY_PROPOSE:
+            audit.record("assistant.phrase", origin=Origin.USER, outcome="proposed_update", details=details)
+            proposal_result = self.dispatcher.handle(match.command_text, Origin.USER)
+            proposal = proposal_result.data
+            if not proposal_result.ok or not isinstance(proposal, MemoryUpdateProposal):
+                return proposal_result
+            if proposal.outcome != "conflict":
+                return CommandResult(True, proposal.message, data=proposal)
+            if proposal.memory is None or proposal.fingerprint is None or proposal.new_content is None:
+                return CommandResult(False, "This memory update proposal is incomplete. Nothing was changed.")
+            prompt = f"Review this exact memory correction before applying it:\n{proposal.message}\nApply this update?"
+            if not self.confirm(prompt):
+                self._remember_turn(text, "declined memory correction")
+                return CommandResult(False, "Cancelled. Nothing was changed.")
+            revise_text = f"memory revise {proposal.memory.id} {proposal.fingerprint} {proposal.new_content}"
+            result = self.dispatcher.handle(revise_text, Origin.USER)
+            self._remember_turn(text, "memory correction applied" if result.ok else "memory correction failed")
+            return CommandResult(result.ok, f"{proposal.message}\n{result.message}", data=result.data,
+                                 audit_details=result.audit_details)
         if self._phrase_needs_confirmation(command):
             audit.record("assistant.phrase", origin=Origin.USER, outcome="needs_confirmation", details=details)
             if not self.confirm(f"{shown}\nRun this command?"):

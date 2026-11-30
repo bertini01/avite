@@ -217,7 +217,9 @@ def build_ai(settings, desktop):
 
 def test_exact_commands_never_reach_the_model(build_ai):
     app, stub = build_ai()
-    for text in ["help", "open notepad", "remember x", "memory", "queue", "approve 5", "model", "edit 1 body x", "open example.com"]:
+    app.memory.remember("I prefer concise email drafts")
+    for text in ["help", "open notepad", "remember x", "memory", "what do I prefer for emails?",
+                 "queue", "approve 5", "model", "edit 1 body x", "open example.com"]:
         app.assistant.handle(text)
     assert stub.calls == []
 

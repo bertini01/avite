@@ -26,6 +26,17 @@ def test_one_shot_commands_and_persistence(tmp_path):
     assert (tmp_path / "avite.db").is_file() and (tmp_path / "logs" / "avite.log").is_file()
 
 
+def test_memory_question_answers_from_confirmed_persisted_records(tmp_path):
+    saved = avite(tmp_path, "-c", "remember I prefer concise email drafts")
+    assert saved.returncode == 0, saved.stderr
+
+    answer = avite(tmp_path, "-c", "what do I prefer for emails?")
+
+    assert answer.returncode == 0, answer.stderr
+    assert "#1" in answer.stdout and "I prefer concise email drafts" in answer.stdout
+    assert "you said" in answer.stdout
+
+
 def test_failed_command_sets_exit_code(tmp_path):
     r = avite(tmp_path, "-c", "send email 1")
     assert r.returncode == 1 and "Blocked" in r.stdout

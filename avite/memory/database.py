@@ -278,6 +278,27 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         CREATE INDEX idx_research_evidence_claim ON research_evidence (claim_id);
         """,
     ),
+    (
+        7,
+        # Memory revisions preserve both sides of each update. Snapshots are
+        # intentionally independent of the live row so deleting a memory does
+        # not erase its history.
+        """
+        CREATE TABLE memory_revisions (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            memory_id     INTEGER NOT NULL,
+            previous_json TEXT NOT NULL,
+            current_json  TEXT NOT NULL,
+            changed_at    TEXT NOT NULL,
+            changed_by    TEXT NOT NULL
+        );
+        CREATE INDEX idx_memory_revisions_memory ON memory_revisions (memory_id, id);
+        CREATE TRIGGER memory_revisions_no_update BEFORE UPDATE ON memory_revisions
+        BEGIN SELECT RAISE(ABORT, 'memory revisions are append-only'); END;
+        CREATE TRIGGER memory_revisions_no_delete BEFORE DELETE ON memory_revisions
+        BEGIN SELECT RAISE(ABORT, 'memory revisions are append-only'); END;
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

@@ -34,7 +34,7 @@ explores the opposite design:
 | Area | Capabilities |
 |---|---|
 | **Desktop** | Open allowlisted apps (Notepad, Calculator, File Explorer) and known websites. Any other `http(s)` address requires your confirmation when the model proposes it. |
-| **Personal memory** | Remember things in categories (preferences, goals, projects, facts, temporary notes that expire after 24 h). Records who said it (you or the AI; AI suggestions stay unconfirmed until you confirm them). Search by keyword, or semantically with the local embedding model. |
+| **Personal memory** | Remember things in categories (preferences, goals, projects, facts, temporary notes that expire after 24 h). Ask plain-language questions and get answers from confirmed, unexpired memories with record IDs and provenance. Explicit corrections show the old and proposed values and require confirmation; ambiguous targets are never guessed. Keyword retrieval works offline; MiniLM can rank semantic matches. |
 | **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |

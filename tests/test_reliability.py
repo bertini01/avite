@@ -157,6 +157,24 @@ def test_hard_kill_during_migration_loses_nothing(tmp_path, kill_at, survives):
     assert version(path) == SCHEMA_VERSION and records(path) == before
 
 
+def test_hard_kill_during_v7_memory_history_migration_rolls_back(tmp_path):
+    path = tmp_path / "avite.db"
+    build_old(path, 6)
+    before = records(path)
+    root = Path(__file__).resolve().parent.parent
+    proc = subprocess.run(
+        [sys.executable, "-c", KILL_DURING_MIGRATION, str(path), "CREATE TRIGGER memory_revisions_no_delete"],
+        cwd=root, capture_output=True, timeout=60,
+    )
+    assert proc.returncode == 9
+    assert version(path) == 6 and records(path) == before
+    conn = sqlite3.connect(path)
+    assert conn.execute("SELECT name FROM sqlite_master WHERE name = 'memory_revisions'").fetchone() is None
+    conn.close()
+    Database(path).close()
+    assert version(path) == SCHEMA_VERSION and records(path) == before
+
+
 def test_newer_schema_is_still_refused_without_changes(tmp_path):
     path = tmp_path / "avite.db"
     Database(path).close()

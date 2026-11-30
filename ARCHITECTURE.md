@@ -82,6 +82,7 @@ command.
 | Approval service (`security/approvals.py`) | Deterministic | Approve / reject / supersede / expire / invalidate; integrity checks |
 | Audit log (`security/audit.py`) | Deterministic | What is recorded (append-only) |
 | App launcher, website opener (`hands/`) | Deterministic | Allowlisted executables by absolute path; `http(s)` URLs only |
+| Memory answers and corrections (`memory/`) | Deterministic | Answers quote relevant, confirmed, unexpired records with IDs and provenance; update candidates require an exact-field match and explicit confirmation |
 | Memory categories, expiry, provenance (`memory/`) | Deterministic | Category by keyword rules (user-correctable); AI-suggested memories stay unconfirmed |
 | Research fetching, discovery and extraction (`hands/research/`) | Deterministic | robots.txt, rate limits, caps, parsing, deduplication, exact quotation offsets |
 | Research numeric rule and downgrade checks | Deterministic | "rose/fell" from stated figures; checks may only *downgrade* a model relation |
@@ -132,7 +133,9 @@ through the deterministic components above.
 - One SQLite database (`data/avite.db`), with the schema version in `PRAGMA user_version`.
 - Migrations are an append-only list, each applied in one transaction. A failed or interrupted
   migration leaves the previous version intact, and this is tested with a hard kill.
-- Tables: memories (with category, provenance, confidence, expiry), contacts, drafts, approval
+- Schema v7 adds immutable memory revision snapshots. The previous and updated memory states are
+  written transactionally; existing memory IDs and other records are not rebuilt.
+- Tables: memories (with category, provenance, confidence, expiry), memory revisions, contacts, drafts, approval
   requests, the audit log, research sources, documents, claims and evidence, and a daily API-usage
   ledger. Embedding vectors are cached per memory text hash.
 

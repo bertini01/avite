@@ -66,6 +66,23 @@ def test_commands_run_through_the_unchanged_core(start):
     assert "user" in origins  # audited exactly like the CLI
 
 
+def test_memory_correction_uses_exact_gui_confirmation(start):
+    runner = start()
+    next_event(runner, ("ready",))
+    _, _, result, _ = run(runner, "remember My preferred email language is English")
+    assert result.ok
+
+    runner.submit("Actually, my preferred email language is French.")
+    _, cid, prompt = next_event(runner, ("confirm",))
+    assert "Old: My preferred email language is English" in prompt
+    assert "Proposed: my preferred email language is French" in prompt
+    runner.answer(cid, True)
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.ok and "Updated:" in result.message
+    content = runner.call(lambda app: app.memory.recall()[0].content)
+    assert content == "my preferred email language is French"
+
+
 def test_approval_uses_core_confirmation_and_safeguards(start):
     runner = start()
     next_event(runner, ("ready",))

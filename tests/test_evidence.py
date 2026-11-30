@@ -431,7 +431,7 @@ def test_openalex_headers_decide_remaining_allowance():
     assert openalex_allowance_left({})
 
 
-def test_v5_database_upgrades_to_v6(tmp_path):
+def test_v5_database_upgrades_to_latest_schema(tmp_path):
     path = tmp_path / "v5.db"
     conn = sqlite3.connect(path)
     for _v, script in MIGRATIONS[:5]:
@@ -440,9 +440,9 @@ def test_v5_database_upgrades_to_v6(tmp_path):
     conn.commit()
     conn.close()
     db = Database(path)
-    assert db.schema_version == SCHEMA_VERSION == 6
+    assert db.schema_version == SCHEMA_VERSION == 7
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    assert {"research_claims", "research_evidence", "research_api_usage"} <= tables
+    assert {"research_claims", "research_evidence", "research_api_usage", "memory_revisions"} <= tables
     db.close()
 
 

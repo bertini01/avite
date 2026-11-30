@@ -3,7 +3,7 @@ import sqlite3
 import pytest
 
 from avite.errors import DatabaseVersionError
-from avite.memory.database import SCHEMA_VERSION, Database
+from avite.memory.database import MIGRATIONS, SCHEMA_VERSION, Database
 from avite.security.audit import AuditLog
 
 
@@ -63,4 +63,56 @@ def test_invalid_approval_status_rejected_by_schema(tmp_path):
             " VALUES ('email.send', '{}', ?, 'sent', 'user', 'now')",
             ("0" * 64,),
         )
+    db.close()
+
+
+@pytest.mark.parametrize("old_version", range(1, SCHEMA_VERSION))
+def test_every_supported_schema_upgrades_without_losing_existing_memory_or_workflow_data(tmp_path, old_version):
+    path = tmp_path / f"v{old_version}.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:old_version]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+
+    conn.execute(
+        "INSERT INTO memories (id, content, created_at) VALUES (17, 'Preserve this memory', '2026-01-01T00:00:00+00:00')"
+    )
+    if old_version >= 3:
+        conn.execute(
+            "UPDATE memories SET category = 'temporary_context', source_type = 'ai_suggested', confidence = 0.7, "
+            "status = 'unconfirmed', source_ref = 'migration-test', updated_at = '2026-01-02T00:00:00+00:00', "
+            "expires_at = '2000-01-01T00:00:00+00:00' WHERE id = 17"
+        )
+    conn.execute(
+        "INSERT INTO drafts (id, channel, recipient, subject, body, created_at, updated_at) "
+        "VALUES (4, 'email', 'person@example.com', 'Keep', 'Draft body', 'created', 'updated')"
+    )
+    conn.execute(
+        "INSERT INTO approval_requests "
+        "(id, action_type, payload_json, payload_hash, status, requested_by, created_at) "
+        "VALUES (8, 'email.send', '{}', ?, 'pending', 'user', 'created')",
+        ("a" * 64,),
+    )
+    conn.execute(
+        "INSERT INTO audit_log (id, ts, origin, event, outcome, details_json) "
+        "VALUES (12, '2026-01-01T00:00:00+00:00', 'user', 'migration.test', 'ok', '{\"kept\":true}')"
+    )
+    conn.commit()
+    conn.close()
+
+    db = Database(path)
+    assert db.schema_version == SCHEMA_VERSION
+    memory = db.execute("SELECT * FROM memories WHERE id = 17").fetchone()
+    assert memory["content"] == "Preserve this memory"
+    if old_version >= 3:
+        assert (memory["category"], memory["source_type"], memory["status"]) == (
+            "temporary_context", "ai_suggested", "unconfirmed",
+        )
+        assert memory["source_ref"] == "migration-test"
+        assert memory["expires_at"] == "2000-01-01T00:00:00+00:00"
+    assert db.execute("SELECT body FROM drafts WHERE id = 4").fetchone()[0] == "Draft body"
+    assert db.execute("SELECT status, payload_hash FROM approval_requests WHERE id = 8").fetchone()[:] == (
+        "pending", "a" * 64,
+    )
+    assert db.execute("SELECT details_json FROM audit_log WHERE id = 12").fetchone()[0] == '{"kept":true}'
+    assert db.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
     db.close()

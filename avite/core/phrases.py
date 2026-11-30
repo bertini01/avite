@@ -29,7 +29,9 @@ from typing import Callable
 
 from avite.core.commands import Intent
 from avite.core.router import Router
-from avite.memory.personal import CATEGORY_ALIASES
+from avite.memory.personal import (
+    CATEGORY_ALIASES, correction_statement, memory_attribute, parse_memory_correction,
+)
 from avite.security.validation import looks_like_web_address
 
 MAX_CHARS = 300
@@ -75,6 +77,13 @@ _MEMORY_DO_YOU = re.compile(
 _MEMORY_PREFER = re.compile(
     r"^what\s+(?:do|did)\s+i\s+(?:prefer|like|want)\s+(?:for|in|about|regarding|when\s+it\s+comes\s+to)\s+(?P<q>.+)$"
     r"|^what\s+are\s+my\s+(?P<q2>.+?)\s+preferences$", re.I)
+_MEMORY_PERSONAL_KNOW = re.compile(
+    r"^what\s+do\s+i\s+know\s+about\s+my\s+(?P<q>.+)$"
+    r"|^what\s+have\s+i\s+told\s+you\s+about\s+my\s+(?P<q2>.+)$", re.I)
+_MEMORY_WORKED_WITH = re.compile(
+    r"^what\s+(?P<q>(?:programming\s+)?languages?)\s+have\s+i\s+worked\s+with$", re.I)
+_MEMORY_ATTEND = re.compile(r"^what\s+university\s+do\s+i\s+attend$", re.I)
+_MEMORY_CONTACT = re.compile(r"^what\s+do\s+you\s+remember\s+about\s+(?P<q>[A-Za-z][A-Za-z0-9 '-]{0,78})$", re.I)
 _MEMORY_LIST_CATEGORY = re.compile(r"^(?:list|show(?:\s+me)?|what\s+are|tell\s+me)\s+(?:all\s+)?my\s+(?P<cat>[a-z ]+)$", re.I)
 _QUEUE = re.compile(
     r"^(?:is\s+there\s+)?anything\s+(?:pending|waiting(?:\s+for\s+(?:my\s+)?(?:approval|review|confirmation))?|"
@@ -155,7 +164,8 @@ class PhraseRecognizer:
         if not core:
             return None
         rules = ((self._unsupported, core), (self._vague, core), (self._remember, verbatim), (self._forget, core),
-                 (self._edit, verbatim), (self._show, core), (self._queue, core), (self._memory, core),
+                 (self._edit, verbatim), (self._show, core), (self._queue, core),
+                 (self._memory_correction, core), (self._memory, core),
                  (self._open, core))
         for rule, subject in rules:
             match = rule(subject)
@@ -256,6 +266,9 @@ class PhraseRecognizer:
         match = _MEMORY_SAVED.match(text)
         if match:
             return self._memory_query(match.group("q"), personal_only=False)
+        match = _MEMORY_CONTACT.match(text)
+        if match:
+            return self._memory_query(match.group("q"), personal_only=False)
         match = _MEMORY_KNOW.match(text)
         if match:  # "what do you know about quantum physics" is general knowledge, not memory: model
             return self._memory_query(match.group("q"), personal_only=True)
@@ -265,12 +278,39 @@ class PhraseRecognizer:
         match = _MEMORY_PREFER.match(text)
         if match:
             return self._memory_query(match.group("q") or match.group("q2"), personal_only=False)
+        match = _MEMORY_PERSONAL_KNOW.match(text)
+        if match:
+            return self._memory_query(match.group("q") or match.group("q2"), personal_only=False)
+        match = _MEMORY_WORKED_WITH.match(text)
+        if match:
+            return self._memory_query(match.group("q"), personal_only=False)
+        if _MEMORY_ATTEND.match(text):
+            return self._memory_query("university", personal_only=False)
         match = _MEMORY_LIST_CATEGORY.match(text)
         if match:
             category = match.group("cat").strip().lower()
             if category in CATEGORY_ALIASES:
                 return PhraseMatch("command", "memory-category", f"memory {category}", Intent.LIST_MEMORY)
         return None
+
+    @staticmethod
+    def _memory_correction(text: str) -> PhraseMatch | None:
+        if not re.match(r"^(?:actually\s*[, :]\s*|correction\s*[:,]\s*)", text, re.I):
+            return None
+        target = re.match(
+            r"^actually\s*[, :]\s*(?:update|change)\s+memory\s+#?(?P<id>[1-9]\d{0,8})\s*[:,]\s*(?P<text>.+)$",
+            text, re.I,
+        )
+        correction_text = target.group("text") if target else text
+        parsed = parse_memory_correction(correction_text)
+        if parsed is None:
+            field = memory_attribute(correction_statement(correction_text)) or "unknown"
+            content = correction_statement(correction_text)
+        else:
+            field, content = parsed[0], parsed[1]
+        target_arg = f" {int(target.group('id'))}" if target else ""
+        return PhraseMatch("command", "memory-correction", f"memory propose {field}{target_arg} | {content}",
+                           Intent.MEMORY_PROPOSE)
 
     @staticmethod
     def _memory_query(query: str | None, *, personal_only: bool) -> PhraseMatch | None:

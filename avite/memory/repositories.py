@@ -6,6 +6,8 @@ services that use them.
 
 from __future__ import annotations
 
+import json
+import re
 import sqlite3
 from typing import Iterable
 
@@ -88,16 +90,47 @@ class MemoryRepository:
         params.append(limit)
         return [_memory(r) for r in self.db.execute(" ".join(sql), params).fetchall()]
 
-    def update(self, memory_id: int, **fields) -> bool:
+    def named_contact_memories(self, query: str, now: str) -> list[tuple[Memory, str]]:
+        query_words = set(re.findall(r"\w+", query.lower()))
+        rows = self.db.execute(
+            "SELECT m.*, c.name AS _contact_name FROM memories m "
+            "JOIN contacts c ON c.id = m.contact_id "
+            "WHERE m.status = 'confirmed' AND (m.expires_at IS NULL OR m.expires_at > ?) "
+            "ORDER BY m.id LIMIT 500",
+            (now,),
+        ).fetchall()
+        matches = []
+        for row in rows:
+            name = row["_contact_name"]
+            name_words = set(re.findall(r"\w+", name.lower()))
+            if name_words and name_words <= query_words:
+                matches.append((_memory(row), name))
+        return matches
+
+    def update(self, memory_id: int, *, expected: Memory | None = None, **fields) -> bool:
         unknown = set(fields) - set(_MEMORY_FIELDS)
         if unknown:
             raise ValueError(f"unknown memory fields: {unknown}")
+        if not fields:
+            return self.get(memory_id) is not None
         assignments = ", ".join(f"{k} = ?" for k in fields)
         values = [str(v) if isinstance(v, (MemoryCategory, SourceType)) else v for v in fields.values()]
         with self.db.transaction():
+            previous = self.get(memory_id)
+            if previous is None or (expected is not None and previous != expected):
+                return False
+            if all(getattr(previous, key) == value for key, value in zip(fields, values)):
+                return True
             cur = self.db.execute(
                 f"UPDATE memories SET {assignments}, updated_at = ? WHERE id = ?", (*values, utc_now(), memory_id)
             )
+            if cur.rowcount == 1:
+                current = self.get(memory_id)
+                self.db.execute(
+                    "INSERT INTO memory_revisions "
+                    "(memory_id, previous_json, current_json, changed_at, changed_by) VALUES (?, ?, ?, ?, ?)",
+                    (memory_id, _memory_json(previous), _memory_json(current), utc_now(), "user"),
+                )
         return cur.rowcount == 1
 
     def delete(self, memory_id: int) -> bool:
@@ -284,6 +317,22 @@ def _memory(row: sqlite3.Row) -> Memory:
         confidence=row["confidence"], status=row["status"], source_ref=row["source_ref"],
         updated_at=row["updated_at"], expires_at=row["expires_at"], contact_id=row["contact_id"],
     )
+
+
+def _memory_json(memory: Memory) -> str:
+    return json.dumps({
+        "id": memory.id,
+        "content": memory.content,
+        "created_at": memory.created_at,
+        "category": memory.category.value,
+        "source_type": memory.source_type.value,
+        "confidence": memory.confidence,
+        "status": memory.status,
+        "source_ref": memory.source_ref,
+        "updated_at": memory.updated_at,
+        "expires_at": memory.expires_at,
+        "contact_id": memory.contact_id,
+    }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
 def _contact(row: sqlite3.Row) -> Contact:
