@@ -263,7 +263,7 @@ def test_model_problem_is_shown_by_model_status(settings, tmp_path, content, rea
     manager = ModelManager(spec, models, backend=FAKE, memory_check=False, idle_unload_seconds=0)
     app = build_app(settings, model_manager=manager)
     try:
-        result = app.assistant.handle("what do I prefer for emails?")
+        result = app.assistant.handle("I need to do some quick math")  # needs the model (memory questions no longer do: M1)
         assert not result.ok and "setup.cmd" in result.message
         status = app.assistant.handle("model").message
         assert "last error" in status and reason in status

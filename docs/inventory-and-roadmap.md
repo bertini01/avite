@@ -43,7 +43,7 @@ the code wins.
 
 | Capability | Evidence | Problem | Priority |
 |---|---|---|---|
-| **Plain-language interpretation** | M: 60-case eval (2026-11-26): 58/60 valid JSON, **45/60 correct action**, 43/60 exact; 0 invented addresses accepted. Not re-run since later prompt changes. | Everyday phrasings fail: saving ("keep in mind…", "don't forget…") and asking about memories ("what do you know about my work"), and queue questions ("anything pending?"). Each needs a ~30 s model load, and **with < ~2 GB free (common on this machine) nothing plain-language works**. `confidence` is recorded but never used. | **High** |
+| **Plain-language interpretation (model path)** | M: 60-case eval (2026-11-26): 58/60 valid JSON, **45/60 correct action**, 43/60 exact; 0 invented addresses accepted. Not re-run since later prompt changes. | Everyday phrasings fail: saving ("keep in mind…", "don't forget…") and asking about memories ("what do you know about my work"), and queue questions ("anything pending?"). Each needs a ~30 s model load, and **with < ~2 GB free (common on this machine) nothing plain-language works**. `confidence` is recorded but never used. | **High** |
 | Memory questions | M (R1 validation 2026-11-30): "what do I prefer for emails?" → a clarifying question, twice | Wording-dependent. And when it works, the answer is a **list**, not an answer. | **High** |
 | Two-pass email drafting | U, I; M: 15–37 s per draft | Writing quality modest; "I'll be late" drifted into invented content (flagged) | Medium |
 | Message help (reply / explain / revise) | U, I (fencing, scoping, grounding); M + H (manual review): apology good; recruiter replies written from the wrong side (all dropped safely); explain varies run to run | 1.5B writing quality is the limiting factor | Medium |
@@ -85,11 +85,13 @@ the code wins.
   isolation probes, the P3 design and the gold-annotation tool. These inform decisions but are not
   user-facing features.
 
+Since M1, everyday phrasings are first handled by the deterministic phrase layer (core/phrases.py; U, I, E: 35/60 eval cases, 0 wrong runnable commands; not yet re-measured with the real model).
+
 ## 2. Engineering backlog (prioritized)
 
 | ID | Severity | Finding | Evidence |
 |---|---|---|---|
-| B1 | **High** | Everyday plain-language requests depend entirely on a 1.8 GB model that often cannot load on this machine; 15/60 eval requests got the wrong action | Benchmark 2026-11-26; guard refusals in R1/R4 runs |
+| B1 | **High → addressed by M1 (awaiting PO review)** | Everyday requests depended entirely on a 1.8 GB model that often cannot load here. M1: 35/60 eval requests are now decided deterministically with 0 wrong runnable commands; the rest still need the model (re-measurement pending on memory) | `evaluation/m1/README.md` |
 | B2 | **High** | Memory questions return a list, or a clarifying question, instead of an answer | R1 real-model validation |
 | B3 | **High** | No database backup, export or restore. A damaged `avite.db` is reported but not recoverable. | R3 scenario 8c |
 | B4 | Medium | No contradiction or update handling in memory | `personal.py` (`SIMILAR_NOTICE` only) |
@@ -111,7 +113,7 @@ report → PO review.
 
 | # | Milestone | Addresses | Depends on | Measurable acceptance criteria |
 |---|---|---|---|---|
-| **M1** | **Reliable everyday intents without the model** | B1, B8 | — | Baseline and after-measurement on `scripts/nl_eval.json` (60 cases); deterministic coverage ≥ 20/60 with **0 wrong runnable commands**; those requests answer in < 100 ms without loading a model; real-model accuracy not lower than baseline (re-run when ≥ 2 GB free, or recorded as pending); same policy and confirmation rules as model proposals; no approval/reject path |
+| **M1** (implemented 2026-11-30, awaiting review) | **Reliable everyday intents without the model** | B1, B8 | — | Baseline and after-measurement on `scripts/nl_eval.json` (60 cases); deterministic coverage ≥ 20/60 with **0 wrong runnable commands**; those requests answer in < 100 ms without loading a model; real-model accuracy not lower than baseline (re-run when ≥ 2 GB free, or recorded as pending); same policy and confirmation rules as model proposals; no approval/reject path |
 | M2 | Memory answers and updates | B2, B4 | M1 (shared phrase layer) | "what do I prefer for emails?"-style questions answered from confirmed memories with provenance; no invented content (answer = stored text); contradiction flow proposes `memory edit` and needs a confirmation; tests plus real-model check |
 | M3 | Local backup and restore | B3 | — | Automatic copy before every migration and a rotating daily backup (SQLite backup API, kept in the data folder); `backup` / restore instructions; restore verified end to end; no data ever overwritten without a copy |
 | M4 | Desktop workflow views | B5 | M1–M3 (stable commands) | Pending-approvals panel (approve still only via the existing dialog and core); memory list view; research progress with honest cancel; CLI parity; responsiveness ≤ 100 ms stalls |
@@ -119,7 +121,7 @@ report → PO review.
 | M6 | Research evidence quality (P3) | B7 | Human gold set (PO) | Per the P3 design: extraction benchmark against human gold; false support measurably below 12/33 without losing quote verification |
 | — | Repository hygiene (PO decisions) | B10, B11 | — | Licence chosen; CI (pytest on `windows-latest`); screenshots refreshed; email in `60e0060` resolved |
 
-## 4. Recommended first milestone: M1
+## 4. M1 (implemented; see `evaluation/m1/README.md` for the results). Original recommendation:
 
 **Why first**
 - **User value:** most of Avite's daily use is a few intents (remember, recall, queue, open). Today

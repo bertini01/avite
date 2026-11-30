@@ -41,6 +41,7 @@ flowchart TB
     GUI --> A
     CLI --> A
     A -- "exact command" --> R
+    A -- "everyday phrasing<br/>(rules; writes confirmed)" --> R
     A -- "anything else" --> I
     I <--> Q
     I -- "proposal as exact text" --> R
@@ -60,6 +61,11 @@ flowchart TB
 command.
 - **Exact command:** it goes straight to the policy engine and dispatcher. The model is never
   consulted.
+- **A recognized everyday phrasing** (`core/phrases.py`, with or without `--ai`): a deterministic
+  rule turns it into exact command text, re-parsed by the router. Reads run directly. Writes, and
+  any non-catalog web address, show "Interpreted as: …" and run as `USER` only after confirmation.
+  Unclear requests get a question; things Avite cannot do get a refusal. The model is never
+  consulted.
 - **Anything else** (only with `--ai`): it goes to the `Interpreter`, which asks the model for a
   structured proposal, validates it, and renders it back to *exact command text*. That text is
   parsed by the same router and checked by the same policy, as origin `MODEL`. If the policy does
@@ -71,6 +77,7 @@ command.
 | Component | Kind | What it decides |
 |---|---|---|
 | Router (`core/router.py`) | Deterministic | Which command a text is, with arguments |
+| Phrase recognizer (`core/phrases.py`) | Deterministic | Which everyday phrasing maps to which exact command (or a question or refusal); never approve, reject or exit |
 | Policy engine (`security/policies.py`) | Deterministic | Whether an origin (`USER`, `MODEL`, `SYSTEM`) may run an intent; default deny |
 | Approval service (`security/approvals.py`) | Deterministic | Approve / reject / supersede / expire / invalidate; integrity checks |
 | Audit log (`security/audit.py`) | Deterministic | What is recorded (append-only) |

@@ -20,9 +20,6 @@ _SUBJECT = re.compile(r"^subject\s*:\s*(.*)$", re.IGNORECASE | re.DOTALL)
 
 DRAFT_USAGE = "Usage: draft email to <address> | Subject: <subject> | <body>"
 EDIT_USAGE = "Usage: edit <request id> to|subject|body <new value>"
-_NATURAL_REMEMBER = re.compile(
-    r"^(?:please\s+)?(?:keep\s+in\s+mind|note(?:\s+down)?|make\s+a\s+note|save\s+this|please\s+remember)"
-    r"(?:\s*:\s*|\s+that\s+|\s+)(?P<content>.+)$", re.IGNORECASE | re.DOTALL)
 _EVIDENCE_CLASSES = {"supports", "contradicts", "context", "insufficient", "unrelated"}
 RESEARCH_USAGE = ("Usage: research plan <question> | research run | research results | research select <n,...> | "
                   "research add <url> | research paste | research sources | research show|refresh|forget <id>")
@@ -96,11 +93,8 @@ class Router:
             if not match:
                 return _invalid(raw, f"Usage: {verb} <suggestion number>")
             return Command(Intent.MESSAGE_USE if verb == "use" else Intent.MESSAGE_COPY, raw, {"n": int(match.group(1))})
-        natural_memory = _NATURAL_REMEMBER.match(raw)
-        if natural_memory and natural_memory.group("content").strip():
-            # "keep in mind that ...", "note that ...": a rule beats the model for this (Rules > LLM)
-            return Command(Intent.REMEMBER, raw, {"content": natural_memory.group("content").strip(),
-                                                  "category": None, "temporary": False})
+        # Natural phrasings such as "keep in mind that ..." are recognized by core/phrases.py, which
+        # shows the interpretation and asks before saving (PO decision, M1). The router stays exact.
         if verb == "audit":
             if not rest:
                 return Command(Intent.AUDIT, raw, {"limit": 20})

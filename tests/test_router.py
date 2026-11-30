@@ -107,8 +107,9 @@ def test_revise_parsing(router, text, args):
     ("contact Sam", Intent.CONTACT_SHOW, {"name": "Sam"}),
     ("contact add Sam | relationship: partner | tone: warm", Intent.CONTACT_ADD,
      {"name": "Sam", "fields": {"relationship": "partner", "tone": "warm"}}),
-    ("please keep in mind that I prefer short replies", Intent.REMEMBER,
-     {"content": "I prefer short replies", "category": None, "temporary": False}),
+    # Natural phrasings are no longer saved by the router (they ran without confirmation); core/phrases.py
+    # recognizes them and the Assistant confirms first (M1; see tests/test_phrases.py).
+    ("please keep in mind that I prefer short replies", Intent.UNKNOWN, {}),
 ])
 def test_message_and_contact_parsing(router, text, intent, args):
     cmd = router.parse(text)

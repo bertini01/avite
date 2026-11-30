@@ -1,7 +1,9 @@
 """Assistant: the front door for user input.
 
-    exact command?  -> Dispatcher (unchanged deterministic path; the model is never consulted)
-    anything else   -> Interpreter (local model) -> Proposal -> policy-governed execution
+    exact command?          -> Dispatcher (unchanged deterministic path; the model is never consulted)
+    recognized phrasing?    -> PhraseRecognizer (deterministic, M1) -> exact command -> same path;
+                               writes are shown and confirmed first; works without the model
+    anything else           -> Interpreter (local model) -> Proposal -> policy-governed execution
 
 Execution rules for a model proposal (deterministic, not up to the model):
 * clarify / unsupported: shown to the user, nothing runs.
@@ -23,6 +25,7 @@ from typing import TYPE_CHECKING
 
 from avite.core.commands import CommandResult, Intent, Origin
 from avite.core.dispatcher import Confirm, Dispatcher, deny_all
+from avite.core.phrases import PhraseMatch, PhraseRecognizer
 from avite.errors import AviteError
 
 if TYPE_CHECKING:
@@ -31,6 +34,8 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 NEVER_FROM_MODEL = {Intent.APPROVE, Intent.REJECT, Intent.EXIT}
+# Recognized phrasings that only read run directly; everything else (writes) is shown and confirmed first.
+PHRASE_READ_ONLY = {Intent.LIST_MEMORY, Intent.QUEUE, Intent.SHOW}
 # Malformed commands with these verbs get the usage message, not interpretation:
 # measured on qwen2.5-1.5b, "approve request 1" was mapped to "open calculator".
 DETERMINISTIC_ONLY_VERBS = {"approve", "reject"}
@@ -39,29 +44,77 @@ CONTEXT_TURNS = 4
 
 class Assistant:
     def __init__(self, dispatcher: Dispatcher, interpreter: "Interpreter | None" = None,
-                 confirm: Confirm = deny_all, composer=None) -> None:
+                 confirm: Confirm = deny_all, composer=None, phrases: PhraseRecognizer | None = None) -> None:
         self.dispatcher = dispatcher
         self.interpreter = interpreter
         self.composer = composer
         self.confirm = confirm
+        self.phrases = phrases if phrases is not None else PhraseRecognizer(
+            dispatcher.router, resolve_app=dispatcher.launcher.resolve, is_site=dispatcher.web.has_site)
         self.recent: deque["Turn"] = deque(maxlen=CONTEXT_TURNS)  # session only, never persisted
 
     def will_use_model(self, text: str) -> bool:
-        return self.interpreter is not None and not self._is_exact(text)
+        return (self.interpreter is not None and not self._is_exact(text)
+                and self.phrases.recognize(text) is None)
 
     def handle(self, text: str) -> CommandResult:
         if self.interpreter is not None and _mentions_approval(text) \
                 and self.dispatcher.router.parse(text).intent not in (Intent.APPROVE, Intent.REJECT):
             return CommandResult(False, "Approvals are never interpreted. Type exactly 'approve <id>' or "
                                         "'reject <id>' (see 'queue').")
+        if self._is_exact(text):
+            return self.dispatcher.handle(text, Origin.USER)
+        phrase = self.phrases.recognize(text)
+        if phrase is not None:
+            return self._phrase(text, phrase)
         if self.interpreter is None:
             result = self.dispatcher.handle(text, Origin.USER)
             if self.dispatcher.router.parse(text).intent is Intent.UNKNOWN:
                 return CommandResult(False, result.message + " (Natural-language requests need the local AI: start Avite with --ai.)")
             return result
-        if self._is_exact(text):
-            return self.dispatcher.handle(text, Origin.USER)
         return self._natural_language(text)
+
+    def _phrase(self, text: str, match: PhraseMatch) -> CommandResult:
+        """A deterministically recognized phrasing (no model). Reads run; writes are shown and confirmed."""
+        audit = self.dispatcher.audit
+        details = {"rule": match.rule, "input_chars": len(text)}  # privacy: never the user's words
+        if match.kind != "command":
+            audit.record("assistant.phrase", origin=Origin.USER, outcome=match.kind, details=details)
+            self._remember_turn(text, f"{match.kind}: {match.message}")
+            return CommandResult(match.kind == "clarify", match.message)
+        command = self.dispatcher.router.parse(match.command_text)
+        if command.intent in NEVER_FROM_MODEL or command.intent is not match.intent:  # enforced again
+            audit.record("assistant.phrase", origin=Origin.USER, outcome="blocked", details=details)
+            return CommandResult(False, "That has to be typed as an exact command.")
+        details["intent"] = command.intent.value
+        shown = f"Interpreted as: {_shown(match.command_text)}"
+        if self._phrase_needs_confirmation(command):
+            audit.record("assistant.phrase", origin=Origin.USER, outcome="needs_confirmation", details=details)
+            if not self.confirm(f"{shown}\nRun this command?"):
+                self._remember_turn(text, f"declined: {match.command_text}")
+                return CommandResult(False, "Cancelled. Nothing was done.")
+        else:
+            audit.record("assistant.phrase", origin=Origin.USER, outcome="recognized", details=details)
+        result = self.dispatcher.handle(match.command_text, Origin.USER)
+        self._remember_turn(text, f"ran: {match.command_text}" if result.ok else f"failed: {match.command_text}")
+        return CommandResult(result.ok, f"{shown}\n{result.message}", result.should_exit, result.data,
+                             result.audit_details)
+
+    @staticmethod
+    def _phrase_needs_confirmation(command) -> bool:
+        if command.intent in PHRASE_READ_ONLY:
+            return False
+        if command.intent is Intent.OPEN_APP:
+            return False  # allowlisted app named by the user (PO decision: explicit opens run)
+        if command.intent is Intent.OPEN_WEBSITE and "site" in command.args:
+            return False  # catalog site named by the user; any other address is confirmed
+        return True
+
+    def _remember_turn(self, text: str, outcome: str) -> None:
+        if self.interpreter is not None:
+            from avite.intelligence.interpreter import Turn
+
+            self.recent.append(Turn(text, outcome))
 
     def _is_exact(self, text: str) -> bool:
         """An exact command bypasses the model entirely. 'open the calculator

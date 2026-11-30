@@ -224,7 +224,8 @@ def test_exact_commands_never_reach_the_model(build_ai):
 
 def test_explicit_open_runs_immediately(build_ai, desktop, fake_system_root):
     app, _ = build_ai({"action": "open_app", "target": "notepad"}, {"action": "open_website", "target": "youtube"})
-    assert app.assistant.handle("could you open notepad for me").ok
+    # Inputs the deterministic phrase layer (M1) does not recognize, so they reach the model path.
+    assert app.assistant.handle("notepad up on screen").ok
     assert app.assistant.handle("put on some youtube").ok
     assert desktop.prompts == []  # explicit target named by the user: no confirmation
     assert desktop.spawned == [[str(fake_system_root / "System32" / "notepad.exe")]]
@@ -261,8 +262,9 @@ def test_warn_mode_notice_is_shown_once(build_ai):
     app, stub = build_ai({"action": "show_queue"}, {"action": "show_queue"})
     warnings = ["memory override active: test"]
     stub.take_warning = lambda: warnings.pop() if warnings else None
-    assert "Warning: memory override active" in app.assistant.handle("what's pending?").message
-    assert "Warning" not in app.assistant.handle("what's pending?").message
+    text = "how is my pipeline looking"  # reaches the model ("what's pending?" is now deterministic)
+    assert "Warning: memory override active" in app.assistant.handle(text).message
+    assert "Warning" not in app.assistant.handle(text).message
 
 
 PLAN = {"recipient_email": "jane@example.com", "recipient_name": None, "purpose": "Ask if Friday is still on",
@@ -301,10 +303,11 @@ def test_clarification_runs_nothing(build_ai, desktop):
 
 def test_model_failure_degrades_gracefully(build_ai, desktop):
     app, _ = build_ai(ModelError("Not enough free memory to load qwen2.5-1.5b"))
-    result = app.assistant.handle("open the calculator please")
+    result = app.assistant.handle("I need to do some quick math")
     assert not result.ok and "Not enough free memory" in result.message and "Exact commands still work" in result.message
     assert app.assistant.handle("open calculator").ok  # deterministic path unaffected
-    assert len(desktop.spawned) == 1
+    assert app.assistant.handle("open the calculator please").ok  # M1: recognized without the model
+    assert len(desktop.spawned) == 2
 
 
 def test_interpretation_audit_does_not_store_user_text(build_ai):
@@ -316,12 +319,10 @@ def test_interpretation_audit_does_not_store_user_text(build_ai):
 
 
 def test_recent_turns_feed_the_next_prompt(build_ai, desktop):
-    app, stub = build_ai({"action": "open_app", "target": "calculator", "confidence": 0.9},
-                         {"action": "show_queue", "confidence": 0.9})
-    desktop.confirm_answers = [True]
-    app.assistant.handle("open the calculator")
-    app.assistant.handle("and what's pending?")
-    last_turn = stub.calls[1][0][-1]["content"]
+    app, stub = build_ai({"action": "show_queue", "confidence": 0.9})
+    app.assistant.handle("open the calculator")  # recognized deterministically (M1); still part of the context
+    app.assistant.handle("and what's pending?")  # reaches the model
+    last_turn = stub.calls[0][0][-1]["content"]
     assert 'user: "open the calculator" -> ran: open calculator' in last_turn
 
 
@@ -357,8 +358,9 @@ def test_command_word_with_natural_language_goes_to_model(build_ai):
 
 
 def test_without_ai_natural_language_gets_a_hint(app):
-    result = app.assistant.handle("could you open notepad")
+    result = app.assistant.handle("tell me a joke")
     assert not result.ok and "--ai" in result.message
+    assert app.assistant.handle("could you open notepad").ok  # M1: recognized phrasings work without AI
 
 
 def test_model_commands(build_ai, app):

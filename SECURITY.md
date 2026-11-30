@@ -80,6 +80,15 @@ attacker can edit the database, the code or the models directly.
   reply suggestions, and open allowlisted apps and catalog websites.
 - **Everything else needs the user to type `yes`:** remembering, forgetting, editing, and any
   other URL. Avite shows the exact command before running it.
+- **Deterministic phrase recognition** ("keep in mind that…", "anything pending?") follows the same
+  rule.
+  - Reads run directly.
+  - Every write, and any non-catalog address, is shown as "Interpreted as: …" and confirmed.
+  - It never produces approve, reject or exit, and text that mentions approving or rejecting is
+    never recognized.
+  - Only bare domains or `http(s)` addresses without credentials are offered.
+  - The audit records the rule and intent, never the user's words.
+  - Tests: `test_phrases.py`, including adversarial inputs.
 - **User-only:** all research commands. The model can never cause a network request.
 - **Applications:**
   - a fixed allowlist, started by absolute path under `%SystemRoot%`;

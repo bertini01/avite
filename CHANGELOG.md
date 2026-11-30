@@ -1,5 +1,30 @@
 # Changelog
 
+## M1: reliable everyday requests without the model (2026-11-30)
+
+- New `avite/core/phrases.py`: deterministic recognition of explicit everyday phrasings, such as
+  "keep in mind that…", "what do I prefer for emails?", "anything pending?", "could you open the
+  calculator", "delete memory number 3". It runs before the local model, with or without `--ai`,
+  and also when the memory guard refuses the model.
+- **Rules:**
+  - reads run directly;
+  - writes (remember, forget, edit) and non-catalog web addresses show "Interpreted as: …" and
+    need confirmation (PO decision);
+  - unclear requests (a memory or draft without a number, "hmm") get a question;
+  - things Avite cannot do (send, pay, shut down, delete files, post, book) get an honest refusal;
+  - it never produces approve, reject or exit;
+  - unrecognized text goes to the model path, whose code is unchanged.
+- **Behaviour change:** the router used to save "keep in mind that…", "note down…", "save this:…"
+  and "please remember…" immediately; these now ask first.
+- **Measured** (`evaluation/m1/`):
+  - 35/60 benchmark requests decided without the model (26 excluding refusal rules), 33 correct,
+    **0 wrong runnable commands**;
+  - recognition ≤ 0.72 ms; end-to-end handling ≤ 20 ms.
+- **Pending:** the real-model accuracy re-measurement. The memory guard blocked it (free memory
+  1.0–1.2 GB); the model-path code is unchanged.
+- 87 new tests in `tests/test_phrases.py` (held-out paraphrases, negatives, adversarial inputs,
+  integration). 780 tests pass.
+
 ## Publication (2026-11-30)
 
 - First public release of the repository on GitHub.

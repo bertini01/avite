@@ -38,7 +38,7 @@ explores the opposite design:
 | **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
-| **Plain language** (optional) | Requests like "could you open the calculator", "what do I have saved about my goals?", "email jane@example.com and ask if Friday is still on" become a proposed exact command, which then goes through the same checks. |
+| **Plain language** | Everyday phrasings ("could you open the calculator", "what do I have saved about my goals?", "keep in mind that…") are recognized deterministically, with no model needed. Other requests ("email jane@example.com and ask if Friday is still on") go to the optional local model. Either way the result is an exact command that goes through the same checks. |
 | **Interfaces** | A desktop window (Tkinter) and a command line, both over the same core. |
 
 ## Screenshots
@@ -146,9 +146,16 @@ Status (UNVERIFIED automatic suggestion, not a fact check): Contradicted …
         chars 3041-3133; quote verified against stored text; computed by rule from stated figures
 ```
 
-With the local model (`--ai`), anything that is not an exact command is interpreted as a
-*proposed* command.
-- **Measured** on a 60-request evaluation on the target machine:
+**Everyday phrasings work instantly, with or without the model.** Requests such as "keep in mind
+that I'm vegetarian", "what do I prefer for emails?", "anything pending?" or "could you open the
+calculator" are recognized by deterministic rules in under a millisecond. They become the exact
+command; anything that saves, deletes or edits is shown ("Interpreted as: …") and confirmed first.
+- **Measured** on the 60-request evaluation: 35/60 decided this way, with **0 wrong runnable
+  commands** (`evaluation/m1/`).
+- These requests work even when the memory guard refuses to load the model.
+
+With the local model (`--ai`), anything else is interpreted by the model as a *proposed* command.
+- **Measured** on the 60-request evaluation on the target machine (model only, 2026-11-26):
   - 45/60 requests got the correct action;
   - the 3 invented email addresses the model proposed were all refused by grounding;
   - the only 2 runnable wrong commands were refused by the app allowlist.
