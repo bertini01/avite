@@ -48,8 +48,8 @@ defect was demonstrated, fixed, re-verified end to end, and given a regression t
 1. **Database open errors** (`avite/memory/database.py`, `avite/errors.py`).
    - Any SQLite error while opening or upgrading now raises `DatabaseOpenError`, a handled error.
    - The message gives the path and says Avite has not deleted or replaced the file.
-   - It also gives the next step: restore a backup or use `--data-dir`. For a locked file, it says
-     to close the other Avite window.
+   - It also gives the next step: use `--restore-backup <ID>` or `--data-dir`. For a locked file,
+     it says to close the other Avite window.
    - The connection is always closed.
    - The migration logic itself is unchanged; it was already transactional per version.
 2. **Startup failures are always visible** (`avite/interface/cli.py`, `avite/interface/gui.py`).

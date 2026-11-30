@@ -133,6 +133,11 @@ through the deterministic components above.
 - One SQLite database (`data/avite.db`), with the schema version in `PRAGMA user_version`.
 - Migrations are an append-only list, each applied in one transaction. A failed or interrupted
   migration leaves the previous version intact, and this is tested with a hard kill.
+- The SQLite online backup API creates validated local daily snapshots and a snapshot before every
+  migration. The user can create and list snapshots; restore validates and migrates a temporary
+  candidate before replacing the live database, after preserving the current state.
+- Startup recovery preserves an unreadable database and its WAL/SHM sidecars before installing a
+  validated backup. Automatic retention is intentionally unbounded to avoid deleting user data.
 - Schema v7 adds immutable memory revision snapshots. The previous and updated memory states are
   written transactionally; existing memory IDs and other records are not rebuilt.
 - Tables: memories (with category, provenance, confidence, expiry), memory revisions, contacts, drafts, approval

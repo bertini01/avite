@@ -7,6 +7,7 @@ prompt) are injected so tests never touch the real desktop.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 from avite.config import Settings
@@ -17,6 +18,7 @@ from avite.hands.browser.web import UrlOpener, WebsiteOpener, default_opener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher, Spawner, default_spawner
 from avite.hands.desktop.protocol_apps import ProtocolApps
+from avite.memory.backups import BackupError, BackupService
 from avite.memory.database import Database
 from avite.memory.personal import PersonalMemory
 from avite.hands.communications.message_drafts import MessageDraftService
@@ -32,6 +34,8 @@ from avite.security.approvals import ApprovalService
 from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
 
+log = logging.getLogger(__name__)
+
 
 @dataclass
 class Avite:
@@ -46,6 +50,8 @@ class Avite:
     web: WebsiteOpener
     dispatcher: Dispatcher
     assistant: Assistant
+    backups: BackupService
+    backup_warning: str | None = None
     model_manager: object | None = None  # ModelManager when local AI is enabled
     embedding_manager: object | None = None  # embedding ModelManager for semantic memory
     contacts: ContactBook | None = None
@@ -76,6 +82,13 @@ def build_app(
     otherwise Avite is purely deterministic and no AI code is imported."""
     settings.ensure_dirs()
     db = Database(settings.db_path)
+    backups = BackupService(db, settings.backups_dir)
+    backup_warning = None
+    try:
+        backups.ensure_daily_backup()
+    except BackupError as exc:
+        backup_warning = f"Automatic daily backup unavailable: {exc}"
+        log.warning("%s", backup_warning)
     audit = AuditLog(db)
     memory = PersonalMemory(MemoryRepository(db))
     drafts = DraftRepository(db)
@@ -145,6 +158,7 @@ def build_app(
         discovery=(Planner(model=research_model), DiscoveryService(research_fetcher, usage=UsageLedger(db))),
         evidence=(evidence_store, EvidenceExtractor(evidence_store, research_library, embedder=embedding_manager,
                                                     classifier=evidence_classifier)),
+        backups=backups,
     )
     interpreter = composer = None
     if model_manager is not None:
@@ -154,5 +168,9 @@ def build_app(
         interpreter = Interpreter(model_manager, router, apps=launcher.apps, sites=web.sites)
         composer = EmailComposer(model_manager)
     assistant = Assistant(dispatcher, interpreter, confirm=confirm, composer=composer)
-    return Avite(settings, db, audit, memory, drafts, approvals, email_drafts, launcher, web, dispatcher,
-                 assistant, model_manager, embedding_manager, contacts, message_drafts)
+    return Avite(
+        settings=settings, db=db, audit=audit, memory=memory, drafts=drafts, approvals=approvals,
+        email_drafts=email_drafts, launcher=launcher, web=web, dispatcher=dispatcher, assistant=assistant,
+        backups=backups, backup_warning=backup_warning, model_manager=model_manager,
+        embedding_manager=embedding_manager, contacts=contacts, message_drafts=message_drafts,
+    )

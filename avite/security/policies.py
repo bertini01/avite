@@ -35,6 +35,9 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     Intent.MEMORY_CONFIRM: _USER,
     Intent.MEMORY_PROPOSE: _USER,
     Intent.MEMORY_REVISE: _USER,
+    Intent.BACKUP_CREATE: _USER,
+    Intent.BACKUP_LIST: _USER,
+    Intent.BACKUP_RESTORE: _USER,
     Intent.DRAFT_EMAIL: _USER_MODEL,
     # Editing supersedes the request (and revokes any approval).
     Intent.EDIT_DRAFT: _USER,

@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-from avite.errors import DatabaseOpenError, DatabaseVersionError
+from avite.errors import BackupError, DatabaseOpenError, DatabaseVersionError
+from avite.memory.backups import _snapshot_connection
 
 # Ordered (version, script) pairs. Never edit a released migration; append a
 # new one. Each script runs inside one transaction together with its
@@ -316,9 +317,10 @@ class Database:
     Only the outermost ``transaction()`` commits.
     """
 
-    def __init__(self, path: Path | str) -> None:
+    def __init__(self, path: Path | str, *, backup_before_migration: bool = True) -> None:
         self.path = str(path)
         self._depth = 0
+        self._backup_before_migration = backup_before_migration
         self.conn = None
         try:
             self.conn = sqlite3.connect(self.path, timeout=5.0, isolation_level=None)
@@ -331,8 +333,10 @@ class Database:
             if "locked" in str(exc).lower():
                 advice = "Another program, probably another Avite window, is using it: close it and try again."
             else:
-                advice = ("It may be damaged. Restore a backup copy of this file, or start Avite with a different "
-                          "data folder (--data-dir).")
+                advice = (f"It may be damaged. Choose a backup filename under "
+                          f"'{Path(self.path).parent / 'backups'}' and run "
+                          f"`app.py --data-dir \"{Path(self.path).parent}\" --restore-backup <ID>`, "
+                          "or start Avite with a different data folder. The original file is not replaced.")
             raise DatabaseOpenError(f"The database {self.path} could not be opened ({exc}). Avite has not deleted "
                                     f"or replaced it. {advice}") from exc
         except BaseException:  # e.g. DatabaseVersionError: never leave the file open
@@ -354,12 +358,21 @@ class Database:
         for version, script in MIGRATIONS:
             if version <= current:
                 continue
+            if current > 0 and self._backup_before_migration:
+                try:
+                    _snapshot_connection(self.conn, Path(self.path).parent / "backups", "pre-migration")
+                except BackupError as exc:
+                    raise DatabaseOpenError(
+                        f"Could not preserve the current database before migration v{current} to v{version}. "
+                        f"No migration was run: {exc}"
+                    ) from exc
             try:
                 self.conn.executescript(f"BEGIN IMMEDIATE;\n{script}\nPRAGMA user_version = {version};\nCOMMIT;")
             except BaseException:
                 if self.conn.in_transaction:
                     self.conn.execute("ROLLBACK")
                 raise
+            current = version
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:

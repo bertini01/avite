@@ -161,6 +161,8 @@ class CoreRunner:
             self._busy.clear()
             return
         ai = getattr(self.app, "model_manager", None) is not None
+        if self.app.backup_warning:
+            self.events.put(("warning", self.app.backup_warning))
         self.events.put(("ready", {"pending": self._pending(), "ai": ai}))
         try:
             while True:

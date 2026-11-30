@@ -39,6 +39,7 @@ explores the opposite design:
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
 | **Plain language** | Everyday phrasings ("could you open the calculator", "what do I have saved about my goals?", "keep in mind that…") are recognized deterministically, with no model needed. Other requests ("email jane@example.com and ask if Friday is still on") go to the optional local model. Either way the result is an exact command that goes through the same checks. |
+| **Data protection** | Verified local SQLite backups are created daily and before each migration. Use `backup`, `backups`, and confirmed `restore <backup ID>`. Startup recovery (`--restore-backup <ID>`) preserves the old database and sidecars before replacing a damaged database. |
 | **Interfaces** | A desktop window (Tkinter) and a command line, both over the same core. |
 
 ## Screenshots
@@ -119,6 +120,16 @@ refuses a mismatching file. Without the models, every exact command still works.
 - Approvals open a dialog showing exactly what will be approved. Only the **Confirm** button
   approves; Enter, Escape and closing the dialog all decline.
 - The status bar shows the model state and the number of pending approvals.
+- Type `backup` to create a snapshot, `backups` to list snapshots, or `restore <backup ID>` to
+  restore one. Restore confirms the exact backup, preserves the current database, and closes Avite;
+  reopen it afterward.
+
+If Avite cannot open a damaged database, use the command-line shortcut and run
+`.venv\Scripts\python.exe app.py --restore-backup <backup ID>`. This recovery path confirms first
+and preserves the unreadable database and any SQLite WAL/SHM sidecars as separate files.
+Automatic backups are kept in `data\backups` and are not pruned automatically. They remain local
+and, like the database, are not encrypted; keep a copy on another drive if you need protection from
+device loss.
 
 ## Example session
 

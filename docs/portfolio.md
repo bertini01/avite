@@ -120,7 +120,8 @@ guard instead (screenshot 02); that is part of the story too.
 - **No sending integration, tray icon, hotkey or voice.**
 - **No standalone installer:** Python 3.12 must be installed first.
 - **Research:** no general web search; JavaScript-only pages, PDFs and paywalls are unreadable.
-- **Data:** the database is not encrypted and has no automatic backup. Approval hashes are unkeyed.
+- **Data:** the database and local backups are not encrypted; backups remain on-device and are
+  retained indefinitely. Approval hashes are unkeyed.
 
 **Future work, if pursued:**
 - **Sending:** a security review of the execution path, then per-channel senders that call
@@ -131,7 +132,7 @@ guard instead (screenshot 02); that is part of the story too.
 - **Research:** structured evidence extraction with a human-authored benchmark (designed; gold
   annotations in progress), and reports with citation enforcement.
 - **Better models:** on a 16 GB machine, a 3–4B model would be the better choice.
-- **Data:** a keyed approval MAC and database backup/export.
+- **Data:** a keyed approval MAC and database export.
 
 ## Screenshots
 

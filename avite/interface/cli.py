@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import logging
+import sqlite3
 import sys
 import time
 from typing import Callable, Sequence
@@ -15,6 +16,9 @@ from avite.core.commands import CommandResult
 from avite.core.lifecycle import Avite, build_app
 from avite.errors import AviteError
 from avite.logging_setup import configure_logging
+from avite.memory.backups import BackupService
+from avite.memory.database import Database
+from avite.security.audit import AuditLog
 
 log = logging.getLogger(__name__)
 
@@ -49,10 +53,14 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--model", help="Local model to use (implies --ai). See 'avite.intelligence.model_registry'.")
     parser.add_argument("--gui", action="store_true",
                         help="Open the desktop window instead of the command line (use pythonw for no console).")
+    parser.add_argument("--restore-backup", metavar="ID",
+                        help="Safely restore a listed database backup before starting Avite.")
     parser.add_argument("--version", action="version", version=f"Avite {__version__}")
     args = parser.parse_args(argv)
     if args.gui and args.command:
         parser.error("--gui cannot be combined with -c")
+    if args.restore_backup and (args.gui or args.command):
+        parser.error("--restore-backup cannot be combined with --gui or -c")
     return args
 
 
@@ -150,6 +158,32 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _startup_failed(f"Avite could not start: its data folder {settings.data_dir} is not usable ({exc}). "
                                "Check that it is a folder you can write to, or choose another with --data-dir.",
                                gui=args.gui)
+    if args.restore_backup:
+        if not make_confirm()(
+            f"Restore database backup {args.restore_backup} into {settings.data_dir}?\n"
+            "The existing database and SQLite sidecars will be preserved as separate files. Continue?"
+        ):
+            print("Cancelled. Nothing was changed.")
+            return 1
+        try:
+            info = BackupService.restore_database_file(settings.db_path, settings.backups_dir, args.restore_backup)
+        except AviteError as exc:
+            return _startup_failed(f"Avite could not restore the database backup: {exc}")
+        audit_warning = None
+        try:
+            db = Database(settings.db_path, backup_before_migration=False)
+            try:
+                AuditLog(db).record(
+                    "database.restore", origin="user", outcome="ok",
+                    details={"backup_id": info.id, "startup_recovery": True},
+                )
+            finally:
+                db.close()
+        except (AviteError, sqlite3.Error) as exc:
+            audit_warning = f" The restore completed, but its audit entry could not be written: {exc}"
+        print(f"Restored {info.id} (source schema v{info.schema_version}). Start Avite normally to continue."
+              f"{audit_warning or ''}")
+        return 0
     if args.gui:  # same core, same settings; the window builds the app on its own core thread
         from avite.interface.gui import run as run_gui
 
@@ -165,6 +199,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     except AviteError as exc:
         return _startup_failed(f"Avite could not start: {exc}")
     log.info("Started in %.0f ms (data dir %s)", (time.perf_counter() - started) * 1000, settings.data_dir)
+    if app.backup_warning:
+        print(f"WARNING: {app.backup_warning}", file=sys.stderr)
     if settings.model and settings.model_memory_check == "warn":
         print("WARNING: AVITE_MODEL_MEMORY_CHECK=warn is set. The local model will load even when free RAM is "
               "below what it needs; responses may be very slow while Windows pages memory.", file=sys.stderr)

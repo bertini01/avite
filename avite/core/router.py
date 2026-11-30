@@ -101,6 +101,18 @@ class Router:
             if rest.isdigit() and 1 <= int(rest) <= 500:
                 return Command(Intent.AUDIT, raw, {"limit": int(rest)})
             return _invalid(raw, "Usage: audit [number of entries, 1-500]")
+        if verb == "backup":
+            if not rest:
+                return Command(Intent.BACKUP_CREATE, raw)
+            return _invalid(raw, "Usage: backup")
+        if verb == "backups":
+            if not rest:
+                return Command(Intent.BACKUP_LIST, raw)
+            return _invalid(raw, "Usage: backups")
+        if verb == "restore":
+            if rest and len(rest.split()) == 1:
+                return Command(Intent.BACKUP_RESTORE, raw, {"backup_id": rest})
+            return _invalid(raw, "Usage: restore <backup ID shown by 'backups'>")
         return Command(Intent.UNKNOWN, raw)
 
     def _open(self, raw: str, target: str) -> Command:

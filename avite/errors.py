@@ -44,3 +44,7 @@ class DatabaseVersionError(AviteError):
 
 class DatabaseOpenError(AviteError):
     """The database file could not be opened or upgraded (damaged, locked, unreadable)."""
+
+
+class BackupError(AviteError):
+    """A database backup or restore could not be completed safely."""

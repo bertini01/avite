@@ -83,6 +83,29 @@ def test_memory_correction_uses_exact_gui_confirmation(start):
     assert content == "my preferred email language is French"
 
 
+def test_database_restore_uses_gui_confirmation_and_closes_app(start):
+    runner = start()
+    next_event(runner, ("ready",))
+    runner.submit("remember Keep this state")
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.ok
+    runner.submit("backup")
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.ok
+    backup_id = result.data.id
+    runner.submit("remember This will be rolled back")
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.ok
+
+    runner.submit(f"restore {backup_id}")
+    _, confirm_id, prompt = next_event(runner, ("confirm",))
+    assert backup_id in prompt and "preserve the current database" in prompt
+    runner.answer(confirm_id, True)
+    _, _, result, _ = next_event(runner, ("result",))
+    assert result.ok and result.should_exit
+    assert [memory.content for memory in runner.call(lambda app: app.memory.recall())] == ["Keep this state"]
+
+
 def test_approval_uses_core_confirmation_and_safeguards(start):
     runner = start()
     next_event(runner, ("ready",))

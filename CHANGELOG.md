@@ -1,5 +1,18 @@
 # Changelog
 
+## M3: local database backup and restore (2026-11-30)
+
+- Added verified SQLite online snapshots: daily, before every migration, and on user request.
+- Added `backup`, `backups`, and confirmed `restore <ID>` commands shared by CLI and desktop.
+  Restore validates and migrates a candidate before replacement, preserves the current database,
+  records the restore in audit history, and closes Avite to reload state.
+- Added startup recovery with `--restore-backup <ID>` for damaged databases; the old database and
+  SQLite sidecars are preserved before replacement.
+- Backups remain local and unencrypted. They are retained indefinitely rather than rotated, because
+  silently deleting older user data is not allowed.
+- Tests cover migration snapshots, failed-backup migration refusal, corrupt backup rejection,
+  cancelled restore, model-origin refusal, old-schema restore, and CLI/GUI workflows.
+
 ## M2: grounded memory answers and safe corrections (2026-11-30)
 
 - Memory questions now answer from confirmed, unexpired records across categories, include record

@@ -185,14 +185,32 @@ attacker can edit the database, the code or the models directly.
 - **Model downloads:** only by `setup.cmd`, after a typed `yes`, with SHA-256 verification.
 - **No accounts, API keys, telemetry or cloud inference.**
 
+### 11. Database backups and recovery
+- **Creation:** SQLite's online backup API makes a consistent local snapshot once per UTC day,
+  before each migration, and when the user types `backup`. Each finished snapshot is checked with
+  `integrity_check` and `foreign_key_check` before it is published.
+- **Restore:** `restore <backup ID>` is user-only and requires confirmation. Avite validates and
+  migrates a temporary copy first, preserves the current database as a `pre-restore` snapshot,
+  installs the candidate, records the action in the restored audit log, and closes so caches reload.
+- **Damaged startup:** `--restore-backup <ID>` confirms before replacing the database. It keeps the
+  existing database and SQLite WAL/SHM sidecars under separate preserved names. Failed restores
+  leave the original files in place or restore their names.
+- **Retention:** backups are never automatically pruned. This avoids silently deleting retained user
+  data; disk use grows until the user removes copies manually.
+- **Limits:** backups remain on the same device, are not encrypted, and do not protect against disk
+  loss or a person with access to the Windows account. Copy important backups to another drive.
+- **Tests:** `tests/test_backups.py` covers snapshots, pre-migration protection, validation,
+  confirmation, recovery, old-schema migration and data preservation.
+
 ## Known gaps (not protected)
 
 - **The database is not encrypted.** Anyone with access to the user's files can read memories,
   contacts and drafts.
+- **Backups are local and unencrypted.** They do not protect against device loss and are retained
+  indefinitely unless the user removes them.
 - **Approval hashes are unkeyed,** and the audit log can be deleted as a whole file (see 2 and 5).
 - **Prompt injection** through copied or retrieved text can still mislead the model's suggestions
   (see 9).
-- **No automatic database backup.**
 - **No external security review.** The tests check the rules above; they do not prove the
   absence of other flaws.
 

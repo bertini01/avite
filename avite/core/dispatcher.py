@@ -20,6 +20,7 @@ from avite.errors import AviteError, ValidationError
 from avite.hands.browser.web import WebsiteOpener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher
+from avite.memory.backups import BackupService
 from avite.memory.models import ApprovalRequest, ApprovalStatus
 from avite.memory.models import MemoryCategory
 from avite.memory.personal import CATEGORY_LABELS, DEFAULT_TEMPORARY, PersonalMemory, describe
@@ -86,6 +87,9 @@ Avite commands
   approve <id>               Review and approve one request (asks to confirm)
   reject <id>                Reject one request
   audit [n]                  Last n audit-log entries (default 20)
+  backup                     Create a verified local database backup
+  backups                    List local database backups
+  restore <backup ID>        Restore a backup (confirms and preserves current data)
   model [status] | model unload
                              Local AI model state / free its memory now
   help                       This list
@@ -118,6 +122,7 @@ class Dispatcher:
         research=None,
         discovery=None,
         evidence=None,
+        backups: BackupService | None = None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -141,6 +146,7 @@ class Dispatcher:
         self.research_candidates = []  # results of the last discovery, numbered for 'research select'
         self.research_question = ""
         self.evidence = evidence  # (EvidenceStore, EvidenceExtractor) for R3; local only
+        self.backups = backups
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -163,6 +169,9 @@ class Dispatcher:
             Intent.APPROVE: self._approve,
             Intent.REJECT: self._reject,
             Intent.AUDIT: self._audit,
+            Intent.BACKUP_CREATE: self._backup_create,
+            Intent.BACKUP_LIST: self._backup_list,
+            Intent.BACKUP_RESTORE: self._backup_restore,
             Intent.CONTACT_LIST: self._contact_list,
             Intent.CONTACT_SHOW: self._contact_show,
             Intent.CONTACT_ADD: self._contact_add,
@@ -957,6 +966,46 @@ class Dispatcher:
             f"  {_local_time(e.ts)}  {e.origin:<6} {e.outcome:<7} {e.event}  {_brief(e.details)}" for e in entries
         ]
         return CommandResult(True, "\n".join(["Audit log (oldest first):", *lines]), data=entries)
+
+    def _backup_create(self, command: Command, origin: Origin) -> CommandResult:
+        if self.backups is None:
+            return CommandResult(False, "Database backups are unavailable.")
+        info = self.backups.create()
+        return CommandResult(
+            True, f"Verified backup created: {info.id} (schema v{info.schema_version}, {info.size_bytes} bytes).",
+            data=info, audit_details={"backup_id": info.id, "schema_version": info.schema_version},
+        )
+
+    def _backup_list(self, command: Command, origin: Origin) -> CommandResult:
+        if self.backups is None:
+            return CommandResult(False, "Database backups are unavailable.")
+        backups = self.backups.list()
+        if not backups:
+            return CommandResult(True, "No database backups found.", data=[])
+        lines = ["Local database backups (integrity is checked again before restore):"]
+        for info in backups:
+            schema = f"schema v{info.schema_version}" if info.schema_version else "invalid/unreadable"
+            lines.append(f"  {info.id}  [{info.kind}; {schema}; {info.size_bytes} bytes]")
+        return CommandResult(True, "\n".join(lines), data=backups, audit_details={"count": len(backups)})
+
+    def _backup_restore(self, command: Command, origin: Origin) -> CommandResult:
+        if self.backups is None:
+            return CommandResult(False, "Database backups are unavailable.")
+        backup_id = command.args["backup_id"]
+        info = self.backups.get(backup_id)
+        prompt = (
+            f"Restore verified backup {info.id} (schema v{info.schema_version})?\n\n"
+            "Avite will first preserve the current database as a separate backup. "
+            "Restored data will replace the current application state, and Avite will close afterward."
+        )
+        if not self.confirm(prompt):
+            return CommandResult(False, "Cancelled. Nothing was changed.")
+        restored = self.backups.restore(backup_id)
+        return CommandResult(
+            True, f"Restored {restored.id}. Avite will close; reopen it to use the restored data.",
+            should_exit=True, data=restored,
+            audit_details={"backup_id": restored.id, "schema_version": restored.schema_version},
+        )
 
 
 def render_request(req: ApprovalRequest, approvals: ApprovalService, *, compact: bool = False) -> str:

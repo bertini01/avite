@@ -49,6 +49,10 @@ def router() -> Router:
         ("reject 1", Intent.REJECT, {"id": 1}),
         ("audit", Intent.AUDIT, {"limit": 20}),
         ("audit 5", Intent.AUDIT, {"limit": 5}),
+        ("backup", Intent.BACKUP_CREATE, {}),
+        ("backups", Intent.BACKUP_LIST, {}),
+        ("restore avite-manual-20261130T202500Z-1234abcd.db", Intent.BACKUP_RESTORE,
+         {"backup_id": "avite-manual-20261130T202500Z-1234abcd.db"}),
         ("send email 1", Intent.UNKNOWN, {}),
         ("rm -rf /", Intent.UNKNOWN, {}),
         ("delete everything", Intent.UNKNOWN, {}),
@@ -68,6 +72,7 @@ def test_classification(router, text, intent, args):
         "reject", "show", "queue everything", "audit 0", "audit 9999", "audit x",
         "draft", "draft sms to x", "draft email to a@b.com", "draft email to a@b.com | Hello",
         "draft email to a@b.com | Hello | body",  # missing "Subject:"
+        "backup now", "backups all", "restore", "restore one two",
     ],
 )
 def test_malformed_commands_are_invalid(router, text):

@@ -93,6 +93,10 @@ class Settings:
         return self.data_dir / "avite.db"
 
     @property
+    def backups_dir(self) -> Path:
+        return self.data_dir / "backups"
+
+    @property
     def log_dir(self) -> Path:
         return self.data_dir / "logs"
 
