@@ -1,5 +1,12 @@
 # Changelog
 
+## Publication (2026-11-30)
+
+- First public release of the repository on GitHub.
+- The local history was rewritten once before publication. Personal-sounding sample data and the
+  author email were replaced, and code behaviour did not change. Commit IDs changed, and older notes
+  cite the old ones: see [docs/commit-id-map.md](docs/commit-id-map.md).
+
 ## Release polish (2026-11-30)
 
 - **Fictional demo identities.** Personal-sounding sample names and the owner's first name in sample messages
