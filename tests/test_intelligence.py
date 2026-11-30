@@ -102,7 +102,7 @@ def test_valid_proposals(user, out, command_text, intent):
 
 
 def test_multiline_email_body_survives_round_trip():
-    body = "Hi Jane,\n\nCould we move our call to Monday? | Thanks\n\nBertin"
+    body = "Hi Jane,\n\nCould we move our call to Monday? | Thanks\n\nRobin"
     interpreter, _ = interp({"action": "draft_email", "email_to": "jane@example.com"})
     p = interpreter.interpret("email jane@example.com asking to move our call to Monday")
     assert p.kind == "compose"

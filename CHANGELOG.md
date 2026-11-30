@@ -1,5 +1,18 @@
 # Changelog
 
+## Release polish (2026-11-30)
+
+- **Fictional demo identities.** Personal-sounding sample names and the owner's first name in sample messages
+  were replaced with Sam, Jordan and Robin. This covers the interpreter's example prompt, the
+  tests, `scripts/try_communication.py` and `scripts/benchmark_models.py`. The emotional
+  relationship sample conversation became a neutral work one. Logic is unchanged; the
+  relationship alias table, such as "girlfriend" → partner, is product behaviour and stays.
+- **Product text.** Two strings no longer mention "Phase 1": the help footer ("Approving a draft
+  records your decision only. Avite cannot send email or any other message.") and the approval
+  result ("… Avite cannot send email or messages: nothing was sent."). Approval behaviour is
+  unchanged.
+- **Screenshots.** 01–04 regenerated. 05–07 remain the dated real-model validation record.
+
 ## R4: portfolio presentation and release preparation (2026-11-30)
 
 Documentation only; no product behaviour changed.

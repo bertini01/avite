@@ -89,8 +89,8 @@ Avite commands
   help                       This list
   exit                       Quit
 
-Phase 1: approving a draft records your decision only. Avite cannot send email
-or any other message yet."""
+Approving a draft records your decision only. Avite cannot send email or any
+other message."""
 
 
 class Dispatcher:
@@ -370,7 +370,7 @@ class Dispatcher:
         req = self.approvals.approve(req.id, expected_hash=req.payload_hash, origin=origin)
         return CommandResult(
             True,
-            f"Approved request #{req.id}. Sending is not implemented in Phase 1: nothing was sent.",
+            f"Approved request #{req.id}. Avite cannot send email or messages: nothing was sent.",
             data=req, audit_details={"request_id": req.id, "payload_hash": req.payload_hash},
         )
 

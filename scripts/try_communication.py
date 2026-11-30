@@ -46,7 +46,7 @@ def main() -> None:
         memory = PersonalMemory(MemoryRepository(db))
         memory.remember("I prefer concise professional email drafts")
         book = ContactBook(ContactRepository(db), memory)
-        sam = book.add("Sam", relationship="colleague", tone="warm, sincere, short")
+        teammate = book.add("Sam", relationship="colleague", tone="warm, sincere, short")  # fictional
         book.note("Sam", "Sam is travelling this week")
         recruiter = book.add("Grace", relationship="recruiter")
 
@@ -64,12 +64,12 @@ def main() -> None:
 
         assistant = MessageAssistant(manager, memory)
         cases = [
-            ("reply", sam, "I waited for your update on the report yesterday. I know you're busy but it left me a bit "
-                             "stuck.", "say sorry, I was in meetings all day, I haven't forgotten, "
-                                           "and I'll send it this afternoon"),
+            ("reply", teammate, "I waited for your update on the report yesterday. I know you're busy but it left "
+                                "me a bit stuck.", "say sorry, I was in meetings all day, I haven't forgotten, "
+                                                   "and I'll send it this afternoon"),
             ("reply", recruiter, "Hi Robin, thanks for applying for the Backend Engineer role. Are you available "
                                  "for a 30-minute call on Thursday or Friday?", "give me three options, I'm free Friday"),
-            ("explain", sam, "ok. whatever you think is best I guess", ""),
+            ("explain", teammate, "ok. whatever you think is best I guess", ""),
         ]
         for task, contact, message, instruction in cases:
             t = time.perf_counter()

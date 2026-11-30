@@ -47,8 +47,8 @@ explores the opposite design:
 |---|---|
 | ![Memory with categories and provenance](docs/screenshots/08-memory.png) | ![The append-only audit trail, including a refused command](docs/screenshots/09-audit-trail.png) |
 | Memory: categories, provenance, expiry | Audit trail: every action and refusal |
-| ![Research evidence ledger with a verified quotation](docs/screenshots/10-research-evidence.png) | ![Cancel stops a real model generation](docs/screenshots/07-cancelled.png) |
-| Research: verified quotation; relation computed by rule, labelled unverified | Cancelling a real local-model generation |
+| ![Research evidence ledger with a verified quotation](docs/screenshots/10-research-evidence.png) | ![The memory guard refusing to load the model](docs/screenshots/02-memory-guard.png) |
+| Research: verified quotation; relation computed by rule, labelled unverified | Memory guard: refuses to load the model when RAM is short; exact commands keep working |
 
 More screenshots are in [docs/screenshots](docs/screenshots); all of them show demo data only.
 
@@ -131,7 +131,7 @@ Draft #1 saved locally. Approval request #1 queued (pending).
 Nothing has been sent. Review with 'queue', then 'approve 1' or 'reject 1'.
 
 > approve 1                      (shows the exact request; you type 'yes')
-Approved request #1. Sending is not implemented in Phase 1: nothing was sent.
+Approved request #1. Avite cannot send email or messages: nothing was sent.
 
 > open cmd
 'cmd' is not an allowlisted application. Allowed: calculator, file explorer, notepad.

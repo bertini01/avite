@@ -43,6 +43,7 @@ def run(app, text, origin=Origin.USER):
     return app.dispatcher.handle(text, origin)
 
 
+# Fictional demo content (no real people or conversations).
 MSG = "I waited for your update on the report yesterday. I know you're busy but it left me a bit stuck."
 REPLY = {"understanding": "It sounds like the update they expected did not arrive.",
          "uncertain": ["whether they want to talk today"],

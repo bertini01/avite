@@ -152,5 +152,10 @@ application can appear.
 | `screenshots/11-startup-failure.png` | A damaged database reported with recovery advice |
 
 **How they were made:**
-- 01–07: `scripts/gui_demo.py` (07 is from the real-model validation, 2026-11-30).
+- 01–07: `scripts/gui_demo.py`.
+  - 01–04 were refreshed on 2026-11-30 after the release wording change.
+  - 05–07 are the real-model validation record of 2026-11-30. They still show the earlier wording
+    ("Sending is not implemented in Phase 1"), whose meaning is unchanged: Avite cannot send.
+    Re-run `py scripts\gui_demo.py --demo-dir <empty folder> --ai` with about 2 GB free to refresh
+    them.
 - 08–11: `scripts/portfolio_shots.py`.
