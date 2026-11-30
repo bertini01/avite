@@ -1,5 +1,10 @@
 # TODO
 
+Internal development backlog, kept as a record of how the project was built: milestone by
+milestone, with the product owner's ("PO") reviews and decisions. Older section titles such as
+"Phase 1" reflect the plan at the time they were written. For what Avite does today, see
+[README.md](README.md); for the release history, see [CHANGELOG.md](CHANGELOG.md).
+
 ## Phase 1: Avite Core (complete, pending Product Owner acceptance)
 
 - [x] Project foundation, configuration, logging

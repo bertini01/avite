@@ -66,8 +66,9 @@ More screenshots are in [docs/screenshots](docs/screenshots); all of them show d
 
 1. Install 64-bit **Python 3.12**, free, from [python.org](https://www.python.org/downloads/), or run
    `winget install Python.Python.3.12`.
-2. Put the Avite folder where you want to keep it, then double-click **`setup.cmd`**. It needs no
-   administrator rights. It:
+2. Get the code with `git clone https://github.com/bertini01/avite.git`, or use **Code > Download
+   ZIP** on GitHub and extract it. Put the folder where you want to keep it, then double-click
+   **`setup.cmd`**. It needs no administrator rights. It:
    - creates an isolated environment (`.venv`) from fully pinned packages (`requirements.txt`, wheels
      only; the llama-cpp-python wheel is checked against its SHA-256);
    - checks the model files' size and SHA-256 against the model registry;
