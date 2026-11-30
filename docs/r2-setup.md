@@ -37,7 +37,7 @@ memory guard.
 | Data across re-runs | the memory saved before the re-runs still present |
 | Start Menu shortcut (fresh copy) | opens "Avite 0.1.0" via `pythonw`; 0 console hosts |
 | Real install in the developer's Avite folder (`--models check`) | models verified; shortcuts in the user's Start Menu; `data\avite.db` hash unchanged; the shortcut opens the window with no console |
-| Tests | 25 installer tests (consent, checksum, resume, backup, recovery, shortcuts, data untouched) |
+| Tests | 26 installer tests (consent, checksum, resume, backup, recovery, shortcuts, data untouched, the assistant never imports the setup tool); full suite 661 passed (re-run 2026-11-30) |
 
 **Unplanned bandwidth:**
 - The download test fetched **both** models: about 1.1 GB, not the intended 44 MB.
@@ -63,4 +63,5 @@ of it.
 - **Moving the Avite folder** breaks the shortcuts; running setup again fixes them.
 - **There is no uninstaller:** removal is two folders (README). By default, user data lives in the
   Avite folder's `data` subfolder.
-- **Pending from R1:** the real-model validation of the window, blocked by free memory.
+- **Python 3.13** is accepted by setup but has not been tested; only 3.12 was verified.
+- **The R1 real-model validation** that was pending here was completed on 2026-11-30 (`docs/r1-desktop-window.md`).
