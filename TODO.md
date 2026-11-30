@@ -92,8 +92,10 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
 ## Milestone 6: Desktop and Jarvis experience (requirements recorded 2026-11-26)
 
 - [x] R1 desktop window (2026-11-29): `pythonw app.py --gui [--ai]` over the unchanged core (docs/r1-desktop-window.md)
-- [ ] R1 real-model validation PENDING: needs about 2.0 GB of free memory (guard 1,984 MiB); run
-      `py scripts\gui_demo.py --demo-dir <folder> --ai` (not forced, nothing closed)
+- [x] R1 real-model validation (2026-11-30): load and answer in 32–36 s, UI stall at most 79 ms, Cancel stopped
+      generation in 1.4–1.8 s, approvals unchanged (docs/r1-desktop-window.md)
+- [ ] qwen2.5-1.5b sometimes answers a plain-language memory question with a clarifying question instead of the lookup
+      (wording-dependent; seen in the R1 validation)
 - [x] R2 setup and launch (2026-11-29): setup.cmd, Start Menu shortcuts, consent-gated verified model download
       (docs/r2-setup.md); PyInstaller/Inno Setup deferred
 - [ ] R3 reliability pass (awaiting review of R2)

@@ -49,16 +49,34 @@ Machine: Windows 11, 8 GB RAM, CPU only; the user's normal applications open (Ed
 - Stalls of 312–641 ms seen in runs **with** screenshots came from the script's own PNG encoding on
   the UI thread, not from Avite.
 
-## Real-model validation: PENDING
+## Real-model validation: DONE (2026-11-30)
 
-**Blocker:**
-- At validation time, available memory was **1,299 MiB**; the existing guard requires **1,984
-  MiB** (qwen2.5-1.5b 1,797 + minilm-l6 186).
-- By decision, nothing was forced, no application was closed and no safeguard was changed.
-- During the day, available memory ranged from 848 to 3,121 MiB; the earlier R3 and isolation runs
-  loaded Qwen when it was 2,065–3,121 MiB.
+**History:** on 2026-11-29 the validation was pending. Available memory was 1,299 MiB, below the
+guard's 1,984 MiB; nothing was forced. On 2026-11-30 the user freed memory, the preflight passed
+(2,388 and 2,802 MiB available), and the validation ran twice: once without screenshots (the
+authoritative timings) and once with them.
 
-**Ready to run** whenever at least about 2.0 GB is available:
+| Measure | Run 1 (no screenshots) | Run 2 (screenshots) |
+|---|---|---|
+| Plain-language request: model load + answer | 36.1 s | 31.7 s |
+| Longest UI stall during model load and inference | **79 ms** | 79 ms |
+| Qwen worker | 1,822 MB when ready; **peak 1,843 MiB** | peak 1,843 MiB |
+| Cancel pressed while the model was generating | the worker stopped **1.4 s** later | 1.8 s later |
+| Outcome shown | "Generation was cancelled." (real, from the core) | same |
+| Approval records (id, status, SHA-256) before and after the cancelled request | **identical** | identical |
+| Available memory with the model loaded | 1,060 MiB | 1,162 MiB |
+
+**Finding: answer quality, not the window.** For "what do I prefer for emails?", qwen2.5-1.5b
+replied with a clarifying question ("What do you prefer for emails? (e.g., formal, casual …)")
+instead of looking up the preference saved one step earlier. Both runs gave the same answer.
+- The window, the model loading and the cancellation worked.
+- Whether a question is understood depends on its wording with the 1.5B model; an earlier
+  command-line request, "what do I have saved about my goals?", was interpreted correctly.
+
+**Run 2's larger stalls** (281 ms while approving, 1,343 ms during the cancel step) came from the
+script encoding screenshots on the UI thread.
+
+**To repeat it:**
 
 ```powershell
 py scripts\gui_demo.py --demo-dir <empty folder on C:> --ai
@@ -85,4 +103,5 @@ It runs only if its preflight (the guard's own reading and thresholds) passes; o
   cannot appear.
 - **Shots:** the help, the memory-guard message, the approval dialog (exact payload and fingerprint,
   Cancel focused), and the approved request.
-- **Missing until the real-model run:** a real-model answer and Cancel during generation.
+- **Real-model shots:** the real-model answer (`05`), Cancel requested during generation (`06`), and
+  the outcome "Generation was cancelled." (`07`).
