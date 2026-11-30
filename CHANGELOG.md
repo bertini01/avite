@@ -1,5 +1,17 @@
 # Changelog
 
+## M4: desktop workflow views (baseline delivered)
+
+- Added Chat, Memory, Approvals, Research and Backups tabs to the existing Tk window.
+- Reused the existing core commands for panel data and actions: memory confirmation/forgetting,
+  approval decisions, research source management, and verified backup/restore. Approval and restore
+  still use the existing core confirmation prompts; rejecting a request and forgetting a memory
+  also require an explicit GUI confirmation.
+- Research fetching and backup actions remain user-initiated. Retrieved page content remains data,
+  not instructions.
+- Targeted tests cover panel data through the core runner, Tk memory listing/confirmation, and the
+  existing approval and restore dialogs. Research progress and cancellation remain unimplemented.
+
 ## M3: local database backup and restore (2026-11-30)
 
 - Added verified SQLite online snapshots: daily, before every migration, and on user request.

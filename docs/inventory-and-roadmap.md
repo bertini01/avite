@@ -31,7 +31,7 @@ the code wins.
 | Personal memory answers and updates | `memory/personal.py`; category-independent grounded answers from confirmed, unexpired records; exact-field correction proposals, confirmation and immutable history | U, I, E (CLI and GUI confirmation path) | Conservative field vocabulary; unsupported corrections ask instead of updating; no free-form synthesis |
 | Semantic memory search | MiniLM worker, vector cache, keyword fallback | U, I, M (16/16 top-1 on paraphrases vs 2/16 keyword, 2026-11-26) | Small paraphrase set |
 | Local model lifecycle | `model_manager.py`: worker per model, SHA-256 check, memory guard, cancel, crash recovery, idle unload | U, I, E, M (load + answer 32–36 s; cancel 1.4–1.8 s; peak 1,843 MiB) | First request ~30 s (model load) |
-| Desktop window | `interface/gui.py`: core thread + Tk; confirm dialog; Cancel; status bar | U, I, E, M (stall ≤ 79 ms) | Console-style UI (see C) |
+| Desktop window | `interface/gui.py`: core thread + Tk; Chat, Memory, Approvals, Research and Backups views; core approval dialog; Cancel; status bar | U, I, E, M (stall ≤ 79 ms; panel data and memory confirmation) | Research fetch is not cancellable; no progress for multi-step work |
 | Command line | `interface/cli.py`: REPL / `-c`; startup errors reported | U, I, E | — |
 | Setup and launch | `setup.cmd` + `install/installer.py`; consent-gated, verified downloads; shortcuts; repair | U, E (3 clean installs, rebuilt broken venv, re-runs byte-identical) | Python must be preinstalled; no .exe |
 | Failure handling | DB damaged/locked/newer, missing packages, worker crash, unusable data folder | U, I, E (`docs/r3-reliability.md`, 10 scenarios) | — |
@@ -56,7 +56,7 @@ the code wins.
 | Capability | What exists | What is missing |
 |---|---|---|
 | Memory lifecycle | Exact-duplicate refusal; "similar memory" notice; edit / move / confirm; temporary expiry | General natural-language correction coverage is intentionally limited to recognized fields; ambiguous updates need a typed clarification |
-| Desktop experience | Transcript, input, history (Up/Down), Cancel, status bar, approval dialog | No approvals panel, memory browser or research view; long research steps cannot be cancelled; no progress for multi-step work |
+| Desktop experience | Chat, memory browser (confirm/forget), pending approvals (show/approve/reject), research source manager, backup/restore, history (Up/Down), Cancel and status bar | Long research steps cannot be cancelled; no progress for multi-step work |
 | Deterministic automation | Launch allowlisted apps and sites; WhatsApp Desktop via protocol | User-editable allowlist (TODO); no other local workflows |
 | Data protection | Daily and pre-migration snapshots; explicit backup/list/restore; startup recovery preserves damaged files | U, I, E (`tests/test_backups.py`) | Same-device, unencrypted, indefinite retention; no export |
 
@@ -116,7 +116,7 @@ report → PO review.
 | **M1** (implemented 2026-11-30, awaiting review) | **Reliable everyday intents without the model** | B1, B8 | — | Baseline and after-measurement on `scripts/nl_eval.json` (60 cases); deterministic coverage ≥ 20/60 with **0 wrong runnable commands**; those requests answer in < 100 ms without loading a model; real-model accuracy not lower than baseline (re-run when ≥ 2 GB free, or recorded as pending); same policy and confirmation rules as model proposals; no approval/reject path |
 | **M2** (implemented 2026-11-30; awaiting review) | Memory answers and updates | B2, B4 | M1 (shared phrase layer) | Confirmed, unexpired memories answer paraphrases across categories with IDs/provenance; missing/conflicting data abstains; recognized exact-field corrections require confirmation and stale-target validation; history transaction and v1–v6 upgrades tested |
 | **M3** (implemented 2026-11-30) | Local backup and restore | B3 | — | Verified SQLite snapshots before each migration and daily; manual backup/list; confirmed restore; CLI recovery from corrupt DB; old DB and sidecars preserved; no automatic deletion |
-| M4 | Desktop workflow views | B5 | M1–M3 (stable commands) | Pending-approvals panel (approve still only via the existing dialog and core); memory list view; research progress with honest cancel; CLI parity; responsiveness ≤ 100 ms stalls |
+| M4 (baseline delivered; progress/cancel remain) | Desktop workflow views | B5 | M1–M3 (stable commands) | Shared-core memory, approval, research and backup views/actions; approvals still require the existing core confirmation; CLI parity; responsiveness ≤ 100 ms stalls. Research progress/cancellation remains open. |
 | M5 | User-editable allowlist | B6 | — | JSON in the data folder, validated with the same rules (absolute paths, http(s) only); invalid entries refused at startup with a clear message; tests |
 | M6 | Research evidence quality (P3) | B7 | Human gold set (PO) | Per the P3 design: extraction benchmark against human gold; false support measurably below 12/33 without losing quote verification |
 | — | Repository hygiene (PO decisions) | B10, B11 | — | Licence chosen; CI (pytest on `windows-latest`); screenshots refreshed; email in `60e0060` resolved |

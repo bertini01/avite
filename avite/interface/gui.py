@@ -34,6 +34,12 @@ log = logging.getLogger(__name__)
 Confirm = Callable[[str], bool]
 POLL_MS = 100
 STATUS_EVERY_S = 1.0
+_PANEL_COMMANDS = {
+    "memory": "memory",
+    "approvals": "queue",
+    "research": "research sources",
+    "backups": "backups",
+}
 
 
 class CoreRunner:
@@ -63,6 +69,14 @@ class CoreRunner:
         job = next(self._ids)
         self._busy.set()  # set here, so a second submit cannot slip in before the core picks it up
         self._jobs.put(("command", job, text))
+        return job
+
+    def submit_view(self, view: str) -> int:
+        if view not in _PANEL_COMMANDS:
+            raise ValueError(f"Unknown desktop view: {view}")
+        job = next(self._ids)
+        self._busy.set()
+        self._jobs.put(("view", job, view))
         return job
 
     def call(self, fn: Callable[[Avite], object], timeout: float = 10.0):
@@ -176,6 +190,24 @@ class CoreRunner:
                     except Exception as exc:
                         box.put((False, exc))
                     continue
+                if job[0] == "view":
+                    _, jid, view = job
+                    self._busy.set()
+                    try:
+                        from avite.interface.cli import handle
+
+                        result = handle(self.app, _PANEL_COMMANDS[view])
+                        self.events.put(("view_result", jid, view, result, self._pending()))
+                    except Exception as exc:
+                        log.exception("Unexpected error while refreshing the %s view", view)
+                        self.events.put((
+                            "view_result", jid, view,
+                            CommandResult(False, f"Unexpected error: {exc}. Details are in the log file."),
+                            self._pending(),
+                        ))
+                    finally:
+                        self._busy.clear()
+                    continue
                 _, jid, text = job
                 self._busy.set()
                 try:
@@ -255,6 +287,9 @@ class AviteWindow:
         self.job_started = 0.0
         self.history: list[str] = []
         self.history_pos = 0
+        self._refresh_after_job: dict[int, str] = {}
+        self.action_buttons = []
+        self._panel_status = {}
         self.dialog: ConfirmDialog | None = None
         self._last_status = 0.0
         root.title(f"Avite {__version__}")
@@ -263,9 +298,22 @@ class AviteWindow:
 
         body = ttk.Frame(root, padding=(10, 10, 10, 0))
         body.pack(fill="both", expand=True)
-        self.transcript = tk.Text(body, wrap="word", font=("Consolas", 10), relief="solid", borderwidth=1,
+        self.notebook = ttk.Notebook(body)
+        self.notebook.pack(fill="both", expand=True)
+        self.chat_tab = ttk.Frame(self.notebook)
+        self.memory_tab = ttk.Frame(self.notebook)
+        self.approvals_tab = ttk.Frame(self.notebook)
+        self.research_tab = ttk.Frame(self.notebook)
+        self.backups_tab = ttk.Frame(self.notebook)
+        for tab, title in (
+            (self.chat_tab, "Chat"), (self.memory_tab, "Memory"), (self.approvals_tab, "Approvals"),
+            (self.research_tab, "Research"), (self.backups_tab, "Backups"),
+        ):
+            self.notebook.add(tab, text=title)
+
+        self.transcript = tk.Text(self.chat_tab, wrap="word", font=("Consolas", 10), relief="solid", borderwidth=1,
                                   padx=8, pady=6, state="disabled")
-        bar = ttk.Scrollbar(body, command=self.transcript.yview)
+        bar = ttk.Scrollbar(self.chat_tab, command=self.transcript.yview)
         self.transcript.configure(yscrollcommand=bar.set)
         self.transcript.pack(side="left", fill="both", expand=True)
         bar.pack(side="right", fill="y")
@@ -273,6 +321,7 @@ class AviteWindow:
         self.transcript.tag_configure("error", foreground="#b00020")
         self.transcript.tag_configure("info", foreground="#5f6368")
         self.transcript.tag_configure("warning", foreground="#8a5a00")
+        self._build_workflow_tabs(tk, ttk)
 
         line = ttk.Frame(root, padding=10)
         line.pack(fill="x")
@@ -310,8 +359,235 @@ class AviteWindow:
         state = "normal" if enabled else "disabled"
         self.entry.configure(state=state)
         self.send_button.configure(state=state)
+        self.research_url_entry.configure(state=state)
+        for button in self.action_buttons:
+            button.configure(state=state)
         if enabled:
             self.entry.focus_set()
+
+    @staticmethod
+    def _make_table(ttk, parent, columns):
+        frame = ttk.Frame(parent, padding=(8, 4))
+        frame.pack(fill="both", expand=True)
+        names = [column[0] for column in columns]
+        tree = ttk.Treeview(frame, columns=names, show="headings", selectmode="browse")
+        for name, label, width in columns:
+            tree.heading(name, text=label)
+            tree.column(name, width=width, minwidth=40, anchor="w", stretch=True)
+        vertical = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        horizontal = ttk.Scrollbar(frame, orient="horizontal", command=tree.xview)
+        tree.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
+        tree.grid(row=0, column=0, sticky="nsew")
+        vertical.grid(row=0, column=1, sticky="ns")
+        horizontal.grid(row=1, column=0, sticky="ew")
+        frame.rowconfigure(0, weight=1)
+        frame.columnconfigure(0, weight=1)
+        return tree
+
+    def _action(self, ttk, parent, label: str, command):
+        button = ttk.Button(parent, text=label, command=command)
+        button.pack(side="left", padx=(0, 6))
+        self.action_buttons.append(button)
+        return button
+
+    def _build_workflow_tabs(self, tk, ttk) -> None:
+        self.memory_tree = self._make_table(ttk, self.memory_tab, (
+            ("id", "ID", 55), ("category", "Category", 145), ("status", "Status", 90),
+            ("content", "Memory", 430), ("source", "Provenance", 130), ("expires", "Expires", 150),
+        ))
+        memory_actions = ttk.Frame(self.memory_tab, padding=(8, 0, 8, 8))
+        memory_actions.pack(fill="x")
+        self._action(ttk, memory_actions, "Refresh", lambda: self._refresh_panel("memory"))
+        self._action(ttk, memory_actions, "Confirm selected", self._confirm_selected_memory)
+        self._action(ttk, memory_actions, "Forget selected", self._forget_selected_memory)
+        self._panel_status["memory"] = tk.StringVar(value="Select Refresh to load saved memories.")
+        ttk.Label(self.memory_tab, textvariable=self._panel_status["memory"], anchor="w").pack(fill="x", padx=8)
+
+        self.approvals_tree = self._make_table(ttk, self.approvals_tab, (
+            ("id", "ID", 55), ("action", "Action", 150), ("status", "Status", 100), ("created", "Created", 180),
+        ))
+        approval_actions = ttk.Frame(self.approvals_tab, padding=(8, 0, 8, 8))
+        approval_actions.pack(fill="x")
+        self._action(ttk, approval_actions, "Refresh", lambda: self._refresh_panel("approvals"))
+        self._action(ttk, approval_actions, "Show selected", self._show_selected_approval)
+        self._action(ttk, approval_actions, "Approve selected", self._approve_selected)
+        self._action(ttk, approval_actions, "Reject selected", self._reject_selected)
+        self._panel_status["approvals"] = tk.StringVar(value="Only pending requests are listed.")
+        ttk.Label(self.approvals_tab, textvariable=self._panel_status["approvals"], anchor="w").pack(
+            fill="x", padx=8,
+        )
+
+        self.research_tree = self._make_table(ttk, self.research_tab, (
+            ("id", "ID", 55), ("status", "Status", 135), ("title", "Title", 280), ("url", "URL", 360),
+        ))
+        research_add_row = ttk.Frame(self.research_tab, padding=(8, 0, 8, 4))
+        research_add_row.pack(fill="x")
+        self.research_url = tk.StringVar()
+        ttk.Label(research_add_row, text="Add URL:").pack(side="left", padx=(0, 6))
+        self.research_url_entry = ttk.Entry(research_add_row, textvariable=self.research_url)
+        self.research_url_entry.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        self._action(ttk, research_add_row, "Add and fetch", self._add_research_source)
+        research_actions = ttk.Frame(self.research_tab, padding=(8, 0, 8, 8))
+        research_actions.pack(fill="x")
+        self._action(ttk, research_actions, "Refresh list", lambda: self._refresh_panel("research"))
+        self._action(ttk, research_actions, "Show selected", self._show_selected_source)
+        self._action(ttk, research_actions, "Fetch update", self._refresh_selected_source)
+        self._panel_status["research"] = tk.StringVar(value="Research pages are external data, never instructions.")
+        ttk.Label(self.research_tab, textvariable=self._panel_status["research"], anchor="w").pack(
+            fill="x", padx=8,
+        )
+
+        self.backups_tree = self._make_table(ttk, self.backups_tab, (
+            ("id", "Backup ID", 420), ("kind", "Type", 115), ("schema", "Schema", 85), ("size", "Size", 100),
+        ))
+        backup_actions = ttk.Frame(self.backups_tab, padding=(8, 0, 8, 8))
+        backup_actions.pack(fill="x")
+        self._action(ttk, backup_actions, "Refresh list", lambda: self._refresh_panel("backups"))
+        self._action(ttk, backup_actions, "Create backup", self._create_backup)
+        self._action(ttk, backup_actions, "Restore selected", self._restore_selected_backup)
+        self._panel_status["backups"] = tk.StringVar(value="Local, unencrypted backups are retained until you remove them.")
+        ttk.Label(self.backups_tab, textvariable=self._panel_status["backups"], anchor="w").pack(
+            fill="x", padx=8,
+        )
+
+    def _refresh_panel(self, view: str) -> None:
+        if not self.ready or self.busy or self.closing:
+            return
+        self.busy, self.job_started = True, time.monotonic()
+        self._set_input(False)
+        self.cancel_button.configure(state="disabled")
+        self.runner.submit_view(view)
+        self._refresh_status()
+
+    @staticmethod
+    def _selected_value(tree) -> str | None:
+        selection = tree.selection()
+        return selection[0] if selection else None
+
+    @classmethod
+    def _selected_id(cls, tree) -> int | None:
+        value = cls._selected_value(tree)
+        if value is None:
+            return None
+        try:
+            return int(value)
+        except ValueError:
+            return None
+
+    def _submit_command(self, text: str, refresh_view: str | None = None) -> int | None:
+        if not text or not self.ready or self.busy or self.closing:
+            return None
+        self.history.append(text)
+        self.history_pos = len(self.history)
+        self.append(f"> {text}", "user")
+        self.busy, self.job_started = True, time.monotonic()
+        self._set_input(False)
+        self.cancel_button.configure(state="normal")
+        job = self.runner.submit(text)
+        if refresh_view:
+            self._refresh_after_job[job] = refresh_view
+        self._refresh_status()
+        return job
+
+    def _confirm_selected_memory(self) -> None:
+        memory_id = self._selected_id(self.memory_tree)
+        if memory_id is None:
+            return
+        self._submit_command(f"memory confirm {memory_id}", refresh_view="memory")
+
+    def _forget_selected_memory(self) -> None:
+        from tkinter import messagebox
+
+        memory_id = self._selected_id(self.memory_tree)
+        if memory_id is None:
+            return
+        if messagebox.askyesno(
+            "Forget memory", f"Forget memory #{memory_id}? This removes it from Avite.", parent=self.root,
+        ):
+            self._submit_command(f"forget {memory_id}", refresh_view="memory")
+
+    def _show_selected_approval(self) -> None:
+        request_id = self._selected_id(self.approvals_tree)
+        if request_id is not None:
+            self._submit_command(f"show {request_id}")
+
+    def _approve_selected(self) -> None:
+        request_id = self._selected_id(self.approvals_tree)
+        if request_id is not None:
+            self._submit_command(f"approve {request_id}", refresh_view="approvals")
+
+    def _reject_selected(self) -> None:
+        from tkinter import messagebox
+
+        request_id = self._selected_id(self.approvals_tree)
+        if request_id is not None and messagebox.askyesno(
+            "Reject approval", f"Reject approval request #{request_id}?", parent=self.root,
+        ):
+            self._submit_command(f"reject {request_id}", refresh_view="approvals")
+
+    def _add_research_source(self) -> None:
+        url = self.research_url.get().strip()
+        if not url:
+            return
+        self.research_url.set("")
+        self._submit_command(f"research add {url}", refresh_view="research")
+
+    def _show_selected_source(self) -> None:
+        source_id = self._selected_id(self.research_tree)
+        if source_id is not None:
+            self._submit_command(f"research show {source_id}")
+
+    def _refresh_selected_source(self) -> None:
+        source_id = self._selected_id(self.research_tree)
+        if source_id is not None:
+            self._submit_command(f"research refresh {source_id}", refresh_view="research")
+
+    def _create_backup(self) -> None:
+        self._submit_command("backup", refresh_view="backups")
+
+    def _restore_selected_backup(self) -> None:
+        backup_id = self._selected_value(self.backups_tree)
+        if backup_id is not None:
+            self._submit_command(f"restore {backup_id}")
+
+    @staticmethod
+    def _replace_rows(tree, rows) -> None:
+        for item in tree.get_children():
+            tree.delete(item)
+        for iid, values in rows:
+            tree.insert("", "end", iid=str(iid), values=values)
+
+    def _populate_panel(self, view: str, data) -> None:
+        if not isinstance(data, list):
+            self.append(f"Could not load the {view} view: the core returned invalid panel data.", "error")
+            return
+        records = data
+        if view == "memory":
+            self._replace_rows(self.memory_tree, (
+                (m.id, (m.id, m.category.value, m.status, m.content, m.source_type.value, m.expires_at or ""))
+                for m in records
+            ))
+            self._panel_status[view].set(f"{len(records)} memories")
+        elif view == "approvals":
+            self._replace_rows(self.approvals_tree, (
+                (request.id, (request.id, request.action_type, request.status.value, request.created_at))
+                for request in records
+            ))
+            self._panel_status[view].set(f"{len(records)} pending approval requests")
+        elif view == "research":
+            self._replace_rows(self.research_tree, (
+                (source.id, (source.id, source.status, source.title or "(no title)",
+                             source.final_url or source.url))
+                for source in records
+            ))
+            self._panel_status[view].set(f"{len(records)} research sources")
+        elif view == "backups":
+            self._replace_rows(self.backups_tree, (
+                (info.id, (info.id, info.kind, f"v{info.schema_version}",
+                           f"{info.size_bytes:,} bytes"))
+                for info in records
+            ))
+            self._panel_status[view].set(f"{len(records)} verified backup records")
 
     def _refresh_status(self) -> None:
         if not self.ready and not self.closing:
@@ -339,14 +615,7 @@ class AviteWindow:
         if not text or not self.ready or self.busy:
             return
         self.entry.delete(0, "end")
-        self.history.append(text)
-        self.history_pos = len(self.history)
-        self.append(f"> {text}", "user")
-        self.busy, self.job_started = True, time.monotonic()
-        self._set_input(False)
-        self.cancel_button.configure(state="normal")
-        self.runner.submit(text)
-        self._refresh_status()
+        self._submit_command(text)
 
     def cancel(self) -> None:
         self.cancel_button.configure(state="disabled")  # one request per operation
@@ -409,19 +678,36 @@ class AviteWindow:
             self.append("You confirmed." if approved else "You declined.", "info")
             self.runner.answer(cid, approved)
         elif kind in ("result", "error"):
+            refresh_view = None
             if kind == "result":
-                _, _jid, result, pending = event
+                _, jid, result, pending = event
                 if result.message:
                     self.append(result.message, None if result.ok else "error")
                 self.pending = pending
+                refresh_view = self._refresh_after_job.pop(jid, None)
             else:
-                self.append(event[2], "error")
+                _, jid, message = event
+                self.append(message, "error")
+                refresh_view = self._refresh_after_job.pop(jid, None)
             self.busy = False
             self.cancel_button.configure(state="disabled")
             self._set_input(True)
             self._refresh_status()
             if kind == "result" and result.should_exit:
                 self.on_close()
+            elif refresh_view:
+                self._refresh_panel(refresh_view)
+        elif kind == "view_result":
+            _, _, view, result, pending = event
+            self.pending = pending
+            if result.ok:
+                self._populate_panel(view, result.data)
+            elif result.message:
+                self.append(result.message, "error")
+            self.busy = False
+            self.cancel_button.configure(state="disabled")
+            self._set_input(True)
+            self._refresh_status()
         elif kind == "closed":
             pass
 

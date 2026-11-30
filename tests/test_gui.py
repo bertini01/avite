@@ -66,6 +66,22 @@ def test_commands_run_through_the_unchanged_core(start):
     assert "user" in origins  # audited exactly like the CLI
 
 
+def test_desktop_view_queries_use_the_existing_core_commands(start):
+    runner = start()
+    next_event(runner, ("ready",))
+    run(runner, "remember I prefer short emails")
+    run(runner, DRAFT)
+
+    for view in ("memory", "approvals", "research", "backups"):
+        runner.submit_view(view)
+        _, _, _, result, _ = next_event(runner, ("view_result",))
+        assert result.ok and isinstance(result.data, list)
+        if view == "memory":
+            assert result.data[0].content == "I prefer short emails"
+        elif view == "approvals":
+            assert result.data[0].id == 1
+
+
 def test_memory_correction_uses_exact_gui_confirmation(start):
     runner = start()
     next_event(runner, ("ready",))
@@ -315,7 +331,11 @@ def test_window_end_to_end_with_approval_dialog(start, tk_root):
         dialog.top.event_generate("<Return>") if approved is None else dialog.choose(approved)
 
     tk_root.after(400, lambda: inspect_then(None))  # Enter in the dialog must decline
-    type_and_send(window, "approve 1")
+    window.notebook.select(window.approvals_tab)
+    window._refresh_panel("approvals")
+    pump(tk_root, lambda: not window.busy)
+    window.approvals_tree.selection_set("1")
+    window._approve_selected()
     pump(tk_root, lambda: not window.busy)
     assert seen["focus_is_cancel"] and "You declined." in window.transcript_text()
     # the dialog shows the core's exact rendering of the request: payload and the question
@@ -359,3 +379,42 @@ def test_window_reports_startup_failure(start, tk_root):
     window = AviteWindow(tk_root, runner)
     pump(tk_root, lambda: "could not start" in window.transcript_text())
     assert not window.ready and str(window.entry["state"]) == "disabled"
+
+
+def test_memory_panel_confirms_an_unconfirmed_memory(start, tk_root):
+    runner = start()
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: window.ready)
+    assert [window.notebook.tab(tab, "text") for tab in window.notebook.tabs()] == [
+        "Chat", "Memory", "Approvals", "Research", "Backups",
+    ]
+    memory = runner.call(lambda app: app.memory.suggest("A suggested memory").memory)
+
+    window._refresh_panel("memory")
+    pump(tk_root, lambda: not window.busy)
+    row = window.memory_tree.item(str(memory.id))["values"]
+    assert row[2] == "unconfirmed"
+
+    window.memory_tree.selection_set(str(memory.id))
+    window._confirm_selected_memory()
+    pump(tk_root, lambda: not window.busy and
+         window.memory_tree.item(str(memory.id))["values"][2] == "confirmed")
+    assert runner.call(lambda app: app.memory.get(memory.id).confirmed)
+
+
+def test_backup_panel_restore_keeps_existing_confirmation(start, tk_root):
+    runner = start()
+    window = AviteWindow(tk_root, runner)
+    pump(tk_root, lambda: window.ready)
+    type_and_send(window, "backup")
+    pump(tk_root, lambda: not window.busy)
+    backup_id = runner.call(lambda app: app.backups.list()[0].id)
+
+    window._refresh_panel("backups")
+    pump(tk_root, lambda: not window.busy)
+    assert window.backups_tree.exists(backup_id)
+    window.backups_tree.selection_set(backup_id)
+    tk_root.after(400, lambda: window.dialog.choose(False))
+    window._restore_selected_backup()
+    pump(tk_root, lambda: not window.busy)
+    assert "Cancelled. Nothing was changed." in window.transcript_text()

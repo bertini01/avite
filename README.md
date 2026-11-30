@@ -114,6 +114,9 @@ refuses a mismatching file. Without the models, every exact command still works.
 | `--data-dir <folder>` | Use another data folder (default `data\`, or `AVITE_DATA_DIR`) |
 
 **Desktop window:**
+- The tabs provide Chat, Memory, Approvals, Research and Backups views over the same commands and
+  security checks as the CLI. You can review/confirm or forget memories, inspect and decide approval
+  requests, add/show/refresh research sources, and create/list/restore backups.
 - Commands run in the background, so the window stays responsive.
 - **Cancel** stops a step that is using the local model. It is honest about steps it cannot stop,
   such as a web fetch.
