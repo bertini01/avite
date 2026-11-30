@@ -238,7 +238,37 @@ def test_existing_venv_is_reused_not_recreated(tmp_path):
     py.parent.mkdir(parents=True)
     py.write_bytes(b"")
     out, write = lines()
-    assert installer.ensure_venv(tmp_path, write, create=lambda _p: pytest.fail("must not recreate")) == py
+    assert installer.ensure_venv(tmp_path, write, create=lambda _p: pytest.fail("must not recreate"),
+                                 works=lambda _p: True) == py
+
+
+def test_broken_venv_is_rebuilt_and_user_data_untouched(tmp_path):
+    """R3: a .venv whose Python was uninstalled or moved ('No Python at ...') used to fail setup with advice
+    about the internet connection. Setup now rebuilds it; .venv holds only installed packages."""
+    py = installer.venv_python(tmp_path)
+    py.parent.mkdir(parents=True)
+    py.write_bytes(b"")
+    db = tmp_path / "data" / "avite.db"
+    db.parent.mkdir()
+    db.write_bytes(b"precious")
+    rebuilt = []
+    out, write = lines()
+    assert installer.ensure_venv(tmp_path, write, create=rebuilt.append, works=lambda _p: False) == py
+    assert rebuilt == [tmp_path / ".venv"] and "no longer works" in "\n".join(out)
+    assert db.read_bytes() == b"precious"
+
+
+def test_venv_works_detects_a_python_that_cannot_start(tmp_path):
+    assert installer.venv_works(Path(sys.executable))
+    assert not installer.venv_works(tmp_path / "missing" / "python.exe")
+
+
+def test_pip_uses_a_longer_network_timeout(tmp_path):
+    seen = []
+    installer.install_requirements(tmp_path / "python.exe", ROOT, lambda _l: None,
+                                   run=lambda cmd: seen.append(cmd) or 0)
+    pip = seen[0]
+    assert pip[pip.index("--timeout") + 1] == "60" and "--only-binary=:all:" in pip
 
 
 def test_stage2_never_touches_existing_user_data(tmp_path, monkeypatch):

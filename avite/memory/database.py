@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-from avite.errors import DatabaseVersionError
+from avite.errors import DatabaseOpenError, DatabaseVersionError
 
 # Ordered (version, script) pairs. Never edit a released migration; append a
 # new one. Each script runs inside one transaction together with its
@@ -297,11 +297,27 @@ class Database:
 
     def __init__(self, path: Path | str) -> None:
         self.path = str(path)
-        self.conn = sqlite3.connect(self.path, timeout=5.0, isolation_level=None)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA foreign_keys = ON")
         self._depth = 0
-        self.migrate()
+        self.conn = None
+        try:
+            self.conn = sqlite3.connect(self.path, timeout=5.0, isolation_level=None)
+            self.conn.row_factory = sqlite3.Row
+            self.conn.execute("PRAGMA foreign_keys = ON")
+            self.migrate()  # each migration is one transaction: a failure leaves the previous version intact
+        except sqlite3.Error as exc:
+            if self.conn is not None:
+                self.conn.close()
+            if "locked" in str(exc).lower():
+                advice = "Another program, probably another Avite window, is using it: close it and try again."
+            else:
+                advice = ("It may be damaged. Restore a backup copy of this file, or start Avite with a different "
+                          "data folder (--data-dir).")
+            raise DatabaseOpenError(f"The database {self.path} could not be opened ({exc}). Avite has not deleted "
+                                    f"or replaced it. {advice}") from exc
+        except BaseException:  # e.g. DatabaseVersionError: never leave the file open
+            if self.conn is not None:
+                self.conn.close()
+            raise
 
     @property
     def schema_version(self) -> int:

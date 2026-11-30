@@ -230,27 +230,11 @@ class ModelManager:
         if self._process is not None:  # died since last use
             self._last_error = f"worker exited unexpectedly (code {self._process.exitcode})"
             self.unload("worker died")
-        path = self.spec.path(self.models_dir)
-        if not path.is_file():
-            raise ModelError(f"Model file not found: {path}. Run setup.cmd in the Avite folder to check the model "
-                             "files and download them (it asks before downloading).")
-        if self._verify_file and not self._verified:
-            self._check_file(path)
-        if self.memory_check:
-            available = self._memory_probe()
-            needed = self.spec.estimated_ram()
-            if available is not None and available < needed and self.memory_check == "warn":
-                log.warning("Loading %s with %.1f GB available (needs ~%.1f GB): expect paging",
-                            self.spec.key, available / 1e9, needed / 1e9)
-                self._warning = (f"memory override active: {self.spec.key} was loaded with only "
-                                 f"{available / 1e9:.1f} GB free (needs ~{needed / 1e9:.1f} GB). "
-                                 "Expect slow responses while Windows pages memory.")
-            elif available is not None and available < needed:
-                raise InsufficientMemoryError(
-                    f"Not enough free memory to load {self.spec.key}: needs about {needed / 1e9:.1f} GB, "
-                    f"{available / 1e9:.1f} GB available. Close some applications, use a smaller model, or set "
-                    "AVITE_MODEL_MEMORY_CHECK=warn to load anyway (slower while Windows pages memory)."
-                )
+        try:
+            self._check_ready_to_load()
+        except ModelError as exc:  # shown by the 'model' status command, so a silent fallback is explainable
+            self._last_error = str(exc).split(". ")[0]
+            raise
         self._state = ModelState.LOADING
         parent, child = self._ctx.Pipe()
         spec = {**self.spec.to_worker(self.models_dir), **self._overrides}
@@ -284,12 +268,39 @@ class ModelManager:
         if kind != "ready":
             self.unload("load error")
             self._last_error = str(payload)
-            raise ModelError(f"Could not load {self.spec.key}: {payload}")
+            advice = (" A required package is missing or broken: run setup.cmd in the Avite folder to repair the "
+                      "installation." if any(s in str(payload) for s in ("ImportError", "ModuleNotFoundError",
+                                                                          "DLL load failed")) else "")
+            raise ModelError(f"Could not load {self.spec.key}: {payload}{advice}")
         self._load_info = {**payload, "wall_seconds": time.perf_counter() - started}
         self._loads += 1
         self._last_used = time.monotonic()
         self._state = ModelState.READY
         log.info("Model %s loaded in %.1fs (pid %s)", self.spec.key, self._load_info["wall_seconds"], payload.get("pid"))
+
+    def _check_ready_to_load(self) -> None:
+        """File present and verified, and enough free memory (the guard). Raises ModelError otherwise."""
+        path = self.spec.path(self.models_dir)
+        if not path.is_file():
+            raise ModelError(f"Model file not found: {path}. Run setup.cmd in the Avite folder to check the model "
+                             "files and download them (it asks before downloading).")
+        if self._verify_file and not self._verified:
+            self._check_file(path)
+        if self.memory_check:
+            available = self._memory_probe()
+            needed = self.spec.estimated_ram()
+            if available is not None and available < needed and self.memory_check == "warn":
+                log.warning("Loading %s with %.1f GB available (needs ~%.1f GB): expect paging",
+                            self.spec.key, available / 1e9, needed / 1e9)
+                self._warning = (f"memory override active: {self.spec.key} was loaded with only "
+                                 f"{available / 1e9:.1f} GB free (needs ~{needed / 1e9:.1f} GB). "
+                                 "Expect slow responses while Windows pages memory.")
+            elif available is not None and available < needed:
+                raise InsufficientMemoryError(
+                    f"Not enough free memory to load {self.spec.key}: needs about {needed / 1e9:.1f} GB, "
+                    f"{available / 1e9:.1f} GB available. Close some applications, use a smaller model, or set "
+                    "AVITE_MODEL_MEMORY_CHECK=warn to load anyway (slower while Windows pages memory)."
+                )
 
     def _check_file(self, path: Path) -> None:
         import hashlib

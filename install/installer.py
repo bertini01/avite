@@ -78,22 +78,38 @@ def run_process(cmd: list[str]) -> int:
     return subprocess.call(cmd, cwd=ROOT)  # "-m install.installer" resolves from the Avite folder
 
 
-def ensure_venv(root: Path, out: Out, create=None) -> Path:
+def venv_works(py: Path) -> bool:
+    """False when the environment's Python cannot start, e.g. after the Python it was made from was
+    uninstalled, upgraded to another folder or moved ("No Python at ...")."""
+    try:
+        return subprocess.run([str(py), "-c", "import sys"], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def ensure_venv(root: Path, out: Out, create=None, works: Callable[[Path], bool] = venv_works) -> Path:
     py = venv_python(root)
+    rebuild = False
     if py.exists():
-        out(f"Using the existing environment: {py.parent.parent}")
-        return py
-    out(f"Creating an isolated Python environment in {root / '.venv'} …")
+        if works(py):
+            out(f"Using the existing environment: {py.parent.parent}")
+            return py
+        # .venv holds only installed packages (user data lives in data\), so it is safe to rebuild.
+        out(f"The existing environment {py.parent.parent} no longer works (its Python was probably reinstalled "
+            "or moved). Rebuilding it; it holds only installed packages, none of your data …")
+        rebuild = True
+    else:
+        out(f"Creating an isolated Python environment in {root / '.venv'} …")
     try:
         if create is None:
             import venv
-            venv.EnvBuilder(with_pip=True).create(root / ".venv")
+            venv.EnvBuilder(with_pip=True, clear=rebuild).create(root / ".venv")
         else:
             create(root / ".venv")
     except Exception as exc:
         raise SetupError(f"Could not create the environment: {exc}",
-                         "Check that the folder is writable and there is at least 300 MB of free disk space, "
-                         "then run setup.cmd again.") from exc
+                         "Close Avite if it is running, check that the folder is writable and there is at least "
+                         "300 MB of free disk space, then run setup.cmd again.") from exc
     if not py.exists():
         raise SetupError("The environment was created without a Python executable.",
                          "Delete the .venv folder inside the Avite folder (it holds only installed packages, "
@@ -103,8 +119,9 @@ def ensure_venv(root: Path, out: Out, create=None) -> Path:
 
 def install_requirements(py: Path, root: Path, out: Out, run: Run = run_process) -> None:
     out("Installing the pinned packages (about 140 MB; wheels only, nothing is compiled) …")
+    # --timeout 60: pip's 15 s default read timeout failed a real install on a slow connection (R3).
     code = run([str(py), "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:",
-                "-r", str(root / "requirements.txt")])
+                "--timeout", "60", "-r", str(root / "requirements.txt")])
     if code != 0:
         raise SetupError(f"Installing packages failed (pip exit code {code}).",
                          "Check the internet connection (and proxy, if any) and free disk space (about 300 MB), "

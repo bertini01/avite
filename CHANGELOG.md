@@ -1,5 +1,22 @@
 # Changelog
 
+## R3: reliability pass (2026-11-30)
+
+- 10 failure scenarios reproduced on isolated data and an isolated copy (`docs/r3-reliability.md`).
+- Fixed:
+  - a damaged, locked or un-upgradable database now gives a clear message instead of a traceback,
+    and is never modified;
+  - startup failures are visible: a native error dialog for the window under `pythonw`, and the
+    command line's own console waits for Enter;
+  - a missing package no longer stops the command line, and the advice is now "run setup.cmd";
+  - the `model` status shows why a model is unavailable (missing, wrong size, bad checksum, memory
+    guard);
+  - setup rebuilds a `.venv` whose Python was removed;
+  - pip's network timeout raised to 60 s.
+- Verified unchanged: memory guard, consent-gated downloads, approvals (worker crashes never
+  approve or execute), and the transactional migrations, including a hard kill mid-migration.
+- 32 new tests (693 in total).
+
 ## R2: setup and launch (2026-11-29)
 
 - `setup.cmd` and `install/installer.py` (standard library only; outside the `avite` package, so the assistant runtime keeps its single network module):

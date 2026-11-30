@@ -152,8 +152,9 @@ class CoreRunner:
                 if self._fallback is None:
                     raise
                 self.app = self._fallback(self._confirm)
-                self.events.put(("warning", f"Local AI is unavailable (missing package '{exc.name}'). Install it with: "
-                                            "pip install -e \".[ai]\". Running without natural-language requests."))
+                from avite.interface.cli import missing_package_warning
+
+                self.events.put(("warning", missing_package_warning(exc.name)))
         except Exception as exc:  # AviteError, bad settings, anything: report it, never crash silently
             log.exception("Avite could not start")
             self.events.put(("startup_failed", f"Avite could not start: {exc}"))
@@ -423,6 +424,16 @@ class AviteWindow:
             pass
 
 
+def show_error_box(message: str) -> None:
+    """A native Windows error box: works even when Tk itself cannot start (pythonw has no console)."""
+    try:
+        import ctypes
+
+        ctypes.windll.user32.MessageBoxW(None, message, "Avite could not start", 0x10)  # MB_ICONERROR
+    except Exception:  # not Windows, or no desktop session: the message is in the log file
+        log.exception("Could not show the error box")
+
+
 def run(settings: Settings) -> int:
     """Start the desktop window (``app.py --gui``). Blocks until the window is closed."""
     import tkinter as tk
@@ -443,11 +454,13 @@ def run(settings: Settings) -> int:
     try:
         root = tk.Tk()
     except tk.TclError as exc:  # e.g. a broken Tcl/Tk installation: say so instead of crashing silently
-        log.error("The desktop window could not start: %s", exc)
+        message = (f"The desktop window could not start: {exc}. Run setup.cmd in the Avite folder to repair the "
+                   "installation; the command line (Start Menu > Avite > Avite (command line)) may still work.")
+        log.error(message)
+        show_error_box(message)  # pythonw has no console: without this the failure would be invisible
         import sys
         if sys.stderr is not None:
-            print(f"The desktop window could not start: {exc}. The command line still works: py app.py",
-                  file=sys.stderr)
+            print(message, file=sys.stderr)
         return 2
     window = AviteWindow(root, runner, notices)
     runner.start()

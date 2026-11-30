@@ -40,3 +40,7 @@ class ApprovalIntegrityError(AviteError):
 
 class DatabaseVersionError(AviteError):
     """The database was created by a newer, incompatible Avite version."""
+
+
+class DatabaseOpenError(AviteError):
+    """The database file could not be opened or upgraded (damaged, locked, unreadable)."""

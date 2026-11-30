@@ -113,7 +113,7 @@ class FakeBackend:
 
     responses: list[str] returned in order (last one repeats)
     load_delay / delay: seconds to sleep (generation sleep is cancellable)
-    fail_load: raise during load;  crash_on_generate: hard-exit the process
+    fail_load: raise during load;  crash_on_generate / crash_on_embed: hard-exit the process
     hang: ignore cancellation while sleeping (simulates a stuck native call)
     """
 
@@ -131,6 +131,8 @@ class FakeBackend:
     def embed(self, texts: list[str]) -> list[list[float]]:
         """Deterministic bag-of-words vectors (hashing trick), normalised. Similar
         word sets give similar vectors, which is enough to test the plumbing."""
+        if self.cfg.get("crash_on_embed"):
+            os._exit(3)
         import hashlib
         import math
 

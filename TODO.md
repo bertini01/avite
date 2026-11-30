@@ -98,7 +98,8 @@ inference. See ARCHITECTURE.md "Zero-cost policy" and "Research engine".
       (wording-dependent; seen in the R1 validation)
 - [x] R2 setup and launch (2026-11-29): setup.cmd, Start Menu shortcuts, consent-gated verified model download
       (docs/r2-setup.md); PyInstaller/Inno Setup deferred
-- [ ] R3 reliability pass (awaiting review of R2)
+- [x] R3 reliability pass (2026-11-30): 10 scenarios, 6 defect groups fixed (docs/r3-reliability.md); awaiting PO review
+- [ ] R4 portfolio presentation (not started; awaits review of R3)
 
 - [ ] Windows installer (PyInstaller + Inno Setup), Start Menu and optional desktop shortcut
 - [ ] Double-click start; no Python commands; first-run model download with checksums

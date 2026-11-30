@@ -96,6 +96,45 @@ def repl(app: Avite, read: Callable[[str], str] = input) -> int:
             return 0
 
 
+def missing_package_warning(name: str | None) -> str:
+    return (f"Local AI is unavailable (missing package '{name}'). Run setup.cmd in the Avite folder to repair the "
+            "installation. Running without natural-language requests; exact commands work.")
+
+
+def _own_console(count: int | None = None, in_venv: bool | None = None) -> bool:
+    """True when this process has a console window of its own (e.g. started from the Start Menu shortcut),
+    which closes as soon as Avite exits. A venv's python.exe is a launcher that stays attached as our parent."""
+    if count is None:
+        if sys.platform != "win32":
+            return False
+        try:
+            import ctypes
+
+            count = ctypes.windll.kernel32.GetConsoleProcessList((ctypes.c_uint * 8)(), 8)
+        except Exception:
+            return False
+    if in_venv is None:
+        in_venv = sys.prefix != sys.base_prefix
+    return 0 < count <= (2 if in_venv else 1)
+
+
+def _startup_failed(message: str, gui: bool = False, read: Callable[[str], str] = input) -> int:
+    if logging.getLogger("avite").handlers:  # without the log file, logging would print the message a second time
+        log.error(message)
+    if gui:
+        from avite.interface.gui import show_error_box
+
+        show_error_box(message)
+    if sys.stderr is not None:
+        print(message, file=sys.stderr)
+    if not gui and _own_console():  # keep the window open long enough to read the message
+        try:
+            read("Press Enter to close this window.")
+        except (EOFError, KeyboardInterrupt):
+            pass
+    return 2
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     started = time.perf_counter()
     if hasattr(sys.stdout, "reconfigure"):
@@ -104,23 +143,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     settings = Settings.load(args.data_dir)
     if args.model or args.ai:
         settings = dataclasses.replace(settings, model=args.model or settings.model or DEFAULT_MODEL)
-    configure_logging(settings)
+    try:
+        settings.ensure_dirs()
+        configure_logging(settings)
+    except OSError as exc:
+        return _startup_failed(f"Avite could not start: its data folder {settings.data_dir} is not usable ({exc}). "
+                               "Check that it is a folder you can write to, or choose another with --data-dir.",
+                               gui=args.gui)
     if args.gui:  # same core, same settings; the window builds the app on its own core thread
         from avite.interface.gui import run as run_gui
 
         return run_gui(settings)
     try:
-        app = build_app(settings, confirm=make_confirm())
-    except ImportError as exc:
-        print(f"Local AI needs optional packages ({exc.name}). Install them with: pip install -e \".[ai]\"",
-              file=sys.stderr)
-        return 2
+        try:
+            app = build_app(settings, confirm=make_confirm())
+        except ImportError as exc:  # same fallback as the window: exact commands keep working
+            print(missing_package_warning(exc.name), file=sys.stderr)
+            app = build_app(dataclasses.replace(settings, model=None), confirm=make_confirm())
     except KeyError as exc:
-        print(f"Avite could not start: {exc.args[0]}", file=sys.stderr)
-        return 2
+        return _startup_failed(f"Avite could not start: {exc.args[0]}")
     except AviteError as exc:
-        print(f"Avite could not start: {exc}", file=sys.stderr)
-        return 2
+        return _startup_failed(f"Avite could not start: {exc}")
     log.info("Started in %.0f ms (data dir %s)", (time.perf_counter() - started) * 1000, settings.data_dir)
     if settings.model and settings.model_memory_check == "warn":
         print("WARNING: AVITE_MODEL_MEMORY_CHECK=warn is set. The local model will load even when free RAM is "
