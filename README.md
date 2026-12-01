@@ -38,7 +38,7 @@ explores the opposite design:
 | **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
-| **Employment discovery** | Retrieve technical listings from Remotive and Jobicy public APIs; evaluate location, pay, internship and schedule fit; show evidence-based reasons and evaluation history; save/manual-track opportunities. Imported documents and profile stay local; application preparation and submission are not implemented. |
+| **Employment discovery and handoff** | Retrieve technical listings from Remotive and Jobicy public APIs; evaluate location, pay, internship, schedule and experience evidence; show reasons and evaluation history; save opportunities; prepare a local, user-reviewed application checklist with confirmed facts and selected document identities. Avite does not inspect employer forms, upload documents or submit applications. |
 | **Plain language** | Everyday phrasings ("could you open the calculator", "what do I have saved about my goals?", "keep in mind that…") are recognized deterministically, with no model needed. Other requests ("email jane@example.com and ask if Friday is still on") go to the optional local model. Either way the result is an exact command that goes through the same checks. |
 | **Permissions** | Manage named app/site allowlists in `data\permissions.json` (or the selected data folder); custom apps require local absolute `.exe` paths, websites require safe `http(s)` URLs, and built-ins can be disabled. Invalid files stop startup rather than silently reverting to defaults. |
 | **Data protection** | Verified local SQLite backups are created daily and before each migration. Use `backup`, `backups`, and confirmed `restore <backup ID>`. Startup recovery (`--restore-backup <ID>`) preserves the old database and sidecars before replacing a damaged database. |
@@ -257,8 +257,10 @@ including which parts are deterministic and which use AI.
 - **Employment:** the first discovery asks whether to use imported documents or the profile alone.
   TXT, Markdown and DOCX text can be extracted locally; other file types are inventoried but not
   text-extracted. Worldwide-only listings stay eligibility-unclear unless they explicitly include
-  Rwanda/Africa. Application status is manual; application preparation and submission are not
-  implemented. Listings are not guaranteed legitimate and scores do not predict hiring success.
+  Rwanda/Africa. Application handoff requirements are heuristic, the employer form is not inspected,
+  and every answer, declaration, attachment and final submission must be reviewed and completed by
+  the user. Opening a destination does not mark a job submitted; recorded outcomes are user reports.
+  Listings are not guaranteed legitimate and scores do not predict hiring success.
 - **Backups:** validated database snapshots include employment document bytes; missing managed
   files can be recovered from a fingerprint-verified snapshot without overwriting existing files.
   Backups are local and unencrypted.

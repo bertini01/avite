@@ -1,0 +1,238 @@
+{
+  "dataset_type": "synthetic_manually_labelled",
+  "note": "These controlled scenarios are not real listings or source responses. Use them only for deterministic rule checks. Build and independently label a separate real-listing benchmark before claiming real-source matching accuracy.",
+  "cases": [
+    {
+      "id": "rwanda-paid-flexible",
+      "title": "Junior Python Developer",
+      "category": "Software Development",
+      "work_type": "Part-Time",
+      "location": "Rwanda",
+      "salary": "$10/hour",
+      "description": "Flexible schedule.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Rwanda, explicit hourly pay, schedule flexibility and a technical title are stated."
+    },
+    {
+      "id": "explicit-us-only",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "United States applicants only",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The candidate location is explicitly restricted to US applicants."
+    },
+    {
+      "id": "worldwide-not-enough",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Worldwide",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Worldwide alone does not explicitly establish Rwanda eligibility."
+    },
+    {
+      "id": "any-country-accepted",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Worldwide; applicants from any country are accepted",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The listing explicitly accepts applicants from any country."
+    },
+    {
+      "id": "africa-region",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Remote across Africa",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Africa-wide eligibility includes Rwanda."
+    },
+    {
+      "id": "africa-friendly-ambiguous",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Africa-friendly remote",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Africa-friendly does not explicitly establish candidate eligibility."
+    },
+    {
+      "id": "emea-ambiguous",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "EMEA",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "EMEA spans regions and does not explicitly establish Rwanda eligibility."
+    },
+    {
+      "id": "selected-african-countries",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Africa, selected countries",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "A selected-country qualifier does not establish that Rwanda is among the supported countries."
+    },
+    {
+      "id": "anywhere-no-country-restrictions",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Anywhere; no country restrictions",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The listing explicitly states there are no candidate-country restrictions."
+    },
+    {
+      "id": "timezone-is-not-location",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "United States time zone overlap",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "A time-zone requirement is not by itself a candidate-location restriction."
+    },
+    {
+      "id": "restricted-country",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Brazil",
+      "salary": "$10/hour",
+      "description": "Flexible hours.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The listing's only stated eligible location is Brazil."
+    },
+    {
+      "id": "salary-range",
+      "title": "Junior Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "$3.5k-$5k/month",
+      "description": "Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "A numeric salary range and flexible schedule are explicit."
+    },
+    {
+      "id": "commission-only",
+      "title": "Sales Engineer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "",
+      "description": "Commission-only. Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "compensation_type": "commission_only", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Commission is pay, but there is no guaranteed base; it is not scored as a disclosed salary."
+    },
+    {
+      "id": "explicitly-unpaid",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "",
+      "description": "Unpaid volunteer role. Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "unpaid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The opportunity is explicitly unpaid."
+    },
+    {
+      "id": "undisclosed-pay",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "",
+      "description": "Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "unclear", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Missing compensation is not treated as paid."
+    },
+    {
+      "id": "conflicting-pay",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "",
+      "description": "Unpaid role with a salary range of $1000-$2000. Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "unclear", "compensation_type": "conflicting_evidence", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Conflicting paid and unpaid evidence remains unclear."
+    },
+    {
+      "id": "fixed-full-time",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Full-Time",
+      "location": "Rwanda",
+      "salary": "$10/hour",
+      "description": "Fixed schedule 08:00 to 17:00.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "ineligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The stated fixed workday conflicts with the configured university-schedule preference."
+    },
+    {
+      "id": "remote-schedule-unknown",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Full-Time",
+      "location": "Remote",
+      "salary": "$10/hour",
+      "description": "Remote role; weekly hours not stated.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "unclear", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Remote does not prove geography or schedule compatibility."
+    },
+    {
+      "id": "incidental-skill-not-technical-role",
+      "title": "Customer Support Associate",
+      "category": "Customer Service",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "$10/hour",
+      "description": "Use Python to troubleshoot customer issues. Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "ineligible", "experience_suitability": "eligible"},
+      "rationale": "Mentioning Python incidentally does not convert a customer-support title into a technical role."
+    },
+    {
+      "id": "experience-unknown",
+      "title": "Senior Software Engineer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "$10/hour",
+      "description": "Requires 5 years of software engineering experience. Flexible hours.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "unclear"},
+      "rationale": "The candidate profile does not state confirmed experience years."
+    },
+    {
+      "id": "experience-insufficient",
+      "title": "Senior Software Engineer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda",
+      "salary": "$10/hour",
+      "description": "Requires 5 years of software engineering experience. Flexible hours.",
+      "profile_entries": [{"id": 1, "field": "employment_experience", "text": "2 years of software engineering experience", "source_ref": "typed_by_user"}],
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "ineligible"},
+      "rationale": "Confirmed experience is below the listing's stated minimum."
+    }
+  ]
+}

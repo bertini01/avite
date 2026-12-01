@@ -147,7 +147,44 @@ def test_failed_employment_migration_rolls_back_without_changing_v7_data(tmp_pat
     conn.close()
 
 
-def test_v8_to_v9_preserves_employment_records_and_defaults_status_to_unknown(tmp_path):
+def test_failed_v11_migration_rolls_back_without_changing_v10_data(tmp_path):
+    path = tmp_path / "v10-conflict.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:10]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO memories (id, content, created_at) VALUES (19, 'Keep v10 memory', 'created')"
+    )
+    conn.execute(
+        "INSERT INTO employment_source_usage (source, day, request_count, last_attempt_at, retry_after_at) "
+        "VALUES ('remotive', '2026-12-01', 1, 'attempted', '2026-12-02T00:00:00+00:00')"
+    )
+    conn.execute("CREATE TABLE employment_handoffs (preexisting_marker TEXT)")
+    conn.execute("PRAGMA user_version = 10")
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(DatabaseOpenError):
+        Database(path, backup_before_migration=False)
+
+    conn = sqlite3.connect(path)
+    try:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 10
+        assert conn.execute("SELECT content FROM memories WHERE id = 19").fetchone()[0] == "Keep v10 memory"
+        assert conn.execute(
+            "SELECT request_count, retry_after_at FROM employment_source_usage WHERE source = 'remotive'"
+        ).fetchone() == (1, "2026-12-02T00:00:00+00:00")
+        assert conn.execute(
+            "SELECT preexisting_marker FROM employment_handoffs"
+        ).fetchone() is None
+        assert conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'employment_handoff_history'"
+        ).fetchone() is None
+    finally:
+        conn.close()
+
+
+def test_v8_to_v11_preserves_employment_records_and_defaults_status_to_unknown(tmp_path):
     path = tmp_path / "v8-employment.db"
     workspace = tmp_path / "employment"
     documents_dir = workspace / "profile" / "documents"
@@ -186,6 +223,10 @@ def test_v8_to_v9_preserves_employment_records_and_defaults_status_to_unknown(tm
         "evaluation_json) VALUES (19, 17, 'evaluated', ?, ?, 40, 'unclear', '{}')",
         ("b" * 64, "c" * 64),
     )
+    conn.execute(
+        "INSERT INTO employment_source_usage (source, day, request_count, last_attempt_at) "
+        "VALUES ('remotive', '2026-12-01', 2, 'attempted')"
+    )
     conn.commit()
     conn.close()
 
@@ -206,6 +247,10 @@ def test_v8_to_v9_preserves_employment_records_and_defaults_status_to_unknown(tm
         assert db.execute(
             "SELECT availability_status, availability_verified_at FROM employment_opportunities WHERE id = 17"
         ).fetchone()[:] == ("unknown", None)
+        assert db.execute(
+            "SELECT request_count, last_attempt_at, retry_after_at FROM employment_source_usage "
+            "WHERE source = 'remotive'"
+        ).fetchone()[:] == (2, "attempted", None)
         employment = EmploymentService(db, workspace, MemoryRepository(db), ())
         stored_document = db.execute(
             "SELECT content, content_sha256 FROM employment_document_contents WHERE document_id = 13"
@@ -213,5 +258,28 @@ def test_v8_to_v9_preserves_employment_records_and_defaults_status_to_unknown(tm
         assert bytes(stored_document["content"]) == document_content
         assert stored_document["content_sha256"] == document_hash
         assert employment.list_documents()[0]["integrity_ok"]
+    finally:
+        db.close()
+
+
+def test_v9_to_v11_preserves_source_usage_and_adds_nullable_backoff(tmp_path):
+    path = tmp_path / "v9-source.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:9]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO employment_source_usage (source, day, request_count, last_attempt_at) "
+        "VALUES ('jobicy', '2026-12-01', 1, 'last-attempt')"
+    )
+    conn.execute("PRAGMA user_version = 9")
+    conn.commit()
+    conn.close()
+
+    db = Database(path)
+    try:
+        assert db.schema_version == 11
+        assert db.execute(
+            "SELECT source, day, request_count, last_attempt_at, retry_after_at FROM employment_source_usage"
+        ).fetchone()[:] == ("jobicy", "2026-12-01", 1, "last-attempt", None)
     finally:
         db.close()

@@ -440,7 +440,7 @@ def test_v5_database_upgrades_to_latest_schema(tmp_path):
     conn.commit()
     conn.close()
     db = Database(path)
-    assert db.schema_version == SCHEMA_VERSION == 7
+    assert db.schema_version == SCHEMA_VERSION
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"research_claims", "research_evidence", "research_api_usage", "memory_revisions"} <= tables
     db.close()

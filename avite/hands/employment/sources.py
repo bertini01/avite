@@ -32,6 +32,19 @@ SOURCE_NAMES = {"remotive": "Remotive", "jobicy": "Jobicy"}
 class EmploymentSourceError(Exception):
     """A permitted source could not produce a usable result."""
 
+    def __init__(self, message: str, *, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+def _api_failure(provider: str, outcome: str, http_status: int | None, retry_after: float | None) -> str:
+    details = [f"{provider} API request failed ({outcome})"]
+    if http_status is not None:
+        details.append(f"HTTP {http_status}")
+    if retry_after is not None and retry_after > 0:
+        details.append(f"provider requested a {retry_after:g}-second delay")
+    return "; ".join(details) + "."
+
 
 class EmploymentSource(Protocol):
     source_id: str
@@ -146,7 +159,9 @@ class RemotiveSource:
             user_agent="Avite local employment discovery",
         )
         if not result.ok:
-            raise EmploymentSourceError(f"Remotive API request failed ({result.outcome.value}).")
+            raise EmploymentSourceError(_api_failure(
+                "Remotive", result.outcome.value, result.http_status, result.retry_after,
+            ), retry_after=result.retry_after)
         try:
             payload = json.loads(result.text or "")
         except (json.JSONDecodeError, TypeError):
@@ -212,7 +227,9 @@ class JobicySource:
             user_agent="Avite local employment discovery",
         )
         if not result.ok:
-            raise EmploymentSourceError(f"Jobicy API request failed ({result.outcome.value}).")
+            raise EmploymentSourceError(_api_failure(
+                "Jobicy", result.outcome.value, result.http_status, result.retry_after,
+            ), retry_after=result.retry_after)
         try:
             payload = json.loads(result.text or "")
         except (json.JSONDecodeError, TypeError):

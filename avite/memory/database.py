@@ -415,6 +415,56 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         ALTER TABLE employment_opportunities ADD COLUMN availability_verified_at TEXT;
         """,
     ),
+    (
+        10,
+        # Preserve provider-requested backoff across restarts without deleting
+        # source usage or previously discovered opportunities.
+        """
+        ALTER TABLE employment_source_usage ADD COLUMN retry_after_at TEXT;
+        """,
+    ),
+    (
+        11,
+        # A local handoff is a reviewed checklist, never an application submitter.
+        """
+        CREATE TABLE employment_handoffs (
+            id                    INTEGER PRIMARY KEY AUTOINCREMENT,
+            opportunity_id        INTEGER NOT NULL UNIQUE
+                                      REFERENCES employment_opportunities (id) ON DELETE CASCADE,
+            destination_url       TEXT NOT NULL,
+            requirements_json     TEXT NOT NULL,
+            missing_information_json TEXT NOT NULL,
+            checklist_json        TEXT NOT NULL,
+            confirmed_facts_json  TEXT NOT NULL,
+            available_documents_json TEXT NOT NULL,
+            selected_documents_json TEXT NOT NULL,
+            state                 TEXT NOT NULL CHECK (state IN
+                                      ('prepared', 'destination_opened', 'submitted',
+                                       'submission_uncertain', 'failed', 'interviewing',
+                                       'rejected', 'withdrawn')),
+            profile_fingerprint   TEXT NOT NULL,
+            document_fingerprint  TEXT NOT NULL,
+            opportunity_fingerprint TEXT NOT NULL,
+            revision              INTEGER NOT NULL DEFAULT 1 CHECK (revision > 0),
+            created_at            TEXT NOT NULL,
+            updated_at            TEXT NOT NULL
+        );
+        CREATE TABLE employment_handoff_history (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            handoff_id    INTEGER NOT NULL REFERENCES employment_handoffs (id) ON DELETE CASCADE,
+            revision      INTEGER NOT NULL CHECK (revision > 0),
+            snapshot_json TEXT NOT NULL,
+            created_at    TEXT NOT NULL,
+            UNIQUE (handoff_id, revision)
+        );
+        CREATE TRIGGER employment_handoff_history_no_update
+            BEFORE UPDATE ON employment_handoff_history
+            BEGIN SELECT RAISE(ABORT, 'employment handoff history is append-only'); END;
+        CREATE TRIGGER employment_handoff_history_no_delete
+            BEFORE DELETE ON employment_handoff_history
+            BEGIN SELECT RAISE(ABORT, 'employment handoff history is append-only'); END;
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

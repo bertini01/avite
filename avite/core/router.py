@@ -221,7 +221,7 @@ class Router:
         sub = parts[0].lower() if parts else ""
         arg = parts[1].strip() if len(parts) > 1 else ""
         if sub in {"setup", "discover", "refresh", "list", "saved", "show", "save", "dismiss", "interesting",
-                   "history",
+                   "history", "handoff",
                    "evaluate", "verify", "docs", "profile", "filters", "note", "deadline", "application"}:
             if sub in {"setup", "discover", "refresh", "list", "saved", "docs", "profile", "filters"}:
                 if sub not in {"docs", "profile", "filters"} and arg:
@@ -258,6 +258,60 @@ class Router:
                         "action": sub, "id": int(_ID.fullmatch(pieces[0]).group(1)), "status": pieces[1].lower(),
                     })
                 return _invalid(raw, "Usage: employment application <id> <manual status>")
+            if sub == "handoff":
+                handoff_parts = arg.split(None, 1)
+                handoff_action = handoff_parts[0].lower() if handoff_parts else ""
+                handoff_arg = handoff_parts[1].strip() if len(handoff_parts) > 1 else ""
+                if handoff_action in {"prepare", "show", "open", "history"} and _ID.fullmatch(handoff_arg):
+                    return Command(Intent.EMPLOYMENT, raw, {
+                        "action": "handoff_" + handoff_action,
+                        "id": int(_ID.fullmatch(handoff_arg).group(1)),
+                    })
+                if handoff_action == "check":
+                    pieces = handoff_arg.split()
+                    if len(pieces) == 3 and _ID.fullmatch(pieces[0]) and pieces[1].isdigit() \
+                            and pieces[2].lower() in {"done", "pending"}:
+                        return Command(Intent.EMPLOYMENT, raw, {
+                            "action": "handoff_check",
+                            "id": int(_ID.fullmatch(pieces[0]).group(1)),
+                            "step": int(pieces[1]),
+                            "complete": pieces[2].lower() == "done",
+                        })
+                if handoff_action == "documents":
+                    pieces = handoff_arg.split(None, 1)
+                    if len(pieces) == 2 and _ID.fullmatch(pieces[0]):
+                        ids_text = pieces[1].strip()
+                        if ids_text.lower() == "none":
+                            document_ids = ()
+                        elif re.fullmatch(r"[#]?[1-9]\d{0,8}(?:\s*,\s*#?[1-9]\d{0,8})*", ids_text):
+                            document_ids = tuple(
+                                int(_ID.fullmatch(value.strip()).group(1))
+                                for value in ids_text.split(",")
+                            )
+                        else:
+                            document_ids = None
+                        if document_ids is not None:
+                            return Command(Intent.EMPLOYMENT, raw, {
+                                "action": "handoff_documents",
+                                "id": int(_ID.fullmatch(pieces[0]).group(1)),
+                                "document_ids": document_ids,
+                            })
+                if handoff_action == "outcome":
+                    pieces = handoff_arg.split()
+                    if len(pieces) == 2 and _ID.fullmatch(pieces[0]) and pieces[1].lower() in {
+                        "submitted", "uncertain", "failed", "interviewing", "rejected", "withdrawn",
+                    }:
+                        return Command(Intent.EMPLOYMENT, raw, {
+                            "action": "handoff_outcome",
+                            "id": int(_ID.fullmatch(pieces[0]).group(1)),
+                            "status": pieces[1].lower(),
+                        })
+                return _invalid(
+                    raw,
+                    "Usage: employment handoff prepare|show|open|history <id> | "
+                    "check <id> <step> done|pending | documents <id> <none|id,id> | "
+                    "outcome <id> <submitted|uncertain|failed|interviewing|rejected|withdrawn>",
+                )
             if sub == "docs":
                 doc_parts = arg.split(None, 1)
                 doc_action = doc_parts[0].lower() if doc_parts else ""

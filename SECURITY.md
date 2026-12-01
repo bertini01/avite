@@ -96,7 +96,8 @@ attacker can edit the database, the code or the models directly.
 - **User-only:** all research commands. The model can never cause a network request.
 - **Employment:** all profile, document, discovery and opportunity-management commands are user-only.
   The model cannot trigger retrieval, import or update candidate information, or change application
-  status. No application is submitted by Avite.
+  status. A user may open a saved application destination and record their own outcome; Avite does
+  not fill employer forms, upload documents or submit applications.
 - **Applications:**
   - built-in entries use absolute paths under `%SystemRoot%`; optional user entries in
     `data\permissions.json` must name an existing local absolute `.exe` path;

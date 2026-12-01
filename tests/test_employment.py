@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
@@ -263,12 +265,22 @@ def test_discovery_uses_user_profile_and_keeps_source_attribution(employment_app
     [
         ("Rwanda, Africa", "part_time", "$10/hour", "Flexible hours", "eligible"),
         ("Worldwide", "full_time", "", "Python role", "unclear"),
+        ("Worldwide, any country accepted", "contract", "USD 1,000", "Flexible hours", "eligible"),
+        ("Africa-friendly", "contract", "USD 1,000", "Flexible hours", "unclear"),
+        ("EMEA", "contract", "USD 1,000", "Flexible hours", "unclear"),
+        ("Africa, selected countries", "contract", "$10/hour", "Flexible hours", "unclear"),
+        ("Global remote; any country accepted", "contract", "$10/hour", "Flexible hours", "eligible"),
+        ("Anywhere; no country restrictions", "contract", "$10/hour", "Flexible hours", "eligible"),
         ("United States only", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("Philippines", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("United States time zone overlap", "contract", "$10/hour", "Flexible hours", "unclear"),
+        ("United States applicants only", "contract", "$10/hour", "Flexible hours", "ineligible"),
         ("Rwanda", "internship", "$10/hour", "Flexible hours", "ineligible"),
         ("Rwanda", "part_time", "$10/hour", "This internship has flexible hours", "ineligible"),
         ("Rwanda", "full_time", "$10/hour", "Fixed schedule 08:00-17:00", "ineligible"),
         ("Rwanda", "part_time", "", "Unpaid volunteer role", "ineligible"),
         ("Worldwide, except Africa", "part_time", "$10/hour", "Flexible hours", "ineligible"),
+        ("Worldwide except Africa; Rwanda applicants accepted", "contract", "$10/hour", "Flexible hours", "unclear"),
         ("Rwanda", "part_time", "Competitive", "Flexible hours", "unclear"),
         ("Rwanda", "part_time", "$10/hour", "Must work scheduled shifts", "unclear"),
     ],
@@ -329,6 +341,28 @@ def test_document_import_keeps_previous_versions_and_uses_text_locally(employmen
     assert record.evaluation.profile_matches == ()
     assert employment_app.employment.list_documents()[1]["last_used_at"] is not None
     assert "Java" not in employment_app.employment_test_fetcher.calls[0]["url"]
+
+
+@pytest.mark.parametrize(
+    ("name", "content", "message"),
+    [
+        ("empty.txt", b"", "empty"),
+        ("misnamed.txt", b"%PDF-1.7\n", "does not match"),
+        ("invalid.txt", b"\xff\xfe\x00", "valid UTF-8"),
+        ("broken.docx", b"not a zip archive", "malformed"),
+    ],
+)
+def test_invalid_or_empty_documents_are_rejected_without_inventory_changes(
+    employment_app, tmp_path, name, content, message,
+):
+    source = tmp_path / name
+    source.write_bytes(content)
+
+    with pytest.raises(ValidationError, match=message):
+        employment_app.employment.add_document("other", source)
+
+    assert employment_app.employment.list_documents() == []
+    assert list(employment_app.settings.employment_documents_dir.iterdir()) == []
 
 
 @pytest.mark.parametrize("file_state", ["missing", "changed"])
@@ -430,6 +464,62 @@ def test_source_failure_isolated_and_refresh_never_claims_missing_jobs_closed(em
     assert any("Unavailable" in error for error in outcome.errors)
 
 
+def test_provider_retry_after_is_reported_and_persisted_across_source_attempts(employment_app):
+    _choose_profile_only(employment_app)
+
+    class RateLimitedSource:
+        source_id = "rate-limited"
+        display_name = "Rate limited"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            raise EmploymentSourceError(
+                "Provider rate limit reached.", retry_after=7200,
+            )
+
+    source = RateLimitedSource()
+    employment_app.employment.sources = (source,)
+    now = datetime.now(timezone.utc)
+    employment_app.employment.clock = lambda: now
+
+    outcome = employment_app.employment.discover()
+
+    assert any("Provider rate limit reached" in error for error in outcome.errors)
+    allowed, reason = employment_app.employment._source_attempt(source)
+    assert not allowed and "waiting until" in reason
+    row = employment_app.db.execute(
+        "SELECT retry_after_at FROM employment_source_usage WHERE source = ?", (source.source_id,)
+    ).fetchone()
+    assert datetime.fromisoformat(row["retry_after_at"]) == now + timedelta(seconds=7200)
+
+
+def test_provider_fractional_retry_after_is_not_shortened_by_timestamp_rounding(employment_app):
+    _choose_profile_only(employment_app)
+
+    class RateLimitedSource:
+        source_id = "fractional-rate-limit"
+        display_name = "Fractional rate limit"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            raise EmploymentSourceError("Provider rate limit reached.", retry_after=0.5)
+
+    source = RateLimitedSource()
+    employment_app.employment.sources = (source,)
+    clock = [datetime(2026, 12, 1, 12, 0, 0, 250000, tzinfo=timezone.utc)]
+    employment_app.employment.clock = lambda: clock[0]
+
+    employment_app.employment.discover()
+    clock[0] += timedelta(seconds=0.499)
+    allowed, _ = employment_app.employment._source_attempt(source)
+    assert not allowed
+    clock[0] += timedelta(seconds=0.001)
+    allowed, _ = employment_app.employment._source_attempt(source)
+    assert allowed
+
+
 def test_document_requirements_and_employer_destination_are_explicit_unverified_hints(employment_app):
     class Source:
         source_id = "jobicy"
@@ -501,7 +591,10 @@ def test_jobicy_status_endpoint_changes_availability_only_with_explicit_evidence
 def test_model_cannot_trigger_employment_network_actions(employment_app):
     results = [
         employment_app.dispatcher.handle(command, Origin.MODEL)
-        for command in ("employment discover", "employment verify 1")
+        for command in (
+            "employment discover", "employment verify 1", "employment handoff prepare 1",
+            "employment handoff open 1", "employment handoff outcome 1 submitted",
+        )
     ]
 
     assert all(not result.ok and "not permitted" in result.message for result in results)
@@ -533,6 +626,7 @@ def test_evaluation_history_is_preserved_and_explainable(employment_app):
     record = employment_app.employment.discover().records[0]
     original_score = record.evaluation.score
     employment_app.dispatcher.handle("employment profile add demonstrated_skill | Python")
+    assert employment_app.employment.get_opportunity(record.id).evaluation_stale
 
     reevaluated = employment_app.dispatcher.handle(f"employment evaluate {record.id}")
     history = employment_app.dispatcher.handle(f"employment history {record.id}")
@@ -542,6 +636,309 @@ def test_evaluation_history_is_preserved_and_explainable(employment_app):
     assert "Evaluation history for opportunity" in history.message
     assert "Confirmed profile matches" in history.message
     assert history.data[0].score == original_score
+    assert not reevaluated.data.evaluation_stale
+
+
+def test_technical_relevance_and_experience_are_separate_from_hard_eligibility(employment_app):
+    _choose_profile_only(employment_app)
+    employment_app.employment.add_profile_entry("employment_experience", "2 years of software engineering experience")
+
+    class Source:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [
+                OpportunityListing(
+                    source_id="remotive", external_id="senior", title="Senior Software Engineer",
+                    company="Example", category="Software Development", work_type="Full-Time",
+                    location="Rwanda", salary="$10/hour",
+                    description="Requires 5 years of software engineering experience; flexible schedule.",
+                    source_url="https://remotive.com/remote-jobs/software-dev/senior",
+                    application_url=None, published_at="2026-11-25",
+                ),
+                OpportunityListing(
+                    source_id="remotive", external_id="unrelated", title="Customer Support Associate",
+                    company="Example", category="Customer Service", work_type="Contract",
+                    location="Rwanda", salary="$10/hour",
+                    description="Use Python to troubleshoot customer issues; flexible schedule.",
+                    source_url="https://remotive.com/remote-jobs/customer-service/support",
+                    application_url=None, published_at="2026-11-25",
+                ),
+            ]
+
+    employment_app.employment.sources = (Source(),)
+    records = {record.external_id: record for record in employment_app.employment.discover().records}
+
+    assert records["senior"].evaluation.eligibility == "eligible"
+    assert records["senior"].evaluation.criteria["experience_suitability"] == "ineligible"
+    assert records["unrelated"].evaluation.criteria["technical_role"] == "ineligible"
+    assert records["unrelated"].evaluation.eligibility == "eligible"
+
+
+@pytest.mark.parametrize(
+    ("salary", "description", "expected", "compensation_type"),
+    [
+        ("$3.5k–$5k/month", "", "paid", "salary_range"),
+        ("", "Commission-only role.", "paid", "commission_only"),
+        ("", "Unpaid role with a salary range of $1000-$2000.", "unclear", "conflicting_evidence"),
+        ("", "Competitive compensation.", "unclear", "not_disclosed"),
+    ],
+)
+def test_compensation_disclosure_is_distinguished(
+    employment_app, salary, description, expected, compensation_type,
+):
+    class Source:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [OpportunityListing(
+                source_id="remotive", external_id="pay", title="Junior Software Developer",
+                company="Example", category="Software Development", work_type="Contract",
+                location="Rwanda", salary=salary, description=f"Flexible schedule. {description}",
+                source_url="https://remotive.com/remote-jobs/software-dev/pay",
+                application_url=None, published_at="2026-11-25",
+            )]
+
+    _choose_profile_only(employment_app)
+    employment_app.employment.sources = (Source(),)
+
+    evaluation = employment_app.employment.discover().records[0].evaluation
+
+    assert evaluation.criteria["compensation"] == expected
+    assert evaluation.criteria["compensation_type"] == compensation_type
+
+
+def _saved_handoff(employment_app, tmp_path):
+    _choose_profile_only(employment_app)
+    employment_app.employment.add_profile_entry("demonstrated_skill", "Python")
+    document = tmp_path / "candidate.txt"
+    document.write_text("Python project portfolio", encoding="utf-8")
+    document_id, _ = employment_app.employment.add_document("cv", document)
+
+    class Source:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [OpportunityListing(
+                source_id="remotive", external_id="handoff", title="Junior Python Developer",
+                company="Example Employer", category="Software Development", work_type="Part-Time",
+                location="Rwanda", salary="$10/hour",
+                description=(
+                    "Flexible schedule. Please submit your CV and portfolio. "
+                    "Apply at https://employer.example/apply."
+                ),
+                source_url="https://remotive.com/remote-jobs/software-dev/handoff",
+                application_url="https://employer.example/apply", published_at="2026-11-25",
+            )]
+
+    employment_app.employment.sources = (Source(),)
+    employment_app.dispatcher.handle("employment docs use")
+    record = employment_app.employment.discover().records[0]
+    employment_app.employment.set_disposition(record.id, "saved")
+    return employment_app.employment.prepare_handoff(record.id), record.id, document_id
+
+
+def test_manual_handoff_is_persistent_reviewable_and_opening_does_not_submit(employment_app, tmp_path):
+    handoff, opportunity_id, document_id = _saved_handoff(employment_app, tmp_path)
+
+    assert handoff["destination_url"] == "https://employer.example/apply"
+    assert handoff["confirmed_facts"] == [{
+        "id": 1, "field": "demonstrated_skill", "text": "Python", "provenance": "typed_by_user",
+    }]
+    assert any("portfolio or project document may be required" in item for item in handoff["missing_information"])
+    assert handoff["checklist"][0]["complete"] is False
+    assert len(handoff["available_documents"]) == 1
+
+    selected = employment_app.dispatcher.handle(
+        f"employment handoff documents {opportunity_id} {document_id}"
+    )
+    assert selected.ok
+    assert selected.data["selected_documents"][0]["content_sha256"]
+
+    opened = employment_app.dispatcher.handle(f"employment handoff open {opportunity_id}")
+    assert opened.ok and "does not submit" in opened.message
+    assert employment_app.employment.get_opportunity(opportunity_id).application_status == "not_started"
+    assert employment_app.employment.get_handoff(opportunity_id)["state"] == "destination_opened"
+
+    premature = employment_app.dispatcher.handle(
+        f"employment handoff outcome {opportunity_id} submitted"
+    )
+    assert not premature.ok and "steps 1-6" in premature.message
+    for step in range(1, 7):
+        assert employment_app.dispatcher.handle(
+            f"employment handoff check {opportunity_id} {step} done"
+        ).ok
+    reported = employment_app.dispatcher.handle(
+        f"employment handoff outcome {opportunity_id} submitted"
+    )
+
+    assert reported.ok and "Avite did not submit" in reported.message
+    assert employment_app.employment.get_opportunity(opportunity_id).application_status == "submitted"
+    history = employment_app.employment.handoff_history(opportunity_id)
+    assert len(history) >= 9
+    assert history[-1]["snapshot"]["state"] == "submitted"
+    with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+        employment_app.db.execute("DELETE FROM employment_handoff_history")
+
+
+def test_handoff_refresh_marks_changed_profile_stale_and_resets_progress(employment_app, tmp_path):
+    handoff, opportunity_id, _document_id = _saved_handoff(employment_app, tmp_path)
+    employment_app.employment.set_handoff_checklist(opportunity_id, 1, True)
+    employment_app.employment.add_profile_entry("work_preference", "Part-time evenings")
+
+    stale = employment_app.employment.get_handoff(opportunity_id)
+    assert stale["stale"]
+    rejected = employment_app.dispatcher.handle(
+        f"employment handoff outcome {opportunity_id} submitted"
+    )
+    assert not rejected.ok and "stale" in rejected.message
+
+    refreshed = employment_app.employment.prepare_handoff(opportunity_id)
+
+    assert not refreshed["stale"]
+    assert refreshed["revision"] > handoff["revision"]
+    assert not refreshed["checklist"][0]["complete"]
+    assert len(employment_app.employment.handoff_history(opportunity_id)) == refreshed["revision"]
+
+
+def test_interrupted_handoff_progress_update_rolls_back_both_state_and_history(employment_app, tmp_path):
+    handoff, opportunity_id, _document_id = _saved_handoff(employment_app, tmp_path)
+    history_count = len(employment_app.employment.handoff_history(opportunity_id))
+    employment_app.db.execute(
+        "CREATE TRIGGER fail_handoff_history BEFORE INSERT ON employment_handoff_history "
+        "BEGIN SELECT RAISE(ABORT, 'forced handoff history failure'); END"
+    )
+
+    with pytest.raises(sqlite3.IntegrityError, match="forced handoff history failure"):
+        employment_app.employment.set_handoff_checklist(opportunity_id, 1, True)
+
+    unchanged = employment_app.employment.get_handoff(opportunity_id)
+    assert unchanged["revision"] == handoff["revision"]
+    assert not unchanged["checklist"][0]["complete"]
+    assert len(employment_app.employment.handoff_history(opportunity_id)) == history_count
+    employment_app.db.execute("DROP TRIGGER fail_handoff_history")
+
+
+def test_database_backup_restores_document_bytes_and_handoff_history(employment_app, tmp_path):
+    handoff, opportunity_id, document_id = _saved_handoff(employment_app, tmp_path)
+    employment_app.employment.set_handoff_checklist(opportunity_id, 1, True)
+    backup = employment_app.backups.create()
+    employment_app.employment.set_handoff_checklist(opportunity_id, 2, True)
+
+    employment_app.backups.restore(backup.id)
+
+    restored = employment_app.employment.get_handoff(opportunity_id)
+    document = employment_app.employment.list_documents()[0]
+    content = employment_app.db.execute(
+        "SELECT content, content_sha256 FROM employment_document_contents WHERE document_id = ?",
+        (document_id,),
+    ).fetchone()
+    assert restored["revision"] == handoff["revision"] + 1
+    assert restored["checklist"][0]["complete"]
+    assert not restored["checklist"][1]["complete"]
+    assert bytes(content["content"]) == b"Python project portfolio"
+    assert content["content_sha256"] == document["content_sha256"]
+
+
+def test_duplicate_detection_uses_employer_identity_and_avoids_unknown_employer_collisions(employment_app):
+    def listing(source, external_id, company, location="Worldwide"):
+        return OpportunityListing(
+            source_id=source, external_id=external_id, title="Software Engineer",
+            company=company, category="Software Development", work_type="Contract",
+            location=location, salary="$10/hour", description="Python. Flexible schedule.",
+            source_url=f"https://{source}.example/jobs/{external_id}", application_url=None,
+            published_at="2026-11-25",
+        )
+
+    original = employment_app.employment._store_listing(listing("remotive", "one", "Acme Ltd"))
+    duplicate = employment_app.employment._store_listing(listing("jobicy", "two", "Acme Ltd"))
+    other_employer = employment_app.employment._store_listing(listing("jobicy", "three", "Beta Ltd"))
+    unknown_a = employment_app.employment._store_listing(
+        listing("remotive", "unknown-a", "Employer not specified")
+    )
+    unknown_b = employment_app.employment._store_listing(
+        listing("jobicy", "unknown-b", "Employer not specified")
+    )
+
+    assert employment_app.db.execute(
+        "SELECT duplicate_of FROM employment_opportunities WHERE id = ?", (original,)
+    ).fetchone()[0] is None
+    assert employment_app.db.execute(
+        "SELECT duplicate_of FROM employment_opportunities WHERE id = ?", (duplicate,)
+    ).fetchone()[0] == original
+    assert employment_app.db.execute(
+        "SELECT duplicate_of FROM employment_opportunities WHERE id = ?", (other_employer,)
+    ).fetchone()[0] is None
+    assert employment_app.db.execute(
+        "SELECT duplicate_of FROM employment_opportunities WHERE id = ?", (unknown_a,)
+    ).fetchone()[0] is None
+    assert employment_app.db.execute(
+        "SELECT duplicate_of FROM employment_opportunities WHERE id = ?", (unknown_b,)
+    ).fetchone()[0] is None
+
+
+def test_manual_evaluation_benchmark_reports_dimension_accuracy(employment_app):
+    dataset_path = Path(__file__).parents[1] / "evaluation" / "employment" / "scenarios.json"
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    assert dataset["dataset_type"] == "synthetic_manually_labelled"
+    preferences = employment_app.employment.preferences()[0]
+    dimensions = ("location", "compensation", "schedule", "technical_role", "experience_suitability")
+    total = correct = false_eligible = missed_eligible = eligible_cases = ineligible_cases = 0
+
+    for case in dataset["cases"]:
+        evaluation = employment_app.employment._evaluate(
+            OpportunityListing(
+                source_id="remotive",
+                external_id=case["id"],
+                title=case["title"],
+                company="Benchmark Employer",
+                category=case["category"],
+                work_type=case["work_type"],
+                location=case["location"],
+                salary=case["salary"],
+                description=case["description"],
+                source_url=f"https://remotive.com/remote-jobs/benchmark/{case['id']}",
+                application_url=None,
+                published_at="2026-11-25",
+            ),
+            preferences,
+            case.get("profile_entries", []),
+            [],
+            [],
+        )
+        for dimension in dimensions:
+            if dimension not in case["expected"]:
+                continue
+            total += 1
+            expected = case["expected"][dimension]
+            actual = evaluation.criteria[dimension]
+            correct += actual == expected
+            if dimension == "location":
+                if expected == "eligible":
+                    eligible_cases += 1
+                    missed_eligible += actual != "eligible"
+                else:
+                    ineligible_cases += 1
+                    false_eligible += actual == "eligible"
+        for dimension in ("compensation_type",):
+            if dimension in case["expected"]:
+                assert evaluation.criteria[dimension] == case["expected"][dimension], case["id"]
+
+    assert len(dataset["cases"]) == 21
+    assert total == 105
+    assert correct == total
+    assert eligible_cases > 0 and ineligible_cases > 0
+    assert false_eligible == 0
+    assert missed_eligible == 0
 
 
 def test_usage_cap_caches_results_and_does_not_fetch_more_than_four_times_per_day(employment_app):

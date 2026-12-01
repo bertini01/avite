@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import tempfile
@@ -63,8 +64,13 @@ _PAID_EXPLICIT = re.compile(
     r"\b(?:paid position|paid role|paid contract|paid opportunity|hourly wage|salary provided)\b", re.I,
 )
 _PAID_AMOUNT = re.compile(
-    r"(?:[$€£]\s?\d[\d,]*(?:\.\d+)?|\b(?:USD|EUR|GBP|RWF|CAD|AUD)\s?\d[\d,]*(?:\.\d+)?\b"
-    r"|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|RWF|CAD|AUD)\b)",
+    r"(?:[$€£]\s?\d[\d,]*(?:\.\d+)?[kKmM]?|\b(?:USD|EUR|GBP|RWF|CAD|AUD)\s?"
+    r"\d[\d,]*(?:\.\d+)?[kKmM]?\b|\b\d[\d,]*(?:\.\d+)?[kKmM]?\s?(?:USD|EUR|GBP|RWF|CAD|AUD)\b)",
+    re.I,
+)
+_SALARY_RANGE = re.compile(
+    r"(?:[$€£]\s?)?\d[\d,]*(?:\.\d+)?[kKmM]?\s*(?:-|–|—|\bto\b)\s*(?:[$€£]\s?)?"
+    r"\d[\d,]*(?:\.\d+)?[kKmM]?",
     re.I,
 )
 _DOC_REQUIREMENTS = {
@@ -83,15 +89,49 @@ _SCAM_TERMS = re.compile(
     re.I,
 )
 _KNOWN_RESTRICTED_LOCATIONS = re.compile(
-    r"\b(?:united states|u\.?s\.?a?\.?|canada|europe|european union|uk|united kingdom|"
-    r"australia|new zealand|india|singapore|japan)\b",
+    r"\b(?:united states|u\.?s\.?a?\.?|usa|canada|europe|european union|uk|united kingdom|"
+    r"australia|new zealand|india|singapore|japan|brazil|philippines|latam|latin america|"
+    r"apac|asia pacific|north america)\b",
+    re.I,
+)
+_LOCATION_RESTRICTION = re.compile(
+    r"\b(?:only|exclusively|limited to|restricted to|based in|located in|residents?|"
+    r"applicants? in|candidates? in|must live in|hire in|hiring in|within)\b",
+    re.I,
+)
+_TIMEZONE_REQUIREMENT = re.compile(
+    r"\b(?:time\s*zone|working hours|business hours|overlap|shift coverage)\b",
+    re.I,
+)
+_CANDIDATE_LOCATION_SCOPE = re.compile(
+    r"\b(?:based in|located in|residents?|applicants? in|candidates? in|must live in|within)\b",
     re.I,
 )
 _WORLDWIDE = re.compile(r"\b(?:worldwide|global|anywhere)\b", re.I)
 _AFRICA = re.compile(r"\bafrica(?:n countries)?\b", re.I)
-_EXCLUDES_HOME = re.compile(r"\b(?:except|excluding|not available in|cannot hire in|can't hire in)\b[^.]{0,80}\b", re.I)
-_YEARS_REQUIREMENT = re.compile(r"\b(\d{1,2})\+?\s+years?(?: of)? experience\b", re.I)
+_EMEA = re.compile(r"\b(?:emea|europe,?\s+middle east(?:\s+and\s+africa)?)\b", re.I)
+_AFRICA_FRIENDLY = re.compile(r"\bafrica[\s-]*friendly\b|\bfriendly[\s-]*to\s+africa\b", re.I)
+_SELECTED_COUNTRIES = re.compile(
+    r"\b(?:selected|specific|eligible|supported|approved)\s+(?:countries|locations|markets)\b|"
+    r"\bcountry restrictions?\b",
+    re.I,
+)
+_EXCLUDES_HOME = re.compile(
+    r"\b(?:except|excluding|not available in|cannot hire in|can't hire in)\b[^.;\n]{0,120}",
+    re.I,
+)
+_YEARS_REQUIREMENT = re.compile(
+    r"\b(\d{1,2})\+?\s+years?(?:\s+of)?(?:\s+[a-z-]+){0,4}\s+experience\b",
+    re.I,
+)
 _EDUCATION_REQUIREMENT = re.compile(r"\b(?:bachelor|bsc|ba|degree|diploma|master|ph\.?d)\b", re.I)
+_COMMISSION_ONLY = re.compile(r"\bcommission[\s-]*only\b|\bonly\s+commission\b", re.I)
+_TECHNICAL_TITLE = re.compile(
+    r"\b(?:software|developer|engineer|programmer|devops|data scientist|data engineer|"
+    r"data analyst|it support|service desk|systems administrator|security analyst|"
+    r"cybersecurity|qa engineer|quality assurance engineer|machine learning engineer)\b",
+    re.I,
+)
 
 DEFAULT_PREFERENCES = {
     "home_country": "Rwanda",
@@ -112,16 +152,17 @@ copies; do not edit the managed copies in place. Import a new version instead.
 opportunities\\  Reserved for local opportunity exports and supporting files.
 saved\\           Saved opportunity records are stored in avite.db.
 applications\\    Application status and notes are stored in avite.db; Avite
-                  never submits an application.
+                  provides a user-controlled manual handoff and never submits
+                  an application automatically.
 
 Supported local text extraction: TXT, Markdown and DOCX. Other document types
 remain inventoried locally but are not text-extracted. Extracted document text
 is used only on this computer and is never sent to discovery services. Text
 found in documents is an unverified hint, not a confirmed qualification.
 
-Imported files and the database are not encrypted. The current database backup
-does not include files in this documents folder; keep a separate local backup
-of this workspace. See the Avite employment guide for details.
+Imported files and the database are not encrypted. Schema v9 and later
+database backups include imported document bytes. Backups made before schema
+v9 do not contain document bytes. See the Avite employment guide for details.
 """
 
 
@@ -438,6 +479,8 @@ class EmploymentService:
             if source.is_symlink() or not source.is_file():
                 raise ValidationError("The selected document must be a regular, non-symlink file.")
             source_stat = source.stat()
+            if source_stat.st_size == 0:
+                raise ValidationError("The selected document is empty; nothing was imported.")
             if source_stat.st_size > MAX_DOCUMENT_BYTES:
                 raise ValidationError(f"Documents must be no larger than {MAX_DOCUMENT_BYTES // (1024 * 1024)} MiB.")
             original_name = source.name
@@ -473,6 +516,26 @@ class EmploymentService:
             if copied != source_stat.st_size or after.st_mtime_ns != source_stat.st_mtime_ns:
                 raise ValidationError("The source document changed while it was being imported; nothing was saved.")
             fingerprint = digest.hexdigest()
+            if source.suffix.lower() == ".docx":
+                try:
+                    with zipfile.ZipFile(io.BytesIO(temp_path.read_bytes())) as archive:
+                        info = archive.getinfo("word/document.xml")
+                        if info.file_size > 5_000_000:
+                            raise ValidationError("The selected .docx document content is too large to inspect safely.")
+                except (OSError, zipfile.BadZipFile, KeyError):
+                    raise ValidationError("The selected .docx file is malformed; nothing was imported.") from None
+            elif source.suffix.lower() in {".txt", ".md"}:
+                content = temp_path.read_bytes()
+                if content.startswith((b"%PDF-", b"PK\x03\x04")):
+                    raise ValidationError(
+                        f"The selected file content does not match its {source.suffix.lower()} extension."
+                    )
+                try:
+                    content.decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    raise ValidationError(
+                        f"The selected file is not valid UTF-8 {source.suffix.lower()} text; nothing was imported."
+                    ) from None
             duplicate = self.db.execute(
                 "SELECT id FROM employment_documents WHERE content_sha256 = ? AND category = ? "
                 "ORDER BY active DESC, id DESC LIMIT 1",
@@ -637,7 +700,10 @@ class EmploymentService:
     @staticmethod
     def _extract_document_text(suffix: str, raw: bytes) -> str | None:
         if suffix in {".txt", ".md"}:
-            return raw.decode("utf-8-sig", errors="replace")
+            try:
+                return raw.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                return None
         if suffix == ".docx":
             try:
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -681,24 +747,77 @@ class EmploymentService:
 
     @staticmethod
     def _eligibility_location(location: str, home_country: str) -> tuple[str, str]:
-        normalized = location.casefold()
-        exclusion = _EXCLUDES_HOME.search(normalized)
-        if exclusion and (
-            home_country.casefold() in exclusion.group(0)
-            or home_country.casefold() == "rwanda" and _AFRICA.search(exclusion.group(0))
-        ):
+        normalized = " ".join(location.casefold().split())
+        exclusions = list(_EXCLUDES_HOME.finditer(normalized))
+        excluded_text = " ".join(match.group(0) for match in exclusions)
+        positive_text = normalized
+        for match in exclusions:
+            positive_text = positive_text.replace(match.group(0), " ")
+        home_pattern = re.compile(rf"(?<!\w){re.escape(home_country.casefold())}(?!\w)")
+        excludes_home = bool(home_pattern.search(excluded_text))
+        if home_country.casefold() == "rwanda":
+            excludes_home = excludes_home or bool(_AFRICA.search(excluded_text)) or bool(_EMEA.search(excluded_text))
+        includes_home = bool(home_pattern.search(positive_text))
+        includes_africa = home_country.casefold() == "rwanda" and bool(_AFRICA.search(positive_text))
+        if excludes_home and (includes_home or includes_africa):
+            return "unclear", "The location text contains conflicting inclusion and exclusion statements."
+        if excludes_home:
             return "ineligible", f"The location restriction explicitly excludes {home_country}."
-        if home_country.casefold() in normalized:
+        if includes_home:
             return "eligible", f"The listing explicitly includes {home_country}."
-        if home_country.casefold() == "rwanda" and _AFRICA.search(normalized):
+        if re.search(r"\bno country restrictions?\b", positive_text):
+            return "eligible", "The listing explicitly says there are no candidate-country restrictions."
+        if _SELECTED_COUNTRIES.search(positive_text):
+            return "unclear", (
+                "The listing limits availability to selected countries or locations but does not confirm "
+                f"that {home_country} is included."
+            )
+        if includes_africa and not _AFRICA_FRIENDLY.search(positive_text):
             return "eligible", "The listing explicitly includes applicants living in Africa."
-        if _WORLDWIDE.search(normalized):
-            return "unclear", "The listing says worldwide, but does not explicitly confirm Rwanda eligibility."
-        if _KNOWN_RESTRICTED_LOCATIONS.search(normalized):
-            return "ineligible", "The stated location restriction does not include the candidate's country."
-        if not location.strip():
+        if home_country.casefold() == "rwanda" and _EMEA.search(positive_text):
+            return "unclear", "EMEA includes multiple regions; the listing does not explicitly confirm Rwanda eligibility."
+        if home_country.casefold() == "rwanda" and _AFRICA_FRIENDLY.search(positive_text):
+            return "unclear", "The phrase 'Africa-friendly' is not explicit confirmation that Rwanda-based applicants are accepted."
+        if re.search(
+            r"\b(?:worldwide|global|anywhere)\b.{0,30}\b(?:all countries|any country|no country restrictions)\b",
+            positive_text,
+        ):
+            return "eligible", "The listing explicitly says applicants from any country are accepted."
+        if _WORLDWIDE.search(positive_text):
+            return "unclear", "Worldwide/Global/Anywhere does not by itself confirm that Rwanda-based applicants are accepted."
+        known_region = _KNOWN_RESTRICTED_LOCATIONS.search(positive_text)
+        if known_region:
+            if _TIMEZONE_REQUIREMENT.search(positive_text) and not _CANDIDATE_LOCATION_SCOPE.search(positive_text):
+                return "unclear", (
+                    "The listing mentions a region in a schedule/time-zone requirement, which does not establish "
+                    "candidate-location eligibility."
+                )
+            remaining = _KNOWN_RESTRICTED_LOCATIONS.sub(" ", positive_text)
+            remaining = re.sub(
+                r"\b(?:only|exclusively|limited|restricted|to|based|located|residents?|applicants?|"
+                r"candidates?|must|live|hire|hiring|in|from|within|open|available|work|remote)\b",
+                " ",
+                remaining,
+            )
+            if _LOCATION_RESTRICTION.search(positive_text) or not remaining.strip(" \t,;/&|().-"):
+                return "ineligible", "The stated location restriction does not include the candidate's country."
+            return "unclear", (
+                f"The listing mentions {known_region.group(0)}, but it does not establish whether that is a "
+                "candidate-location restriction or another requirement."
+            )
+        if not positive_text.strip():
             return "unclear", "The listing does not state candidate location eligibility."
         return "unclear", "The stated location does not establish eligibility for the candidate's country."
+
+    @staticmethod
+    def _confirmed_experience_years(profile_entries: list[dict]) -> int | None:
+        year_values = []
+        for entry in profile_entries:
+            if entry.get("field") != "employment_experience":
+                continue
+            for match in _YEARS_REQUIREMENT.finditer(entry.get("text", "")):
+                year_values.append(int(match.group(1)))
+        return max(year_values) if year_values else None
 
     def _evaluate(
         self,
@@ -749,21 +868,43 @@ class EmploymentService:
         lower_text = job_text
         compensation_text = " ".join((listing.salary, listing.description, listing.work_type, listing.title))
         unpaid_evidence = bool(_UNPAID.search(compensation_text))
-        paid_evidence = bool(_PAID_AMOUNT.search(compensation_text) or _PAID_EXPLICIT.search(compensation_text))
+        commission_only = bool(_COMMISSION_ONLY.search(compensation_text))
+        salary_amount = bool(_PAID_AMOUNT.search(compensation_text))
+        paid_evidence = salary_amount or bool(_PAID_EXPLICIT.search(compensation_text)) or commission_only
         if unpaid_evidence and paid_evidence:
             compensation_status = "unclear"
+            compensation_type = "conflicting_evidence"
         elif unpaid_evidence:
             compensation_status = "unpaid"
+            compensation_type = "unpaid"
+        elif commission_only:
+            compensation_status = "paid"
+            compensation_type = "commission_only"
         elif paid_evidence:
             compensation_status = "paid"
+            compensation_type = "salary_range" if _SALARY_RANGE.search(compensation_text) else \
+                "salary_disclosed" if salary_amount else "paid_without_amount"
         else:
             compensation_status = "unclear"
+            compensation_type = "not_disclosed"
         criteria["compensation"] = compensation_status
+        criteria["compensation_type"] = compensation_type
 
         internship = re.search(r"\bintern(?:ship)?\b", job_text, re.I) is not None
         criteria["internships"] = (
             "ineligible" if internship and not preferences["include_internships"] else "eligible"
         )
+        work_type = listing.work_type.casefold().replace("-", "_").replace(" ", "_")
+        if internship or "intern" in work_type:
+            criteria["employment_type"] = "internship"
+        elif "part_time" in work_type or "freelance" in work_type:
+            criteria["employment_type"] = "part_time_or_contract"
+        elif "contract" in work_type:
+            criteria["employment_type"] = "contract"
+        elif "full_time" in work_type:
+            criteria["employment_type"] = "full_time"
+        else:
+            criteria["employment_type"] = "unclear"
 
         fixed_schedule = bool(_FIXED_SCHEDULE.search(lower_text))
         flexible_schedule = bool(_FLEXIBLE_SCHEDULE.search(lower_text))
@@ -775,9 +916,8 @@ class EmploymentService:
             schedule_status = "unclear"
         criteria["schedule"] = schedule_status
 
-        technical = any(self._has_phrase(job_text, term) for term in SKILL_TERMS) \
-            or listing.category.casefold() in TECHNICAL_CATEGORIES
-        criteria["technical_role"] = "eligible" if technical else "unclear"
+        technical = listing.category.casefold() in TECHNICAL_CATEGORIES or bool(_TECHNICAL_TITLE.search(listing.title))
+        criteria["technical_role"] = "eligible" if technical else "ineligible"
         criteria["employer_identity"] = (
             "identified_unverified" if listing.company and listing.company != "Employer not specified" else "missing"
         )
@@ -830,6 +970,8 @@ class EmploymentService:
             reasons.append("The listing explicitly describes the opportunity as unpaid.")
         else:
             reasons.append("Compensation is not stated clearly.")
+        if compensation_type == "commission_only":
+            reasons.append("Compensation is commission-only; no guaranteed base pay is established.")
         if criteria["internships"] == "ineligible":
             reasons.append("Internships are excluded by the current preference.")
         if doc_hints:
@@ -838,7 +980,7 @@ class EmploymentService:
         score = min(20, len(profile_matches) * 5)
         score += 20 if technical and preferences["technical_priority"] else 0
         score += 20 if location_status == "eligible" else 0
-        score += 10 if compensation_status == "paid" else 0
+        score += 10 if compensation_status == "paid" and compensation_type != "commission_only" else 0
         score += 15 if schedule_status == "eligible" else 0
         score += min(5, len(doc_hints))
         if re.search(r"\b(?:entry.level|junior|graduate|early.career)\b", lower_text):
@@ -860,9 +1002,31 @@ class EmploymentService:
             for requirement in dict.fromkeys(word.casefold() for word in education_words):
                 if requirement not in confirmed_education:
                     unclear.append(f"Listing mentions {requirement}; the confirmed profile does not establish it.")
-        years = _YEARS_REQUIREMENT.search(listing.description)
-        if years and not any(entry.get("field") == "employment_experience" for entry in profile_entries):
-            unclear.append(f"Listing requests {years.group(1)} years of experience; the profile has no confirmed work history.")
+        years = _YEARS_REQUIREMENT.search(f"{listing.title} {listing.description}")
+        confirmed_years = self._confirmed_experience_years(profile_entries)
+        experience_status = "eligible"
+        if years:
+            required_years = int(years.group(1))
+            if confirmed_years is None:
+                experience_status = "unclear"
+                unclear.append(
+                    f"Listing requests {required_years} years of experience; confirmed employment history does not state years."
+                )
+            elif confirmed_years < required_years:
+                experience_status = "ineligible"
+                unclear.append(
+                    f"Listing requests {required_years} years of experience; confirmed profile states {confirmed_years}."
+                )
+        elif re.search(r"\b(?:senior|staff|principal|lead|manager)\b", listing.title, re.I):
+            if confirmed_years is None:
+                experience_status = "unclear"
+                unclear.append("The title indicates seniority, but the listing/profile do not establish experience fit.")
+        criteria["experience_suitability"] = experience_status
+        if experience_status == "ineligible":
+            reasons.append(unclear[-1])
+        elif experience_status == "unclear" and any("experience" in item for item in unclear):
+            reasons.append(unclear[-1])
+        score = max(0, score - 15) if experience_status == "ineligible" else score
 
         requirement_hints = self._application_requirement_hints(listing.description)
         warnings = ["The employer identity and posting authenticity have not been independently verified."]
@@ -897,6 +1061,10 @@ class EmploymentService:
 
     @staticmethod
     def _duplicate_key(listing: OpportunityListing) -> str:
+        company = re.sub(r"\W+", " ", listing.company.casefold()).strip()
+        if company in {"", "employer not specified", "unknown", "not specified", "n a"}:
+            value = "|".join((listing.source_id, listing.external_id))
+            return hashlib.sha256(value.encode("utf-8")).hexdigest()
         value = "|".join(re.sub(r"\W+", " ", part.casefold()).strip()
                         for part in (listing.company, listing.title, listing.location))
         return hashlib.sha256(value.encode("utf-8")).hexdigest()
@@ -996,24 +1164,51 @@ class EmploymentService:
             if row and int(row["request_count"]) >= source.max_requests_per_day:
                 return False, f"{source.display_name} daily request limit reached; cached results are shown."
             latest = self.db.execute(
-                "SELECT last_attempt_at FROM employment_source_usage WHERE source = ? "
+                "SELECT last_attempt_at, retry_after_at FROM employment_source_usage WHERE source = ? "
                 "ORDER BY day DESC LIMIT 1",
                 (source.source_id,),
             ).fetchone()
             if latest:
                 try:
+                    retry_after_at = datetime.fromisoformat(latest["retry_after_at"]) \
+                        if latest["retry_after_at"] else None
+                except ValueError:
+                    retry_after_at = now
+                if retry_after_at and retry_after_at.tzinfo is None:
+                    retry_after_at = retry_after_at.replace(tzinfo=timezone.utc)
+                if retry_after_at and now < retry_after_at:
+                    return False, (
+                        f"{source.display_name} is waiting until {retry_after_at.isoformat()} "
+                        "as requested by the provider; cached results are shown."
+                    )
+                try:
                     last = datetime.fromisoformat(latest["last_attempt_at"])
                 except ValueError:
                     last = now
+                if last.tzinfo is None:
+                    last = last.replace(tzinfo=timezone.utc)
                 if now - last < timedelta(seconds=source.min_interval_seconds):
                     return False, f"{source.display_name} was checked recently; cached results are shown."
             self.db.execute(
                 "INSERT INTO employment_source_usage (source, day, request_count, last_attempt_at) "
                 "VALUES (?, ?, 1, ?) ON CONFLICT(source, day) DO UPDATE SET "
                 "request_count = request_count + 1, last_attempt_at = excluded.last_attempt_at",
-                (source.source_id, day, now.isoformat(timespec="seconds")),
+                (source.source_id, day, now.isoformat()),
             )
         return True, ""
+
+    def _defer_source(self, source_id: str, retry_after: float | None) -> None:
+        if retry_after is None or not math.isfinite(retry_after) or retry_after <= 0:
+            return
+        now = self._now()
+        latest_time = datetime.max.replace(tzinfo=timezone.utc)
+        max_delay = (latest_time - now).total_seconds()
+        retry_at = latest_time if retry_after >= max_delay else now + timedelta(seconds=retry_after)
+        with self.db.transaction():
+            self.db.execute(
+                "UPDATE employment_source_usage SET retry_after_at = ? WHERE source = ? AND day = ?",
+                (retry_at.isoformat(), source_id, now.date().isoformat()),
+            )
 
     def discover(self) -> DiscoveryOutcome:
         documents, document_warnings, document_fingerprint = self._chosen_documents()
@@ -1034,6 +1229,7 @@ class EmploymentService:
             try:
                 listings = source.fetch()
             except EmploymentSourceError as exc:
+                self._defer_source(source.source_id, exc.retry_after)
                 errors.append(f"{source.display_name}: {exc}")
                 continue
             except (OSError, TimeoutError) as exc:
@@ -1083,6 +1279,7 @@ class EmploymentService:
         try:
             status = checker(record.external_id)
         except EmploymentSourceError as exc:
+            self._defer_source(source.source_id, exc.retry_after)
             raise ValidationError(f"{source.display_name} could not verify this listing: {exc}") from exc
         if status not in {"active", "closed", "unknown"}:
             raise ValidationError(f"{source.display_name} returned an invalid listing status.")
@@ -1145,9 +1342,400 @@ class EmploymentService:
             ))
         return history
 
-    def _record(self, row) -> OpportunityRecord:
+    @staticmethod
+    def _opportunity_fingerprint(record: OpportunityRecord) -> str:
+        contents = (
+            record.source_id, record.external_id, record.title, record.company, record.location,
+            record.work_type, record.salary, record.description, record.source_url, record.application_url,
+        )
+        return hashlib.sha256(EmploymentService._json(contents).encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def _decode_handoff(row) -> dict:
+        try:
+            data = {
+                key: json.loads(row[column])
+                for key, column in (
+                    ("requirements", "requirements_json"),
+                    ("missing_information", "missing_information_json"),
+                    ("checklist", "checklist_json"),
+                    ("confirmed_facts", "confirmed_facts_json"),
+                    ("available_documents", "available_documents_json"),
+                    ("selected_documents", "selected_documents_json"),
+                )
+            }
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise ValidationError("Stored application handoff is unreadable.") from exc
+        if any(not isinstance(data[key], list) for key in data):
+            raise ValidationError("Stored application handoff has an invalid format.")
+        return {
+            "id": int(row["id"]),
+            "opportunity_id": int(row["opportunity_id"]),
+            "destination_url": row["destination_url"],
+            "state": row["state"],
+            "revision": int(row["revision"]),
+            "created_at": row["created_at"],
+            "updated_at": row["updated_at"],
+            **data,
+        }
+
+    def _handoff_row(self, opportunity_id: int):
+        return self.db.execute(
+            "SELECT * FROM employment_handoffs WHERE opportunity_id = ?", (opportunity_id,)
+        ).fetchone()
+
+    def get_handoff(self, opportunity_id: int) -> dict | None:
+        row = self._handoff_row(opportunity_id)
+        if row is None:
+            return None
+        handoff = self._decode_handoff(row)
+        record = self.get_opportunity(opportunity_id)
+        if record is None:
+            raise ValidationError(f"Opportunity #{opportunity_id} was not found.")
+        current_profile_fingerprint, current_document_fingerprint = self._current_evaluation_fingerprints()
+        handoff["stale"] = (
+            row["profile_fingerprint"] != current_profile_fingerprint
+            or row["document_fingerprint"] != current_document_fingerprint
+            or row["opportunity_fingerprint"] != self._opportunity_fingerprint(record)
+        )
+        return handoff
+
+    def _snapshot_handoff_history(self, handoff_id: int) -> None:
+        row = self.db.execute(
+            "SELECT * FROM employment_handoffs WHERE id = ?", (handoff_id,)
+        ).fetchone()
+        if row is None:
+            raise ValidationError("Application handoff was not found.")
+        snapshot = {key: row[key] for key in row.keys()}
+        self.db.execute(
+            "INSERT INTO employment_handoff_history (handoff_id, revision, snapshot_json, created_at) "
+            "VALUES (?, ?, ?, ?)",
+            (handoff_id, row["revision"], self._json(snapshot), self._timestamp()),
+        )
+
+    def prepare_handoff(self, opportunity_id: int) -> dict:
+        record = self.get_opportunity(opportunity_id)
+        if record is None:
+            raise ValidationError(f"Opportunity #{opportunity_id} was not found.")
+        if record.disposition not in {"saved", "interesting"}:
+            raise ValidationError("Save or mark this opportunity interesting before preparing its handoff.")
+        document_fingerprint = self._chosen_documents()[2]
+        if record.evaluation is None or record.evaluation_stale:
+            record = self.reevaluate(opportunity_id)
+        profile_entries = self.profile_entries()
+        preferences = self.preferences()[0]
+        profile_fingerprint = self._profile_fingerprint(preferences)
+        opportunity_fingerprint = self._opportunity_fingerprint(record)
+        existing = self._handoff_row(opportunity_id)
+        if existing:
+            current = self.get_handoff(opportunity_id)
+            if not current["stale"]:
+                return current
+            if current["state"] not in {"prepared", "destination_opened", "failed"}:
+                raise ValidationError(
+                    "This handoff has a recorded outcome and cannot be refreshed. Its saved history is preserved."
+                )
+            existing_checklist = current["checklist"]
+            checklist = [
+                {**item, "complete": False} for item in existing_checklist
+            ]
+            selected = current["selected_documents"]
+            state = "prepared"
+            handoff_id = current["id"]
+            revision = current["revision"] + 1
+            created_at = current["created_at"]
+        else:
+            checklist = [
+                {"step": index, "label": label, "complete": False}
+                for index, label in enumerate((
+                    "Verify employer identity and that the opportunity is still open.",
+                    "Review the original application instructions and exact destination.",
+                    "Complete application fields using only confirmed facts; ask about unknown answers.",
+                    "Review every declaration, eligibility question and sensitive request yourself.",
+                    "Choose and verify required attachments and their filenames.",
+                    "Review the exact final form and attachments before submitting independently.",
+                    "Record the outcome here after completing the application yourself.",
+                ), start=1)
+            ]
+            selected = []
+            state = "prepared"
+            handoff_id = None
+            revision = 1
+            created_at = self._timestamp()
+        available_documents = [
+            {
+                "id": item["id"],
+                "file_name": item["file_name"],
+                "category": item["category"],
+                "file_type": item["file_type"],
+                "content_sha256": item["content_sha256"],
+                "active": item["active"],
+                "integrity_ok": item["integrity_ok"],
+            }
+            for item in self.list_documents()
+        ]
+        available_by_id = {item["id"]: item for item in available_documents if item["active"]}
+        selected = [
+            item for item in selected
+            if item.get("id") in available_by_id
+            and available_by_id[item["id"]]["integrity_ok"]
+            and item.get("content_sha256") == available_by_id[item["id"]]["content_sha256"]
+        ]
+        requirements = list(
+            record.evaluation.application_requirement_hints if record.evaluation else ()
+        )
+        missing_information = [
+            "The employer's application form and exact required fields have not been inspected.",
+            "Questions not directly answered by the confirmed profile must remain unanswered until you provide the facts.",
+            "Legal declarations, eligibility confirmations and sensitive questions require your direct review and answer.",
+        ]
+        available_categories = {
+            item["category"] for item in available_documents if item["active"] and item["integrity_ok"]
+        }
+        category_requirements = {
+            "CV/resume": ({"cv"}, "CV or resume"),
+            "certificate": ({"academic_certificate", "professional_certificate"}, "certificate"),
+            "portfolio": ({"project"}, "portfolio or project document"),
+        }
+        for requirement in requirements:
+            for key, (categories, label) in category_requirements.items():
+                if key.casefold() in requirement.casefold() and not (categories & available_categories):
+                    missing_information.append(
+                        f"A {label} may be required, but no matching active document is available locally."
+                    )
+            if "cover letter" in requirement.casefold():
+                missing_information.append(
+                    "A cover letter may be required; Avite does not create one. Use CVForge or prepare it yourself."
+                )
+        confirmed_facts = [
+            {
+                "id": item["id"],
+                "field": item["field"],
+                "text": item["text"],
+                "provenance": item.get("source_ref", "user-confirmed"),
+            }
+            for item in profile_entries
+        ]
+        destination = record.application_url or record.source_url
+        now = self._timestamp()
+        fields = (
+            destination,
+            self._json(requirements),
+            self._json(missing_information),
+            self._json(checklist),
+            self._json(confirmed_facts),
+            self._json(available_documents),
+            self._json(selected),
+            state,
+            profile_fingerprint,
+            document_fingerprint,
+            opportunity_fingerprint,
+            revision,
+            created_at,
+            now,
+        )
+        with self.db.transaction():
+            if handoff_id is None:
+                cursor = self.db.execute(
+                    "INSERT INTO employment_handoffs "
+                    "(opportunity_id, destination_url, requirements_json, missing_information_json, checklist_json, "
+                    "confirmed_facts_json, available_documents_json, selected_documents_json, state, profile_fingerprint, "
+                    "document_fingerprint, opportunity_fingerprint, revision, created_at, updated_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (opportunity_id, *fields),
+                )
+                handoff_id = int(cursor.lastrowid)
+            else:
+                self.db.execute(
+                    "UPDATE employment_handoffs SET destination_url = ?, requirements_json = ?, "
+                    "missing_information_json = ?, checklist_json = ?, confirmed_facts_json = ?, "
+                    "available_documents_json = ?, selected_documents_json = ?, state = ?, "
+                    "profile_fingerprint = ?, document_fingerprint = ?, opportunity_fingerprint = ?, revision = ?, "
+                    "created_at = ?, updated_at = ? WHERE id = ?",
+                    (*fields, handoff_id),
+                )
+            self._snapshot_handoff_history(handoff_id)
+        result = self.get_handoff(opportunity_id)
+        if result is None:
+            raise ValidationError("Application handoff could not be loaded after preparation.")
+        return result
+
+    def set_handoff_documents(self, opportunity_id: int, document_ids: tuple[int, ...]) -> dict:
+        current = self.get_handoff(opportunity_id)
+        if current is None:
+            raise ValidationError("Prepare an application handoff first.")
+        if current["stale"]:
+            raise ValidationError("This handoff is stale; refresh it before changing attachment selection.")
+        inventory = {item["id"]: item for item in self.list_documents() if item["active"]}
+        if len(set(document_ids)) != len(document_ids):
+            raise ValidationError("Select each document at most once.")
+        missing = [document_id for document_id in document_ids if document_id not in inventory]
+        if missing:
+            raise ValidationError(f"Active document(s) not found: {', '.join(map(str, missing))}.")
+        damaged = [document_id for document_id in document_ids if not inventory[document_id]["integrity_ok"]]
+        if damaged:
+            raise ValidationError(
+                f"Document(s) {', '.join(map(str, damaged))} failed fingerprint verification and cannot be selected."
+            )
+        if current["state"] in {"submitted", "submission_uncertain", "interviewing", "rejected", "withdrawn"}:
+            raise ValidationError("Attachments cannot be changed after an outcome has been recorded.")
+        selected = [
+            {
+                "id": document_id,
+                "file_name": inventory[document_id]["file_name"],
+                "category": inventory[document_id]["category"],
+                "content_sha256": inventory[document_id]["content_sha256"],
+            }
+            for document_id in document_ids
+        ]
+        self._update_handoff(opportunity_id, {
+            "selected_documents_json": self._json(selected),
+            "state": current["state"] if current["state"] != "destination_opened" else "prepared",
+        })
+        result = self.get_handoff(opportunity_id)
+        if result is None:
+            raise ValidationError("Application handoff disappeared after updating attachments.")
+        return result
+
+    def set_handoff_checklist(self, opportunity_id: int, step: int, complete: bool) -> dict:
+        current = self.get_handoff(opportunity_id)
+        if current is None:
+            raise ValidationError("Prepare an application handoff first.")
+        if current["stale"]:
+            raise ValidationError("This handoff is stale; refresh it before changing checklist progress.")
+        if current["state"] in {"submitted", "submission_uncertain", "interviewing", "rejected", "withdrawn"}:
+            raise ValidationError("Checklist progress cannot be changed after an outcome has been recorded.")
+        checklist = current["checklist"]
+        item = next((entry for entry in checklist if entry["step"] == step), None)
+        if item is None:
+            raise ValidationError(f"Checklist step must be between 1 and {len(checklist)}.")
+        item["complete"] = complete
+        self._update_handoff(opportunity_id, {
+            "checklist_json": self._json(checklist),
+            "state": current["state"],
+        })
+        result = self.get_handoff(opportunity_id)
+        if result is None:
+            raise ValidationError("Application handoff disappeared after updating checklist progress.")
+        return result
+
+    def _update_handoff(self, opportunity_id: int, fields: dict[str, str]) -> None:
+        current = self._handoff_row(opportunity_id)
+        if current is None:
+            raise ValidationError("Prepare an application handoff first.")
+        allowed = {"selected_documents_json", "checklist_json", "state"}
+        if set(fields) - allowed:
+            raise ValidationError("Unsupported application handoff update.")
+        values = {**fields, "revision": int(current["revision"]) + 1, "updated_at": self._timestamp()}
+        assignments = ", ".join(f"{key} = ?" for key in values)
+        with self.db.transaction():
+            self.db.execute(
+                f"UPDATE employment_handoffs SET {assignments} WHERE opportunity_id = ?",
+                (*values.values(), opportunity_id),
+            )
+            self._snapshot_handoff_history(int(current["id"]))
+
+    def mark_handoff_opened(self, opportunity_id: int) -> dict:
+        current = self.get_handoff(opportunity_id)
+        if current is None:
+            raise ValidationError("Prepare an application handoff first.")
+        if current["stale"]:
+            raise ValidationError("This handoff is stale; refresh it before opening its saved destination.")
+        if current["state"] in {"submitted", "submission_uncertain", "interviewing", "rejected", "withdrawn"}:
+            raise ValidationError("This handoff already has a recorded outcome and cannot be reopened.")
+        self._update_handoff(opportunity_id, {
+            "state": "destination_opened",
+        })
+        result = self.get_handoff(opportunity_id)
+        if result is None:
+            raise ValidationError("Application handoff disappeared after opening its destination.")
+        return result
+
+    def record_handoff_outcome(self, opportunity_id: int, outcome: str) -> dict:
+        state_map = {
+            "submitted": ("submitted", "submitted"),
+            "uncertain": ("submission_uncertain", None),
+            "failed": ("failed", None),
+            "interviewing": ("interviewing", "interviewing"),
+            "rejected": ("rejected", "rejected"),
+            "withdrawn": ("withdrawn", "withdrawn"),
+        }
+        if outcome not in state_map:
+            raise ValidationError("Outcome must be submitted, uncertain, failed, interviewing, rejected or withdrawn.")
+        current = self.get_handoff(opportunity_id)
+        if current is None:
+            raise ValidationError("Prepare an application handoff first.")
+        if current["stale"]:
+            raise ValidationError("This handoff is stale; refresh it before recording a manual outcome.")
+        terminal_states = {
+            "submitted", "submission_uncertain", "interviewing", "rejected", "withdrawn",
+        }
+        if current["state"] in terminal_states:
+            if current["state"] == state:
+                return current
+            raise ValidationError(
+                "This handoff already has a recorded outcome; preserve it and create a new opportunity record if needed."
+            )
+        if outcome == "submitted" and any(not item["complete"] for item in current["checklist"][:6]):
+            raise ValidationError(
+                "Mark checklist steps 1-6 complete after your own review before recording a submitted outcome."
+            )
+        state, application_status = state_map[outcome]
+        existing = self._handoff_row(opportunity_id)
+        checklist = current["checklist"]
+        checklist[-1]["complete"] = True
+        values = {
+            "state": state,
+            "checklist_json": self._json(checklist),
+            "revision": int(existing["revision"]) + 1,
+            "updated_at": self._timestamp(),
+        }
+        assignments = ", ".join(f"{key} = ?" for key in values)
+        with self.db.transaction():
+            self.db.execute(
+                f"UPDATE employment_handoffs SET {assignments} WHERE opportunity_id = ?",
+                (*values.values(), opportunity_id),
+            )
+            if application_status is not None:
+                self.db.execute(
+                    "UPDATE employment_opportunities SET application_status = ? WHERE id = ?",
+                    (application_status, opportunity_id),
+                )
+            self._snapshot_handoff_history(int(existing["id"]))
+        result = self.get_handoff(opportunity_id)
+        if result is None:
+            raise ValidationError("Application handoff disappeared after recording its outcome.")
+        return result
+
+    def handoff_history(self, opportunity_id: int) -> list[dict]:
+        handoff = self._handoff_row(opportunity_id)
+        if handoff is None:
+            raise ValidationError("Prepare an application handoff first.")
+        rows = self.db.execute(
+            "SELECT revision, snapshot_json, created_at FROM employment_handoff_history "
+            "WHERE handoff_id = ? ORDER BY revision",
+            (handoff["id"],),
+        ).fetchall()
+        history = []
+        for row in rows:
+            try:
+                snapshot = json.loads(row["snapshot_json"])
+            except (TypeError, json.JSONDecodeError) as exc:
+                raise ValidationError("Stored application handoff history is unreadable.") from exc
+            if not isinstance(snapshot, dict):
+                raise ValidationError("Stored application handoff history has an invalid format.")
+            history.append({"revision": int(row["revision"]), "created_at": row["created_at"], "snapshot": snapshot})
+        return history
+
+    def _current_evaluation_fingerprints(self) -> tuple[str, str]:
+        preferences = self.preferences()[0]
+        document_fingerprint, _ = self._document_state()
+        return self._profile_fingerprint(preferences), document_fingerprint
+
+    def _record(self, row, current_fingerprints: tuple[str, str] | None = None) -> OpportunityRecord:
         evaluation_row = self.db.execute(
-            "SELECT evaluation_json, score, eligibility, evaluated_at FROM employment_evaluations "
+            "SELECT evaluation_json, score, eligibility, evaluated_at, profile_fingerprint, document_fingerprint "
+            "FROM employment_evaluations "
             "WHERE opportunity_id = ? ORDER BY id DESC LIMIT 1",
             (row["id"],),
         ).fetchone()
@@ -1171,6 +1759,14 @@ class EmploymentService:
                 application_requirement_hints=tuple(data.get("application_requirement_hints", ())),
                 evaluated_at=evaluation_row["evaluated_at"],
             )
+        evaluation_stale = False
+        if evaluation_row:
+            if current_fingerprints is None:
+                current_fingerprints = self._current_evaluation_fingerprints()
+            evaluation_stale = (
+                evaluation_row["profile_fingerprint"] != current_fingerprints[0]
+                or evaluation_row["document_fingerprint"] != current_fingerprints[1]
+            )
         return OpportunityRecord(
             id=int(row["id"]), source_id=row["source"], external_id=row["external_id"],
             title=row["title"], company=row["company"], category=row["category"], work_type=row["work_type"],
@@ -1182,6 +1778,7 @@ class EmploymentService:
             last_seen_at=row["last_seen_at"],
             availability_status=row["availability_status"],
             availability_verified_at=row["availability_verified_at"],
+            evaluation_stale=evaluation_stale,
             evaluation=evaluation,
         )
 
@@ -1195,7 +1792,8 @@ class EmploymentService:
             rows = self.db.execute(
                 "SELECT * FROM employment_opportunities WHERE disposition != 'dismissed' ORDER BY id DESC"
             ).fetchall()
-        records = [self._record(row) for row in rows]
+        current_fingerprints = self._current_evaluation_fingerprints() if rows else None
+        records = [self._record(row, current_fingerprints) for row in rows]
         return sorted(
             records,
             key=lambda record: (

@@ -86,6 +86,7 @@ Avite commands
   employment setup|discover|list|saved
   employment docs list|use|none|add <type> "<path>"
   employment profile show|memories|use-memory <id>|add <field> | <text>|remove <entry id>
+  employment handoff prepare|show|open <id>|check <id> <step> done|pending
   employment filters show|set <filter> <value>
   employment show|save|dismiss|interesting|evaluate|history|verify <opportunity id>
   employment note <id> | <private note> | deadline <id> YYYY-MM-DD
@@ -1102,9 +1103,91 @@ class Dispatcher:
             service.set_application_status(args["id"], args["status"])
             return CommandResult(
                 True,
-                f"Manual application status for opportunity #{args['id']} is now {args['status']}. "
-                "Avite does not submit applications.",
+                f"Manually recorded application status for opportunity #{args['id']} is now {args['status']}. "
+                "This records your report; Avite does not submit applications.",
                 audit_details={"opportunity_id": args["id"], "application_status": args["status"]},
+            )
+        if action in {"handoff_prepare", "handoff_show"}:
+            handoff = service.prepare_handoff(args["id"]) if action == "handoff_prepare" \
+                else service.get_handoff(args["id"])
+            if handoff is None:
+                raise ValidationError("Prepare an application handoff first.")
+            record = service.get_opportunity(args["id"])
+            if record is None:
+                raise ValidationError(f"Opportunity #{args['id']} was not found.")
+            return CommandResult(
+                True,
+                self._employment_handoff_text(handoff, record),
+                data=handoff,
+                audit_details={
+                    "opportunity_id": args["id"],
+                    "handoff_revision": handoff["revision"],
+                    "stale": handoff["stale"],
+                },
+            )
+        if action == "handoff_check":
+            handoff = service.set_handoff_checklist(args["id"], args["step"], args["complete"])
+            record = service.get_opportunity(args["id"])
+            return CommandResult(
+                True,
+                self._employment_handoff_text(handoff, record),
+                data=handoff,
+                audit_details={
+                    "opportunity_id": args["id"],
+                    "handoff_revision": handoff["revision"],
+                    "checklist_step": args["step"],
+                    "complete": args["complete"],
+                },
+            )
+        if action == "handoff_documents":
+            handoff = service.set_handoff_documents(args["id"], args["document_ids"])
+            record = service.get_opportunity(args["id"])
+            return CommandResult(
+                True,
+                self._employment_handoff_text(handoff, record),
+                data=handoff,
+                audit_details={
+                    "opportunity_id": args["id"],
+                    "handoff_revision": handoff["revision"],
+                    "attachment_count": len(args["document_ids"]),
+                },
+            )
+        if action == "handoff_open":
+            handoff = service.get_handoff(args["id"])
+            if handoff is None:
+                raise ValidationError("Prepare an application handoff first.")
+            if handoff["stale"]:
+                raise ValidationError("This handoff is stale; refresh it before opening its saved destination.")
+            opened = self.web.open_url(handoff["destination_url"])
+            handoff = service.mark_handoff_opened(args["id"])
+            return CommandResult(
+                True,
+                f"Opened the saved destination in your browser: {opened}\n"
+                "This only opens the page. It does not submit an application or change its application status.",
+                data=handoff,
+                audit_details={"opportunity_id": args["id"], "destination_opened": True},
+            )
+        if action == "handoff_outcome":
+            handoff = service.record_handoff_outcome(args["id"], args["status"])
+            return CommandResult(
+                True,
+                f"Recorded your manual report: {args['status']} for opportunity #{args['id']}. "
+                "Avite did not submit the application.",
+                data=handoff,
+                audit_details={
+                    "opportunity_id": args["id"],
+                    "handoff_revision": handoff["revision"],
+                    "manual_outcome": args["status"],
+                },
+            )
+        if action == "handoff_history":
+            history = service.handoff_history(args["id"])
+            return CommandResult(
+                True,
+                f"Application handoff history for opportunity #{args['id']}: "
+                + ", ".join(f"revision {item['revision']} ({item['created_at']})" for item in history),
+                data=history,
+                audit_details={"opportunity_id": args["id"], "revision_count": len(history)},
             )
         if action == "note":
             service.set_note(args["id"], args["text"])
@@ -1167,6 +1250,80 @@ class Dispatcher:
         return CommandResult(False, "Unsupported employment action.")
 
     @staticmethod
+    def _employment_handoff_text(handoff: dict, record) -> str:
+        lines = [
+            f"Application handoff for opportunity #{record.id}: {record.title} — {record.company}",
+            f"Destination: {handoff['destination_url']}",
+            f"Original listing ({record.source_id}, last seen {record.last_seen_at}): {record.source_url}",
+            f"Handoff state: {handoff['state']}; revision {handoff['revision']}; "
+            f"updated {handoff['updated_at']}.",
+            "Employer identity: "
+            + (record.evaluation.criteria.get("employer_identity", "unverified") if record.evaluation else "unverified")
+            + "; destination assessment: "
+            + (record.evaluation.criteria.get("application_destination", "unverified")
+               if record.evaluation else "unverified")
+            + ".",
+            f"Source availability: {record.availability_status}"
+            + (f" (checked {record.availability_verified_at})" if record.availability_verified_at else "")
+            + ".",
+        ]
+        if handoff["destination_url"] != record.source_url:
+            lines.append("The application destination is a separate external link and has not been independently verified.")
+        if handoff["destination_url"] == record.source_url:
+            lines.append("The source listing is the only available destination; the employer application URL is unverified.")
+        if handoff["stale"]:
+            lines.append("STALE: candidate profile, documents or listing changed. Refresh this handoff before use.")
+        lines.append("Possible application requirements (heuristic; verify on the employer's page):")
+        if handoff["requirements"]:
+            lines.extend(f"  - {item}" for item in handoff["requirements"])
+        else:
+            lines.append("  - No requirements were identified in the listing text.")
+        lines.append("Missing or unanswered information to resolve:")
+        lines.extend(f"  - {item}" for item in handoff["missing_information"])
+        lines.append("Confirmed candidate facts available for truthful answers (not submitted or auto-filled):")
+        if handoff["confirmed_facts"]:
+            lines.extend(
+                f"  #{item['id']} {item['field']}: {item['text']} [{item['provenance']}]"
+                for item in handoff["confirmed_facts"]
+            )
+        else:
+            lines.append("  - None. Add only user-confirmed facts to the candidate profile.")
+        lines.append("Local documents (nothing is attached or uploaded by Avite):")
+        if handoff["available_documents"]:
+            for item in handoff["available_documents"]:
+                state = "active" if item["active"] else "superseded"
+                if not item["integrity_ok"]:
+                    state += "; fingerprint mismatch"
+                lines.append(
+                    f"  #{item['id']} {item['file_name']} ({item['category']}; {state}; "
+                    f"SHA-256 {item['content_sha256']})"
+                )
+        else:
+            lines.append("  - No local documents are inventoried.")
+        lines.append("Selected attachments:")
+        if handoff["selected_documents"]:
+            lines.extend(
+                f"  #{item['id']} {item['file_name']} ({item['category']}; SHA-256 {item['content_sha256']})"
+                for item in handoff["selected_documents"]
+            )
+        else:
+            lines.append("  - None selected.")
+        lines.append("Manual checklist:")
+        lines.extend(
+            f"  {item['step']}. [{'x' if item['complete'] else ' '}] {item['label']}"
+            for item in handoff["checklist"]
+        )
+        lines.append(
+            "The employer's form was not inspected. Verify every required field, declaration, attachment and "
+            "destination yourself. Avite cannot answer legal, eligibility or sensitive questions for you."
+        )
+        lines.append(
+            "Opening the destination is not submission. After you independently finish the application, "
+            "record your report with `employment handoff outcome <id> submitted`."
+        )
+        return "\n".join(lines)
+
+    @staticmethod
     def _employment_list_text(records, label: str) -> str:
         if not records:
             return f"No {label} yet."
@@ -1213,6 +1370,8 @@ class Dispatcher:
                 )
         if record.duplicate_of is not None:
             lines.append(f"  Possible duplicate of opportunity #{record.duplicate_of}.")
+        if record.evaluation_stale:
+            lines.append("  Evaluation may be stale after profile or document changes; reevaluate before relying on it.")
         source_name = SOURCE_NAMES.get(record.source_id, record.source_id)
         lines.append(f"  Source: {source_name} — {record.source_url}")
         lines.append(
@@ -1226,7 +1385,7 @@ class Dispatcher:
             if evaluation:
                 lines.append(f"  Last evaluated: {evaluation.evaluated_at or 'unknown'}")
             lines.extend([
-                f"  Published: {record.published_at or 'date not stated'}; last seen active: {record.last_seen_at}",
+                f"  Published: {record.published_at or 'date not stated'}; last seen in source feed: {record.last_seen_at}",
                 f"  Deadline: {record.deadline or 'not recorded'}",
                 f"  Notes: {record.notes or '(none)'}",
                 "  Scores explain evidence fit only; they do not predict hiring success.",

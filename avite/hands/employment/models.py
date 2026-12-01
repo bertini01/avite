@@ -59,6 +59,7 @@ class OpportunityRecord:
     last_seen_at: str
     availability_status: str = "unknown"
     availability_verified_at: str | None = None
+    evaluation_stale: bool = False
     evaluation: Evaluation | None = None
 
 

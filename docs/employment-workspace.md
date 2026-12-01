@@ -1,9 +1,10 @@
 # Employment workspace
 
-Avite's employment tools discover, evaluate and organize opportunities. They do
-not create or edit CVs or cover letters. Application preparation, explicit
-approval and submission are not implemented yet; application status is tracked
-manually, and no application is sent.
+Avite's employment tools discover, evaluate and organize opportunities, then
+prepare a local application handoff for the user to review and complete. They
+do not create or edit CVs or cover letters, fill employer forms, upload
+documents, or submit applications. Manual handoff and outcome tracking are
+available; opening the destination never marks an application submitted.
 
 ## Local workspace
 
@@ -101,6 +102,32 @@ employment application <opportunity id> preparing
 employment saved
 ```
 
+For a saved opportunity, prepare and review a manual application handoff:
+
+```text
+employment handoff prepare <opportunity id>
+employment handoff documents <opportunity id> <document id,document id>
+employment handoff documents <opportunity id> none
+employment handoff check <opportunity id> <step 1-7> done
+employment handoff open <opportunity id>
+employment handoff outcome <opportunity id> submitted
+employment handoff history <opportunity id>
+```
+
+The handoff shows the exact saved destination, heuristic application
+requirements, user-confirmed profile facts with provenance, available local
+document names and fingerprints, selected attachments, and a persistent
+checklist. No answers are sent or automatically filled. The employer's form is
+not inspected by Avite; declarations, sensitive questions, required fields and
+the final payload must be reviewed and completed by the user. Marking an outcome
+is a manual user report, not verified submission evidence. Submitted outcomes
+require the user to mark the first six checklist steps complete. Handoff
+revisions are preserved in an append-only local history table.
+
+Changed candidate facts, documents or listing details mark a handoff stale.
+Refresh it before use; refreshed checklists restart, while prior revisions are
+retained. A handoff does not transmit documents or profile information.
+
 Application status is recorded manually. `employment discover` refreshes the
 source feeds when permitted by their rate limits. Listings returned by a feed
 are marked seen, not verified open; a saved listing absent from a limited feed
@@ -161,3 +188,13 @@ is missing after restore, Avite recreates it only from a fingerprint-verified
 database copy; an existing file is never overwritten, and a mismatch is flagged.
 Backups created before schema v9 predate document-byte storage and cannot recover
 document contents if the corresponding local files are also missing.
+
+Schema v10 stores a provider-requested `Retry-After` deadline per discovery
+source. Discovery reports source failures separately and will not retry that
+source before the provider's deadline. A successful feed refresh records the
+last time the listing appeared in that feed; it does not by itself establish
+that the employer is still accepting applications.
+
+Schema v11 stores local handoff checklists and immutable handoff revisions.
+Database snapshots include these records and their candidate-fact snapshots;
+backups remain unencrypted and should be protected accordingly.

@@ -18,6 +18,7 @@ Retrieved content is returned as data. Nothing here interprets it.
 from __future__ import annotations
 
 import email.message
+from email.utils import parsedate_to_datetime
 import http.client
 import ipaddress
 import re
@@ -162,8 +163,18 @@ def _gunzip(body: bytes, limit: int, status: int) -> bytes:
 def _retry_after(headers, now: float) -> float | None:
     """Seconds to wait, from Retry-After or X-RateLimit-Reset (epoch seconds)."""
     value = headers.get("Retry-After")
-    if value and value.strip().isdigit():
-        return float(value.strip())
+    if value:
+        value = value.strip()
+        if value.isdigit():
+            return float(value)
+        try:
+            retry_at = parsedate_to_datetime(value)
+        except (TypeError, ValueError, OverflowError):
+            retry_at = None
+        if retry_at is not None:
+            if retry_at.tzinfo is None:
+                retry_at = retry_at.replace(tzinfo=timezone.utc)
+            return max(0.0, (retry_at.astimezone(timezone.utc) - datetime.fromtimestamp(now, timezone.utc)).total_seconds())
     reset = headers.get("X-RateLimit-Reset")
     if reset and reset.strip().isdigit():
         return max(0.0, float(reset.strip()) - now)

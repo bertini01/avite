@@ -479,6 +479,12 @@ class AviteWindow:
         self._action(ttk, employment_actions, "Save selected", self._save_selected_employment)
         self._action(ttk, employment_actions, "Dismiss selected", self._dismiss_selected_employment)
         self._action(ttk, employment_actions, "Mark interesting", self._mark_employment_interesting)
+        handoff_actions = ttk.Frame(self.employment_tab, padding=(8, 0, 8, 8))
+        handoff_actions.pack(fill="x")
+        self._action(ttk, handoff_actions, "Prepare / refresh handoff", self._prepare_selected_employment_handoff)
+        self._action(ttk, handoff_actions, "Open handoff destination", self._open_selected_employment_handoff)
+        self._action(ttk, handoff_actions, "Update handoff checklist", self._update_selected_employment_checklist)
+        self._action(ttk, handoff_actions, "Record submitted manually", self._record_selected_employment_submission)
         self._panel_status["employment"] = tk.StringVar(
             value="Local-only candidate profile and documents. Type 'employment setup' for document choices."
         )
@@ -627,6 +633,54 @@ class AviteWindow:
         if opportunity_id is not None:
             self._submit_command(f"employment interesting {opportunity_id}", refresh_view="employment")
 
+    def _prepare_selected_employment_handoff(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment handoff prepare {opportunity_id}")
+
+    def _open_selected_employment_handoff(self) -> None:
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is not None:
+            self._submit_command(f"employment handoff open {opportunity_id}")
+
+    def _update_selected_employment_checklist(self) -> None:
+        from tkinter import messagebox, simpledialog
+
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is None:
+            return
+        step = simpledialog.askinteger(
+            "Update application checklist",
+            "Checklist step (1-7; see the prepared handoff in chat):",
+            minvalue=1,
+            maxvalue=7,
+            parent=self.root,
+        )
+        if step is None:
+            return
+        complete = messagebox.askyesno(
+            "Checklist progress",
+            f"Mark checklist step {step} complete? Confirm only after you have done it yourself.",
+            parent=self.root,
+        )
+        self._submit_command(
+            f"employment handoff check {opportunity_id} {step} {'done' if complete else 'pending'}"
+        )
+
+    def _record_selected_employment_submission(self) -> None:
+        from tkinter import messagebox
+
+        opportunity_id = self._selected_id(self.employment_tree)
+        if opportunity_id is None:
+            return
+        if messagebox.askyesno(
+            "Record your application",
+            "Did you independently submit this application after reviewing it? "
+            "Avite does not submit applications.",
+            parent=self.root,
+        ):
+            self._submit_command(f"employment handoff outcome {opportunity_id} submitted", refresh_view="employment")
+
     def _create_backup(self) -> None:
         self._submit_command("backup", refresh_view="backups")
 
@@ -685,7 +739,7 @@ class AviteWindow:
                         record.company,
                         record.work_type or "unspecified",
                         record.location or "not stated",
-                        record.disposition,
+                        record.disposition + ("; stale evaluation" if record.evaluation_stale else ""),
                     ),
                 )
                 for record in records

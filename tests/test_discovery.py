@@ -5,6 +5,7 @@ import gzip
 import io
 import json
 import urllib.error
+from datetime import datetime, timezone
 from email.message import Message
 
 import pytest
@@ -357,6 +358,24 @@ def test_fetch_api_rate_limit_and_retry_after():
     f, _ = api_fetcher(respond)
     r = f.fetch_api("https://api.crossref.org/works?query=x", allowed_hosts=API_HOSTS, min_interval=0)
     assert r.outcome is FetchOutcome.RATE_LIMITED and r.retry_after == 30
+
+
+def test_fetch_api_retry_after_accepts_standard_http_date():
+    retry_date = datetime.fromtimestamp(2_000_000_030, timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
+
+    def respond(r):
+        raise urllib.error.HTTPError(r.full_url, 429, "Too Many", _headers(Retry_After=retry_date), None)
+
+    f, _ = api_fetcher(respond)
+    f._wall_clock = lambda: 2_000_000_000
+    result = f.fetch_api(
+        "https://api.crossref.org/works?query=x",
+        allowed_hosts=API_HOSTS,
+        min_interval=0,
+    )
+
+    assert result.outcome is FetchOutcome.RATE_LIMITED
+    assert result.retry_after == 30
 
 
 def test_fetch_api_github_reset_header():
