@@ -18,6 +18,7 @@ class OpportunityListing:
     application_url: str | None
     published_at: str
     tags: tuple[str, ...] = ()
+    expires_at: str = ""
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,7 @@ class OpportunityRecord:
     availability_verified_at: str | None = None
     evaluation_stale: bool = False
     evaluation: Evaluation | None = None
+    expires_at: str = ""
 
 
 @dataclass(frozen=True)

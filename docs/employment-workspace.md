@@ -137,10 +137,13 @@ status check; unsupported or inconclusive checks remain unknown.
 Eligibility is separate from the evidence score. Location, compensation,
 internship and schedule checks report `eligible`, `ineligible` or `unclear`.
 A worldwide listing without explicit Rwanda/Africa eligibility stays unclear.
-Pay and schedule fit also remain unclear without explicit evidence. The score
-explains matching evidence; it does not predict hiring success. Descriptions,
-employer claims and application links are untrusted and must be verified on the
-employer's own site.
+An explicit global-hiring statement can establish broad geographic eligibility;
+an Africa hiring reference without Rwanda-specific confirmation remains unclear.
+Pay and schedule fit also remain unclear without explicit evidence; technical
+references to asynchronous code do not establish a flexible work schedule. The
+score explains matching evidence; it does not predict hiring success.
+Descriptions, employer claims and application links are untrusted and must be
+verified on the employer's own site.
 
 ## Source and privacy
 
@@ -167,7 +170,10 @@ a six-hour minimum interval and a persistent four-request daily cap, and uses
 the status endpoint only for explicit active/closed/unknown evidence. Its feed's
 public location taxonomy does not establish Rwanda eligibility unless an
 individual listing says so. Candidate profile and document contents are never
-sent to either source.
+sent to either source. Avite preserves Jobicy's structured salary fields,
+publication time and explicit expiry date when supplied. An expired date is
+evidence that the listing has expired; a missing date or absence from a later
+feed is not.
 
 Other sources checked are not automatically accessed:
 
@@ -198,3 +204,7 @@ that the employer is still accepting applications.
 Schema v11 stores local handoff checklists and immutable handoff revisions.
 Database snapshots include these records and their candidate-fact snapshots;
 backups remain unencrypted and should be protected accordingly.
+
+Schema v12 preserves provider-supplied expiry dates on opportunities. Older
+records retain an unknown expiry; the migration does not change opportunity
+IDs or infer expiry from publication date or feed absence.

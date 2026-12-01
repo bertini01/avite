@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import math
 import re
+from decimal import Decimal, InvalidOperation
 from html import unescape
 from html.parser import HTMLParser
 from typing import Protocol
@@ -83,6 +85,36 @@ def _text(value: object, limit: int = 500) -> str:
         return ""
     cleaned = " ".join("".join(ch for ch in value if ch >= " " or ch in "\t\n\r").split())
     return cleaned[:limit]
+
+
+def _jobicy_salary(job: dict) -> str:
+    provided = _text(job.get("jobSalary"), 300)
+    if provided:
+        return provided
+
+    def amount(value: object) -> str | None:
+        if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+            return None
+        try:
+            number = Decimal(str(value))
+        except InvalidOperation:
+            return None
+        if not number.is_finite() or number <= 0 or not math.isfinite(float(number)):
+            return None
+        return f"{number:,.0f}" if number == number.to_integral_value() else f"{number:,.2f}".rstrip("0").rstrip(".")
+
+    minimum = amount(job.get("salaryMin"))
+    maximum = amount(job.get("salaryMax"))
+    if minimum is None and maximum is None:
+        return ""
+    currency = _text(job.get("salaryCurrency"), 20)
+    period = _text(job.get("salaryPeriod"), 40)
+    prefix = f"{currency} " if currency else "Salary: "
+    if minimum is not None and maximum is not None:
+        result = f"{prefix}{minimum}–{maximum}"
+    else:
+        result = f"{prefix}{minimum or maximum}"
+    return f"{result} {period}".strip()
 
 
 def _remotive_url(value: object) -> str:
@@ -276,12 +308,13 @@ class JobicySource:
                 category=category,
                 work_type=", ".join(work_types),
                 location=_text(job.get("jobGeo"), 500),
-                salary=_text(job.get("jobSalary"), 300),
+                salary=_jobicy_salary(job),
                 description=description,
                 source_url=source_url,
                 application_url=application_url,
-                published_at=_text(job.get("jobPublishedAt") or job.get("jobPostedAt"), 80),
+                published_at=_text(job.get("jobPublishedAt") or job.get("jobPostedAt") or job.get("pubDate"), 80),
                 tags=tags,
+                expires_at=_text(job.get("expiryDate"), 80),
             ))
         if not listings:
             raise EmploymentSourceError("Jobicy returned no usable software-engineering or data-science listings.")

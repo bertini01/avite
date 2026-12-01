@@ -465,6 +465,13 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
             BEGIN SELECT RAISE(ABORT, 'employment handoff history is append-only'); END;
         """,
     ),
+    (
+        12,
+        # Preserve provider expiry evidence without changing existing opportunity IDs or outcomes.
+        """
+        ALTER TABLE employment_opportunities ADD COLUMN expires_at TEXT NOT NULL DEFAULT '';
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

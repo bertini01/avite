@@ -40,6 +40,13 @@ def pid_alive(pid):
     return process_alive(pid) is True
 
 
+def wait_for_state(manager, state, timeout=10):
+    deadline = time.monotonic() + timeout
+    while manager.status().state is not state and time.monotonic() < deadline:
+        time.sleep(0.01)
+    return manager.status().state is state
+
+
 @pytest.fixture
 def managers():
     created = []
@@ -148,12 +155,24 @@ def test_crash_during_generation_recovers(models_dir, managers):
 def test_cancel_stops_generation_and_keeps_model(models_dir, managers):
     m = make(models_dir, {"delay": 30})
     managers.append(m)
-    threading.Timer(0.5, m.cancel).start()
+
+    cancel_requested = threading.Event()
+
+    def cancel_when_busy():
+        if wait_for_state(m, ModelState.BUSY):
+            cancel_requested.set()
+        m.cancel()
+
+    canceller = threading.Thread(target=cancel_when_busy)
+    canceller.start()
     started = time.monotonic()
     with pytest.raises(ModelCancelledError):
         m.generate(MSG)
+    canceller.join(timeout=10)
     assert time.monotonic() - started < 10
+    assert cancel_requested.is_set()
     assert m.status().state is ModelState.READY
+    assert m.status().pid is not None and pid_alive(m.status().pid)
 
 
 def test_timeout_cancels_cooperatively(models_dir, managers):
@@ -197,11 +216,22 @@ def test_cancel_during_load_is_honoured(models_dir, managers):
     """Regression: a cancel issued while the model was still loading used to be cleared and lost."""
     m = make(models_dir, {"load_delay": 30, "delay": 30})
     managers.append(m)
-    threading.Timer(0.5, m.cancel).start()
+
+    cancel_requested = threading.Event()
+
+    def cancel_when_loading():
+        if wait_for_state(m, ModelState.LOADING):
+            cancel_requested.set()
+        m.cancel()
+
+    canceller = threading.Thread(target=cancel_when_loading)
+    canceller.start()
     started = time.monotonic()
     with pytest.raises(ModelCancelledError, match="loading"):
         m.generate(MSG)
+    canceller.join(timeout=10)
     assert time.monotonic() - started < 10
+    assert cancel_requested.is_set()
     assert m.status().state is ModelState.UNLOADED and m._process is None
 
 

@@ -164,6 +164,31 @@ def test_jobicy_public_api_adapter_maps_listing_and_checks_documented_status():
     assert source.check_status("4242") == "closed"
 
 
+def test_jobicy_adapter_maps_structured_salary_publication_and_expiry_fields():
+    job = {
+        "id": 4243,
+        "url": "https://jobicy.com/jobs/4243-python-developer",
+        "jobTitle": "Python Developer",
+        "companyName": "Example",
+        "jobIndustry": ["Software Engineering"],
+        "jobType": ["Contract"],
+        "jobGeo": "Worldwide",
+        "salaryMin": 48000,
+        "salaryMax": 72000,
+        "salaryCurrency": "USD",
+        "salaryPeriod": "yearly",
+        "pubDate": "2026-12-01",
+        "expiryDate": "2026-12-31",
+    }
+
+    listings = JobicySource(RecordingFetcher([job])).fetch()
+
+    assert len(listings) == 1
+    assert listings[0].salary == "USD 48,000–72,000 yearly"
+    assert listings[0].published_at == "2026-12-01"
+    assert listings[0].expires_at == "2026-12-31"
+
+
 def test_jobicy_adapter_excludes_out_of_scope_categories():
     job = {
         "id": 42, "url": "https://jobicy.com/jobs/42-role", "jobTitle": "Role",
@@ -712,6 +737,123 @@ def test_compensation_disclosure_is_distinguished(
 
     assert evaluation.criteria["compensation"] == expected
     assert evaluation.criteria["compensation_type"] == compensation_type
+
+
+@pytest.mark.parametrize(
+    ("salary", "description", "expected_compensation", "expected_location"),
+    [
+        ("", "We raised $100M to fund our expansion.", "unclear", "eligible"),
+        ("$70,000 USD per year", "Our volunteer contributors help the community.", "paid", "eligible"),
+        ("$70,000 USD per year", "We hire globally.", "paid", "eligible"),
+        ("$70,000 USD per year", "We hire globally except Rwanda.", "paid", "ineligible"),
+    ],
+)
+def test_real_listing_evaluator_uses_salary_context_and_explicit_global_hiring(
+    employment_app, salary, description, expected_compensation, expected_location,
+):
+    preferences = employment_app.employment.preferences()[0]
+    location = "South Korea" if "globally" in description else "Rwanda"
+    listing = OpportunityListing(
+        source_id="jobicy", external_id="evidence", title="Software Engineer",
+        company="Example", category="Software Engineering", work_type="Contract",
+        location=location, salary=salary, description=description,
+        source_url="https://jobicy.com/jobs/4243-python-developer",
+        application_url=None, published_at="2026-12-01",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluation.criteria["compensation"] == expected_compensation
+    assert evaluation.criteria["location"] == expected_location
+
+
+def test_expiry_evidence_affects_evaluation_and_persisted_availability(employment_app):
+    now = datetime(2026, 12, 1, 13, 0, tzinfo=timezone.utc)
+    employment_app.employment.clock = lambda: now
+    preferences = employment_app.employment.preferences()[0]
+
+    def listing(external_id, expires_at):
+        return OpportunityListing(
+            source_id="jobicy", external_id=external_id, title="Software Engineer",
+            company="Example", category="Software Engineering", work_type="Contract",
+            location="Rwanda", salary="$70,000 USD per year", description="Flexible schedule.",
+            source_url=f"https://jobicy.com/jobs/{external_id}", application_url=None,
+            published_at="2026-12-01", expires_at=expires_at,
+        )
+
+    still_valid = employment_app.employment._evaluate(listing("valid", "2026-12-01"), preferences, [], [], [])
+    expired_listing = listing("expired", "2026-11-30")
+    expired = employment_app.employment._evaluate(expired_listing, preferences, [], [], [])
+    opportunity_id = employment_app.employment._store_listing(expired_listing)
+    record = employment_app.employment.get_opportunity(opportunity_id)
+
+    assert still_valid.criteria["availability"] == "eligible"
+    assert expired.criteria["availability"] == "ineligible"
+    assert expired.eligibility == "ineligible"
+    assert record.expires_at == "2026-11-30"
+    assert record.availability_status == "closed"
+    assert record.availability_verified_at is None
+
+
+def test_seniority_title_without_experience_threshold_stays_unclear(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    listing = OpportunityListing(
+        source_id="jobicy", external_id="senior-unknown", title="Lead Software Engineer",
+        company="Example", category="Software Engineering", work_type="Contract",
+        location="Rwanda", salary="$70,000 USD per year", description="Flexible schedule.",
+        source_url="https://jobicy.com/jobs/senior-unknown", application_url=None,
+        published_at="2026-12-01",
+    )
+    profile = [{"id": 1, "category": "employment_experience", "content": "1 year of software engineering"}]
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, profile, [], [])
+
+    assert evaluation.criteria["experience_suitability"] == "unclear"
+
+
+def test_schedule_classification_requires_work_arrangement_context(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+
+    def evaluate(description):
+        listing = OpportunityListing(
+            source_id="remotive", external_id="schedule", title="Software Engineer",
+            company="Example", category="Software Development", work_type="Full-Time",
+            location="Rwanda", salary="$70,000 USD per year", description=description,
+            source_url="https://remotive.com/remote-jobs/software-dev/schedule",
+            application_url=None, published_at="2026-12-01",
+        )
+        return employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluate("Build asynchronous APIs and background jobs.").criteria["schedule"] == "unclear"
+    assert evaluate("Work async or with a small overlap with the team's hours.").criteria["schedule"] == "eligible"
+    assert evaluate("No traditional fixed schedule. Pick your schedule and choose available shifts.").criteria[
+        "schedule"
+    ] == "eligible"
+    assert evaluate(
+        "Tired of traditional jobs that expect you to build life around a fixed schedule? "
+        "You make your schedule and choose available shifts."
+    ).criteria["schedule"] == "eligible"
+
+
+def test_africa_candidate_evidence_prevents_false_rwanda_exclusion(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    listing = OpportunityListing(
+        source_id="remotive", external_id="africa-scope", title="Senior Data Engineer",
+        company="Example", category="Data and Analytics", work_type="Full-Time",
+        location="LATAM, Europe, USA, Canada, APAC", salary="",
+        description=(
+            "We work with developers from 75+ countries across Europe, Latin America, North America "
+            "(the U.S. and Canada), Oceania (Australia, New Zealand, and Papua New Guinea), and Africa "
+            "(including Morocco and South Africa)."
+        ),
+        source_url="https://remotive.com/remote-jobs/data/africa-scope",
+        application_url=None, published_at="2026-11-11",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluation.criteria["location"] == "unclear"
+    assert "does not confirm Rwanda specifically" in evaluation.reasons[1]
 
 
 def _saved_handoff(employment_app, tmp_path):

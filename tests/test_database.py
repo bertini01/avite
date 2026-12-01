@@ -184,7 +184,62 @@ def test_failed_v11_migration_rolls_back_without_changing_v10_data(tmp_path):
         conn.close()
 
 
-def test_v8_to_v11_preserves_employment_records_and_defaults_status_to_unknown(tmp_path):
+def test_v11_to_v12_preserves_existing_opportunity_ids_and_adds_unknown_expiry(tmp_path):
+    path = tmp_path / "v11-expiry.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:11]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO employment_opportunities "
+        "(id, source, external_id, duplicate_key, title, company, category, work_type, location, salary, "
+        "description, source_url, published_at, first_seen_at, last_seen_at) "
+        "VALUES (27, 'jobicy', '4242', 'identity', 'Developer', 'Example', 'Software', 'Contract', "
+        "'Rwanda', '', 'Description', 'https://jobicy.com/jobs/4242-role', 'published', 'first', 'last')"
+    )
+    conn.execute(
+        "INSERT INTO memories (id, content, created_at) VALUES (31, 'Keep memory', 'created')"
+    )
+    conn.commit()
+    conn.close()
+
+    db = Database(path, backup_before_migration=False)
+    try:
+        assert db.schema_version == 12
+        assert db.execute(
+            "SELECT id, source, external_id, expires_at FROM employment_opportunities WHERE id = 27"
+        ).fetchone()[:] == (27, "jobicy", "4242", "")
+        assert db.execute("SELECT id, content FROM memories WHERE id = 31").fetchone()[:] == (
+            31, "Keep memory",
+        )
+    finally:
+        db.close()
+
+
+def test_failed_v12_migration_rolls_back_without_changing_v11_data(tmp_path):
+    path = tmp_path / "v11-conflict.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:11]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute("INSERT INTO memories (id, content, created_at) VALUES (32, 'Keep v11 memory', 'created')")
+    conn.execute("ALTER TABLE employment_opportunities ADD COLUMN expires_at TEXT NOT NULL DEFAULT 'kept'")
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(DatabaseOpenError):
+        Database(path, backup_before_migration=False)
+
+    conn = sqlite3.connect(path)
+    try:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 11
+        assert conn.execute("SELECT content FROM memories WHERE id = 32").fetchone()[0] == "Keep v11 memory"
+        assert conn.execute(
+            "SELECT dflt_value FROM pragma_table_info('employment_opportunities') WHERE name = 'expires_at'"
+        ).fetchone()[0] == "'kept'"
+    finally:
+        conn.close()
+
+
+def test_v8_to_current_preserves_employment_records_and_defaults_status_to_unknown(tmp_path):
     path = tmp_path / "v8-employment.db"
     workspace = tmp_path / "employment"
     documents_dir = workspace / "profile" / "documents"
@@ -262,7 +317,7 @@ def test_v8_to_v11_preserves_employment_records_and_defaults_status_to_unknown(t
         db.close()
 
 
-def test_v9_to_v11_preserves_source_usage_and_adds_nullable_backoff(tmp_path):
+def test_v9_to_current_preserves_source_usage_and_adds_nullable_backoff(tmp_path):
     path = tmp_path / "v9-source.db"
     conn = sqlite3.connect(path)
     for version, script in MIGRATIONS[:9]:
@@ -277,7 +332,7 @@ def test_v9_to_v11_preserves_source_usage_and_adds_nullable_backoff(tmp_path):
 
     db = Database(path)
     try:
-        assert db.schema_version == 11
+        assert db.schema_version == SCHEMA_VERSION
         assert db.execute(
             "SELECT source, day, request_count, last_attempt_at, retry_after_at FROM employment_source_usage"
         ).fetchone()[:] == ("jobicy", "2026-12-01", 1, "last-attempt", None)

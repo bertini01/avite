@@ -53,15 +53,29 @@ _FIXED_SCHEDULE = re.compile(
     r"9\s*(?:am|:00)?\s*(?:to|-)\s*5\s*(?:pm|:00)?|business hours|standard office hours)\b",
     re.I,
 )
+_GENERIC_FIXED_SCHEDULE = re.compile(
+    r"\b(?:tired of|traditional jobs|many jobs|other jobs)\b.{0,120}\bfixed schedule\b",
+    re.I,
+)
 _FLEXIBLE_SCHEDULE = re.compile(
-    r"\b(?:flexible hours|flexible schedule|async(?:hronous)?|set your own hours|"
-    r"choose your own hours|work on your own schedule|accommodate(?:s|d)? (?:your )?"
+    r"\b(?:flexible hours|flexible schedule|async(?:hronous)?[- ]first|"
+    r"work(?:ing)? async(?:hronously)?|async(?:hronous)? work(?:ing)?|set your own hours|"
+    r"choose your own hours|work on your own schedule|pick your (?:own )?schedule|"
+    r"you make your (?:own )?schedule|choose available shifts|accommodate(?:s|d)? (?:your )?"
     r"(?:university|classes|studies)|work around (?:your )?(?:classes|studies))\b",
     re.I,
 )
-_UNPAID = re.compile(r"\b(?:unpaid|volunteer(?:ing)?|no compensation|expenses only)\b", re.I)
+_UNPAID = re.compile(
+    r"\b(?:unpaid|no compensation|expenses only)\b|"
+    r"\bvolunteer\s+(?:position|role|opportunity|internship)\b|"
+    r"\b(?:position|role|opportunity)\s+is\s+volunteer\b",
+    re.I,
+)
 _PAID_EXPLICIT = re.compile(
-    r"\b(?:paid position|paid role|paid contract|paid opportunity|hourly wage|salary provided)\b", re.I,
+    r"\b(?:paid position|paid role|paid contract|paid opportunity|hourly wage|salary provided|"
+    r"competitive salary|base compensation|salary and equity|"
+    r"compensation package)\b",
+    re.I,
 )
 _PAID_AMOUNT = re.compile(
     r"(?:[$€£]\s?\d[\d,]*(?:\.\d+)?[kKmM]?|\b(?:USD|EUR|GBP|RWF|CAD|AUD)\s?"
@@ -108,9 +122,20 @@ _CANDIDATE_LOCATION_SCOPE = re.compile(
     re.I,
 )
 _WORLDWIDE = re.compile(r"\b(?:worldwide|global|anywhere)\b", re.I)
+_EXPLICIT_GLOBAL_HIRING = re.compile(
+    r"\b(?:we\s+)?(?:hire|recruit|employ)\s+(?:candidates?\s+)?globally\b|"
+    r"\b(?:accept|consider|welcome)\s+(?:applicants?|candidates?)\s+from\s+(?:any|all)\s+countries\b",
+    re.I,
+)
 _AFRICA = re.compile(r"\bafrica(?:n countries)?\b", re.I)
 _EMEA = re.compile(r"\b(?:emea|europe,?\s+middle east(?:\s+and\s+africa)?)\b", re.I)
 _AFRICA_FRIENDLY = re.compile(r"\bafrica[\s-]*friendly\b|\bfriendly[\s-]*to\s+africa\b", re.I)
+_AFRICA_CANDIDATE_SCOPE = re.compile(
+    r"\b(?:hire|hiring|recruit|recruiting|employ|work with|accept|consider|welcome)\b.{0,400}"
+    r"\bafrica(?:n countries)?\b|"
+    r"\bafrica(?:n countries)?\b.{0,400}\b(?:applicants?|candidates?|developers?|employees?|talent)\b",
+    re.I,
+)
 _SELECTED_COUNTRIES = re.compile(
     r"\b(?:selected|specific|eligible|supported|approved)\s+(?:countries|locations|markets)\b|"
     r"\bcountry restrictions?\b",
@@ -126,6 +151,7 @@ _YEARS_REQUIREMENT = re.compile(
 )
 _EDUCATION_REQUIREMENT = re.compile(r"\b(?:bachelor|bsc|ba|degree|diploma|master|ph\.?d)\b", re.I)
 _COMMISSION_ONLY = re.compile(r"\bcommission[\s-]*only\b|\bonly\s+commission\b", re.I)
+_COMPENSATION_CONTEXT = re.compile(r"\b(?:salary|compensation|pay|wage|rate)\b", re.I)
 _TECHNICAL_TITLE = re.compile(
     r"\b(?:software|developer|engineer|programmer|devops|data scientist|data engineer|"
     r"data analyst|it support|service desk|systems administrator|security analyst|"
@@ -282,6 +308,24 @@ class EmploymentService:
 
     def _timestamp(self) -> str:
         return self._now().isoformat(timespec="seconds")
+
+    @staticmethod
+    def _expiry_datetime(value: str) -> datetime | None:
+        if not value:
+            return None
+        try:
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                return datetime.fromisoformat(value).replace(tzinfo=timezone.utc) + timedelta(days=1)
+            expiry = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (OverflowError, ValueError):
+            return None
+        if expiry.tzinfo is None:
+            return expiry.replace(tzinfo=timezone.utc)
+        return expiry.astimezone(timezone.utc)
+
+    def _is_expired(self, value: str) -> bool:
+        expiry = self._expiry_datetime(value)
+        return expiry is not None and expiry <= self._now()
 
     @staticmethod
     def _json(value: object) -> str:
@@ -863,13 +907,54 @@ class EmploymentService:
         home_country = str(preferences["home_country"])
         criteria = {}
         location_status, location_reason = self._eligibility_location(listing.location, home_country)
+        description_lower = listing.description.casefold()
+        home_pattern = re.compile(rf"(?<!\w){re.escape(home_country.casefold())}(?!\w)")
+        description_excludes_home = any(
+            home_pattern.search(match.group(0))
+            or home_country.casefold() == "rwanda"
+            and (_AFRICA.search(match.group(0)) or _EMEA.search(match.group(0)))
+            for match in _EXCLUDES_HOME.finditer(description_lower)
+        )
+        if description_excludes_home:
+            if location_status == "eligible":
+                location_status = "unclear"
+                location_reason = "Location fields conflict with an explicit exclusion in the listing description."
+            else:
+                location_status = "ineligible"
+                location_reason = f"The listing description explicitly excludes {home_country}."
+        elif _EXPLICIT_GLOBAL_HIRING.search(listing.description):
+            if location_status == "ineligible":
+                location_status = "unclear"
+                location_reason = "The location field conflicts with the description's explicit global hiring statement."
+            else:
+                location_status = "eligible"
+                location_reason = "The listing explicitly states that the employer hires globally."
+        elif home_country.casefold() == "rwanda" and _AFRICA_CANDIDATE_SCOPE.search(listing.description):
+            location_status = "unclear"
+            location_reason = (
+                "The description mentions hiring or working with people in Africa, but does not confirm "
+                "Rwanda specifically."
+            )
         criteria["location"] = location_status
 
         lower_text = job_text
         compensation_text = " ".join((listing.salary, listing.description, listing.work_type, listing.title))
         unpaid_evidence = bool(_UNPAID.search(compensation_text))
         commission_only = bool(_COMMISSION_ONLY.search(compensation_text))
-        salary_amount = bool(_PAID_AMOUNT.search(compensation_text))
+        description_salary_amount = any(
+            _COMPENSATION_CONTEXT.search(
+                listing.description[max(0, match.start() - 100):min(len(listing.description), match.end() + 100)]
+            )
+            for match in _PAID_AMOUNT.finditer(listing.description)
+        )
+        description_salary_range = any(
+            _COMPENSATION_CONTEXT.search(
+                listing.description[max(0, match.start() - 100):min(len(listing.description), match.end() + 100)]
+            )
+            for match in _SALARY_RANGE.finditer(listing.description)
+        )
+        salary_amount = bool(_PAID_AMOUNT.search(listing.salary)) or description_salary_amount
+        salary_range = bool(_SALARY_RANGE.search(listing.salary)) or description_salary_range
         paid_evidence = salary_amount or bool(_PAID_EXPLICIT.search(compensation_text)) or commission_only
         if unpaid_evidence and paid_evidence:
             compensation_status = "unclear"
@@ -882,13 +967,19 @@ class EmploymentService:
             compensation_type = "commission_only"
         elif paid_evidence:
             compensation_status = "paid"
-            compensation_type = "salary_range" if _SALARY_RANGE.search(compensation_text) else \
+            compensation_type = "salary_range" if salary_range else \
                 "salary_disclosed" if salary_amount else "paid_without_amount"
         else:
             compensation_status = "unclear"
             compensation_type = "not_disclosed"
         criteria["compensation"] = compensation_status
         criteria["compensation_type"] = compensation_type
+        expiry = self._expiry_datetime(listing.expires_at)
+        criteria["availability"] = (
+            "unclear" if expiry is None
+            else "ineligible" if expiry <= self._now()
+            else "eligible"
+        )
 
         internship = re.search(r"\bintern(?:ship)?\b", job_text, re.I) is not None
         criteria["internships"] = (
@@ -906,7 +997,16 @@ class EmploymentService:
         else:
             criteria["employment_type"] = "unclear"
 
-        fixed_schedule = bool(_FIXED_SCHEDULE.search(lower_text))
+        fixed_schedule = any(
+            not re.search(
+                r"\b(?:no|not|without)(?:\s+\w+){0,2}\s+$",
+                lower_text[max(0, match.start() - 40):match.start()],
+            )
+            and not _GENERIC_FIXED_SCHEDULE.search(
+                lower_text[max(0, match.start() - 180):match.end()]
+            )
+            for match in _FIXED_SCHEDULE.finditer(lower_text)
+        )
         flexible_schedule = bool(_FLEXIBLE_SCHEDULE.search(lower_text))
         if fixed_schedule and preferences["avoid_fixed_full_time"]:
             schedule_status = "unclear" if flexible_schedule else "ineligible"
@@ -940,6 +1040,7 @@ class EmploymentService:
         if (
             any(criteria[key] == "ineligible" for key in hard_criteria)
             or preferences["paid_only"] and compensation_status == "unpaid"
+            or criteria["availability"] == "ineligible"
         ):
             eligibility = "ineligible"
         elif all(criteria[key] in {"eligible", "paid"} for key in hard_criteria):
@@ -974,6 +1075,8 @@ class EmploymentService:
             reasons.append("Compensation is commission-only; no guaranteed base pay is established.")
         if criteria["internships"] == "ineligible":
             reasons.append("Internships are excluded by the current preference.")
+        if criteria["availability"] == "ineligible":
+            reasons.append(f"The source listing's explicit expiry date ({listing.expires_at}) has passed.")
         if doc_hints:
             reasons.append("Some matching terms appear only in unverified document text.")
 
@@ -1018,9 +1121,14 @@ class EmploymentService:
                     f"Listing requests {required_years} years of experience; confirmed profile states {confirmed_years}."
                 )
         elif re.search(r"\b(?:senior|staff|principal|lead|manager)\b", listing.title, re.I):
+            experience_status = "unclear"
             if confirmed_years is None:
-                experience_status = "unclear"
                 unclear.append("The title indicates seniority, but the listing/profile do not establish experience fit.")
+            else:
+                unclear.append(
+                    "The title indicates seniority but gives no experience threshold; the profile alone cannot "
+                    "establish fit."
+                )
         criteria["experience_suitability"] = experience_status
         if experience_status == "ineligible":
             reasons.append(unclear[-1])
@@ -1082,10 +1190,10 @@ class EmploymentService:
                 self.db.execute(
                     "UPDATE employment_opportunities SET duplicate_key = ?, title = ?, company = ?, category = ?, "
                     "work_type = ?, location = ?, salary = ?, description = ?, source_url = ?, application_url = ?, "
-                    "published_at = ?, last_seen_at = ? WHERE id = ?",
+                    "published_at = ?, expires_at = ?, last_seen_at = ? WHERE id = ?",
                     (key, listing.title, listing.company, listing.category, listing.work_type, listing.location,
                      listing.salary, listing.description, listing.source_url, listing.application_url,
-                    listing.published_at, now, opportunity_id),
+                    listing.published_at, listing.expires_at, now, opportunity_id),
                 )
                 return opportunity_id
             duplicate = self.db.execute(
@@ -1094,12 +1202,12 @@ class EmploymentService:
             cursor = self.db.execute(
                 "INSERT INTO employment_opportunities "
                 "(source, external_id, duplicate_key, duplicate_of, title, company, category, work_type, location, "
-                "salary, description, source_url, application_url, published_at, first_seen_at, last_seen_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "salary, description, source_url, application_url, published_at, expires_at, first_seen_at, last_seen_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (listing.source_id, listing.external_id, key, int(duplicate["id"]) if duplicate else None,
                  listing.title, listing.company, listing.category, listing.work_type, listing.location,
                  listing.salary, listing.description, listing.source_url, listing.application_url,
-                 listing.published_at, now, now),
+                 listing.published_at, listing.expires_at, now, now),
             )
             return int(cursor.lastrowid)
 
@@ -1145,6 +1253,7 @@ class EmploymentService:
             category=row["category"], work_type=row["work_type"], location=row["location"], salary=row["salary"],
             description=row["description"], source_url=row["source_url"], application_url=row["application_url"],
             published_at=row["published_at"],
+            expires_at=row["expires_at"],
         )
         profile_fingerprint = self._profile_fingerprint(preferences)
         evaluation = self._evaluate(
@@ -1347,6 +1456,7 @@ class EmploymentService:
         contents = (
             record.source_id, record.external_id, record.title, record.company, record.location,
             record.work_type, record.salary, record.description, record.source_url, record.application_url,
+            record.expires_at,
         )
         return hashlib.sha256(EmploymentService._json(contents).encode("utf-8")).hexdigest()
 
@@ -1767,17 +1877,25 @@ class EmploymentService:
                 evaluation_row["profile_fingerprint"] != current_fingerprints[0]
                 or evaluation_row["document_fingerprint"] != current_fingerprints[1]
             )
+            if self._is_expired(row["expires_at"]) and (
+                evaluation is None or evaluation.criteria.get("availability") != "ineligible"
+            ):
+                evaluation_stale = True
+        availability_status = row["availability_status"]
+        availability_verified_at = row["availability_verified_at"]
+        if availability_status == "unknown" and self._is_expired(row["expires_at"]):
+            availability_status = "closed"
         return OpportunityRecord(
             id=int(row["id"]), source_id=row["source"], external_id=row["external_id"],
             title=row["title"], company=row["company"], category=row["category"], work_type=row["work_type"],
             location=row["location"], salary=row["salary"], description=row["description"],
             source_url=row["source_url"], application_url=row["application_url"],
-            published_at=row["published_at"], disposition=row["disposition"],
+            published_at=row["published_at"], expires_at=row["expires_at"], disposition=row["disposition"],
             application_status=row["application_status"], notes=row["notes"], deadline=row["deadline"],
             duplicate_of=int(row["duplicate_of"]) if row["duplicate_of"] is not None else None,
             last_seen_at=row["last_seen_at"],
-            availability_status=row["availability_status"],
-            availability_verified_at=row["availability_verified_at"],
+            availability_status=availability_status,
+            availability_verified_at=availability_verified_at,
             evaluation_stale=evaluation_stale,
             evaluation=evaluation,
         )

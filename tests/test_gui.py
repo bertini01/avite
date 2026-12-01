@@ -212,7 +212,7 @@ def test_long_operation_runs_in_the_background(start, settings, desktop):
 
 
 def test_cancel_stops_a_real_model_generation(start, settings, desktop, tmp_path):
-    from avite.intelligence.model_manager import ModelManager
+    from avite.intelligence.model_manager import ModelManager, ModelState
     from avite.intelligence.model_registry import MODELS
 
     spec = MODELS["qwen2.5-1.5b"]
@@ -227,7 +227,10 @@ def test_cancel_stops_a_real_model_generation(start, settings, desktop, tmp_path
     next_event(runner, ("ready",))
     runner.submit("could you tell me what is pending")
     assert next_event(runner, ("started",))[3] is True  # announced as a model step
-    time.sleep(1.0)
+    deadline = time.monotonic() + 10
+    while manager.status().state is not ModelState.BUSY and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert manager.status().state is ModelState.BUSY
     message = runner.request_cancel()
     assert message.startswith("Cancel requested.") and "cancelled" not in message.lower().split(".")[0][16:]
     t = time.monotonic()
