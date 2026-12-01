@@ -233,6 +233,94 @@
       "profile_entries": [{"id": 1, "field": "employment_experience", "text": "2 years of software engineering experience", "source_ref": "typed_by_user"}],
       "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "ineligible"},
       "rationale": "Confirmed experience is below the listing's stated minimum."
+    },
+    {
+      "id": "rwanda-explicitly-not-eligible",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda is not eligible",
+      "salary": "$10/hour",
+      "description": "Flexible schedule.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The location field directly says Rwanda is not eligible."
+    },
+    {
+      "id": "rwanda-explicitly-not-hired",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "We do not hire in Rwanda",
+      "salary": "$10/hour",
+      "description": "Flexible schedule.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The employer explicitly states it does not hire in Rwanda."
+    },
+    {
+      "id": "rwanda-excluded-in-description",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Worldwide",
+      "salary": "$10/hour",
+      "description": "We do not accept applicants from Rwanda. Flexible schedule.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "A direct exclusion in the description overrides an ambiguous worldwide location field."
+    },
+    {
+      "id": "rwanda-and-africa-evidence-conflicts",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Rwanda applicants accepted",
+      "salary": "$10/hour",
+      "description": "We do not hire in Africa. Flexible schedule.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Country-level acceptance conflicts with an explicit Africa-wide exclusion."
+    },
+    {
+      "id": "global-hiring-explicit",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "South Korea",
+      "salary": "$10/hour",
+      "description": "We hire globally. Flexible schedule.",
+      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "The description explicitly states global hiring, rather than merely describing a global team or product."
+    },
+    {
+      "id": "global-hiring-excludes-rwanda",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Worldwide",
+      "salary": "$10/hour",
+      "description": "We hire globally except Rwanda. Flexible schedule.",
+      "expected": {"location": "ineligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "An explicit country exclusion takes precedence over broad global-hiring language."
+    },
+    {
+      "id": "africa-customers-not-applicants",
+      "title": "Software Developer",
+      "category": "Software Development",
+      "work_type": "Contract",
+      "location": "Remote",
+      "salary": "$10/hour",
+      "description": "We support customers across Africa. Flexible schedule.",
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Serving customers in Africa does not establish candidate-location eligibility."
+    },
+    {
+      "id": "africa-hiring-examples-not-rwanda",
+      "title": "Senior Data Engineer",
+      "category": "Data and Analytics",
+      "work_type": "Full-Time",
+      "location": "LATAM, Europe, USA, Canada, APAC",
+      "salary": "",
+      "description": "We work with developers from 75+ countries across Europe, Latin America, North America, Oceania, and Africa (including Morocco and South Africa).",
+      "expected": {"location": "unclear", "compensation": "unclear", "schedule": "unclear", "technical_role": "eligible", "experience_suitability": "unclear"},
+      "rationale": "Africa hiring evidence conflicts with a limited location field but names no Rwanda eligibility."
     }
   ]
 }

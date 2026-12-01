@@ -139,6 +139,8 @@ internship and schedule checks report `eligible`, `ineligible` or `unclear`.
 A worldwide listing without explicit Rwanda/Africa eligibility stays unclear.
 An explicit global-hiring statement can establish broad geographic eligibility;
 an Africa hiring reference without Rwanda-specific confirmation remains unclear.
+Direct country or region exclusions override broad worldwide wording, while
+conflicting inclusion and exclusion evidence stays unclear.
 Pay and schedule fit also remain unclear without explicit evidence; technical
 references to asynchronous code do not establish a flexible work schedule. The
 score explains matching evidence; it does not predict hiring success.

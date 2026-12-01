@@ -145,6 +145,27 @@ _EXCLUDES_HOME = re.compile(
     r"\b(?:except|excluding|not available in|cannot hire in|can't hire in)\b[^.;\n]{0,120}",
     re.I,
 )
+
+
+def _location_exclusion_matches(text: str, home_country: str) -> list[re.Match[str]]:
+    exclusions = list(_EXCLUDES_HOME.finditer(text))
+    target = re.escape(home_country)
+    if home_country.casefold() == "rwanda":
+        target = rf"(?:{target}|africa(?:n countries)?|emea|europe,?\s+middle east(?:\s+and\s+africa)?)"
+    explicit = re.compile(
+        rf"\b(?:do not|don't|does not|doesn't|cannot|can't|will not|won't)\s+"
+        rf"(?:hire|recruit|employ|accept|consider)\b[^.;\n]{{0,120}}\b{target}\b|"
+        rf"\b{target}\b[^.;\n]{{0,120}}\b(?:is\s+)?"
+        r"(?:not\s+(?:eligible|accepted|supported|available|permitted)|ineligible|unavailable|excluded)\b|"
+        rf"\bnot\s+(?:eligible|accepted|supported|available|permitted)\s+"
+        rf"(?:to\s+(?:apply|work|be employed)\s+)?(?:in|from|for)\s+{target}\b|"
+        rf"\bno\s+(?:applicants?|candidates?|employees?)\s+(?:from|in)\s+{target}\b",
+        re.I,
+    )
+    exclusions.extend(explicit.finditer(text))
+    return sorted(exclusions, key=lambda match: match.start())
+
+
 _YEARS_REQUIREMENT = re.compile(
     r"\b(\d{1,2})\+?\s+years?(?:\s+of)?(?:\s+[a-z-]+){0,4}\s+experience\b",
     re.I,
@@ -792,7 +813,7 @@ class EmploymentService:
     @staticmethod
     def _eligibility_location(location: str, home_country: str) -> tuple[str, str]:
         normalized = " ".join(location.casefold().split())
-        exclusions = list(_EXCLUDES_HOME.finditer(normalized))
+        exclusions = _location_exclusion_matches(normalized, home_country)
         excluded_text = " ".join(match.group(0) for match in exclusions)
         positive_text = normalized
         for match in exclusions:
@@ -913,7 +934,7 @@ class EmploymentService:
             home_pattern.search(match.group(0))
             or home_country.casefold() == "rwanda"
             and (_AFRICA.search(match.group(0)) or _EMEA.search(match.group(0)))
-            for match in _EXCLUDES_HOME.finditer(description_lower)
+            for match in _location_exclusion_matches(description_lower, home_country)
         )
         if description_excludes_home:
             if location_status == "eligible":

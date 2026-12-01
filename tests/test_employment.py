@@ -300,6 +300,14 @@ def test_discovery_uses_user_profile_and_keeps_source_attribution(employment_app
         ("Philippines", "contract", "$10/hour", "Flexible hours", "ineligible"),
         ("United States time zone overlap", "contract", "$10/hour", "Flexible hours", "unclear"),
         ("United States applicants only", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("Rwanda is not eligible", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("We do not hire in Rwanda", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("We don't accept applicants from Rwanda", "contract", "$10/hour", "Flexible hours", "ineligible"),
+        ("Rwanda applicants accepted", "contract", "$10/hour",
+         "We do not hire in Africa.", "unclear"),
+        ("Worldwide", "contract", "$10/hour",
+         "We do not accept applicants from Rwanda.", "ineligible"),
+        ("Worldwide", "contract", "$10/hour", "We do not hire in Africa.", "ineligible"),
         ("Rwanda", "internship", "$10/hour", "Flexible hours", "ineligible"),
         ("Rwanda", "part_time", "$10/hour", "This internship has flexible hours", "ineligible"),
         ("Rwanda", "full_time", "$10/hour", "Fixed schedule 08:00-17:00", "ineligible"),
@@ -1035,6 +1043,7 @@ def test_manual_evaluation_benchmark_reports_dimension_accuracy(employment_app):
     preferences = employment_app.employment.preferences()[0]
     dimensions = ("location", "compensation", "schedule", "technical_role", "experience_suitability")
     total = correct = false_eligible = missed_eligible = eligible_cases = ineligible_cases = 0
+    unclear_cases = correctly_unclear_cases = 0
 
     for case in dataset["cases"]:
         evaluation = employment_app.employment._evaluate(
@@ -1068,19 +1077,23 @@ def test_manual_evaluation_benchmark_reports_dimension_accuracy(employment_app):
                 if expected == "eligible":
                     eligible_cases += 1
                     missed_eligible += actual != "eligible"
-                else:
+                elif expected == "ineligible":
                     ineligible_cases += 1
                     false_eligible += actual == "eligible"
+                else:
+                    unclear_cases += 1
+                    correctly_unclear_cases += actual == "unclear"
         for dimension in ("compensation_type",):
             if dimension in case["expected"]:
                 assert evaluation.criteria[dimension] == case["expected"][dimension], case["id"]
 
-    assert len(dataset["cases"]) == 21
-    assert total == 105
+    assert len(dataset["cases"]) == 29
+    assert total == 145
     assert correct == total
     assert eligible_cases > 0 and ineligible_cases > 0
     assert false_eligible == 0
     assert missed_eligible == 0
+    assert unclear_cases > 0 and correctly_unclear_cases == unclear_cases
 
 
 def test_usage_cap_caches_results_and_does_not_fetch_more_than_four_times_per_day(employment_app):
