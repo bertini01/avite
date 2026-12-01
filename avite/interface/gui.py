@@ -454,7 +454,7 @@ class AviteWindow:
         )
 
         self.employment_tree = self._make_table(ttk, self.employment_tab, (
-            ("id", "ID", 45), ("eligibility", "Eligibility", 95), ("score", "Evidence", 75),
+            ("id", "ID", 45), ("eligibility", "Eligibility", 95), ("suitability", "Suitability", 95),
             ("title", "Opportunity", 260), ("company", "Employer", 150), ("type", "Type", 95),
             ("location", "Location", 150), ("status", "Status", 85),
         ))
@@ -734,7 +734,7 @@ class AviteWindow:
                     (
                         record.id,
                         record.evaluation.eligibility if record.evaluation else "not evaluated",
-                        f"{record.evaluation.score}/100" if record.evaluation else "-",
+                        record.evaluation.suitability if record.evaluation else "unassessed",
                         record.title,
                         record.company,
                         record.work_type or "unspecified",

@@ -4,6 +4,17 @@ from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
+class CriterionEvidence:
+    criterion: str
+    decision: str
+    source_field: str
+    evidence: str
+    confidence: str
+    explanation: str
+    missing_information: str = ""
+
+
+@dataclass(frozen=True)
 class OpportunityListing:
     source_id: str
     external_id: str
@@ -19,6 +30,7 @@ class OpportunityListing:
     published_at: str
     tags: tuple[str, ...] = ()
     expires_at: str = ""
+    seniority: str = ""
 
 
 @dataclass(frozen=True)
@@ -35,6 +47,8 @@ class Evaluation:
     provenance: tuple[str, ...] = ()
     application_requirement_hints: tuple[str, ...] = ()
     evaluated_at: str = ""
+    suitability: str = "unassessed"
+    criterion_evidence: tuple[CriterionEvidence, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +77,7 @@ class OpportunityRecord:
     evaluation_stale: bool = False
     evaluation: Evaluation | None = None
     expires_at: str = ""
+    seniority: str = ""
 
 
 @dataclass(frozen=True)

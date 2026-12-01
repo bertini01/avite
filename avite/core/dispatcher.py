@@ -1223,7 +1223,7 @@ class Dispatcher:
             for index, evaluation in enumerate(history, start=1):
                 lines.append(
                     f"  {index}. {evaluation.evaluated_at}: {evaluation.eligibility}, "
-                    f"{evaluation.score}/100 evidence score."
+                    f"{evaluation.suitability} suitability."
                 )
                 lines.extend(f"     Why: {reason}" for reason in evaluation.reasons[:3])
                 if evaluation.profile_matches:
@@ -1336,16 +1336,26 @@ class Dispatcher:
     def _employment_record_text(record, *, compact: bool = False) -> str:
         evaluation = record.evaluation
         eligibility = evaluation.eligibility if evaluation else "not evaluated"
-        score = f"{evaluation.score}/100 evidence score" if evaluation else "not scored"
+        suitability = evaluation.suitability if evaluation else "unassessed"
         lines = [
             f"#{record.id} {record.title} — {record.company}",
             f"  Type/location: {record.work_type or 'unspecified'} / {record.location or 'not stated'}",
-            f"  Eligibility: {eligibility}; {score}. Status: {record.disposition}; application: {record.application_status}.",
+            f"  Eligibility: {eligibility}; suitability: {suitability}. "
+            f"Status: {record.disposition}; application: {record.application_status}.",
         ]
+        if record.seniority:
+            lines.append(f"  Source seniority: {record.seniority}")
         if record.salary:
             lines.append(f"  Compensation: {record.salary}")
         if evaluation:
             lines.extend(f"  Why: {reason}" for reason in evaluation.reasons[:3])
+            for item in evaluation.criterion_evidence[:6]:
+                evidence = f" Evidence: {item.evidence!r}." if item.evidence else ""
+                missing = f" Missing: {item.missing_information}" if item.missing_information else ""
+                lines.append(
+                    f"  {item.criterion} ({item.decision}, {item.confidence} confidence) "
+                    f"from {item.source_field}.{evidence} {item.explanation}{missing}"
+                )
             if evaluation.profile_matches:
                 lines.append("  Confirmed matches: " + "; ".join(evaluation.profile_matches[:5]))
             if evaluation.document_hints:

@@ -315,6 +315,7 @@ class JobicySource:
                 published_at=_text(job.get("jobPublishedAt") or job.get("jobPostedAt") or job.get("pubDate"), 80),
                 tags=tags,
                 expires_at=_text(job.get("expiryDate"), 80),
+                seniority=_text(job.get("jobLevel"), 120),
             ))
         if not listings:
             raise EmploymentSourceError("Jobicy returned no usable software-engineering or data-science listings.")

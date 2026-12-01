@@ -472,6 +472,13 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         ALTER TABLE employment_opportunities ADD COLUMN expires_at TEXT NOT NULL DEFAULT '';
         """,
     ),
+    (
+        13,
+        # Preserve provider-supplied seniority without changing existing opportunity IDs or evaluations.
+        """
+        ALTER TABLE employment_opportunities ADD COLUMN seniority TEXT NOT NULL DEFAULT '';
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

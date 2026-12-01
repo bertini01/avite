@@ -286,8 +286,8 @@
       "location": "South Korea",
       "salary": "$10/hour",
       "description": "We hire globally. Flexible schedule.",
-      "expected": {"location": "eligible", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
-      "rationale": "The description explicitly states global hiring, rather than merely describing a global team or product."
+      "expected": {"location": "unclear", "compensation": "paid", "schedule": "eligible", "technical_role": "eligible", "experience_suitability": "eligible"},
+      "rationale": "Remotive's candidate-required-location field names South Korea while the description says global hiring; conflicting source evidence stays unclear."
     },
     {
       "id": "global-hiring-excludes-rwanda",

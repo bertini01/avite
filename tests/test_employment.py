@@ -126,6 +126,7 @@ def test_jobicy_public_api_adapter_maps_listing_and_checks_documented_status():
         "jobIndustry": ["Software Engineering"],
         "jobType": ["Part-Time"],
         "jobGeo": "Rwanda",
+        "jobLevel": "Entry-level",
         "jobSalary": "$10 per hour",
         "jobDescription": (
             '<p>Python developer. Flexible hours; please attach your CV.</p>'
@@ -158,6 +159,7 @@ def test_jobicy_public_api_adapter_maps_listing_and_checks_documented_status():
     assert fetcher.calls[0]["min_interval"] == JOBICY_MIN_INTERVAL_SECONDS
     assert len(listings) == 1
     assert listings[0].source_id == "jobicy"
+    assert listings[0].seniority == "Entry-level"
     assert listings[0].source_url == job["url"]
     assert listings[0].application_url == "https://careers.example/apply/4242"
     assert "attach your CV" in listings[0].description
@@ -308,17 +310,17 @@ def test_discovery_uses_user_profile_and_keeps_source_attribution(employment_app
         ("Worldwide", "contract", "$10/hour",
          "We do not accept applicants from Rwanda.", "ineligible"),
         ("Worldwide", "contract", "$10/hour", "We do not hire in Africa.", "ineligible"),
-        ("Rwanda", "internship", "$10/hour", "Flexible hours", "ineligible"),
-        ("Rwanda", "part_time", "$10/hour", "This internship has flexible hours", "ineligible"),
-        ("Rwanda", "full_time", "$10/hour", "Fixed schedule 08:00-17:00", "ineligible"),
-        ("Rwanda", "part_time", "", "Unpaid volunteer role", "ineligible"),
+        ("Rwanda", "internship", "$10/hour", "Flexible hours", "eligible"),
+        ("Rwanda", "part_time", "$10/hour", "This internship has flexible hours", "eligible"),
+        ("Rwanda", "full_time", "$10/hour", "Fixed schedule 08:00-17:00", "eligible"),
+        ("Rwanda", "part_time", "", "Unpaid volunteer role", "eligible"),
         ("Worldwide, except Africa", "part_time", "$10/hour", "Flexible hours", "ineligible"),
         ("Worldwide except Africa; Rwanda applicants accepted", "contract", "$10/hour", "Flexible hours", "unclear"),
-        ("Rwanda", "part_time", "Competitive", "Flexible hours", "unclear"),
-        ("Rwanda", "part_time", "$10/hour", "Must work scheduled shifts", "unclear"),
+        ("Rwanda", "part_time", "Competitive", "Flexible hours", "eligible"),
+        ("Rwanda", "part_time", "$10/hour", "Must work scheduled shifts", "eligible"),
     ],
 )
-def test_hard_eligibility_filters_are_explicit_and_conservative(
+def test_eligibility_location_evidence_is_explicit_and_conservative(
     employment_app, location, work_type, salary, description, expected
 ):
     employment_app.employment.sources = (
@@ -340,6 +342,104 @@ def test_hard_eligibility_filters_are_explicit_and_conservative(
     outcome = employment_app.employment.discover()
 
     assert outcome.records[0].evaluation.eligibility == expected
+
+
+def test_preferences_change_suitability_not_candidate_eligibility(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    listing = OpportunityListing(
+        source_id="remotive", external_id="preference-mismatches", title="Software Internship",
+        company="Example", category="Software Development", work_type="Internship",
+        location="Rwanda", salary="", description="Unpaid volunteer role. Fixed schedule 08:00-17:00.",
+        source_url="https://remotive.com/remote-jobs/software-dev/internship",
+        application_url=None, published_at="2026-12-01",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluation.eligibility == "eligible"
+    assert evaluation.criteria["compensation_preference"] == "incompatible"
+    assert evaluation.criteria["internships"] == "ineligible"
+    assert evaluation.criteria["schedule"] == "ineligible"
+    assert evaluation.suitability == "limited"
+
+
+def test_near_duplicate_descriptions_are_flagged_without_merging_opportunities(employment_app):
+    description = (
+        "We are seeking an experienced engineer to build reliable software for our global team. "
+        "You will collaborate with product, design, and infrastructure partners, review code, "
+        "write tests, improve observability, document systems, and support production services. "
+        "Candidates should communicate clearly, manage priorities, and contribute to technical "
+        "planning. The role offers flexible work, professional development, and competitive pay. "
+        "Applicants should submit a resume and describe relevant engineering experience."
+    )
+    first = OpportunityListing(
+        source_id="jobicy", external_id="near-1", title="Senior Software Engineer",
+        company="Example", category="Software Engineering", work_type="Full-Time",
+        location="Belgium", salary="", description=description,
+        source_url="https://jobicy.com/jobs/near-1", application_url=None, published_at="2026-12-01",
+    )
+    second = OpportunityListing(
+        source_id="jobicy", external_id="near-2", title="Senior Platform Engineer",
+        company="Example", category="Software Engineering", work_type="Full-Time",
+        location="Finland", salary="", description=description.replace("observability", "monitoring"),
+        source_url="https://jobicy.com/jobs/near-2", application_url=None, published_at="2026-12-01",
+    )
+
+    first_id = employment_app.employment._store_listing(first)
+    second_id = employment_app.employment._store_listing(second)
+    record = employment_app.employment.get_opportunity(second_id)
+
+    assert second_id != first_id
+    assert record.duplicate_of == first_id
+
+
+def test_opportunity_ranking_uses_eligibility_and_ordinal_suitability_not_legacy_score(employment_app):
+    _choose_profile_only(employment_app)
+    employment_app.employment.add_profile_entry("demonstrated_skill", "Python")
+    listings = [
+        OpportunityListing(
+            source_id="remotive", external_id="strong-fit", title="Full-Stack Developer",
+            company="Example", category="Software Development", work_type="Full-Time",
+            location="Rwanda", salary="$10/hour",
+            description="Full-Stack Developer. Python required. Flexible hours.",
+            source_url="https://remotive.com/remote-jobs/software-dev/strong-fit",
+            application_url=None, published_at="2026-12-01",
+        ),
+        OpportunityListing(
+            source_id="remotive", external_id="potential-fit", title="Software Engineer",
+            company="Example", category="Software Development", work_type="Full-Time",
+            location="Rwanda", salary="$10/hour", description="Flexible hours.",
+            source_url="https://remotive.com/remote-jobs/software-dev/potential-fit",
+            application_url=None, published_at="2026-12-01",
+        ),
+    ]
+
+    class Source:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return listings
+
+    employment_app.employment.sources = (Source(),)
+    records = {record.external_id: record for record in employment_app.employment.discover().records}
+    assert records["strong-fit"].evaluation.suitability == "strong"
+    assert records["potential-fit"].evaluation.suitability == "potential"
+    with employment_app.db.transaction():
+        employment_app.db.execute(
+            "UPDATE employment_evaluations SET score = 100 WHERE opportunity_id = ?",
+            (records["potential-fit"].id,),
+        )
+        employment_app.db.execute(
+            "UPDATE employment_evaluations SET score = 0 WHERE opportunity_id = ?",
+            (records["strong-fit"].id,),
+        )
+
+    ranked = employment_app.employment.list_opportunities()
+
+    assert [record.external_id for record in ranked[:2]] == ["strong-fit", "potential-fit"]
 
 
 def test_document_import_keeps_previous_versions_and_uses_text_locally(employment_app, tmp_path):
@@ -717,7 +817,7 @@ def test_technical_relevance_and_experience_are_separate_from_hard_eligibility(e
         ("$3.5k–$5k/month", "", "paid", "salary_range"),
         ("", "Commission-only role.", "paid", "commission_only"),
         ("", "Unpaid role with a salary range of $1000-$2000.", "unclear", "conflicting_evidence"),
-        ("", "Competitive compensation.", "unclear", "not_disclosed"),
+        ("", "Competitive compensation.", "paid", "paid_without_amount"),
     ],
 )
 def test_compensation_disclosure_is_distinguished(
@@ -773,6 +873,111 @@ def test_real_listing_evaluator_uses_salary_context_and_explicit_global_hiring(
 
     assert evaluation.criteria["compensation"] == expected_compensation
     assert evaluation.criteria["location"] == expected_location
+
+
+def test_jobicy_geotag_alone_is_not_treated_as_an_exclusive_country_restriction(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    listing = OpportunityListing(
+        source_id="jobicy", external_id="geotag-only", title="Software Engineer",
+        company="Example", category="Software Engineering", work_type="Full-Time",
+        location="USA", salary="$70,000 USD per year", description="Remote software engineering role.",
+        source_url="https://jobicy.com/jobs/geotag-only", application_url=None,
+        published_at="2026-12-01",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluation.criteria["location"] == "unclear"
+    assert evaluation.eligibility == "unclear"
+    location_evidence = next(item for item in evaluation.criterion_evidence if item.criterion == "location")
+    assert location_evidence.source_field == "jobGeo"
+    assert location_evidence.evidence == "USA"
+
+
+def test_required_and_preferred_skills_keep_distinct_evidence_through_persistence(employment_app):
+    _choose_profile_only(employment_app)
+    employment_app.employment.add_profile_entry("demonstrated_skill", "Python")
+    employment_app.employment.add_profile_entry(
+        "employment_experience", "4 years of software engineering experience"
+    )
+    listing = OpportunityListing(
+        source_id="remotive", external_id="skill-evidence", title="Software Engineer",
+        company="Example", category="Software Development", work_type="Full-Time",
+        location="Rwanda", salary="$70,000 USD per year",
+        description=(
+            "Required: Python and SQL. JavaScript preferred. "
+            "Requires 3+ years of software engineering experience. Flexible hours."
+        ),
+        source_url="https://remotive.com/remote-jobs/software-dev/skill-evidence",
+        application_url=None, published_at="2026-12-01",
+    )
+
+    class Source:
+        source_id = "remotive"
+        display_name = "Remotive"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [listing]
+
+    employment_app.employment.sources = (Source(),)
+    record = employment_app.employment.discover().records[0]
+    restored = employment_app.employment.get_opportunity(record.id).evaluation
+    history = employment_app.employment.evaluation_history(record.id)[0]
+
+    assert restored.criteria["required_skill_alignment"] == "partially_confirmed"
+    assert restored.criteria["preferred_skill_alignment"] == "unconfirmed"
+    assert restored.missing_skills == ("sql: not confirmed in the candidate profile",)
+    assert restored.suitability == "potential"
+    required = next(item for item in restored.criterion_evidence if item.criterion == "required_skill:sql")
+    preferred = next(item for item in restored.criterion_evidence if item.criterion == "preferred_skill:javascript")
+    assert required.source_field == preferred.source_field == "description"
+    assert "Required:" in required.evidence
+    assert "preferred" in preferred.evidence
+    assert history.criterion_evidence == restored.criterion_evidence
+
+
+def test_work_authorization_requirement_keeps_eligibility_unclear_without_candidate_evidence(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    listing = OpportunityListing(
+        source_id="jobicy", external_id="authorization", title="Software Engineer",
+        company="Example", category="Software Engineering", work_type="Full-Time",
+        location="Rwanda", salary="$70,000 USD per year",
+        description="Applicants must be authorized to work in the United States.",
+        source_url="https://jobicy.com/jobs/authorization", application_url=None,
+        published_at="2026-12-01",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, [], [], [])
+
+    assert evaluation.criteria["work_authorization"] == "unclear"
+    assert evaluation.eligibility == "unclear"
+    assert any("authorization" in item.lower() for item in evaluation.unclear_requirements)
+
+
+def test_role_family_conflict_suppresses_unreliable_skill_matches(employment_app):
+    preferences = employment_app.employment.preferences()[0]
+    profile = [{"id": 8, "field": "demonstrated_skill", "text": "React"}]
+    listing = OpportunityListing(
+        source_id="remotive", external_id="role-conflict", title="Senior Data Engineer",
+        company="Example", category="Data and Analytics", work_type="Contract",
+        location="Rwanda", salary="$70,000 USD per year",
+        description=(
+            "New roles for Senior React Full-Stack Engineers. React is required. "
+            "The role-specific section describes data engineering."
+        ),
+        source_url="https://remotive.com/remote-jobs/data/role-conflict",
+        application_url=None, published_at="2026-12-01",
+    )
+
+    evaluation = employment_app.employment._evaluate(listing, preferences, profile, [], [])
+
+    assert evaluation.criteria["role_consistency"] == "unclear"
+    assert evaluation.criteria["technical_role"] == "unclear"
+    assert evaluation.criteria["required_skill_alignment"] == "unclear"
+    assert evaluation.profile_matches == ()
+    assert evaluation.suitability == "unassessed"
 
 
 def test_expiry_evidence_affects_evaluation_and_persisted_availability(employment_app):

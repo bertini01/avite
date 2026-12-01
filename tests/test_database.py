@@ -184,7 +184,7 @@ def test_failed_v11_migration_rolls_back_without_changing_v10_data(tmp_path):
         conn.close()
 
 
-def test_v11_to_v12_preserves_existing_opportunity_ids_and_adds_unknown_expiry(tmp_path):
+def test_v11_to_current_preserves_existing_opportunity_ids_and_unknown_expiry(tmp_path):
     path = tmp_path / "v11-expiry.db"
     conn = sqlite3.connect(path)
     for version, script in MIGRATIONS[:11]:
@@ -204,10 +204,11 @@ def test_v11_to_v12_preserves_existing_opportunity_ids_and_adds_unknown_expiry(t
 
     db = Database(path, backup_before_migration=False)
     try:
-        assert db.schema_version == 12
+        assert db.schema_version == 13
         assert db.execute(
-            "SELECT id, source, external_id, expires_at FROM employment_opportunities WHERE id = 27"
-        ).fetchone()[:] == (27, "jobicy", "4242", "")
+            "SELECT id, source, external_id, expires_at, seniority "
+            "FROM employment_opportunities WHERE id = 27"
+        ).fetchone()[:] == (27, "jobicy", "4242", "", "")
         assert db.execute("SELECT id, content FROM memories WHERE id = 31").fetchone()[:] == (
             31, "Keep memory",
         )
@@ -234,6 +235,61 @@ def test_failed_v12_migration_rolls_back_without_changing_v11_data(tmp_path):
         assert conn.execute("SELECT content FROM memories WHERE id = 32").fetchone()[0] == "Keep v11 memory"
         assert conn.execute(
             "SELECT dflt_value FROM pragma_table_info('employment_opportunities') WHERE name = 'expires_at'"
+        ).fetchone()[0] == "'kept'"
+    finally:
+        conn.close()
+
+
+def test_v12_to_v13_preserves_opportunity_ids_and_defaults_unknown_seniority(tmp_path):
+    path = tmp_path / "v12-seniority.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:12]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO employment_opportunities "
+        "(id, source, external_id, duplicate_key, title, company, category, work_type, location, salary, "
+        "description, source_url, published_at, first_seen_at, last_seen_at) "
+        "VALUES (29, 'jobicy', '4244', 'identity', 'Developer', 'Example', 'Software', 'Contract', "
+        "'Rwanda', '', 'Description', 'https://jobicy.com/jobs/4244-role', 'published', 'first', 'last')"
+    )
+    conn.execute(
+        "INSERT INTO memories (id, content, created_at) VALUES (33, 'Keep v12 memory', 'created')"
+    )
+    conn.commit()
+    conn.close()
+
+    db = Database(path, backup_before_migration=False)
+    try:
+        assert db.schema_version == 13
+        assert db.execute(
+            "SELECT id, source, external_id, seniority FROM employment_opportunities WHERE id = 29"
+        ).fetchone()[:] == (29, "jobicy", "4244", "")
+        assert db.execute("SELECT id, content FROM memories WHERE id = 33").fetchone()[:] == (
+            33, "Keep v12 memory",
+        )
+    finally:
+        db.close()
+
+
+def test_failed_v13_migration_rolls_back_without_changing_v12_data(tmp_path):
+    path = tmp_path / "v12-conflict.db"
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:12]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute("INSERT INTO memories (id, content, created_at) VALUES (34, 'Keep v12 memory', 'created')")
+    conn.execute("ALTER TABLE employment_opportunities ADD COLUMN seniority TEXT NOT NULL DEFAULT 'kept'")
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(DatabaseOpenError):
+        Database(path, backup_before_migration=False)
+
+    conn = sqlite3.connect(path)
+    try:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 12
+        assert conn.execute("SELECT content FROM memories WHERE id = 34").fetchone()[0] == "Keep v12 memory"
+        assert conn.execute(
+            "SELECT dflt_value FROM pragma_table_info('employment_opportunities') WHERE name = 'seniority'"
         ).fetchone()[0] == "'kept'"
     finally:
         conn.close()

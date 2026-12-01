@@ -134,16 +134,29 @@ are marked seen, not verified open; a saved listing absent from a limited feed
 is **not** declared closed. Use `employment verify <id>` for a supported source
 status check; unsupported or inconclusive checks remain unknown.
 
-Eligibility is separate from the evidence score. Location, compensation,
-internship and schedule checks report `eligible`, `ineligible` or `unclear`.
-A worldwide listing without explicit Rwanda/Africa eligibility stays unclear.
-An explicit global-hiring statement can establish broad geographic eligibility;
-an Africa hiring reference without Rwanda-specific confirmation remains unclear.
-Direct country or region exclusions override broad worldwide wording, while
-conflicting inclusion and exclusion evidence stays unclear.
-Pay and schedule fit also remain unclear without explicit evidence; technical
-references to asynchronous code do not establish a flexible work schedule. The
-score explains matching evidence; it does not predict hiring success.
+Eligibility and suitability are separate. Eligibility answers whether the
+available listing evidence supports applying from the configured country.
+Only a clear location exclusion or an explicitly expired listing makes an
+opportunity ineligible; missing location evidence or an unstated work-
+authorization requirement keeps eligibility unclear. Pay, internship,
+schedule, technical relevance, required skills, experience and seniority are
+shown as suitability evidence and never override ineligibility.
+
+Worldwide, Global, Anywhere, Africa and EMEA labels do not alone establish
+Rwanda eligibility. An explicit statement that the employer hires globally
+can establish broad eligibility unless the listing also contains conflicting
+country restrictions. A Jobicy `jobGeo` value is treated as a listing
+geography, not automatically as an exclusive residency restriction. Explicit
+country-specific wording in the description can establish a restriction.
+Compensation and schedule decisions retain the relevant source field or
+description excerpt, distinguish required skills from preferred mentions, and
+show missing information rather than infer candidate qualifications.
+
+Avite retains structured criterion evidence with the evaluation history.
+Suitability is an ordinal summary (`strong`, `potential`, `limited`, or
+`unassessed`) and recommendations sort by eligibility first, then suitability
+and confirmed profile matches. The legacy numeric score remains stored only
+for compatibility; it is not shown to users or used to rank opportunities.
 Descriptions, employer claims and application links are untrusted and must be
 verified on the employer's own site.
 
@@ -210,3 +223,20 @@ backups remain unencrypted and should be protected accordingly.
 Schema v12 preserves provider-supplied expiry dates on opportunities. Older
 records retain an unknown expiry; the migration does not change opportunity
 IDs or infer expiry from publication date or feed absence.
+
+Schema v13 preserves Jobicy's provider-supplied seniority label. Older records
+retain an unknown seniority; the additive migration preserves opportunity IDs
+and evaluation history.
+
+The manually labeled real-listing benchmark is stored at
+`evaluation/employment/real_listing_benchmark.json`. To replay the preserved
+captured responses through the source adapters and evaluator without making
+network requests, run:
+
+```text
+python evaluation/employment/run_real_listing_benchmark.py --snapshot-dir "<directory containing the captured JSON responses>"
+```
+
+The runner verifies both snapshot hashes and uses only disposable local
+candidate data. The sample is intentionally small and its synthetic reference
+candidate and single-reviewer labels are not a population accuracy estimate.

@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 from avite.errors import ValidationError
 from avite.hands.employment.models import (
-    DiscoveryOutcome, Evaluation, OpportunityListing, OpportunityRecord,
+    CriterionEvidence, DiscoveryOutcome, Evaluation, OpportunityListing, OpportunityRecord,
 )
 from avite.hands.employment.sources import EmploymentSource, EmploymentSourceError, TECHNICAL_CATEGORIES
 from avite.memory.database import Database
@@ -74,7 +74,7 @@ _UNPAID = re.compile(
 _PAID_EXPLICIT = re.compile(
     r"\b(?:paid position|paid role|paid contract|paid opportunity|hourly wage|salary provided|"
     r"competitive salary|base compensation|salary and equity|"
-    r"compensation package)\b",
+    r"competitive compensation|compensation package)\b",
     re.I,
 )
 _PAID_AMOUNT = re.compile(
@@ -105,7 +105,9 @@ _SCAM_TERMS = re.compile(
 _KNOWN_RESTRICTED_LOCATIONS = re.compile(
     r"\b(?:united states|u\.?s\.?a?\.?|usa|canada|europe|european union|uk|united kingdom|"
     r"australia|new zealand|india|singapore|japan|brazil|philippines|latam|latin america|"
-    r"apac|asia pacific|north america)\b",
+    r"apac|asia pacific|north america|belgium|finland|france|germany|spain|italy|netherlands|"
+    r"switzerland|denmark|sweden|norway|poland|austria|ireland|portugal|estonia|greece|"
+    r"czechia|romania|hungary|south korea|south africa|morocco|rwanda)\b",
     re.I,
 )
 _LOCATION_RESTRICTION = re.compile(
@@ -119,6 +121,12 @@ _TIMEZONE_REQUIREMENT = re.compile(
 )
 _CANDIDATE_LOCATION_SCOPE = re.compile(
     r"\b(?:based in|located in|residents?|applicants? in|candidates? in|must live in|within)\b",
+    re.I,
+)
+_DESCRIPTION_LOCATION_SCOPE = re.compile(
+    r"\b(?:remote(?:\s+(?:role|position))?(?:\s+in)?|based in|located in|resident(?:s)? in|"
+    r"applicants? in|candidates? in|must live in|hiring ranges?:\s*(?:remote\s+)?|"
+    r"(?:hire|hiring|recruit|recruiting|employ)\s+in)\s*$",
     re.I,
 )
 _WORLDWIDE = re.compile(r"\b(?:worldwide|global|anywhere)\b", re.I)
@@ -166,19 +174,101 @@ def _location_exclusion_matches(text: str, home_country: str) -> list[re.Match[s
     return sorted(exclusions, key=lambda match: match.start())
 
 
+def _explicit_description_location(description: str, home_country: str) -> tuple[str | None, str]:
+    excluded = _location_exclusion_matches(description, home_country)
+    if excluded:
+        return "ineligible", excluded[0].group(0)
+
+    home = home_country.casefold()
+    scoped_decisions: list[tuple[str, str]] = []
+    for match in _KNOWN_RESTRICTED_LOCATIONS.finditer(description):
+        prefix = description[max(0, match.start() - 80):match.start()]
+        if not _DESCRIPTION_LOCATION_SCOPE.search(prefix):
+            continue
+        location = match.group(0)
+        if location.casefold() == home:
+            scoped_decisions.append(("eligible", location))
+        elif home == "rwanda" and (_AFRICA.fullmatch(location) or _EMEA.fullmatch(location)):
+            scoped_decisions.append(("unclear", location))
+        else:
+            scoped_decisions.append(("ineligible", location))
+
+    decisions = {decision for decision, _ in scoped_decisions}
+    if "eligible" in decisions and "ineligible" in decisions:
+        return "unclear", ", ".join(dict.fromkeys(location for _, location in scoped_decisions))
+    if "ineligible" in decisions:
+        return "ineligible", next(location for decision, location in scoped_decisions if decision == "ineligible")
+    if "eligible" in decisions:
+        return "eligible", next(location for decision, location in scoped_decisions if decision == "eligible")
+    if "unclear" in decisions:
+        return "unclear", next(location for decision, location in scoped_decisions if decision == "unclear")
+    return None, ""
+
+
+def _role_families(text: str) -> set[str]:
+    return {family for family, pattern in _ROLE_FAMILIES.items() if pattern.search(text)}
+
+
+def _year_count(match: re.Match[str]) -> int:
+    return int(next(group for group in match.groups() if group is not None))
+
+
 _YEARS_REQUIREMENT = re.compile(
-    r"\b(\d{1,2})\+?\s+years?(?:\s+of)?(?:\s+[a-z-]+){0,4}\s+experience\b",
+    r"\b(\d{1,2})\+?\s+years?(?:\s+of)?(?:\s+[a-z-]+){0,4}\s+experience\b|"
+    r"\b(\d{1,2})\+?\s+years?\s*[,)]\s*(?:expert|proficient)\b",
     re.I,
 )
 _EDUCATION_REQUIREMENT = re.compile(r"\b(?:bachelor|bsc|ba|degree|diploma|master|ph\.?d)\b", re.I)
 _COMMISSION_ONLY = re.compile(r"\bcommission[\s-]*only\b|\bonly\s+commission\b", re.I)
 _COMPENSATION_CONTEXT = re.compile(r"\b(?:salary|compensation|pay|wage|rate)\b", re.I)
+_WORK_AUTHORIZATION = re.compile(
+    r"\b(?:authorized|authorised|authorization|authorisation|right) to work\b|"
+    r"\b(?:visa|work permit|sponsorship)\b.{0,60}\b(?:required|available|not available|provided|eligible)\b|"
+    r"\b(?:must|required to)\b.{0,60}\b(?:legally work|work authorization|work authorisation)\b|"
+    r"\b(?:citizen|permanent resident)\s+(?:of|in)\b.{0,40}\b(?:required|must)\b|"
+    r"\b(?:required|must be)\b.{0,40}\b(?:citizen|permanent resident)\b",
+    re.I,
+)
+_REQUIRED_SKILL_CONTEXT = re.compile(
+    r"\b(?:required|must[- ]have|must be proficient|proficien(?:t|cy) in|"
+    r"strong (?:knowledge|experience) (?:of|with)|experience with|expertise in)\b",
+    re.I,
+)
+_PREFERRED_SKILL_CONTEXT = re.compile(
+    r"\b(?:preferred|preferably|nice to have|bonus|ideally|desirable|a plus)\b",
+    re.I,
+)
+_LANGUAGE_REQUIREMENT = re.compile(
+    r"\b(?:english|french|spanish|portuguese|swahili|arabic|german|japanese|korean)\b"
+    r".{0,35}\b(?:required|mandatory|fluent|proficient|native|must speak)\b|"
+    r"\b(?:required|mandatory|fluent|proficient|native|must speak)\b.{0,35}"
+    r"\b(?:english|french|spanish|portuguese|swahili|arabic|german|japanese|korean)\b",
+    re.I,
+)
+_WORK_TYPE_TERMS = {
+    "full_time": re.compile(r"\bfull[- _]time\b", re.I),
+    "part_time": re.compile(r"\bpart[- _]time\b", re.I),
+    "contract": re.compile(r"\bcontract(?:or)?\b", re.I),
+    "freelance": re.compile(r"\bfreelance\b", re.I),
+    "internship": re.compile(r"\bintern(?:ship)?\b", re.I),
+}
+_WORK_TYPE_CONTEXT = re.compile(
+    r"\b(?:role|position|job|opportunity|employment|work|contract|internship|freelance)\b", re.I,
+)
 _TECHNICAL_TITLE = re.compile(
     r"\b(?:software|developer|engineer|programmer|devops|data scientist|data engineer|"
     r"data analyst|it support|service desk|systems administrator|security analyst|"
     r"cybersecurity|qa engineer|quality assurance engineer|machine learning engineer)\b",
     re.I,
 )
+_ROLE_FAMILIES = {
+    "data": re.compile(r"\bdata (?:engineer|scientist|analyst)\b", re.I),
+    "web": re.compile(r"\b(?:react|frontend|front-end|full[- ]stack)\b", re.I),
+    "devops": re.compile(r"\b(?:devops|site reliability|platform engineer)\b", re.I),
+    "security": re.compile(r"\b(?:security|cybersecurity)\b", re.I),
+    "support": re.compile(r"\b(?:customer support|technical support|service desk)\b", re.I),
+    "design": re.compile(r"\b(?:ux|ui|product design|graphic design)\b", re.I),
+}
 
 DEFAULT_PREFERENCES = {
     "home_country": "Rwanda",
@@ -837,12 +927,12 @@ class EmploymentService:
                 "The listing limits availability to selected countries or locations but does not confirm "
                 f"that {home_country} is included."
             )
-        if includes_africa and not _AFRICA_FRIENDLY.search(positive_text):
-            return "eligible", "The listing explicitly includes applicants living in Africa."
+        if includes_africa:
+            if re.search(r"\b(?:across|throughout|all over)\s+africa\b|\bafrica[- ]wide\b", positive_text):
+                return "eligible", "The location field explicitly states the opportunity is available across Africa."
+            return "unclear", "The Africa-wide label does not explicitly confirm that Rwanda is eligible."
         if home_country.casefold() == "rwanda" and _EMEA.search(positive_text):
             return "unclear", "EMEA includes multiple regions; the listing does not explicitly confirm Rwanda eligibility."
-        if home_country.casefold() == "rwanda" and _AFRICA_FRIENDLY.search(positive_text):
-            return "unclear", "The phrase 'Africa-friendly' is not explicit confirmation that Rwanda-based applicants are accepted."
         if re.search(
             r"\b(?:worldwide|global|anywhere)\b.{0,30}\b(?:all countries|any country|no country restrictions)\b",
             positive_text,
@@ -860,7 +950,8 @@ class EmploymentService:
             remaining = _KNOWN_RESTRICTED_LOCATIONS.sub(" ", positive_text)
             remaining = re.sub(
                 r"\b(?:only|exclusively|limited|restricted|to|based|located|residents?|applicants?|"
-                r"candidates?|must|live|hire|hiring|in|from|within|open|available|work|remote)\b",
+                r"candidates?|must|live|hire|hiring|in|from|within|open|available|work|remote|"
+                r"timezones?)\b",
                 " ",
                 remaining,
             )
@@ -881,7 +972,7 @@ class EmploymentService:
             if entry.get("field") != "employment_experience":
                 continue
             for match in _YEARS_REQUIREMENT.finditer(entry.get("text", "")):
-                year_values.append(int(match.group(1)))
+                year_values.append(_year_count(match))
         return max(year_values) if year_values else None
 
     def _evaluate(
@@ -893,7 +984,19 @@ class EmploymentService:
         document_warnings: list[str],
     ) -> Evaluation:
         job_text = " ".join((listing.title, listing.category, listing.work_type, listing.location,
-                            " ".join(listing.tags), listing.description)).casefold()
+                            " ".join(listing.tags), listing.seniority, listing.description)).casefold()
+        title_families = _role_families(listing.title)
+        opening_families = _role_families(listing.description[:1000])
+        role_conflict = bool(title_families and opening_families and title_families.isdisjoint(opening_families))
+        role_consistency = (
+            "unclear" if role_conflict
+            else "consistent" if title_families and opening_families
+            else "not_assessed"
+        )
+        skill_match_text = (
+            " ".join((listing.title, listing.category, " ".join(listing.tags))).casefold()
+            if role_conflict else job_text
+        )
         profile_skill_entries = [
             entry for entry in profile_entries
             if entry.get("field") in {"verified_qualification", "demonstrated_skill", "self_reported_skill"}
@@ -902,7 +1005,7 @@ class EmploymentService:
         confirmed_terms: set[str] = set()
         for term in SKILL_TERMS:
             matches = [entry for entry in profile_skill_entries if self._has_phrase(entry["text"], term)]
-            if matches and self._has_phrase(job_text, term):
+            if matches and self._has_phrase(skill_match_text, term):
                 confirmed_terms.add(term)
                 profile_matches.append(
                     f"{term} ({matches[0]['field'].replace('_', ' ')}, profile entry #{matches[0]['id']})"
@@ -916,35 +1019,55 @@ class EmploymentService:
             doc_provenance.append(provenance)
             for term in SKILL_TERMS:
                 if term not in confirmed_terms and term not in doc_terms and self._has_phrase(lower, term) \
-                        and self._has_phrase(job_text, term):
+                        and self._has_phrase(skill_match_text, term):
                     doc_terms.add(term)
                     doc_hints.append(f"{term} ({provenance})")
 
-        missing = tuple(
-            f"{term}: mentioned in listing; not found in confirmed profile or selected document text"
-            for term in SKILL_TERMS
-            if self._has_phrase(job_text, term) and term not in confirmed_terms and term not in doc_terms
-        )
         home_country = str(preferences["home_country"])
         criteria = {}
         location_status, location_reason = self._eligibility_location(listing.location, home_country)
         description_lower = listing.description.casefold()
-        home_pattern = re.compile(rf"(?<!\w){re.escape(home_country.casefold())}(?!\w)")
-        description_excludes_home = any(
-            home_pattern.search(match.group(0))
-            or home_country.casefold() == "rwanda"
-            and (_AFRICA.search(match.group(0)) or _EMEA.search(match.group(0)))
-            for match in _location_exclusion_matches(description_lower, home_country)
+        description_location_status, description_location_evidence = _explicit_description_location(
+            description_lower, home_country
         )
+        description_excludes_home = bool(_location_exclusion_matches(description_lower, home_country))
+        global_hiring = bool(_EXPLICIT_GLOBAL_HIRING.search(listing.description))
+        home_pattern = re.compile(rf"(?<!\w){re.escape(home_country.casefold())}(?!\w)")
+        location_without_exclusions = listing.location.casefold()
+        for exclusion in _location_exclusion_matches(location_without_exclusions, home_country):
+            location_without_exclusions = location_without_exclusions.replace(exclusion.group(0), " ")
+        location_explicitly_includes_home = bool(home_pattern.search(location_without_exclusions))
         if description_excludes_home:
-            if location_status == "eligible":
+            if location_explicitly_includes_home:
                 location_status = "unclear"
-                location_reason = "Location fields conflict with an explicit exclusion in the listing description."
+                location_reason = "The listing contains conflicting location inclusion and exclusion evidence."
             else:
                 location_status = "ineligible"
-                location_reason = f"The listing description explicitly excludes {home_country}."
-        elif _EXPLICIT_GLOBAL_HIRING.search(listing.description):
+                location_reason = (
+                    f"The listing explicitly excludes {home_country}."
+                )
+        elif description_location_status == "ineligible":
+            if global_hiring or location_status == "eligible":
+                location_status = "unclear"
+                location_reason = "The listing contains conflicting broad and country-specific location evidence."
+            else:
+                location_status = "ineligible"
+                location_reason = (
+                    f"The listing explicitly scopes the role to {description_location_evidence}, not "
+                    f"{home_country}."
+                )
+        elif description_location_status == "eligible":
             if location_status == "ineligible":
+                location_status = "unclear"
+                location_reason = "The location field conflicts with the description's explicit candidate-location statement."
+            else:
+                location_status = "eligible"
+                location_reason = "The description explicitly scopes the role to the candidate's country."
+        elif global_hiring:
+            if listing.source_id == "jobicy":
+                location_status = "eligible"
+                location_reason = "The description explicitly states that the employer hires globally."
+            elif location_status == "ineligible":
                 location_status = "unclear"
                 location_reason = "The location field conflicts with the description's explicit global hiring statement."
             else:
@@ -956,7 +1079,15 @@ class EmploymentService:
                 "The description mentions hiring or working with people in Africa, but does not confirm "
                 "Rwanda specifically."
             )
+        elif listing.source_id == "jobicy" and location_status == "ineligible":
+            location_status = "unclear"
+            location_reason = (
+                "The Jobicy jobGeo field identifies the listing's geography but does not by itself establish "
+                "an exclusive candidate-residency restriction."
+            )
         criteria["location"] = location_status
+        work_authorization_match = _WORK_AUTHORIZATION.search(listing.description)
+        criteria["work_authorization"] = "unclear" if work_authorization_match else "not_stated"
 
         lower_text = job_text
         compensation_text = " ".join((listing.salary, listing.description, listing.work_type, listing.title))
@@ -995,6 +1126,14 @@ class EmploymentService:
             compensation_type = "not_disclosed"
         criteria["compensation"] = compensation_status
         criteria["compensation_type"] = compensation_type
+        if preferences["paid_only"]:
+            criteria["compensation_preference"] = (
+                "incompatible" if compensation_status == "unpaid"
+                else "compatible" if compensation_status == "paid"
+                else "unclear"
+            )
+        else:
+            criteria["compensation_preference"] = "not_specified"
         expiry = self._expiry_datetime(listing.expires_at)
         criteria["availability"] = (
             "unclear" if expiry is None
@@ -1006,14 +1145,26 @@ class EmploymentService:
         criteria["internships"] = (
             "ineligible" if internship and not preferences["include_internships"] else "eligible"
         )
-        work_type = listing.work_type.casefold().replace("-", "_").replace(" ", "_")
-        if internship or "intern" in work_type:
+        source_types = {
+            label for label, pattern in _WORK_TYPE_TERMS.items() if pattern.search(listing.work_type)
+        }
+        description_types = set()
+        for label, pattern in _WORK_TYPE_TERMS.items():
+            for match in pattern.finditer(listing.description):
+                context = listing.description[max(0, match.start() - 70):min(len(listing.description), match.end() + 70)]
+                if _WORK_TYPE_CONTEXT.search(context):
+                    description_types.add(label)
+                    break
+        all_types = source_types | description_types
+        if len(all_types) > 1:
+            criteria["employment_type"] = "conflicting_or_multiple"
+        elif internship or "internship" in all_types:
             criteria["employment_type"] = "internship"
-        elif "part_time" in work_type or "freelance" in work_type:
+        elif "part_time" in all_types or "freelance" in all_types:
             criteria["employment_type"] = "part_time_or_contract"
-        elif "contract" in work_type:
+        elif "contract" in all_types:
             criteria["employment_type"] = "contract"
-        elif "full_time" in work_type:
+        elif "full_time" in all_types:
             criteria["employment_type"] = "full_time"
         else:
             criteria["employment_type"] = "unclear"
@@ -1038,7 +1189,8 @@ class EmploymentService:
         criteria["schedule"] = schedule_status
 
         technical = listing.category.casefold() in TECHNICAL_CATEGORIES or bool(_TECHNICAL_TITLE.search(listing.title))
-        criteria["technical_role"] = "eligible" if technical else "ineligible"
+        criteria["technical_role"] = "unclear" if role_conflict else "eligible" if technical else "ineligible"
+        criteria["role_consistency"] = role_consistency
         criteria["employer_identity"] = (
             "identified_unverified" if listing.company and listing.company != "Employer not specified" else "missing"
         )
@@ -1051,23 +1203,12 @@ class EmploymentService:
             criteria["application_destination"] = "source_site_link_unverified"
         else:
             criteria["application_destination"] = "external_unverified"
-        hard_criteria = ["location"]
-        if preferences["paid_only"]:
-            hard_criteria.append("compensation")
-        if not preferences["include_internships"]:
-            hard_criteria.append("internships")
-        if preferences["avoid_fixed_full_time"] or preferences["university_schedule"]:
-            hard_criteria.append("schedule")
-        if (
-            any(criteria[key] == "ineligible" for key in hard_criteria)
-            or preferences["paid_only"] and compensation_status == "unpaid"
-            or criteria["availability"] == "ineligible"
-        ):
+        if location_status == "ineligible" or criteria["availability"] == "ineligible":
             eligibility = "ineligible"
-        elif all(criteria[key] in {"eligible", "paid"} for key in hard_criteria):
-            eligibility = "eligible"
-        else:
+        elif location_status == "unclear" or criteria["work_authorization"] == "unclear":
             eligibility = "unclear"
+        else:
+            eligibility = "eligible"
 
         reasons = []
         if profile_matches:
@@ -1118,19 +1259,114 @@ class EmploymentService:
             unclear.append("Compensation amount or paid status needs confirmation.")
         elif criteria["compensation"] == "paid":
             unclear.append("Confirm the compensation amount, currency, and payment terms with the employer.")
+
+        required_skill_mentions: list[tuple[str, str]] = []
+        preferred_skill_mentions: list[tuple[str, str]] = []
+        ambiguous_skill_mentions: list[tuple[str, str]] = []
+        for term in SKILL_TERMS:
+            escaped = re.escape(term).replace(r"\ ", r"\s+")
+            match = re.search(rf"(?<!\w){escaped}(?!\w)", listing.description, re.I)
+            if not match:
+                continue
+            preceding = list(re.finditer(r"[;.!?\n]", listing.description[:match.start()]))
+            following = re.search(r"[;.!?\n]", listing.description[match.end():])
+            segment_start = preceding[-1].end() if preceding else 0
+            segment_end = match.end() + following.start() if following else len(listing.description)
+            segment = listing.description[segment_start:segment_end]
+            relative_start = match.start() - segment_start
+            markers = [
+                ("required", marker) for marker in _REQUIRED_SKILL_CONTEXT.finditer(segment)
+            ] + [
+                ("preferred", marker) for marker in _PREFERRED_SKILL_CONTEXT.finditer(segment)
+            ]
+
+            def marker_distance(marker: re.Match[str]) -> int:
+                if marker.start() <= relative_start <= marker.end():
+                    return 0
+                return min(abs(relative_start - marker.start()), abs(relative_start - marker.end()))
+
+            closest = min(markers, key=lambda item: marker_distance(item[1])) if markers else None
+            distance = marker_distance(closest[1]) if closest else 0
+            context = listing.description[
+                max(0, match.start() - 100):min(len(listing.description), match.end() + 100)
+            ]
+            if closest and distance > 100:
+                closest = None
+            if closest and closest[0] == "required":
+                required_skill_mentions.append((term, context.strip()))
+            elif closest and closest[0] == "preferred":
+                preferred_skill_mentions.append((term, context.strip()))
+            elif len(markers) > 1 and distance <= 20:
+                ambiguous_skill_mentions.append((term, context.strip()))
+
+        if role_conflict:
+            criteria["required_skill_alignment"] = "unclear"
+            criteria["preferred_skill_alignment"] = "unclear"
+            missing = ()
+        else:
+            required_terms = {term for term, _ in required_skill_mentions}
+            preferred_terms = {term for term, _ in preferred_skill_mentions}
+            criteria["required_skill_alignment"] = (
+                "not_stated" if not required_terms
+                else "matched" if required_terms <= confirmed_terms
+                else "partially_confirmed" if required_terms & confirmed_terms
+                else "unconfirmed"
+            )
+            criteria["preferred_skill_alignment"] = (
+                "not_stated" if not preferred_terms
+                else "matched" if preferred_terms & confirmed_terms
+                else "unconfirmed"
+            )
+            missing = tuple(
+                f"{term}: not confirmed in the candidate profile"
+                + ("; appears only in unverified document text" if term in doc_terms else "")
+                for term in sorted(required_terms - confirmed_terms)
+            )
+        for term, _context in ambiguous_skill_mentions:
+            unclear.append(f"{term} is described with both required and preferred wording; verify the requirement.")
+        if criteria["required_skill_alignment"] == "unconfirmed" and required_skill_mentions:
+            unclear.append("Required skills are not established by confirmed candidate-profile facts.")
+        elif criteria["required_skill_alignment"] == "partially_confirmed":
+            unclear.append("Some explicitly required skills lack confirmed candidate-profile evidence.")
+
         education_words = _EDUCATION_REQUIREMENT.findall(listing.description)
+        education_required = False
+        education_supported = False
         if education_words:
             confirmed_education = " ".join(
                 entry["text"] for entry in profile_entries if entry.get("field") == "education"
             ).casefold()
             for requirement in dict.fromkeys(word.casefold() for word in education_words):
-                if requirement not in confirmed_education:
-                    unclear.append(f"Listing mentions {requirement}; the confirmed profile does not establish it.")
+                context = listing.description.casefold()
+                occurrence = context.find(requirement)
+                nearby = context[max(0, occurrence - 80):min(len(context), occurrence + len(requirement) + 80)]
+                if _REQUIRED_SKILL_CONTEXT.search(nearby) or re.search(
+                    r"\b(?:required|must have|must hold|minimum)\b", nearby
+                ):
+                    education_required = True
+                    if requirement in confirmed_education and not re.search(
+                        r"\b(?:studying|pursuing|enrolled|working toward)\b", confirmed_education
+                    ):
+                        education_supported = True
+                    else:
+                        unclear.append(
+                            f"Listing requires {requirement}; the confirmed education profile does not establish it."
+                        )
+        criteria["education_suitability"] = (
+            "not_stated" if not education_required
+            else "supported" if education_supported
+            else "unclear"
+        )
+        language_match = _LANGUAGE_REQUIREMENT.search(listing.description)
+        criteria["language_suitability"] = "unclear" if language_match else "not_stated"
+        if language_match:
+            unclear.append("The listing states a language requirement; the profile has no confirmed language proficiency.")
+
         years = _YEARS_REQUIREMENT.search(f"{listing.title} {listing.description}")
         confirmed_years = self._confirmed_experience_years(profile_entries)
         experience_status = "eligible"
         if years:
-            required_years = int(years.group(1))
+            required_years = _year_count(years)
             if confirmed_years is None:
                 experience_status = "unclear"
                 unclear.append(
@@ -1141,7 +1377,10 @@ class EmploymentService:
                 unclear.append(
                     f"Listing requests {required_years} years of experience; confirmed profile states {confirmed_years}."
                 )
-        elif re.search(r"\b(?:senior|staff|principal|lead|manager)\b", listing.title, re.I):
+        elif re.search(
+            r"\b(?:senior|staff|principal|lead|manager)\b",
+            f"{listing.title} {listing.seniority}", re.I,
+        ):
             experience_status = "unclear"
             if confirmed_years is None:
                 unclear.append("The title indicates seniority, but the listing/profile do not establish experience fit.")
@@ -1151,11 +1390,62 @@ class EmploymentService:
                     "establish fit."
                 )
         criteria["experience_suitability"] = experience_status
+        if listing.seniority.casefold() in {"any", "all levels"}:
+            criteria["seniority_suitability"] = "compatible"
+        elif listing.seniority or re.search(
+            r"\b(?:senior|staff|principal|lead|manager|junior|entry[- ]level)\b", listing.title, re.I,
+        ):
+            criteria["seniority_suitability"] = (
+                "compatible" if years and experience_status == "eligible"
+                else "incompatible" if experience_status == "ineligible"
+                else "unclear"
+            )
+        else:
+            criteria["seniority_suitability"] = "not_stated"
         if experience_status == "ineligible":
             reasons.append(unclear[-1])
         elif experience_status == "unclear" and any("experience" in item for item in unclear):
             reasons.append(unclear[-1])
         score = max(0, score - 15) if experience_status == "ineligible" else score
+
+        if work_authorization_match:
+            unclear.append(
+                "The listing mentions work authorization or visa conditions; the candidate's authorization is not confirmed."
+            )
+        if role_conflict:
+            reasons.append("The opening description refers to a different role family than the listing title; verify the role details.")
+            unclear.append("The listing title and opening role description conflict; role-specific skill evidence may be unreliable.")
+        if criteria["required_skill_alignment"] == "unconfirmed" and required_skill_mentions:
+            reasons.append("Explicitly required skills are not established by confirmed candidate-profile facts.")
+        if criteria["language_suitability"] == "unclear":
+            reasons.append("A language requirement is stated, but confirmed candidate proficiency is unavailable.")
+        if criteria["education_suitability"] == "unclear":
+            reasons.append("An education requirement is stated, but the confirmed profile does not establish it.")
+        if criteria["seniority_suitability"] == "unclear":
+            reasons.append("The listing's seniority level has no confirmed experience threshold to compare.")
+
+        preference_mismatch = any((
+            criteria["internships"] == "ineligible",
+            criteria["schedule"] == "ineligible",
+            criteria["compensation_preference"] == "incompatible",
+            experience_status == "ineligible",
+            criteria["seniority_suitability"] == "incompatible",
+            criteria["technical_role"] == "ineligible",
+        ))
+        if preference_mismatch:
+            suitability = "limited"
+        elif role_conflict:
+            suitability = "unassessed"
+        elif profile_matches and experience_status == "eligible" and criteria["schedule"] == "eligible" \
+                and criteria["compensation_preference"] == "compatible" \
+                and criteria["required_skill_alignment"] in {"matched", "not_stated"} \
+                and role_consistency == "consistent" \
+                and criteria["availability"] != "ineligible":
+            suitability = "strong"
+        elif technical:
+            suitability = "potential"
+        else:
+            suitability = "unassessed"
 
         requirement_hints = self._application_requirement_hints(listing.description)
         warnings = ["The employer identity and posting authenticity have not been independently verified."]
@@ -1173,6 +1463,157 @@ class EmploymentService:
             f"profile entry #{entry['id']} ({entry.get('source_ref', 'user-confirmed')})"
             for entry in profile_entries if any(f"profile entry #{entry['id']}" in match for match in profile_matches)
         ) + tuple(dict.fromkeys(doc_provenance))
+        criterion_evidence = []
+
+        def add_evidence(
+            criterion: str,
+            decision: str,
+            source_field: str,
+            evidence_text: str,
+            explanation: str,
+            confidence: str,
+            missing_information: str = "",
+        ) -> None:
+            criterion_evidence.append(CriterionEvidence(
+                criterion=criterion,
+                decision=decision,
+                source_field=source_field,
+                evidence=evidence_text[:300],
+                confidence=confidence,
+                explanation=explanation,
+                missing_information=missing_information,
+            ))
+
+        location_field = (
+            "candidate_required_location" if listing.source_id == "remotive"
+            else "jobGeo" if listing.source_id == "jobicy"
+            else "location"
+        )
+        if description_location_evidence:
+            location_field, location_text = "description", description_location_evidence
+        else:
+            location_text = listing.location
+        add_evidence(
+            "location", location_status, location_field, location_text, location_reason,
+            "high" if location_status in {"eligible", "ineligible"} else "low",
+            "The listing does not explicitly establish candidate-country eligibility."
+            if location_status == "unclear" else "",
+        )
+        add_evidence(
+            "work_authorization", criteria["work_authorization"], "description",
+            work_authorization_match.group(0) if work_authorization_match else "",
+            "Authorization terms are stated but not checked against candidate-specific work rights."
+            if work_authorization_match else "No work-authorization condition was identified.",
+            "medium" if work_authorization_match else "low",
+            "Confirm the relevant country and candidate authorization." if work_authorization_match else "",
+        )
+        pay_match = _UNPAID.search(compensation_text) or _PAID_EXPLICIT.search(compensation_text) \
+            or _PAID_AMOUNT.search(listing.salary)
+        add_evidence(
+            "compensation", compensation_status,
+            "salary" if listing.salary else "description",
+            listing.salary or (pay_match.group(0) if pay_match else ""),
+            "Compensation disclosure is classified separately from candidate eligibility.",
+            "high" if compensation_status in {"paid", "unpaid"} else "low",
+            "Pay status, amount, or terms need employer confirmation."
+            if compensation_status == "unclear" else "",
+        )
+        schedule_match = _FIXED_SCHEDULE.search(listing.description) or _FLEXIBLE_SCHEDULE.search(listing.description)
+        add_evidence(
+            "schedule", criteria["schedule"], "description",
+            schedule_match.group(0) if schedule_match else "",
+            "Schedule fit is a preference/suitability signal, not an eligibility gate.",
+            "high" if schedule_match else "low",
+            "The listing does not establish working hours or schedule flexibility."
+            if criteria["schedule"] == "unclear" else "",
+        )
+        add_evidence(
+            "employment_type", criteria["employment_type"],
+            "job_type" if listing.source_id == "remotive" else "jobType" if listing.source_id == "jobicy" else "work_type",
+            listing.work_type,
+            "Employment arrangement is taken from the source listing.",
+            "high" if listing.work_type else "low",
+            "Employment type was not stated." if criteria["employment_type"] == "unclear" else "",
+        )
+        add_evidence(
+            "technical_role",
+            "relevant" if criteria["technical_role"] == "eligible"
+            else "unrelated" if criteria["technical_role"] == "ineligible" else "unclear",
+            "title/category", f"{listing.title} — {listing.category}",
+            "Technical relevance is not proof of candidate qualification.",
+            "medium" if technical else "low",
+        )
+        experience_match = years.group(0) if years else ""
+        add_evidence(
+            "experience_suitability", experience_status, "description/title",
+            experience_match or listing.seniority or listing.title,
+            "Experience is compared only with confirmed employment-history facts.",
+            "high" if years else "low",
+            "A specific experience threshold or confirmed candidate history is missing."
+            if experience_status == "unclear" else "",
+        )
+        add_evidence(
+            "seniority_suitability", criteria["seniority_suitability"],
+            "jobLevel" if listing.seniority else "title",
+            listing.seniority or listing.title,
+            "Provider seniority labels are retained as source evidence, not treated as an experience threshold.",
+            "medium" if listing.seniority else "low",
+            "A comparable experience threshold is not stated." if criteria["seniority_suitability"] == "unclear" else "",
+        )
+        for term, context in required_skill_mentions:
+            add_evidence(
+                f"required_skill:{term}",
+                "confirmed" if term in confirmed_terms else "unconfirmed",
+                "description", context,
+                "Required wording is distinguished from preferred or incidental skill mentions.",
+                "medium",
+                "No confirmed candidate-profile fact supports this skill." if term not in confirmed_terms else "",
+            )
+        for term, context in preferred_skill_mentions:
+            add_evidence(
+                f"preferred_skill:{term}",
+                "confirmed" if term in confirmed_terms else "not_confirmed",
+                "description", context,
+                "Preferred wording is not treated as a hard requirement.",
+                "medium",
+            )
+        for term, context in ambiguous_skill_mentions:
+            add_evidence(
+                f"skill:{term}", "ambiguous", "description", context,
+                "The nearby wording indicates both required and preferred status.",
+                "low", "Confirm whether this skill is mandatory.",
+            )
+        add_evidence(
+            "role_consistency", criteria["role_consistency"], "description",
+            listing.description[:200],
+            "Title and opening role-family language are compared conservatively.",
+            "low" if role_consistency != "consistent" else "medium",
+            "Verify the role-specific requirements because the title and opening description differ."
+            if role_conflict else "",
+        )
+        add_evidence(
+            "language_suitability", criteria["language_suitability"], "description",
+            language_match.group(0) if language_match else "",
+            "The profile has no language-proficiency field; no proficiency is inferred.",
+            "medium" if language_match else "low",
+            "Confirm language proficiency if this requirement applies." if language_match else "",
+        )
+        education_match = _EDUCATION_REQUIREMENT.search(listing.description)
+        add_evidence(
+            "education_suitability", criteria["education_suitability"], "description",
+            education_match.group(0) if education_match and education_required else "",
+            "Education requirements are assessed only against confirmed profile entries.",
+            "medium" if education_required else "low",
+            "The confirmed profile does not establish the stated education requirement."
+            if criteria["education_suitability"] == "unclear" else "",
+        )
+        add_evidence(
+            "availability", criteria["availability"], "expiryDate",
+            listing.expires_at,
+            "Only the provider-supplied expiry date is used; feed age or absence is not treated as closure.",
+            "high" if listing.expires_at else "low",
+            "No explicit expiry date is supplied." if not listing.expires_at else "",
+        )
         return Evaluation(
             eligibility=eligibility,
             criteria=criteria,
@@ -1186,6 +1627,8 @@ class EmploymentService:
             provenance=tuple(dict.fromkeys(provenance)),
             application_requirement_hints=requirement_hints,
             evaluated_at=self._timestamp(),
+            suitability=suitability,
+            criterion_evidence=tuple(criterion_evidence),
         )
 
     @staticmethod
@@ -1197,6 +1640,28 @@ class EmploymentService:
         value = "|".join(re.sub(r"\W+", " ", part.casefold()).strip()
                         for part in (listing.company, listing.title, listing.location))
         return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def _description_overlap(first: str, second: str) -> float:
+        first_words = set(re.findall(r"[a-z0-9]+", first.casefold()))
+        second_words = set(re.findall(r"[a-z0-9]+", second.casefold()))
+        if min(len(first_words), len(second_words)) < 30:
+            return 0.0
+        return len(first_words & second_words) / len(first_words | second_words)
+
+    def _possible_duplicate_id(self, listing: OpportunityListing) -> int | None:
+        company = re.sub(r"\W+", " ", listing.company.casefold()).strip()
+        if company in {"", "employer not specified", "unknown", "not specified", "n a"}:
+            return None
+        rows = self.db.execute(
+            "SELECT id, description FROM employment_opportunities "
+            "WHERE lower(company) = lower(?) ORDER BY id",
+            (listing.company,),
+        ).fetchall()
+        for row in rows:
+            if self._description_overlap(listing.description, row["description"]) >= 0.9:
+                return int(row["id"])
+        return None
 
     def _store_listing(self, listing: OpportunityListing) -> int:
         now = self._timestamp()
@@ -1211,24 +1676,26 @@ class EmploymentService:
                 self.db.execute(
                     "UPDATE employment_opportunities SET duplicate_key = ?, title = ?, company = ?, category = ?, "
                     "work_type = ?, location = ?, salary = ?, description = ?, source_url = ?, application_url = ?, "
-                    "published_at = ?, expires_at = ?, last_seen_at = ? WHERE id = ?",
+                    "published_at = ?, expires_at = ?, seniority = ?, last_seen_at = ? WHERE id = ?",
                     (key, listing.title, listing.company, listing.category, listing.work_type, listing.location,
                      listing.salary, listing.description, listing.source_url, listing.application_url,
-                    listing.published_at, listing.expires_at, now, opportunity_id),
+                    listing.published_at, listing.expires_at, listing.seniority, now, opportunity_id),
                 )
                 return opportunity_id
             duplicate = self.db.execute(
                 "SELECT id FROM employment_opportunities WHERE duplicate_key = ? ORDER BY id LIMIT 1", (key,)
             ).fetchone()
+            duplicate_id = int(duplicate["id"]) if duplicate else self._possible_duplicate_id(listing)
             cursor = self.db.execute(
                 "INSERT INTO employment_opportunities "
                 "(source, external_id, duplicate_key, duplicate_of, title, company, category, work_type, location, "
-                "salary, description, source_url, application_url, published_at, expires_at, first_seen_at, last_seen_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (listing.source_id, listing.external_id, key, int(duplicate["id"]) if duplicate else None,
+                "salary, description, source_url, application_url, published_at, expires_at, seniority, "
+                "first_seen_at, last_seen_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (listing.source_id, listing.external_id, key, duplicate_id,
                  listing.title, listing.company, listing.category, listing.work_type, listing.location,
                  listing.salary, listing.description, listing.source_url, listing.application_url,
-                 listing.published_at, listing.expires_at, now, now),
+                 listing.published_at, listing.expires_at, listing.seniority, now, now),
             )
             return int(cursor.lastrowid)
 
@@ -1241,6 +1708,19 @@ class EmploymentService:
     ) -> None:
         payload = {
             "criteria": evaluation.criteria,
+            "suitability": evaluation.suitability,
+            "criterion_evidence": [
+                {
+                    "criterion": item.criterion,
+                    "decision": item.decision,
+                    "source_field": item.source_field,
+                    "evidence": item.evidence,
+                    "confidence": item.confidence,
+                    "explanation": item.explanation,
+                    "missing_information": item.missing_information,
+                }
+                for item in evaluation.criterion_evidence
+            ],
             "reasons": evaluation.reasons,
             "profile_matches": evaluation.profile_matches,
             "document_hints": evaluation.document_hints,
@@ -1275,6 +1755,7 @@ class EmploymentService:
             description=row["description"], source_url=row["source_url"], application_url=row["application_url"],
             published_at=row["published_at"],
             expires_at=row["expires_at"],
+            seniority=row["seniority"],
         )
         profile_fingerprint = self._profile_fingerprint(preferences)
         evaluation = self._evaluate(
@@ -1456,6 +1937,7 @@ class EmploymentService:
                 not isinstance(key, str) or not isinstance(value, str) for key, value in criteria.items()
             ):
                 raise ValidationError("Stored employment evaluation history has an invalid format.")
+            criterion_evidence = self._decode_criterion_evidence(data.get("criterion_evidence", []))
             history.append(Evaluation(
                 eligibility=row["eligibility"],
                 criteria=criteria,
@@ -1469,8 +1951,33 @@ class EmploymentService:
                 provenance=text_items("provenance"),
                 application_requirement_hints=text_items("application_requirement_hints"),
                 evaluated_at=row["evaluated_at"],
+                suitability=data.get("suitability", "unassessed"),
+                criterion_evidence=criterion_evidence,
             ))
         return history
+
+    @staticmethod
+    def _decode_criterion_evidence(raw) -> tuple[CriterionEvidence, ...]:
+        if not isinstance(raw, list):
+            raise ValidationError("Stored employment criterion evidence has an invalid format.")
+        evidence = []
+        required_fields = ("criterion", "decision", "source_field", "evidence", "confidence", "explanation")
+        for item in raw:
+            if not isinstance(item, dict) or any(not isinstance(item.get(key), str) for key in required_fields):
+                raise ValidationError("Stored employment criterion evidence has an invalid format.")
+            missing = item.get("missing_information", "")
+            if not isinstance(missing, str):
+                raise ValidationError("Stored employment criterion evidence has an invalid format.")
+            evidence.append(CriterionEvidence(
+                criterion=item["criterion"],
+                decision=item["decision"],
+                source_field=item["source_field"],
+                evidence=item["evidence"],
+                confidence=item["confidence"],
+                explanation=item["explanation"],
+                missing_information=missing,
+            ))
+        return tuple(evidence)
 
     @staticmethod
     def _opportunity_fingerprint(record: OpportunityRecord) -> str:
@@ -1478,6 +1985,7 @@ class EmploymentService:
             record.source_id, record.external_id, record.title, record.company, record.location,
             record.work_type, record.salary, record.description, record.source_url, record.application_url,
             record.expires_at,
+            record.seniority,
         )
         return hashlib.sha256(EmploymentService._json(contents).encode("utf-8")).hexdigest()
 
@@ -1889,6 +2397,8 @@ class EmploymentService:
                 provenance=tuple(data.get("provenance", ())),
                 application_requirement_hints=tuple(data.get("application_requirement_hints", ())),
                 evaluated_at=evaluation_row["evaluated_at"],
+                suitability=data.get("suitability", "unassessed"),
+                criterion_evidence=self._decode_criterion_evidence(data.get("criterion_evidence", [])),
             )
         evaluation_stale = False
         if evaluation_row:
@@ -1915,6 +2425,7 @@ class EmploymentService:
             application_status=row["application_status"], notes=row["notes"], deadline=row["deadline"],
             duplicate_of=int(row["duplicate_of"]) if row["duplicate_of"] is not None else None,
             last_seen_at=row["last_seen_at"],
+            seniority=row["seniority"],
             availability_status=availability_status,
             availability_verified_at=availability_verified_at,
             evaluation_stale=evaluation_stale,
@@ -1939,7 +2450,10 @@ class EmploymentService:
                 {"eligible": 0, "unclear": 1, "ineligible": 2}.get(
                     record.evaluation.eligibility if record.evaluation else "unclear", 1
                 ),
-                -(record.evaluation.score if record.evaluation else 0),
+                {"strong": 0, "potential": 1, "limited": 2, "unassessed": 3}.get(
+                    record.evaluation.suitability if record.evaluation else "unassessed", 3
+                ),
+                -len(record.evaluation.profile_matches) if record.evaluation else 0,
                 -record.id,
             ),
         )
