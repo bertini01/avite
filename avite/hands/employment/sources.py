@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from html import unescape
 from html.parser import HTMLParser
 from typing import Protocol
 from urllib.parse import urlsplit
@@ -16,9 +17,16 @@ REMOTIVE_API_URL = "https://remotive.com/api/remote-jobs?category=software-dev&l
 REMOTIVE_MIN_INTERVAL_SECONDS = 6 * 60 * 60
 REMOTIVE_MAX_REQUESTS_PER_DAY = 4
 REMOTIVE_HOSTS = frozenset({"remotive.com"})
+JOBICY_API_URL = "https://jobicy.com/api/jobs?count=25&industry=engineering,data-science"
+JOBICY_STATUS_URL = "https://jobicy.com/api/jobs/status"
+JOBICY_MIN_INTERVAL_SECONDS = 6 * 60 * 60
+JOBICY_MAX_REQUESTS_PER_DAY = 4
+JOBICY_HOSTS = frozenset({"jobicy.com"})
 TECHNICAL_CATEGORIES = frozenset({
     "software development", "information technology", "data and analytics",
+    "software engineering", "data science & analytics",
 })
+SOURCE_NAMES = {"remotive": "Remotive", "jobicy": "Jobicy"}
 
 
 class EmploymentSourceError(Exception):
@@ -77,6 +85,19 @@ def _remotive_url(value: object) -> str:
     return url
 
 
+def _jobicy_url(value: object) -> str:
+    if not isinstance(value, str):
+        raise EmploymentSourceError("Jobicy returned a listing without a valid URL.")
+    try:
+        url = normalize_web_url(value)
+    except AviteError as exc:
+        raise EmploymentSourceError("Jobicy returned a listing without a valid URL.") from exc
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.hostname not in JOBICY_HOSTS or not parts.path.startswith("/jobs/"):
+        raise EmploymentSourceError("Jobicy returned a listing URL outside its own HTTPS job pages.")
+    return url
+
+
 def _application_url(html: str) -> str | None:
     parser = _ApplicationLinkParser()
     parser.feed(html)
@@ -98,6 +119,7 @@ def _application_url(html: str) -> str | None:
 def _description(value: object) -> tuple[str, str | None]:
     if not isinstance(value, str):
         return "", None
+    value = unescape(value)
     application_url = _application_url(value)
     if "<" in value and ">" in value:
         extracted = extract_builtin(value).text
@@ -170,3 +192,92 @@ class RemotiveSource:
         if not listings:
             raise EmploymentSourceError("Remotive returned no usable software, IT or data/analytics listings.")
         return listings
+
+
+class JobicySource:
+    source_id = "jobicy"
+    display_name = "Jobicy"
+    min_interval_seconds = JOBICY_MIN_INTERVAL_SECONDS
+    max_requests_per_day = JOBICY_MAX_REQUESTS_PER_DAY
+
+    def __init__(self, fetcher: Fetcher) -> None:
+        self.fetcher = fetcher
+
+    def _request_json(self, url: str) -> dict:
+        result = self.fetcher.fetch_api(
+            url,
+            allowed_hosts=JOBICY_HOSTS,
+            min_interval=self.min_interval_seconds,
+            max_bytes=2_000_000,
+            user_agent="Avite local employment discovery",
+        )
+        if not result.ok:
+            raise EmploymentSourceError(f"Jobicy API request failed ({result.outcome.value}).")
+        try:
+            payload = json.loads(result.text or "")
+        except (json.JSONDecodeError, TypeError):
+            raise EmploymentSourceError("Jobicy returned invalid JSON.") from None
+        if not isinstance(payload, dict):
+            raise EmploymentSourceError("Jobicy returned an unexpected response.")
+        return payload
+
+    def fetch(self) -> list[OpportunityListing]:
+        payload = self._request_json(JOBICY_API_URL)
+        jobs = payload.get("jobs")
+        if not isinstance(jobs, list):
+            raise EmploymentSourceError("Jobicy returned an unexpected jobs response.")
+
+        listings: list[OpportunityListing] = []
+        for job in jobs:
+            if not isinstance(job, dict):
+                continue
+            external_id = str(job.get("id", "")).strip()
+            title = _text(job.get("jobTitle"), 300)
+            if not external_id or not external_id.isdigit() or not title:
+                continue
+            raw_industries = job.get("jobIndustry", [])
+            industries = tuple(_text(item, 120) for item in raw_industries if isinstance(item, str)) \
+                if isinstance(raw_industries, list) else ()
+            category = ", ".join(industries)
+            if not any(item.casefold() in TECHNICAL_CATEGORIES for item in industries):
+                continue
+            try:
+                source_url = _jobicy_url(job.get("url"))
+            except EmploymentSourceError:
+                continue
+            raw_types = job.get("jobType", [])
+            work_types = tuple(_text(item, 80) for item in raw_types if isinstance(item, str)) \
+                if isinstance(raw_types, list) else ()
+            raw_description = job.get("jobDescription") or job.get("jobExcerpt") or ""
+            description, application_url = _description(raw_description)
+            tags = tuple(_text(item, 80) for item in industries)
+            listings.append(OpportunityListing(
+                source_id=self.source_id,
+                external_id=external_id,
+                title=title,
+                company=_text(job.get("companyName"), 200) or "Employer not specified",
+                category=category,
+                work_type=", ".join(work_types),
+                location=_text(job.get("jobGeo"), 500),
+                salary=_text(job.get("jobSalary"), 300),
+                description=description,
+                source_url=source_url,
+                application_url=application_url,
+                published_at=_text(job.get("jobPublishedAt") or job.get("jobPostedAt"), 80),
+                tags=tags,
+            ))
+        if not listings:
+            raise EmploymentSourceError("Jobicy returned no usable software-engineering or data-science listings.")
+        return listings
+
+    def check_status(self, external_id: str) -> str:
+        if not external_id.isdigit():
+            raise EmploymentSourceError("Jobicy status checks require a numeric listing ID.")
+        payload = self._request_json(f"{JOBICY_STATUS_URL}?ids={external_id}")
+        jobs = payload.get("jobs")
+        if isinstance(jobs, list):
+            for item in jobs:
+                if isinstance(item, dict) and str(item.get("id")) == external_id:
+                    value = item.get("status")
+                    return value if value in {"active", "closed", "unknown"} else "unknown"
+        return "unknown"

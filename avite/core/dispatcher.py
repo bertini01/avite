@@ -20,6 +20,7 @@ from avite.errors import AviteError, ValidationError
 from avite.hands.browser.web import WebsiteOpener
 from avite.hands.communications.email_drafts import EmailDraftService
 from avite.hands.desktop.launcher import AppLauncher
+from avite.hands.employment.sources import SOURCE_NAMES
 from avite.memory.backups import BackupService
 from avite.memory.models import ApprovalRequest, ApprovalStatus
 from avite.memory.models import MemoryCategory
@@ -86,7 +87,7 @@ Avite commands
   employment docs list|use|none|add <type> "<path>"
   employment profile show|memories|use-memory <id>|add <field> | <text>|remove <entry id>
   employment filters show|set <filter> <value>
-  employment show|save|dismiss|interesting|evaluate|history <opportunity id>
+  employment show|save|dismiss|interesting|evaluate|history|verify <opportunity id>
   employment note <id> | <private note> | deadline <id> YYYY-MM-DD
   employment application <id> <manual status>
   queue [all]                Pending approval requests (or the full history)
@@ -102,8 +103,9 @@ Avite commands
   help                       This list
   exit                       Quit
 
-Approving a draft records your decision only. Avite cannot send email or any
-other message."""
+Approving a draft records your decision only. No email sender is configured.
+Employment submissions require an explicit, channel-specific approval and an
+integrated permitted submitter; otherwise use the manual handoff."""
 
 
 class Dispatcher:
@@ -1116,6 +1118,20 @@ class Dispatcher:
             record = service.reevaluate(args["id"])
             return CommandResult(True, self._employment_record_text(record), data=record,
                                  audit_details={"opportunity_id": args["id"], "reevaluated": True})
+        if action == "verify":
+            record = service.verify_availability(args["id"])
+            return CommandResult(
+                True,
+                f"Source status for opportunity #{record.id}: {record.availability_status} "
+                f"(checked {record.availability_verified_at}).\n"
+                + self._employment_record_text(record),
+                data=record,
+                audit_details={
+                    "opportunity_id": record.id,
+                    "availability_status": record.availability_status,
+                    "checked_at": record.availability_verified_at,
+                },
+            )
         if action == "history":
             history = service.evaluation_history(args["id"])
             lines = [f"Evaluation history for opportunity #{args['id']} ({len(history)}):"]
@@ -1133,6 +1149,9 @@ class Dispatcher:
                     lines.append("     Unverified document hints: " + "; ".join(evaluation.document_hints[:5]))
                 if evaluation.missing_skills:
                     lines.append("     Not found in confirmed evidence: " + "; ".join(evaluation.missing_skills[:4]))
+                if evaluation.application_requirement_hints:
+                    lines.append("     Possible required documents: " +
+                                 "; ".join(evaluation.application_requirement_hints[:4]))
             return CommandResult(
                 True, "\n".join(lines), data=history,
                 audit_details={"opportunity_id": args["id"], "evaluation_count": len(history)},
@@ -1182,9 +1201,24 @@ class Dispatcher:
                 lines.append("  Warning: " + "; ".join(evaluation.warnings[:2]))
             if evaluation.provenance:
                 lines.append("  Evidence provenance: " + "; ".join(evaluation.provenance[:5]))
+            lines.append(
+                "  Employer identity: " + evaluation.criteria.get("employer_identity", "unverified")
+                + "; application destination: "
+                + evaluation.criteria.get("application_destination", "unverified") + "."
+            )
+            if evaluation.application_requirement_hints:
+                lines.append(
+                    "  Possible required documents: "
+                    + "; ".join(evaluation.application_requirement_hints[:4])
+                )
         if record.duplicate_of is not None:
             lines.append(f"  Possible duplicate of opportunity #{record.duplicate_of}.")
-        lines.append(f"  Source: Remotive — {record.source_url}")
+        source_name = SOURCE_NAMES.get(record.source_id, record.source_id)
+        lines.append(f"  Source: {source_name} — {record.source_url}")
+        lines.append(
+            f"  Source availability: {record.availability_status}"
+            + (f" (checked {record.availability_verified_at})" if record.availability_verified_at else "")
+        )
         lines.append(
             f"  Application details: {record.application_url or 'follow the source listing (not independently verified)'}"
         )

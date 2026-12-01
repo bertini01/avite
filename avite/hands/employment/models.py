@@ -32,6 +32,7 @@ class Evaluation:
     unclear_requirements: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()
     provenance: tuple[str, ...] = ()
+    application_requirement_hints: tuple[str, ...] = ()
     evaluated_at: str = ""
 
 
@@ -56,6 +57,8 @@ class OpportunityRecord:
     deadline: str | None
     duplicate_of: int | None
     last_seen_at: str
+    availability_status: str = "unknown"
+    availability_verified_at: str | None = None
     evaluation: Evaluation | None = None
 
 

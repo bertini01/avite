@@ -34,7 +34,7 @@ from avite.security.approvals import ApprovalService
 from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
 from avite.hands.employment.service import EmploymentService
-from avite.hands.employment.sources import RemotiveSource
+from avite.hands.employment.sources import JobicySource, RemotiveSource
 
 log = logging.getLogger(__name__)
 
@@ -87,11 +87,6 @@ def build_app(
     db = Database(settings.db_path)
     backups = BackupService(db, settings.backups_dir)
     backup_warning = None
-    try:
-        backups.ensure_daily_backup()
-    except BackupError as exc:
-        backup_warning = f"Automatic daily backup unavailable: {exc}"
-        log.warning("%s", backup_warning)
     audit = AuditLog(db)
     memory = PersonalMemory(MemoryRepository(db))
     drafts = DraftRepository(db)
@@ -131,8 +126,14 @@ def build_app(
     research_fetcher = fetcher if fetcher is not None else Fetcher(contact=settings.research_contact)  # R1 + R2
     research_library = ResearchLibrary(SourceRepository(db), research_fetcher)
     employment = EmploymentService(
-        db, settings.employment_dir, memory.repo, (RemotiveSource(research_fetcher),),
+        db, settings.employment_dir, memory.repo,
+        (RemotiveSource(research_fetcher), JobicySource(research_fetcher)),
     )
+    try:
+        backups.ensure_daily_backup()
+    except BackupError as exc:
+        backup_warning = f"Automatic daily backup unavailable: {exc}"
+        log.warning("%s", backup_warning)
     research_model = evidence_classifier = None
     evidence_store = EvidenceStore(db)
     if model_manager is not None:

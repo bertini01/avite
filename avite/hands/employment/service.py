@@ -12,6 +12,7 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Iterable
+from urllib.parse import urlsplit
 
 from avite.errors import ValidationError
 from avite.hands.employment.models import (
@@ -53,10 +54,29 @@ _FIXED_SCHEDULE = re.compile(
 )
 _FLEXIBLE_SCHEDULE = re.compile(
     r"\b(?:flexible hours|flexible schedule|async(?:hronous)?|set your own hours|"
-    r"choose your own hours|work on your own schedule|part[\s-]?time)\b",
+    r"choose your own hours|work on your own schedule|accommodate(?:s|d)? (?:your )?"
+    r"(?:university|classes|studies)|work around (?:your )?(?:classes|studies))\b",
     re.I,
 )
 _UNPAID = re.compile(r"\b(?:unpaid|volunteer(?:ing)?|no compensation|expenses only)\b", re.I)
+_PAID_EXPLICIT = re.compile(
+    r"\b(?:paid position|paid role|paid contract|paid opportunity|hourly wage|salary provided)\b", re.I,
+)
+_PAID_AMOUNT = re.compile(
+    r"(?:[$€£]\s?\d[\d,]*(?:\.\d+)?|\b(?:USD|EUR|GBP|RWF|CAD|AUD)\s?\d[\d,]*(?:\.\d+)?\b"
+    r"|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|RWF|CAD|AUD)\b)",
+    re.I,
+)
+_DOC_REQUIREMENTS = {
+    "CV/resume": re.compile(r"\b(?:cv|resume|résumé|curriculum vitae)\b", re.I),
+    "portfolio": re.compile(r"\bportfolio\b", re.I),
+    "certificate": re.compile(r"\b(?:certificate|certification)\b", re.I),
+    "cover letter": re.compile(r"\bcover letter\b", re.I),
+    "references": re.compile(r"\breferences?\b", re.I),
+}
+_REQUIRED_LANGUAGE = re.compile(
+    r"\b(?:required|must (?:include|attach|submit|provide)|please (?:include|attach|submit))\b", re.I,
+)
 _SCAM_TERMS = re.compile(
     r"\b(?:pay (?:a )?(?:fee|deposit)|payment to apply|buy (?:your )?(?:equipment|laptop)|"
     r"gift cards?|cryptocurrency|crypto payment)\b",
@@ -129,12 +149,89 @@ class EmploymentService:
             self.workspace / "applications",
         ):
             directory.mkdir(parents=True, exist_ok=True)
+        self._backfill_document_contents()
         readme = self.workspace / "README.txt"
         if not readme.exists():
             try:
                 readme.write_text(_WORKSPACE_README, encoding="utf-8")
             except FileExistsError:
                 pass
+
+    def _backfill_document_contents(self) -> None:
+        rows = self.db.execute(
+            "SELECT d.id, d.stored_name, d.content_sha256, c.content, c.content_sha256 AS stored_sha256 "
+            "FROM employment_documents d LEFT JOIN employment_document_contents c ON c.document_id = d.id "
+            "ORDER BY d.id"
+        ).fetchall()
+        pending = []
+        for row in rows:
+            if row["content"] is not None:
+                content = bytes(row["content"])
+                digest = hashlib.sha256(content).hexdigest()
+                if digest != row["content_sha256"] or digest != row["stored_sha256"]:
+                    raise ValidationError(
+                        f"Stored document #{row['id']} failed its content fingerprint check; no data was changed."
+                    )
+                continue
+            path = self._document_path(row["stored_name"])
+            try:
+                content = path.read_bytes()
+            except OSError:
+                continue
+            digest = hashlib.sha256(content).hexdigest()
+            if len(content) <= MAX_DOCUMENT_BYTES and digest == row["content_sha256"]:
+                pending.append((content, digest, int(row["id"])))
+        if pending:
+            with self.db.transaction():
+                for content, digest, document_id in pending:
+                    self.db.execute(
+                        "INSERT INTO employment_document_contents (document_id, content, content_sha256) "
+                        "VALUES (?, ?, ?)",
+                        (document_id, content, digest),
+                    )
+
+    def _document_blob(self, document_id: int, expected_sha256: str) -> bytes | None:
+        row = self.db.execute(
+            "SELECT content, content_sha256 FROM employment_document_contents WHERE document_id = ?",
+            (document_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        content = bytes(row["content"])
+        digest = hashlib.sha256(content).hexdigest()
+        if digest != expected_sha256 or digest != row["content_sha256"]:
+            raise ValidationError(
+                f"Stored document #{document_id} failed its content fingerprint check; it was not used."
+            )
+        return content
+
+    def _restore_missing_document_file(self, document_id: int, stored_name: str, expected_sha256: str) -> Path:
+        path = self._document_path(stored_name)
+        if path.exists():
+            return path
+        content = self._document_blob(document_id, expected_sha256)
+        if content is None:
+            return path
+        temp_path: Path | None = None
+        try:
+            fd, temp_name = tempfile.mkstemp(prefix=".restore-", suffix=".tmp", dir=self.documents_dir)
+            temp_path = Path(temp_name)
+            with os.fdopen(fd, "wb") as target:
+                target.write(content)
+                target.flush()
+                os.fsync(target.fileno())
+            try:
+                os.link(temp_path, path)
+            except FileExistsError:
+                pass
+            return path
+        except OSError as exc:
+            raise ValidationError(
+                f"Document #{document_id} is safely stored in Avite's database but could not be restored to its folder."
+            ) from exc
+        finally:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
 
     def _now(self) -> datetime:
         value = self.clock()
@@ -316,7 +413,9 @@ class EmploymentService:
         rows = self.db.execute("SELECT * FROM employment_documents ORDER BY id").fetchall()
         results = []
         for row in rows:
-            path = self._document_path(row["stored_name"])
+            path = self._restore_missing_document_file(
+                int(row["id"]), row["stored_name"], row["content_sha256"]
+            )
             actual_hash = self._file_hash(path)
             results.append({
                 "id": int(row["id"]),
@@ -405,6 +504,11 @@ class EmploymentService:
                          self._timestamp()),
                     )
                     document_id = int(cursor.lastrowid)
+                    self.db.execute(
+                        "INSERT INTO employment_document_contents (document_id, content, content_sha256) "
+                        "VALUES (?, ?, ?)",
+                        (document_id, target_path.read_bytes(), fingerprint),
+                    )
             except BaseException:
                 target_path.unlink(missing_ok=True)
                 raise
@@ -451,7 +555,10 @@ class EmploymentService:
         state = []
         integrity_ok = True
         for row in rows:
-            actual_hash = self._file_hash(self._document_path(row["stored_name"]))
+            path = self._restore_missing_document_file(
+                int(row["id"]), row["stored_name"], row["content_sha256"]
+            )
+            actual_hash = self._file_hash(path)
             if actual_hash != row["content_sha256"]:
                 integrity_ok = False
             state.append((int(row["id"]), row["content_sha256"], actual_hash))
@@ -496,7 +603,9 @@ class EmploymentService:
         warnings: list[str] = []
         total_chars = 0
         for row in rows:
-            path = self._document_path(row["stored_name"])
+            path = self._restore_missing_document_file(
+                int(row["id"]), row["stored_name"], row["content_sha256"]
+            )
             try:
                 raw = path.read_bytes()
             except OSError:
@@ -558,6 +667,17 @@ class EmploymentService:
     def _has_phrase(text: str, phrase: str) -> bool:
         escaped = re.escape(phrase).replace(r"\ ", r"\s+")
         return re.search(rf"(?<!\w){escaped}(?!\w)", text, re.I) is not None
+
+    @staticmethod
+    def _application_requirement_hints(description: str) -> tuple[str, ...]:
+        hints = []
+        for document, pattern in _DOC_REQUIREMENTS.items():
+            for match in pattern.finditer(description):
+                context = description[max(0, match.start() - 100):min(len(description), match.end() + 100)]
+                if _REQUIRED_LANGUAGE.search(context):
+                    hints.append(f"{document} may be required; confirm the exact instruction on the source listing.")
+                    break
+        return tuple(hints)
 
     @staticmethod
     def _eligibility_location(location: str, home_country: str) -> tuple[str, str]:
@@ -627,9 +747,17 @@ class EmploymentService:
         criteria["location"] = location_status
 
         lower_text = job_text
-        compensation_status = "eligible" if listing.salary.strip() or re.search(r"\bpaid\b", lower_text) else "unclear"
-        if _UNPAID.search(lower_text):
-            compensation_status = "ineligible" if preferences["paid_only"] else "unclear"
+        compensation_text = " ".join((listing.salary, listing.description, listing.work_type, listing.title))
+        unpaid_evidence = bool(_UNPAID.search(compensation_text))
+        paid_evidence = bool(_PAID_AMOUNT.search(compensation_text) or _PAID_EXPLICIT.search(compensation_text))
+        if unpaid_evidence and paid_evidence:
+            compensation_status = "unclear"
+        elif unpaid_evidence:
+            compensation_status = "unpaid"
+        elif paid_evidence:
+            compensation_status = "paid"
+        else:
+            compensation_status = "unclear"
         criteria["compensation"] = compensation_status
 
         internship = re.search(r"\bintern(?:ship)?\b", job_text, re.I) is not None
@@ -639,20 +767,29 @@ class EmploymentService:
 
         fixed_schedule = bool(_FIXED_SCHEDULE.search(lower_text))
         flexible_schedule = bool(_FLEXIBLE_SCHEDULE.search(lower_text))
-        full_time = "full" in listing.work_type.casefold() and "time" in listing.work_type.casefold()
         if fixed_schedule and preferences["avoid_fixed_full_time"]:
-            schedule_status = "ineligible"
-        elif flexible_schedule or "part" in listing.work_type.casefold() or "freelance" in listing.work_type.casefold():
+            schedule_status = "unclear" if flexible_schedule else "ineligible"
+        elif flexible_schedule:
             schedule_status = "eligible"
-        elif full_time or preferences["university_schedule"]:
-            schedule_status = "unclear"
         else:
-            schedule_status = "eligible"
+            schedule_status = "unclear"
         criteria["schedule"] = schedule_status
 
         technical = any(self._has_phrase(job_text, term) for term in SKILL_TERMS) \
             or listing.category.casefold() in TECHNICAL_CATEGORIES
         criteria["technical_role"] = "eligible" if technical else "unclear"
+        criteria["employer_identity"] = (
+            "identified_unverified" if listing.company and listing.company != "Employer not specified" else "missing"
+        )
+        application_host = (urlsplit(listing.application_url).hostname or "").casefold() \
+            if listing.application_url else ""
+        source_host = (urlsplit(listing.source_url).hostname or "").casefold()
+        if not application_host:
+            criteria["application_destination"] = "source_listing_handoff"
+        elif application_host == source_host:
+            criteria["application_destination"] = "source_site_link_unverified"
+        else:
+            criteria["application_destination"] = "external_unverified"
         hard_criteria = ["location"]
         if preferences["paid_only"]:
             hard_criteria.append("compensation")
@@ -660,9 +797,12 @@ class EmploymentService:
             hard_criteria.append("internships")
         if preferences["avoid_fixed_full_time"] or preferences["university_schedule"]:
             hard_criteria.append("schedule")
-        if any(criteria[key] == "ineligible" for key in hard_criteria):
+        if (
+            any(criteria[key] == "ineligible" for key in hard_criteria)
+            or preferences["paid_only"] and compensation_status == "unpaid"
+        ):
             eligibility = "ineligible"
-        elif all(criteria[key] == "eligible" for key in hard_criteria):
+        elif all(criteria[key] in {"eligible", "paid"} for key in hard_criteria):
             eligibility = "eligible"
         else:
             eligibility = "unclear"
@@ -679,12 +819,16 @@ class EmploymentService:
         else:
             reasons.append(location_reason)
         if criteria["schedule"] == "eligible":
-            reasons.append("The listing indicates schedule flexibility or non-full-time work.")
+            reasons.append("The listing explicitly describes schedule flexibility or accommodation.")
         elif criteria["schedule"] == "ineligible":
             reasons.append("The listing states a fixed schedule that conflicts with the configured preference.")
         elif criteria["schedule"] == "unclear":
             reasons.append("The listing does not establish compatibility with the university schedule.")
-        if criteria["compensation"] == "unclear":
+        if criteria["compensation"] == "paid":
+            reasons.append("The listing provides explicit pay evidence; independently verify the amount and terms.")
+        elif criteria["compensation"] == "unpaid":
+            reasons.append("The listing explicitly describes the opportunity as unpaid.")
+        else:
             reasons.append("Compensation is not stated clearly.")
         if criteria["internships"] == "ineligible":
             reasons.append("Internships are excluded by the current preference.")
@@ -694,7 +838,7 @@ class EmploymentService:
         score = min(20, len(profile_matches) * 5)
         score += 20 if technical and preferences["technical_priority"] else 0
         score += 20 if location_status == "eligible" else 0
-        score += 10 if compensation_status == "eligible" else 0
+        score += 10 if compensation_status == "paid" else 0
         score += 15 if schedule_status == "eligible" else 0
         score += min(5, len(doc_hints))
         if re.search(r"\b(?:entry.level|junior|graduate|early.career)\b", lower_text):
@@ -706,6 +850,8 @@ class EmploymentService:
             unclear.append("Schedule and weekly hours need confirmation.")
         if criteria["compensation"] == "unclear":
             unclear.append("Compensation amount or paid status needs confirmation.")
+        elif criteria["compensation"] == "paid":
+            unclear.append("Confirm the compensation amount, currency, and payment terms with the employer.")
         education_words = _EDUCATION_REQUIREMENT.findall(listing.description)
         if education_words:
             confirmed_education = " ".join(
@@ -718,8 +864,15 @@ class EmploymentService:
         if years and not any(entry.get("field") == "employment_experience" for entry in profile_entries):
             unclear.append(f"Listing requests {years.group(1)} years of experience; the profile has no confirmed work history.")
 
-        warnings = ["Employer and posting are not independently verified; confirm details on the employer's site."]
-        if not listing.company or listing.company == "Employer not specified":
+        requirement_hints = self._application_requirement_hints(listing.description)
+        warnings = ["The employer identity and posting authenticity have not been independently verified."]
+        if criteria["application_destination"] == "external_unverified":
+            warnings.append("The external application destination is separate from the source listing and unverified.")
+        elif criteria["application_destination"] == "source_site_link_unverified":
+            warnings.append("The application link stays on the source site and is unverified.")
+        else:
+            warnings.append("Only the source listing destination is available; confirm its application handoff.")
+        if criteria["employer_identity"] == "missing":
             warnings.append("The listing does not identify an employer.")
         if _SCAM_TERMS.search(listing.description):
             warnings.append("The listing contains language commonly associated with job-payment scams; verify independently.")
@@ -738,6 +891,7 @@ class EmploymentService:
             unclear_requirements=tuple(dict.fromkeys(unclear + document_warnings)),
             warnings=tuple(warnings),
             provenance=tuple(dict.fromkeys(provenance)),
+            application_requirement_hints=requirement_hints,
             evaluated_at=self._timestamp(),
         )
 
@@ -763,7 +917,7 @@ class EmploymentService:
                     "published_at = ?, last_seen_at = ? WHERE id = ?",
                     (key, listing.title, listing.company, listing.category, listing.work_type, listing.location,
                      listing.salary, listing.description, listing.source_url, listing.application_url,
-                     listing.published_at, now, opportunity_id),
+                    listing.published_at, now, opportunity_id),
                 )
                 return opportunity_id
             duplicate = self.db.execute(
@@ -797,6 +951,7 @@ class EmploymentService:
             "unclear_requirements": evaluation.unclear_requirements,
             "warnings": evaluation.warnings,
             "provenance": evaluation.provenance,
+            "application_requirement_hints": evaluation.application_requirement_hints,
             "evaluated_at": evaluation.evaluated_at,
         }
         with self.db.transaction():
@@ -912,6 +1067,37 @@ class EmploymentService:
             raise ValidationError(f"Opportunity #{opportunity_id} was not found.")
         return record
 
+    def verify_availability(self, opportunity_id: int) -> OpportunityRecord:
+        record = self.get_opportunity(opportunity_id)
+        if record is None:
+            raise ValidationError(f"Opportunity #{opportunity_id} was not found.")
+        source = next((item for item in self.sources if item.source_id == record.source_id), None)
+        checker = getattr(source, "check_status", None) if source is not None else None
+        if not callable(checker):
+            raise ValidationError(
+                f"{record.source_id} has no documented status-check endpoint; verify this listing at its source URL."
+            )
+        permitted, reason = self._source_attempt(source)
+        if not permitted:
+            raise ValidationError(reason)
+        try:
+            status = checker(record.external_id)
+        except EmploymentSourceError as exc:
+            raise ValidationError(f"{source.display_name} could not verify this listing: {exc}") from exc
+        if status not in {"active", "closed", "unknown"}:
+            raise ValidationError(f"{source.display_name} returned an invalid listing status.")
+        checked_at = self._timestamp()
+        with self.db.transaction():
+            self.db.execute(
+                "UPDATE employment_opportunities SET availability_status = ?, availability_verified_at = ? "
+                "WHERE id = ?",
+                (status, checked_at, opportunity_id),
+            )
+        refreshed = self.get_opportunity(opportunity_id)
+        if refreshed is None:
+            raise ValidationError(f"Opportunity #{opportunity_id} was not found after its status check.")
+        return refreshed
+
     def evaluation_history(self, opportunity_id: int) -> list[Evaluation]:
         exists = self.db.execute(
             "SELECT 1 FROM employment_opportunities WHERE id = ?", (opportunity_id,)
@@ -954,6 +1140,7 @@ class EmploymentService:
                 unclear_requirements=text_items("unclear_requirements"),
                 warnings=text_items("warnings"),
                 provenance=text_items("provenance"),
+                application_requirement_hints=text_items("application_requirement_hints"),
                 evaluated_at=row["evaluated_at"],
             ))
         return history
@@ -981,6 +1168,7 @@ class EmploymentService:
                 unclear_requirements=tuple(data.get("unclear_requirements", ())),
                 warnings=tuple(data.get("warnings", ())),
                 provenance=tuple(data.get("provenance", ())),
+                application_requirement_hints=tuple(data.get("application_requirement_hints", ())),
                 evaluated_at=evaluation_row["evaluated_at"],
             )
         return OpportunityRecord(
@@ -991,7 +1179,10 @@ class EmploymentService:
             published_at=row["published_at"], disposition=row["disposition"],
             application_status=row["application_status"], notes=row["notes"], deadline=row["deadline"],
             duplicate_of=int(row["duplicate_of"]) if row["duplicate_of"] is not None else None,
-            last_seen_at=row["last_seen_at"], evaluation=evaluation,
+            last_seen_at=row["last_seen_at"],
+            availability_status=row["availability_status"],
+            availability_verified_at=row["availability_verified_at"],
+            evaluation=evaluation,
         )
 
     def list_opportunities(self, *, saved_only: bool = False) -> list[OpportunityRecord]:

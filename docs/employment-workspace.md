@@ -1,7 +1,9 @@
 # Employment workspace
 
 Avite's employment tools discover, evaluate and organize opportunities. They do
-not create CVs or cover letters, and they never submit applications.
+not create or edit CVs or cover letters. Application preparation, explicit
+approval and submission are not implemented yet; application status is tracked
+manually, and no application is sent.
 
 ## Local workspace
 
@@ -42,6 +44,8 @@ Run `employment setup` or `employment discover`. Before matching, choose one:
 Avite asks again if the active document inventory changes. A changed document
 makes prior evaluations potentially stale. Text extracted from documents is
 only an unverified hint; it never becomes a confirmed qualification by itself.
+Possible CV, certificate or portfolio requirements are heuristic hints only;
+confirm the exact requirements on the original listing.
 Review the candidate profile with `employment profile show` and add or correct
 facts explicitly.
 
@@ -98,33 +102,45 @@ employment saved
 ```
 
 Application status is recorded manually. `employment discover` refreshes the
-source feed when permitted by its rate limit. Listings returned in the active
-feed are marked seen; a saved listing absent from a limited feed is **not**
-declared closed and must be checked at its source.
+source feeds when permitted by their rate limits. Listings returned by a feed
+are marked seen, not verified open; a saved listing absent from a limited feed
+is **not** declared closed. Use `employment verify <id>` for a supported source
+status check; unsupported or inconclusive checks remain unknown.
 
 Eligibility is separate from the evidence score. Location, compensation,
 internship and schedule checks report `eligible`, `ineligible` or `unclear`.
 A worldwide listing without explicit Rwanda/Africa eligibility stays unclear.
-The score explains matching evidence; it does not predict hiring success.
-Descriptions, employer claims and application links are untrusted and must be
-verified on the employer's own site.
-The current evaluator does not identify mandatory CV/certificate types from a
-listing; inspect the original listing and the local document inventory for that.
+Pay and schedule fit also remain unclear without explicit evidence. The score
+explains matching evidence; it does not predict hiring success. Descriptions,
+employer claims and application links are untrusted and must be verified on the
+employer's own site.
 
 ## Source and privacy
 
-The first adapter uses Remotive's documented public JSON API:
+Remotive's documented public JSON API:
 
 - [Remotive API documentation and terms](https://github.com/remotive-com/remote-jobs-api)
 - [Remotive API endpoint](https://remotive.com/api/remote-jobs)
 
+Jobicy's documented public job API and status endpoint:
+
+- [Jobicy public API documentation](https://jobicy.com/api)
+- [Jobicy job listings endpoint](https://jobicy.com/api/jobs?count=25&industry=engineering,data-science)
+- [Jobicy job status endpoint](https://jobicy.com/api/jobs/status)
+
 Remotive asks API users to retain its attribution and direct listing link. Its
 public API is delayed by 24 hours, advises no more than four requests per day,
 and blocks excessive requests. Avite uses a six-hour minimum interval and a
-persistent four-request daily cap. Only a fixed software-development category
-request is sent; because the live feed included out-of-category results, Avite
-also filters results locally to Software Development, Information Technology
-and Data and Analytics. Candidate profile and document contents are never sent.
+persistent four-request daily cap.
+
+Jobicy's public jobs API is also used. Its API documentation permits job
+discovery and automated workflows, requires attribution and the Jobicy listing
+link, and exposes a status endpoint. Avite retains those source links, applies
+a six-hour minimum interval and a persistent four-request daily cap, and uses
+the status endpoint only for explicit active/closed/unknown evidence. Its feed's
+public location taxonomy does not establish Rwanda eligibility unless an
+individual listing says so. Candidate profile and document contents are never
+sent to either source.
 
 Other sources checked are not automatically accessed:
 
@@ -136,10 +152,12 @@ Other sources checked are not automatically accessed:
   documented API or automated-use permission was verified.
 - WorkRwanda could not be reached during source verification.
 
-Avite does not scrape these sources. The public Remotive feed can still contain
+Avite does not scrape these other sources. Public feeds can still contain
 stale, inaccurate or fraudulent listings. No listing is guaranteed legitimate
 or suitable. A listing not found in a refreshed feed is not declared closed,
-because feed absence alone is not reliable proof. The SQLite backup covers
-candidate profile, opportunity, evaluation and document-inventory metadata, but
-not imported document bytes; back up the entire `employment` directory
-separately if you need a copy.
+because feed absence alone is not reliable proof. Validated SQLite snapshots
+include imported document bytes and employment metadata. If a managed document
+is missing after restore, Avite recreates it only from a fingerprint-verified
+database copy; an existing file is never overwritten, and a mismatch is flagged.
+Backups created before schema v9 predate document-byte storage and cannot recover
+document contents if the corresponding local files are also missing.

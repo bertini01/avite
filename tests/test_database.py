@@ -1,9 +1,12 @@
+import hashlib
 import sqlite3
 
 import pytest
 
 from avite.errors import DatabaseOpenError, DatabaseVersionError
+from avite.hands.employment.service import EmploymentService
 from avite.memory.database import MIGRATIONS, SCHEMA_VERSION, Database
+from avite.memory.repositories import MemoryRepository
 from avite.security.audit import AuditLog
 
 
@@ -142,3 +145,73 @@ def test_failed_employment_migration_rolls_back_without_changing_v7_data(tmp_pat
     assert conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'employment_profile'").fetchone()[0] == "employment_profile"
     assert conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'employment_documents'").fetchone()[0] == 0
     conn.close()
+
+
+def test_v8_to_v9_preserves_employment_records_and_defaults_status_to_unknown(tmp_path):
+    path = tmp_path / "v8-employment.db"
+    workspace = tmp_path / "employment"
+    documents_dir = workspace / "profile" / "documents"
+    documents_dir.mkdir(parents=True)
+    document_content = b"Preserve imported document bytes"
+    document_hash = hashlib.sha256(document_content).hexdigest()
+    (documents_dir / "stored.txt").write_bytes(document_content)
+    conn = sqlite3.connect(path)
+    for version, script in MIGRATIONS[:8]:
+        conn.executescript(script + f"\nPRAGMA user_version = {version};")
+    conn.execute(
+        "INSERT INTO employment_profile (id, data_json, updated_at) VALUES (1, ?, 'profile-time')",
+        ('{"entries":[{"id":7,"text":"Python"}]}',),
+    )
+    conn.execute(
+        "INSERT INTO employment_preferences (id, data_json, document_choice, updated_at) "
+        "VALUES (1, '{}', 'without_documents', 'preferences-time')"
+    )
+    conn.execute(
+        "INSERT INTO employment_documents "
+        "(id, stored_name, file_name, category, file_type, source_mtime, content_sha256, active, added_at) "
+        "VALUES (13, 'stored.txt', 'candidate.txt', 'cv', '.txt', 'mtime', ?, 1, 'added')",
+        (document_hash,),
+    )
+    conn.execute(
+        "INSERT INTO employment_opportunities "
+        "(id, source, external_id, duplicate_key, title, company, category, work_type, location, salary, "
+        "description, source_url, published_at, first_seen_at, last_seen_at) "
+        "VALUES (17, 'remotive', '18', 'duplicate', 'Developer', 'Example', 'Software Development', "
+        "'part_time', 'Rwanda', '$10/hour', 'Flexible hours', 'https://remotive.com/remote-jobs/18', "
+        "'published', 'first-seen', 'last-seen')"
+    )
+    conn.execute(
+        "INSERT INTO employment_evaluations "
+        "(id, opportunity_id, evaluated_at, profile_fingerprint, document_fingerprint, score, eligibility, "
+        "evaluation_json) VALUES (19, 17, 'evaluated', ?, ?, 40, 'unclear', '{}')",
+        ("b" * 64, "c" * 64),
+    )
+    conn.commit()
+    conn.close()
+
+    db = Database(path)
+    try:
+        assert db.schema_version == SCHEMA_VERSION
+        assert db.execute("SELECT data_json FROM employment_profile WHERE id = 1").fetchone()[0] \
+            == '{"entries":[{"id":7,"text":"Python"}]}'
+        assert db.execute("SELECT document_choice FROM employment_preferences WHERE id = 1").fetchone()[0] \
+            == "without_documents"
+        assert db.execute("SELECT id, content_sha256 FROM employment_documents WHERE id = 13").fetchone()[:] \
+            == (13, document_hash)
+        assert db.execute("SELECT id, application_status FROM employment_opportunities WHERE id = 17").fetchone()[:] \
+            == (17, "not_started")
+        assert db.execute(
+            "SELECT score, eligibility FROM employment_evaluations WHERE id = 19"
+        ).fetchone()[:] == (40, "unclear")
+        assert db.execute(
+            "SELECT availability_status, availability_verified_at FROM employment_opportunities WHERE id = 17"
+        ).fetchone()[:] == ("unknown", None)
+        employment = EmploymentService(db, workspace, MemoryRepository(db), ())
+        stored_document = db.execute(
+            "SELECT content, content_sha256 FROM employment_document_contents WHERE document_id = 13"
+        ).fetchone()
+        assert bytes(stored_document["content"]) == document_content
+        assert stored_document["content_sha256"] == document_hash
+        assert employment.list_documents()[0]["integrity_ok"]
+    finally:
+        db.close()

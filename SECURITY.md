@@ -176,14 +176,13 @@ attacker can edit the database, the code or the models directly.
     Stack Exchange); `Retry-After`/backoff honoured.
 - **Tests:** `test_research.py` and `test_discovery.py`, against local servers. No live network in
   tests.
-- **Employment discovery:** uses Remotive's documented public JSON API through `fetch_api`, with an
-  exact HTTPS host allowlist, a 2 MB response cap, a six-hour minimum interval, and a persistent
-  maximum of four requests per UTC day. The adapter sends a fixed software-development category
-  query, then locally retains only software development, IT, and data/analytics categories because
-  the live response included out-of-category listings. Profile fields and document contents are
-  not part of the request. Each displayed listing links to Remotive and names it as the source, as
-  its API terms require; its feed is delayed by 24 hours. Every listing is treated as untrusted,
-  unverified data.
+- **Employment discovery:** uses the public Remotive and Jobicy APIs through `fetch_api`, with exact
+  HTTPS host allowlists, 2 MB response caps, six-hour minimum intervals, and persistent maximums of
+  four requests per UTC day per source. Only fixed category queries are sent; candidate profile and
+  document contents are never included. Results are filtered locally to technical categories.
+  Remotive attribution and direct listing links are retained. Jobicy attribution and its listing
+  link are retained; its documented status endpoint is used only for explicit active, closed, or
+  unknown results. Both feeds are untrusted and do not independently verify employers or claims.
 - Other checked sources are not automatically fetched: Himalayas' terms prohibit data mining and
   automated gathering; Workafro's terms prohibit automated bulk copying for republication; Akazi
   redirects to Job in Rwanda and no API or automated-use permission was verified; WorkRwanda could
@@ -224,8 +223,9 @@ attacker can edit the database, the code or the models directly.
   data; disk use grows until the user removes copies manually.
 - **Limits:** backups remain on the same device, are not encrypted, and do not protect against disk
   loss or a person with access to the Windows account. Copy important backups to another drive.
-  Employment metadata is in the database, but imported document bytes in `data\employment` are not
-  included in the database snapshot; back up those files separately.
+  Employment metadata and imported document bytes are in the database snapshot. Missing managed
+  document files can be reconstructed only when the stored content fingerprint validates. Existing
+  files are not overwritten; a mismatch is surfaced and the file is not used for matching.
 - **Tests:** `tests/test_backups.py` covers snapshots, pre-migration protection, validation,
   confirmation, recovery, old-schema migration and data preservation.
 

@@ -97,7 +97,7 @@ def test_corrupt_backup_is_rejected_without_changing_live_database(app):
     assert not any(info.kind == "pre-restore" for info in app.backups.list())
 
 
-def test_v6_migration_creates_a_verified_pre_migration_snapshot(tmp_path):
+def test_current_schema_migration_creates_a_verified_pre_migration_snapshot(tmp_path):
     path = tmp_path / "data" / "avite.db"
     path.parent.mkdir()
     _create_old_database(path)
@@ -106,8 +106,10 @@ def test_v6_migration_creates_a_verified_pre_migration_snapshot(tmp_path):
     try:
         assert database.schema_version == SCHEMA_VERSION
         service = BackupService(database, path.parent / "backups")
-        backup = next(info for info in service.list() if info.kind == "pre-migration")
-        assert backup.schema_version == 6
+        pre_migration = [info for info in service.list() if info.kind == "pre-migration"]
+        versions = sorted(info.schema_version for info in pre_migration)
+        assert versions == list(range(6, SCHEMA_VERSION))
+        backup = next(info for info in pre_migration if info.schema_version == 6)
         connection = sqlite3.connect(path.parent / "backups" / backup.id)
         try:
             assert connection.execute("SELECT id, content FROM memories WHERE id = 19").fetchone() \
@@ -191,7 +193,10 @@ def test_older_backup_is_migrated_before_atomic_startup_restore(tmp_path):
     _create_old_database(path)
     database = Database(path)
     service = BackupService(database, data_dir / "backups")
-    old_backup = next(info for info in service.list() if info.kind == "pre-migration")
+    old_backup = min(
+        (info for info in service.list() if info.kind == "pre-migration"),
+        key=lambda info: info.schema_version,
+    )
     database.close()
 
     restored = BackupService.restore_database_file(path, data_dir / "backups", old_backup.id)
@@ -214,6 +219,6 @@ def test_snapshot_is_created_before_every_migration_version(tmp_path):
     try:
         versions = sorted(info.schema_version for info in BackupService(database, path.parent / "backups").list()
                           if info.kind == "pre-migration")
-        assert versions == [1, 2, 3, 4, 5, 6]
+        assert versions == list(range(1, SCHEMA_VERSION))
     finally:
         database.close()

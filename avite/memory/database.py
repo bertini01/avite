@@ -399,6 +399,22 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         );
         """,
     ),
+    (
+        9,
+        # Document bytes are included in normal SQLite snapshots; status is
+        # changed only from explicit source evidence, never feed absence.
+        """
+        CREATE TABLE employment_document_contents (
+            document_id  INTEGER PRIMARY KEY REFERENCES employment_documents (id) ON DELETE CASCADE,
+            content      BLOB NOT NULL,
+            content_sha256 TEXT NOT NULL CHECK (length(content_sha256) = 64)
+        );
+
+        ALTER TABLE employment_opportunities ADD COLUMN availability_status TEXT NOT NULL DEFAULT 'unknown'
+            CHECK (availability_status IN ('active', 'closed', 'unknown'));
+        ALTER TABLE employment_opportunities ADD COLUMN availability_verified_at TEXT;
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

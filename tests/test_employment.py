@@ -10,7 +10,8 @@ from avite.core.lifecycle import build_app
 from avite.errors import ValidationError
 from avite.hands.employment.models import OpportunityListing
 from avite.hands.employment.sources import (
-    EmploymentSourceError, REMOTIVE_API_URL, REMOTIVE_HOSTS, REMOTIVE_MIN_INTERVAL_SECONDS, RemotiveSource,
+    EmploymentSourceError, JOBICY_API_URL, JOBICY_HOSTS, JOBICY_MIN_INTERVAL_SECONDS,
+    REMOTIVE_API_URL, REMOTIVE_HOSTS, REMOTIVE_MIN_INTERVAL_SECONDS, JobicySource, RemotiveSource,
 )
 from avite.hands.research.fetch import FetchOutcome, FetchResult
 
@@ -114,6 +115,98 @@ def test_remotive_adapter_discards_out_of_scope_categories_even_if_api_returns_t
     assert [listing.external_id for listing in listings] == ["11", "13"]
 
 
+def test_jobicy_public_api_adapter_maps_listing_and_checks_documented_status():
+    job = {
+        "id": 4242,
+        "url": "https://jobicy.com/jobs/4242-python-developer",
+        "jobTitle": "Junior Python Developer",
+        "companyName": "Kigali Systems",
+        "jobIndustry": ["Software Engineering"],
+        "jobType": ["Part-Time"],
+        "jobGeo": "Rwanda",
+        "jobSalary": "$10 per hour",
+        "jobDescription": (
+            '<p>Python developer. Flexible hours; please attach your CV.</p>'
+            '<a href="https://careers.example/apply/4242">Apply now</a>'
+        ),
+        "jobPublishedAt": "2026-11-30T12:00:00+00:00",
+    }
+
+    class JobicyFetcher(RecordingFetcher):
+        def fetch_api(self, url, *, allowed_hosts, min_interval, max_bytes, user_agent):
+            self.calls.append({
+                "url": url, "allowed_hosts": allowed_hosts, "min_interval": min_interval,
+                "max_bytes": max_bytes, "user_agent": user_agent,
+            })
+            if "/status?" in url:
+                body = {"jobs": [{"id": 4242, "status": "closed"}], "success": True}
+            else:
+                body = {"jobs": [job], "nextCursor": None}
+            return FetchResult(
+                url, url, FetchOutcome.OK, "now", content_type="application/json",
+                text=json.dumps(body), bytes_read=100,
+            )
+
+    fetcher = JobicyFetcher()
+    source = JobicySource(fetcher)
+    listings = source.fetch()
+
+    assert fetcher.calls[0]["url"] == JOBICY_API_URL
+    assert fetcher.calls[0]["allowed_hosts"] == JOBICY_HOSTS
+    assert fetcher.calls[0]["min_interval"] == JOBICY_MIN_INTERVAL_SECONDS
+    assert len(listings) == 1
+    assert listings[0].source_id == "jobicy"
+    assert listings[0].source_url == job["url"]
+    assert listings[0].application_url == "https://careers.example/apply/4242"
+    assert "attach your CV" in listings[0].description
+    assert source.check_status("4242") == "closed"
+
+
+def test_jobicy_adapter_excludes_out_of_scope_categories():
+    job = {
+        "id": 42, "url": "https://jobicy.com/jobs/42-role", "jobTitle": "Role",
+        "companyName": "Example", "jobIndustry": ["Marketing"], "jobType": ["Full-Time"],
+        "jobGeo": "Anywhere", "jobDescription": "Description",
+    }
+    class JobicyFetcher(RecordingFetcher):
+        def fetch_api(self, url, **kwargs):
+            self.calls.append({"url": url, **kwargs})
+            return FetchResult(
+                url, url, FetchOutcome.OK, "now", content_type="application/json",
+                text=json.dumps({"jobs": [job]}), bytes_read=100,
+            )
+
+    with pytest.raises(EmploymentSourceError, match="no usable"):
+        JobicySource(JobicyFetcher()).fetch()
+
+
+@pytest.mark.parametrize(
+    "source_url",
+    [
+        "http://jobicy.com/jobs/42-role",
+        "https://example.com/jobs/42-role",
+        "https://jobicy.com/not-a-job/42-role",
+    ],
+)
+def test_jobicy_adapter_rejects_listing_urls_outside_its_https_job_pages(source_url):
+    job = {
+        "id": 42, "url": source_url, "jobTitle": "Developer", "companyName": "Example",
+        "jobIndustry": ["Software Engineering"], "jobType": ["Part-Time"], "jobGeo": "Rwanda",
+        "jobSalary": "$10/hour", "jobDescription": "Flexible schedule.",
+    }
+
+    class JobicyFetcher(RecordingFetcher):
+        def fetch_api(self, url, **kwargs):
+            self.calls.append({"url": url, **kwargs})
+            return FetchResult(
+                url, url, FetchOutcome.OK, "now", content_type="application/json",
+                text=json.dumps({"jobs": [job]}), bytes_read=100,
+            )
+
+    with pytest.raises(EmploymentSourceError, match="no usable"):
+        JobicySource(JobicyFetcher()).fetch()
+
+
 def test_it_and_data_categories_count_as_technical_without_skill_keyword_matches(employment_app):
     class CategorySource:
         source_id = "remotive"
@@ -176,6 +269,8 @@ def test_discovery_uses_user_profile_and_keeps_source_attribution(employment_app
         ("Rwanda", "full_time", "$10/hour", "Fixed schedule 08:00-17:00", "ineligible"),
         ("Rwanda", "part_time", "", "Unpaid volunteer role", "ineligible"),
         ("Worldwide, except Africa", "part_time", "$10/hour", "Flexible hours", "ineligible"),
+        ("Rwanda", "part_time", "Competitive", "Flexible hours", "unclear"),
+        ("Rwanda", "part_time", "$10/hour", "Must work scheduled shifts", "unclear"),
     ],
 )
 def test_hard_eligibility_filters_are_explicit_and_conservative(
@@ -234,6 +329,38 @@ def test_document_import_keeps_previous_versions_and_uses_text_locally(employmen
     assert record.evaluation.profile_matches == ()
     assert employment_app.employment.list_documents()[1]["last_used_at"] is not None
     assert "Java" not in employment_app.employment_test_fetcher.calls[0]["url"]
+
+
+@pytest.mark.parametrize("file_state", ["missing", "changed"])
+def test_backup_restore_preserves_document_bytes_without_overwriting_existing_files(
+    employment_app, tmp_path, file_state,
+):
+    source = tmp_path / "Candidate CV.txt"
+    original = b"Confirmed Python and project experience"
+    source.write_bytes(original)
+    document_id, created = employment_app.employment.add_document("cv", source)
+    assert created
+    stored_name = employment_app.db.execute(
+        "SELECT stored_name FROM employment_documents WHERE id = ?", (document_id,)
+    ).fetchone()["stored_name"]
+    managed_file = employment_app.settings.employment_documents_dir / stored_name
+    backup = employment_app.backups.create()
+
+    if file_state == "missing":
+        managed_file.unlink()
+    else:
+        managed_file.write_bytes(b"Local file changed after backup")
+
+    employment_app.backups.restore(backup.id)
+    document = employment_app.employment.list_documents()[0]
+
+    assert managed_file.exists()
+    if file_state == "missing":
+        assert managed_file.read_bytes() == original
+        assert document["integrity_ok"]
+    else:
+        assert managed_file.read_bytes() == b"Local file changed after backup"
+        assert not document["integrity_ok"]
 
 
 def test_profile_memory_import_requires_confirmed_unexpired_user_provenance(employment_app):
@@ -303,11 +430,81 @@ def test_source_failure_isolated_and_refresh_never_claims_missing_jobs_closed(em
     assert any("Unavailable" in error for error in outcome.errors)
 
 
-def test_model_cannot_trigger_employment_network_actions(employment_app):
-    result = employment_app.dispatcher.handle("employment discover", Origin.MODEL)
+def test_document_requirements_and_employer_destination_are_explicit_unverified_hints(employment_app):
+    class Source:
+        source_id = "jobicy"
+        display_name = "Jobicy"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
 
-    assert not result.ok
-    assert "not permitted" in result.message
+        def fetch(self):
+            return [OpportunityListing(
+                source_id="jobicy", external_id="docs-1", title="Junior Python Developer",
+                company="Example", category="Software Engineering", work_type="Part-Time",
+                location="Rwanda", salary="$10/hour",
+                description="Flexible schedule. Please attach your CV and portfolio.",
+                source_url="https://jobicy.com/jobs/101-role", application_url=None,
+                published_at="2026-11-25",
+            )]
+
+    _choose_profile_only(employment_app)
+    employment_app.employment.sources = (Source(),)
+
+    record = employment_app.employment.discover().records[0]
+    evaluation = record.evaluation
+
+    assert evaluation.criteria["employer_identity"] == "identified_unverified"
+    assert evaluation.criteria["application_destination"] == "source_listing_handoff"
+    assert evaluation.application_requirement_hints == (
+        "CV/resume may be required; confirm the exact instruction on the source listing.",
+        "portfolio may be required; confirm the exact instruction on the source listing.",
+    )
+    assert any("employer identity" in warning for warning in evaluation.warnings)
+
+
+def test_jobicy_status_endpoint_changes_availability_only_with_explicit_evidence(employment_app):
+    class StatusSource:
+        source_id = "jobicy"
+        display_name = "Jobicy"
+        min_interval_seconds = 0
+        max_requests_per_day = 4
+
+        def fetch(self):
+            return [OpportunityListing(
+                source_id="jobicy", external_id="101", title="Developer", company="Example",
+                category="Software Engineering", work_type="Part-Time", location="Rwanda",
+                salary="$10/hour", description="Python. Flexible hours.",
+                source_url="https://jobicy.com/jobs/101-role", application_url=None,
+                published_at="2026-11-25",
+            )]
+
+        def check_status(self, external_id):
+            assert external_id == "101"
+            return "closed"
+
+    _choose_profile_only(employment_app)
+    employment_app.employment.sources = (StatusSource(),)
+    record = employment_app.employment.discover().records[0]
+    assert record.availability_status == "unknown"
+
+    status_result = employment_app.dispatcher.handle(f"employment verify {record.id}")
+
+    assert status_result.ok
+    verified = status_result.data
+    assert verified.availability_status == "closed"
+    assert verified.availability_verified_at
+    refreshed = employment_app.employment.discover().records[0]
+    assert refreshed.availability_status == "closed"
+    assert refreshed.availability_verified_at == verified.availability_verified_at
+
+
+def test_model_cannot_trigger_employment_network_actions(employment_app):
+    results = [
+        employment_app.dispatcher.handle(command, Origin.MODEL)
+        for command in ("employment discover", "employment verify 1")
+    ]
+
+    assert all(not result.ok and "not permitted" in result.message for result in results)
     assert employment_app.employment_test_fetcher.calls == []
 
 

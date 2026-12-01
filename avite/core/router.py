@@ -222,7 +222,7 @@ class Router:
         arg = parts[1].strip() if len(parts) > 1 else ""
         if sub in {"setup", "discover", "refresh", "list", "saved", "show", "save", "dismiss", "interesting",
                    "history",
-                   "evaluate", "docs", "profile", "filters", "note", "deadline", "application"}:
+                   "evaluate", "verify", "docs", "profile", "filters", "note", "deadline", "application"}:
             if sub in {"setup", "discover", "refresh", "list", "saved", "docs", "profile", "filters"}:
                 if sub not in {"docs", "profile", "filters"} and arg:
                     return _invalid(raw, "Usage: employment setup|discover|refresh|list|saved")
@@ -232,7 +232,7 @@ class Router:
                     return _invalid(raw, f"Usage: employment {sub} <action>")
                 if sub in {"setup", "discover", "list", "saved"}:
                     return Command(Intent.EMPLOYMENT, raw, {"action": sub})
-            if sub in {"show", "save", "dismiss", "interesting", "evaluate", "history"}:
+            if sub in {"show", "save", "dismiss", "interesting", "evaluate", "history", "verify"}:
                 match = _ID.fullmatch(arg)
                 if match:
                     return Command(Intent.EMPLOYMENT, raw, {"action": sub, "id": int(match.group(1))})
@@ -315,7 +315,7 @@ class Router:
         return _invalid(
             raw,
             "Usage: employment setup|discover|list|saved|show|save|dismiss|interesting <id>|"
-            "history|docs|profile|filters|note|deadline|application",
+            "history|verify|docs|profile|filters|note|deadline|application",
         )
 
     @staticmethod

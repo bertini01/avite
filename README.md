@@ -38,7 +38,7 @@ explores the opposite design:
 | **Drafts and approvals** | Email and message drafts wait in an approval queue. You see the exact payload and its fingerprint; editing a draft voids the old approval. **Approving records your decision only: Avite has no code that sends email or messages.** |
 | **Message help** | Copy a message (Ctrl+C), then ask for reply suggestions or an explanation. Contact-aware tone. The copied text is treated as untrusted data, never as instructions. |
 | **Research** | Fetch pages you choose (robots.txt respected). Search seven key-free official APIs: Wikipedia, arXiv, OpenAlex, Crossref, Hacker News, Stack Exchange, GitHub. Nothing is sent until you approve the exact queries. Build an evidence ledger of **exact, offset-verified quotations** for a claim. |
-| **Employment discovery** | Retrieve software, IT and data/analytics listings from Remotive's public API; evaluate location, pay, internship and schedule fit; show evidence-based reasons and evaluation history; save/manual-track opportunities. Imported documents and profile stay local; no applications are submitted. |
+| **Employment discovery** | Retrieve technical listings from Remotive and Jobicy public APIs; evaluate location, pay, internship and schedule fit; show evidence-based reasons and evaluation history; save/manual-track opportunities. Imported documents and profile stay local; application preparation and submission are not implemented. |
 | **Plain language** | Everyday phrasings ("could you open the calculator", "what do I have saved about my goals?", "keep in mind that…") are recognized deterministically, with no model needed. Other requests ("email jane@example.com and ask if Friday is still on") go to the optional local model. Either way the result is an exact command that goes through the same checks. |
 | **Permissions** | Manage named app/site allowlists in `data\permissions.json` (or the selected data folder); custom apps require local absolute `.exe` paths, websites require safe `http(s)` URLs, and built-ins can be disabled. Invalid files stop startup rather than silently reverting to defaults. |
 | **Data protection** | Verified local SQLite backups are created daily and before each migration. Use `backup`, `backups`, and confirmed `restore <backup ID>`. Startup recovery (`--restore-backup <ID>`) preserves the old database and sidecars before replacing a damaged database. |
@@ -209,8 +209,8 @@ Type `help` for the full command list.
 - **Local by default:** the database, memories, drafts, employment profile and documents, audit log
   and models stay on your PC.
 - **Network:** research and employment retrieval use the existing bounded fetch module. Employment
-  sends only a fixed software-development category request to Remotive; candidate details and
-  document contents are never sent. Retrieval runs only on an employment command you type.
+  sends only fixed category requests to Remotive and Jobicy; candidate details and document contents
+  are never sent. Retrieval runs only on an employment command you type.
 - **Sending:** none. No code sends email, messages or applications. Approval only records your
   decision.
 - **The model is untrusted:**
@@ -257,11 +257,11 @@ including which parts are deterministic and which use AI.
 - **Employment:** the first discovery asks whether to use imported documents or the profile alone.
   TXT, Markdown and DOCX text can be extracted locally; other file types are inventoried but not
   text-extracted. Worldwide-only listings stay eligibility-unclear unless they explicitly include
-  Rwanda/Africa. The current database backup does not include imported document files; back up
-  `data\employment` separately. Listings are not independently verified and scores do not predict
-  hiring success.
-- **Backups:** database snapshots are local and unencrypted; imported employment document files
-  require a separate local backup.
+  Rwanda/Africa. Application status is manual; application preparation and submission are not
+  implemented. Listings are not guaranteed legitimate and scores do not predict hiring success.
+- **Backups:** validated database snapshots include employment document bytes; missing managed
+  files can be recovered from a fingerprint-verified snapshot without overwriting existing files.
+  Backups are local and unencrypted.
 - **Approval fingerprints** detect changes but are not keyed. Someone who can already write to
   your files could forge a request (see SECURITY.md).
 
