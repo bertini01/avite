@@ -221,6 +221,10 @@ class Settings:
     semantic_memory: str = "auto"  # auto: use the embedding model with --ai if its file is present; off
     embedding_model: str = "minilm-l6"
     research_contact: str | None = None  # opt-in contact for API User-Agents (Wikimedia asks for one)
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    toggl_api_token: str | None = None
+    notion_integration_token: str | None = None
 
     @property
     def db_path(self) -> Path:
@@ -273,7 +277,11 @@ class Settings:
         return cls(data_dir=data_path, log_level=log_level, apps=apps, sites=sites,
                    model=env.get("AVITE_MODEL") or None, model_idle_seconds=idle,
                    model_memory_check=memory_check, semantic_memory="off" if semantic == "off" else "auto",
-                   research_contact=(env.get("AVITE_RESEARCH_CONTACT") or "").strip()[:120] or None)
+                   research_contact=(env.get("AVITE_RESEARCH_CONTACT") or "").strip()[:120] or None,
+                   google_client_id=(env.get("AVITE_GOOGLE_CLIENT_ID") or "").strip() or None,
+                   google_client_secret=(env.get("AVITE_GOOGLE_CLIENT_SECRET") or "").strip() or None,
+                   toggl_api_token=(env.get("AVITE_TOGGL_API_TOKEN") or "").strip() or None,
+                   notion_integration_token=(env.get("AVITE_NOTION_INTEGRATION_TOKEN") or "").strip() or None)
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

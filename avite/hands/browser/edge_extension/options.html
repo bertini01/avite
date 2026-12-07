@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avite Browser Bridge settings</title>
+    <style>
+      body { font: 14px Segoe UI, sans-serif; margin: 24px; max-width: 560px; }
+      label { display: block; margin: 14px 0 4px; }
+      input { box-sizing: border-box; padding: 8px; width: 100%; }
+      button { margin-top: 16px; padding: 8px 12px; }
+      #status { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h2>Avite Browser Bridge</h2>
+    <p>Paste the local endpoint and one-time setup token shown by <code>productivity browser setup</code>.</p>
+    <label for="endpoint">Local endpoint</label>
+    <input id="endpoint" autocomplete="off" placeholder="http://127.0.0.1:8765">
+    <label for="token">Setup token</label>
+    <input id="token" type="password" autocomplete="off">
+    <button id="save" type="button">Save connection</button>
+    <p id="status" role="status"></p>
+    <script src="options.js"></script>
+  </body>
+</html>

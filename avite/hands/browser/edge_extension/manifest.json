@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Avite Browser Bridge",
+  "version": "0.1.0",
+  "description": "Connect Avite to an explicitly shared Edge tab without sharing browser credentials.",
+  "permissions": ["activeTab", "alarms", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "Share this tab with Avite",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

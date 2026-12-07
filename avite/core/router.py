@@ -80,6 +80,8 @@ class Router:
             return self._research(raw, rest)
         if verb in {"employment", "jobs"}:
             return self._employment(raw, rest)
+        if verb == "productivity":
+            return self._productivity(raw, rest)
         if verb == "contacts" and not rest:
             return Command(Intent.CONTACT_LIST, raw)
         if verb == "contact":
@@ -214,6 +216,77 @@ class Router:
                       "forget": Intent.RESEARCH_FORGET}[sub]
             return Command(intent, raw, {"id": int(_ID.match(arg).group(1))})
         return _invalid(raw, RESEARCH_USAGE)
+
+    @staticmethod
+    def _productivity(raw: str, rest: str) -> Command:
+        parts = rest.split(None, 1)
+        sub = parts[0].lower() if parts else ""
+        arg = parts[1].strip() if len(parts) > 1 else ""
+        if sub in {"", "status"} and not arg:
+            return Command(Intent.PRODUCTIVITY, raw, {"action": "status"})
+        if sub == "google" and arg in {"authorize", "status", "events"}:
+            return Command(Intent.PRODUCTIVITY, raw, {"action": "google_" + arg})
+        if sub == "google" and arg.startswith("exchange ") :
+            code = arg.split(None, 1)[1].strip()
+            if code:
+                return Command(Intent.PRODUCTIVITY, raw, {"action": "google_exchange", "code": code})
+        if sub == "calendar" and arg.startswith("prepare"):
+            parts = arg[len("prepare"):].strip().split("|", 2)
+            if len(parts) == 3:
+                return Command(Intent.PRODUCTIVITY, raw, {
+                    "action": "calendar_prepare",
+                    "summary": parts[0].strip(),
+                    "start": parts[1].strip(),
+                    "end": parts[2].strip(),
+                })
+        if sub == "execute" and arg.isdigit():
+            return Command(Intent.PRODUCTIVITY, raw, {"action": "execute", "id": int(arg)})
+        if sub == "toggl" and arg.startswith("prepare"):
+            text = arg[len("prepare"):].strip()
+            if text:
+                return Command(Intent.PRODUCTIVITY, raw, {
+                    "action": "toggl_prepare",
+                    "description": text,
+                })
+        if sub == "notion" and arg.startswith("prepare"):
+            parts = arg[len("prepare"):].strip().split("|", 1)
+            if len(parts) == 2:
+                return Command(Intent.PRODUCTIVITY, raw, {
+                    "action": "notion_prepare",
+                    "parent_page_id": parts[0].strip(),
+                    "title": parts[1].strip(),
+                })
+        if sub == "toggl" and arg in {"projects", "status", "entries"}:
+            return Command(Intent.PRODUCTIVITY, raw, {"action": "toggl_" + arg})
+        if sub == "notion" and (arg == "status" or arg.startswith("search")):
+            if arg == "status":
+                return Command(Intent.PRODUCTIVITY, raw, {"action": "notion_status"})
+            query = arg.split(None, 1)[1].strip() if arg.startswith("search ") else ""
+            return Command(Intent.PRODUCTIVITY, raw, {"action": "notion_search", "query": query or None})
+        if sub == "browser":
+            if arg in {"status", "setup", "read"}:
+                return Command(Intent.PRODUCTIVITY, raw, {"action": "browser_" + arg})
+            if arg.startswith("open "):
+                provider = arg.split(None, 1)[1].strip().lower()
+                if provider in {"calendar", "toggl", "notion"}:
+                    return Command(Intent.PRODUCTIVITY, raw, {
+                        "action": "browser_open",
+                        "provider": provider,
+                    })
+        if sub in {"cancel", "workflow"}:
+            if sub == "cancel" and arg.isdigit():
+                return Command(Intent.PRODUCTIVITY, raw, {"action": "workflow_cancel", "id": int(arg)})
+            if sub == "workflow" and arg in {"list", "status"}:
+                return Command(Intent.PRODUCTIVITY, raw, {"action": "workflow_status"})
+        return _invalid(
+            raw,
+            "Usage: productivity [status] | productivity google authorize|status|events "
+            "| productivity google exchange <code> | productivity toggl projects|entries|status "
+            "| productivity notion search [text]|status "
+            "| productivity browser setup|status|open calendar|toggl|notion|read "
+            "| productivity workflow status "
+            "| productivity cancel <workflow id>",
+        )
 
     @staticmethod
     def _employment(raw: str, rest: str) -> Command:

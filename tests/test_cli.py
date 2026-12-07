@@ -86,14 +86,19 @@ def test_version(tmp_path):
     assert r.returncode == 0 and "Avite 0.1.0" in r.stdout
 
 
-# -- static guarantee: Phase 1 contains no network-capable code ------------------
+# -- static guarantee: network-capable code stays in allowlisted modules --------
 NETWORK_MODULES = {
     "socket", "ssl", "http", "urllib.request", "urllib.robotparser", "urllib.error", "asyncio", "selectors",
     "smtplib", "imaplib", "poplib", "ftplib", "telnetlib", "xmlrpc", "requests", "httpx", "aiohttp", "urllib3",
     "websocket", "websockets", "truststore", "certifi",
 }
-# The ONE module allowed to use the network (research R1). Everything else stays network-free.
-NETWORK_ALLOWED = {"avite/hands/research/fetch.py"}
+# Network access is restricted to the public-source fetcher, provider HTTP adapters,
+# and the browser bridge whose listener is bound only to loopback.
+NETWORK_ALLOWED = {
+    "avite/hands/research/fetch.py",
+    "avite/hands/productivity/integrations.py",
+    "avite/hands/browser/session_bridge.py",
+}
 
 
 def _imported_names(tree):
@@ -114,7 +119,7 @@ def _is_network(name: str) -> bool:
     return any(name == m or name.startswith(m + ".") for m in NETWORK_MODULES)
 
 
-def test_network_access_is_confined_to_one_module():
+def test_network_access_is_confined_to_allowlisted_modules():
     offenders, allowed_seen = [], set()
     for path in (ROOT / "avite").rglob("*.py"):
         rel = path.relative_to(ROOT).as_posix()
@@ -126,7 +131,7 @@ def test_network_access_is_confined_to_one_module():
         else:
             offenders.append(f"{rel}: {sorted(set(names))}")
     assert offenders == []
-    assert allowed_seen == NETWORK_ALLOWED  # the designated module really is the one that uses the network
+    assert allowed_seen == NETWORK_ALLOWED
 
 
 def test_isolation_check_catches_indirect_forms(tmp_path):

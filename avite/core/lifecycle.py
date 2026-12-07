@@ -35,6 +35,7 @@ from avite.security.audit import AuditLog
 from avite.security.policies import PolicyEngine
 from avite.hands.employment.service import EmploymentService
 from avite.hands.employment.sources import JobicySource, RemotiveSource
+from avite.hands.productivity.service import ProductivityService
 
 log = logging.getLogger(__name__)
 
@@ -59,11 +60,14 @@ class Avite:
     embedding_manager: object | None = None  # embedding ModelManager for semantic memory
     contacts: ContactBook | None = None
     message_drafts: MessageDraftService | None = None
+    productivity: ProductivityService | None = None
 
     def close(self) -> None:
         for manager in (self.model_manager, self.embedding_manager):
             if manager is not None:
                 manager.close()
+        if self.productivity is not None:
+            self.productivity.close()
         self.db.close()
 
 
@@ -79,6 +83,7 @@ def build_app(
     embedding_manager=None,
     clipboard=None,
     fetcher=None,
+    browser_bridge_port: int | None = None,
 ) -> Avite:
     """Build the app. With ``settings.model`` set (or a ``model_manager``
     injected), natural-language input is interpreted by the local model;
@@ -129,6 +134,19 @@ def build_app(
         db, settings.employment_dir, memory.repo,
         (RemotiveSource(research_fetcher), JobicySource(research_fetcher)),
     )
+    productivity = ProductivityService(
+        db,
+        settings.data_dir,
+        audit,
+        google_client_id=settings.google_client_id,
+        google_client_secret=settings.google_client_secret,
+        environ={
+            "AVITE_TOGGL_API_TOKEN": settings.toggl_api_token or "",
+            "AVITE_NOTION_INTEGRATION_TOKEN": settings.notion_integration_token or "",
+        },
+        approvals=approvals,
+        browser_port=browser_bridge_port,
+    )
     try:
         backups.ensure_daily_backup()
     except BackupError as exc:
@@ -167,6 +185,7 @@ def build_app(
                                                     classifier=evidence_classifier)),
         backups=backups,
         employment=employment,
+        productivity=productivity,
     )
     interpreter = composer = None
     if model_manager is not None:
@@ -181,4 +200,5 @@ def build_app(
         email_drafts=email_drafts, launcher=launcher, web=web, dispatcher=dispatcher, assistant=assistant,
         backups=backups, employment=employment, backup_warning=backup_warning, model_manager=model_manager,
         embedding_manager=embedding_manager, contacts=contacts, message_drafts=message_drafts,
+        productivity=productivity,
     )

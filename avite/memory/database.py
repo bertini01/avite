@@ -479,6 +479,49 @@ MIGRATIONS: Sequence[tuple[int, str]] = (
         ALTER TABLE employment_opportunities ADD COLUMN seniority TEXT NOT NULL DEFAULT '';
         """,
     ),
+    (
+        14,
+        # Productivity integration state and cross-service workflow recovery.
+        # Credentials are intentionally not stored in SQLite.
+        """
+        CREATE TABLE integration_accounts (
+            provider       TEXT PRIMARY KEY CHECK (provider IN ('google_calendar', 'toggl', 'notion')),
+            account_id     TEXT NOT NULL DEFAULT '',
+            status         TEXT NOT NULL CHECK (status IN ('connected', 'disconnected', 'error')),
+            scopes_json    TEXT NOT NULL DEFAULT '[]',
+            metadata_json  TEXT NOT NULL DEFAULT '{}',
+            updated_at     TEXT NOT NULL
+        );
+
+        CREATE TABLE productivity_workflows (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind          TEXT NOT NULL,
+            state         TEXT NOT NULL CHECK (state IN
+                            ('planned', 'awaiting_approval', 'running', 'completed',
+                             'partially_completed', 'failed', 'cancelled')),
+            payload_json  TEXT NOT NULL,
+            created_at    TEXT NOT NULL,
+            updated_at    TEXT NOT NULL
+        );
+
+        CREATE TABLE productivity_workflow_steps (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            workflow_id    INTEGER NOT NULL REFERENCES productivity_workflows (id) ON DELETE CASCADE,
+            sequence       INTEGER NOT NULL CHECK (sequence > 0),
+            provider       TEXT NOT NULL,
+            operation      TEXT NOT NULL,
+            state          TEXT NOT NULL CHECK (state IN
+                            ('pending', 'running', 'completed', 'failed', 'cancelled')),
+            payload_json   TEXT NOT NULL,
+            result_json    TEXT,
+            attempts       INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+            updated_at     TEXT NOT NULL,
+            UNIQUE (workflow_id, sequence)
+        );
+        CREATE INDEX idx_productivity_workflow_steps_workflow
+            ON productivity_workflow_steps (workflow_id, sequence);
+        """,
+    ),
 )
 
 SCHEMA_VERSION = MIGRATIONS[-1][0]

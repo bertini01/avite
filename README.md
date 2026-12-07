@@ -63,7 +63,7 @@ More screenshots are in [docs/screenshots](docs/screenshots); all of them show d
 | Python | 64-bit **Python 3.12** (verified). 3.13 is accepted by setup but untested. |
 | Memory | 8 GB RAM total. Without the model, Avite uses about 50 MB. Plain-language requests need **about 2 GB free** to load the local model; below that, Avite refuses to load it and says so. |
 | Disk | About 300 MB for packages, plus 1.1 GB for the two model files |
-| GPU, accounts, API keys | None. Avite uses no paid service and no API key. |
+| GPU, accounts, API keys | None required for core use or the browser read path. Optional productivity API clients are separate. |
 
 ## Install
 
@@ -155,6 +155,30 @@ and preserves the unreadable database and any SQLite WAL/SHM sidecars as separat
 Automatic backups are kept in `data\backups` and are not pruned automatically. They remain local
 and, like the database, are not encrypted; keep a copy on another drive if you need protection from
 device loss.
+
+### Use an existing Edge sign-in (read-only)
+
+Avite can connect to an explicitly shared Google Calendar, Toggl Track, or Notion tab in your
+existing Edge profile. This uses the website session already held by Edge; it does not export
+cookies, read passwords, or require provider API keys. The bridge is local to this computer and
+only reads visible page text after you choose **Share this provider tab** in the Avite extension.
+
+1. Keep Avite running and enter `productivity browser setup`.
+2. In Edge, open `edge://extensions`, enable **Developer mode**, and choose **Load unpacked**.
+   Select the extension directory printed by Avite.
+3. Open the extension's **Connection settings** and enter the local endpoint and setup
+   token printed by Avite. The token is protected in Avite's local credential store and saved in
+   Edge's extension storage.
+4. Open Calendar, Toggl Track, or Notion in Edge and click the Avite extension's
+   **Share this provider tab** button. Avite can then use `productivity browser read` to return
+   visible page text, or `productivity browser open calendar|toggl|notion` to open a provider in
+   the same Edge profile.
+
+If a site asks you to sign in, do so directly in Edge, then share the provider tab again. Sharing
+is read-only: browser-based writes, edits, and submissions are not implemented. Keep Avite open
+while using the bridge. Browser access is user-only and is not available to model-proposed
+commands. The separate API-based productivity operations remain optional and are not required for
+this browser read path.
 
 ## Example session
 

@@ -103,7 +103,7 @@ def test_installer_imports_only_the_standard_library():
 
 def test_the_assistant_never_imports_the_setup_tool():
     """The setup tool downloads files; it lives outside the avite package so the assistant's runtime keeps a
-    single network module (tests/test_cli.py), and nothing in the runtime may import it."""
+    statically allowlisted network surface (tests/test_cli.py), and nothing in the runtime may import it."""
     import ast
 
     for path in (ROOT / "avite").rglob("*.py"):

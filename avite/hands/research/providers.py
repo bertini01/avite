@@ -1,7 +1,7 @@
 """Discovery providers (research R2): free, keyless, documented APIs only.
 
 Each provider only BUILDS request URLs and PARSES responses; it never touches the
-network. Requests go through ``Fetcher.fetch_api`` (the single network module),
+network. Requests go through ``Fetcher.fetch_api`` (the research and discovery network module),
 which allows only the hosts listed here.
 
 Metadata is copied from the provider's response, never invented. Missing fields

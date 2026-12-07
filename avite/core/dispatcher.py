@@ -134,6 +134,7 @@ class Dispatcher:
         evidence=None,
         backups: BackupService | None = None,
         employment=None,
+        productivity=None,
     ) -> None:
         self.router = router
         self.policy = policy
@@ -159,6 +160,7 @@ class Dispatcher:
         self.evidence = evidence  # (EvidenceStore, EvidenceExtractor) for R3; local only
         self.backups = backups
         self.employment = employment
+        self.productivity = productivity
         self.protocol_apps = protocol_apps  # desktop apps preferred over a catalog site (WhatsApp)
         self._handlers: dict[Intent, Callable[[Command, Origin], CommandResult]] = {
             Intent.EMPTY: lambda c, o: CommandResult(True, ""),
@@ -214,6 +216,7 @@ class Dispatcher:
             Intent.RESEARCH_MARK: self._research_mark,
             Intent.RESEARCH_REJECT: self._research_reject,
             Intent.EMPLOYMENT: self._employment,
+            Intent.PRODUCTIVITY: self._productivity,
             Intent.MODEL_STATUS: self._model_status,
             Intent.MODEL_UNLOAD: self._model_unload,
         }
@@ -946,6 +949,210 @@ class Dispatcher:
         e = store.reject(command.args["id"])
         return CommandResult(True, f"Evidence E{e.id} rejected; it no longer counts.", data=e,
                              audit_details={"evidence_id": e.id})
+
+    def _productivity(self, command: Command, origin: Origin) -> CommandResult:
+        if self.productivity is None:
+            raise ValidationError("Productivity integrations are not available.")
+        action = command.args["action"]
+        service = self.productivity
+        if action == "status":
+            status = service.status()
+            lines = ["Productivity integrations"]
+            for provider in status["providers"]:
+                lines.append(
+                    f"  {provider['provider']}: {'connected' if provider['connected'] else 'not connected'}"
+                )
+            browser = status["browser"]
+            if browser.get("error"):
+                lines.append(f"  Edge browser bridge: unavailable ({browser['error']})")
+            else:
+                lines.append(
+                    "  Edge browser bridge: "
+                    + ("extension connected" if browser.get("connected") else "extension not connected")
+                )
+            workflows = status["active_workflows"]
+            lines.append(f"  active workflows: {len(workflows)}")
+            return CommandResult(True, "\n".join(lines), data=status,
+                                 audit_details={"active_workflows": len(workflows)})
+        if action == "google_authorize":
+            result = service.authorize_google()
+            return CommandResult(True, result["message"], data=result,
+                                 audit_details={"provider": "google_calendar", "operation": "authorize"})
+        if action == "google_status":
+            status = service.google.status()
+            return CommandResult(True,
+                                 f"Google Calendar: {'connected' if status['connected'] else 'not connected'}",
+                                 data=status, audit_details={"provider": "google_calendar", "operation": "status"})
+        if action == "google_events":
+            events = service.google_events()
+            lines = ["Google Calendar upcoming events"] + [
+                f"  {event['summary']} | {event['start']} | {event['status']}"
+                for event in events
+            ]
+            return CommandResult(
+                True,
+                "\n".join(lines),
+                data={"events": events},
+                audit_details={"provider": "google_calendar", "operation": "list_events",
+                               "count": len(events)},
+            )
+        if action == "google_exchange":
+            result = service.google_exchange_code(command.args["code"])
+            return CommandResult(True, "Google Calendar connected.", data=result,
+                                 audit_details={"provider": "google_calendar", "operation": "exchange"})
+        if action == "toggl_status":
+            status = service.toggl.status()
+            return CommandResult(True, f"Toggl: {'connected' if status['connected'] else 'not connected'}",
+                                 data=status, audit_details={"provider": "toggl", "operation": "status"})
+        if action == "toggl_projects":
+            projects = service.toggl_projects()
+            lines = ["Toggl projects"] + [
+                f"  #{project['id']} {project['name']}" for project in projects
+            ]
+            return CommandResult(True, "\n".join(lines), data={"projects": projects},
+                                 audit_details={"provider": "toggl", "operation": "list_projects",
+                                                "count": len(projects)})
+        if action == "toggl_entries":
+            entries = service.toggl_entries()
+            lines = ["Toggl time entries"] + [
+                f"  {entry.get('description') or '(no description)'}"
+                f"  {entry.get('duration', 0)} seconds"
+                for entry in entries
+            ]
+            return CommandResult(True, "\n".join(lines), data={"entries": entries},
+                                 audit_details={"provider": "toggl", "operation": "list_entries",
+                                                "count": len(entries)})
+        if action == "notion_status":
+            status = service.notion.status()
+            return CommandResult(True, f"Notion: {'connected' if status['connected'] else 'not connected'}",
+                                 data=status, audit_details={"provider": "notion", "operation": "status"})
+        if action == "notion_search":
+            results = service.notion_search(command.args["query"])
+            lines = ["Notion search"] + [
+                f"  {item.get('id', '')} {item.get('url', '')}" for item in results
+            ]
+            return CommandResult(True, "\n".join(lines), data={"results": results},
+                                 audit_details={"provider": "notion", "operation": "search",
+                                                "count": len(results)})
+        if action == "browser_status":
+            status = service.browser_status()
+            if status.get("error"):
+                message = f"Browser bridge unavailable: {status['error']}"
+            else:
+                message = (
+                    "Edge browser bridge: "
+                    + ("connected" if status.get("connected") else "not connected")
+                    + ("." if status.get("available") else " (not enabled in this application).")
+                )
+            return CommandResult(True, message, data=status,
+                                 audit_details={"operation": "browser_status"})
+        if action == "browser_setup":
+            setup = service.browser_setup()
+            message = (
+                "Edge browser bridge setup\n"
+                "1. Open edge://extensions and enable Developer mode.\n"
+                f"2. Load unpacked: {setup['extension_dir']}\n"
+                "3. Open the extension's Connection settings and enter:\n"
+                f"   Endpoint: {setup['endpoint']}\n"
+                f"   Token: {setup['token']}\n"
+                "4. In Edge, open Google Calendar, Toggl Track, or Notion. "
+                "Click the Avite extension and choose Share this provider tab.\n"
+                "Avite can then read visible page text locally. It cannot read passwords, "
+                "cookies, or perform external writes through this bridge."
+            )
+            return CommandResult(True, message, data={
+                "endpoint": setup["endpoint"],
+                "extension_dir": setup["extension_dir"],
+            }, audit_details={"operation": "browser_setup"})
+        if action == "browser_open":
+            result = service.browser_open_provider(command.args["provider"])
+            return CommandResult(
+                True,
+                f"Opened {command.args['provider']} in your existing Edge profile. "
+                "If asked to sign in, complete that in Edge, then share the tab with Avite.",
+                data=result,
+                audit_details={"provider": command.args["provider"], "operation": "browser_open"},
+            )
+        if action == "browser_read":
+            result = service.browser_read_active_tab()
+            text = result["text"] or "(No visible page text.)"
+            if result["truncated"]:
+                text += "\n[Page text truncated to 12,000 characters.]"
+            return CommandResult(
+                True,
+                f"Untrusted visible page text (not verified)\n"
+                f"{result['title']}\n{result['url']}\n\n{text}",
+                data=result,
+                audit_details={"provider": "browser", "operation": "read_shared_tab",
+                               "characters": len(result["text"])},
+            )
+        if action == "calendar_prepare":
+            result = service.prepare_calendar_event(
+                summary=command.args["summary"],
+                start=command.args["start"],
+                end=command.args["end"],
+            )
+            return CommandResult(
+                True,
+                f"Calendar change prepared as approval #{result['approval_id']}. "
+                "No external record was changed.",
+                data=result,
+                audit_details={"provider": "google_calendar", "operation": "prepare_create"},
+            )
+        if action == "toggl_prepare":
+            result = service.prepare_toggl_timer(description=command.args["description"])
+            return CommandResult(
+                True,
+                f"Toggl timer prepared as approval #{result['approval_id']}. "
+                "No timer was started.",
+                data=result,
+                audit_details={"provider": "toggl", "operation": "prepare_start"},
+            )
+        if action == "notion_prepare":
+            result = service.prepare_notion_page(
+                parent_page_id=command.args["parent_page_id"],
+                title=command.args["title"],
+            )
+            return CommandResult(
+                True,
+                f"Notion page prepared as approval #{result['approval_id']}. "
+                "No page was created.",
+                data=result,
+                audit_details={"provider": "notion", "operation": "prepare_create"},
+            )
+        if action == "execute":
+            approval_id = command.args["id"]
+            request = self.approvals.get(approval_id)
+            if request.action_type == "calendar.event.create":
+                result = service.execute_calendar_event(approval_id)
+            elif request.action_type == "toggl.timer.start":
+                result = service.execute_toggl_timer(approval_id)
+            elif request.action_type == "notion.page.create":
+                result = service.execute_notion_page(approval_id)
+            else:
+                raise ValidationError("This approval is not a productivity operation.")
+            return CommandResult(
+                True,
+                f"Approved productivity operation executed and verified: {result}",
+                data=result,
+                audit_details={"provider": request.action_type, "operation": "execute",
+                               "approval_id": approval_id},
+            )
+        if action == "workflow_status":
+            workflows = service.active_workflows()
+            return CommandResult(True,
+                                 "\n".join(
+                                     f"  #{workflow['id']} {workflow['kind']} {workflow['state']}"
+                                     for workflow in workflows
+                                 ) or "No active productivity workflows.",
+                                 data={"workflows": workflows},
+                                 audit_details={"operation": "workflow_status", "count": len(workflows)})
+        if action == "workflow_cancel":
+            service.cancel_workflow(command.args["id"])
+            return CommandResult(True, f"Workflow #{command.args['id']} cancelled.",
+                                 audit_details={"operation": "workflow_cancel",
+                                                "workflow_id": command.args["id"]})
+        raise ValidationError("Unsupported productivity action.")
 
     def _employment(self, command: Command, origin: Origin) -> CommandResult:
         service = self.employment

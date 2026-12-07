@@ -79,6 +79,25 @@ def test_malformed_commands_are_invalid(router, text):
     assert router.parse(text).intent is Intent.INVALID
 
 
+@pytest.mark.parametrize(
+    "text, action, provider",
+    [
+        ("productivity browser setup", "browser_setup", None),
+        ("productivity browser status", "browser_status", None),
+        ("productivity browser read", "browser_read", None),
+        ("productivity browser open calendar", "browser_open", "calendar"),
+        ("productivity browser open toggl", "browser_open", "toggl"),
+        ("productivity browser open notion", "browser_open", "notion"),
+    ],
+)
+def test_productivity_browser_commands(router, text, action, provider):
+    command = router.parse(text)
+    assert command.intent is Intent.PRODUCTIVITY
+    assert command.args["action"] == action
+    if provider:
+        assert command.args["provider"] == provider
+
+
 def test_draft_email_parsing(router):
     cmd = router.parse("draft email to example@gmail.com | Subject: Follow-up | Hello...")
     assert cmd.intent is Intent.DRAFT_EMAIL

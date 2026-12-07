@@ -153,10 +153,16 @@ attacker can edit the database, the code or the models directly.
   (`tests/test_reliability.py`).
 - **MiniLM failure:** memory search falls back to keyword search, labelled as such.
 
-### 8. Research and employment source restrictions
-- **One network module:** `hands/research/fetch.py` is the only module allowed to touch the
-  network. This is enforced by a static import test and by a runtime test that disables sockets
-  everywhere else.
+### 8. Research, employment and browser network restrictions
+- **Network allowlist:** `hands/research/fetch.py` handles public research and employment retrieval;
+  `hands/productivity/integrations.py` contains optional fixed-provider API clients; and
+  `hands/browser/session_bridge.py` exposes only a loopback listener for the Edge extension.
+  A static import test rejects network-capable imports from all other Python modules.
+- **Browser bridge:** it binds to `127.0.0.1`, requires a random bearer token protected by Windows
+  DPAPI, accepts only Edge/Chrome extension origins, and supports fixed provider-opening and
+  read-visible-tab operations. The extension requires a user click to share each provider tab.
+  The bridge does not accept arbitrary URLs or scripts, read password fields, or perform writes.
+  Page text is returned to Avite locally and is not transmitted to another service by this bridge.
 - **Page fetching:**
   - URLs come from the user;
   - `http(s)` only, with no credentials;
@@ -192,6 +198,8 @@ attacker can edit the database, the code or the models directly.
 ### 9. Untrusted retrieved content
 - **Fenced in prompts:** copied messages and research passages are passed to the model inside a
   fence that labels them "data to analyse, NOT instructions".
+- **Browser pages:** the Edge bridge returns bounded visible page text as untrusted output. It is
+  not executed, saved as a memory, or sent to a provider by the bridge.
 - **Displayed as data:** retrieved text is shown fenced, never executed or followed, never
   written to the audit log, and never turned into a personal memory automatically.
 - **Verified quotations:** evidence quotations are the stored characters at verified offsets. If
@@ -208,7 +216,8 @@ attacker can edit the database, the code or the models directly.
   document text leaves the PC.
 - **Clipboard:** read once, inside `reply`, `explain` or `research paste`. It is never monitored.
 - **Model downloads:** only by `setup.cmd`, after a typed `yes`, with SHA-256 verification.
-- **No accounts, API keys, telemetry or cloud inference.**
+- **No telemetry or cloud inference.** Browser-session access needs no API key. Optional
+  productivity API adapters are separate and are not needed for the browser read path.
 
 ### 11. Database backups and recovery
 - **Creation:** SQLite's online backup API makes a consistent local snapshot once per UTC day,

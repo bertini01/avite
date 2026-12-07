@@ -204,7 +204,7 @@ def test_v11_to_current_preserves_existing_opportunity_ids_and_unknown_expiry(tm
 
     db = Database(path, backup_before_migration=False)
     try:
-        assert db.schema_version == 13
+        assert db.schema_version == SCHEMA_VERSION
         assert db.execute(
             "SELECT id, source, external_id, expires_at, seniority "
             "FROM employment_opportunities WHERE id = 27"
@@ -240,7 +240,7 @@ def test_failed_v12_migration_rolls_back_without_changing_v11_data(tmp_path):
         conn.close()
 
 
-def test_v12_to_v13_preserves_opportunity_ids_and_defaults_unknown_seniority(tmp_path):
+def test_v12_to_current_preserves_opportunity_ids_and_defaults_unknown_seniority(tmp_path):
     path = tmp_path / "v12-seniority.db"
     conn = sqlite3.connect(path)
     for version, script in MIGRATIONS[:12]:
@@ -260,7 +260,7 @@ def test_v12_to_v13_preserves_opportunity_ids_and_defaults_unknown_seniority(tmp
 
     db = Database(path, backup_before_migration=False)
     try:
-        assert db.schema_version == 13
+        assert db.schema_version == SCHEMA_VERSION
         assert db.execute(
             "SELECT id, source, external_id, seniority FROM employment_opportunities WHERE id = 29"
         ).fetchone()[:] == (29, "jobicy", "4244", "")

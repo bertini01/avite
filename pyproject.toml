@@ -25,6 +25,9 @@ avite = "avite.interface.cli:main"
 [tool.setuptools.packages.find]
 include = ["avite*"]
 
+[tool.setuptools.package-data]
+"avite.hands.browser" = ["edge_extension/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

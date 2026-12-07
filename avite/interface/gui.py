@@ -897,8 +897,13 @@ def run(settings: Settings) -> int:
                        "is below what it needs; responses may be very slow while Windows pages memory.")
     fallback = None
     if settings.model:
-        fallback = lambda confirm: build_app(dataclasses.replace(settings, model=None), confirm=confirm)  # noqa: E731
-    runner = CoreRunner(lambda confirm: build_app(settings, confirm=confirm), fallback)
+        fallback = lambda confirm: build_app(  # noqa: E731
+            dataclasses.replace(settings, model=None), confirm=confirm, browser_bridge_port=8765,
+        )
+    runner = CoreRunner(
+        lambda confirm: build_app(settings, confirm=confirm, browser_bridge_port=8765),
+        fallback,
+    )
     try:
         root = tk.Tk()
     except tk.TclError as exc:  # e.g. a broken Tcl/Tk installation: say so instead of crashing silently

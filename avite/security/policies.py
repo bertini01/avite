@@ -88,6 +88,9 @@ DEFAULT_RULES: Mapping[Intent, frozenset[Origin]] = {
     # Employment profile changes, document selection and external discovery are
     # explicit user actions. The model cannot trigger retrieval or alter them.
     Intent.EMPLOYMENT: _USER,
+    # External provider access and workflow writes require an explicit user
+    # action. Reads remain deterministic and do not load the local model.
+    Intent.PRODUCTIVITY: _USER,
 }
 
 # Extra per-argument conditions for specific (intent, origin) pairs.
